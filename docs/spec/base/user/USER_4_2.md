@@ -162,7 +162,6 @@ def get_new_activity_id(self, for_delete=False):
 
 - アクティビティID採番は `weko_workflow.api.WorkActivity.get_new_activity_id`（`A-{}-{}` / 削除は `D-{}-{}`）。ロックは `views.lock_activity` / `unlock_activity`（Redis `workflow_userlock_activity_<user_id>` / `workflow_locked_activity_<activity_id>`）。一覧は `new_activity` → `WorkFlow.get_workflow_list` → `get_workflows_by_roles`。
 
-
 ## 更新履歴
 
 | 日付       | GitHubコミットID                           | 更新内容                                            |

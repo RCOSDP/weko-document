@@ -74,7 +74,7 @@
 
 ### 実装上の変更（v2.1.0：画面から呼ばれる API のリポジトリスコープ検証）
 
-【v2.0.6】v2.0.6 では、フィードバックメール・サイトライセンス画面が内部で呼び出す API に、選択したリポジトリ（コミュニティ）が操作者の管轄内かの検証が追加された（PR #1901 / #1923 / #1927）。管轄の判定は System / Repository Administrator（`WEKO_PERMISSION_SUPER_ROLE_USER`）は無条件、それ以外は `Community.get_repositories_by_user` が返すコミュニティに限る（上記サブ表 ※1 と同じ）。
+【v2.0.5】release_v2.1.0 では、フィードバックメール・サイトライセンス画面が内部で呼び出す API に、選択したリポジトリ（コミュニティ）が操作者の管轄内かの検証が追加された（PR #1901 / #1923 / #1927）。管轄の判定は System / Repository Administrator（`WEKO_PERMISSION_SUPER_ROLE_USER`）は無条件、それ以外は `Community.get_repositories_by_user` が返すコミュニティに限る（上記サブ表 ※1 と同じ）。
 
 | 画面 | API | 追加された認可 | 不許可時 |
 | --- | --- | --- | --- |

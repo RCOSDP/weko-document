@@ -409,7 +409,6 @@ WEKO_OPENSEARCH_IMAGE_URL = 'static/favicon.ico'
 
 > 実装補足（v2.0.2）：エンドポイントは `GET /api/opensearch/search`（description は `GET /api/opensearch/description.xml`）。ログイン状態・ロールに応じ `get_permission_filter` で公開範囲を自動的に絞り込む（非管理者は公開かつ公開日到来分のみ）。
 
-
 - 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
