@@ -116,15 +116,6 @@
       - 言語はアイテムリストには表示しない。
       - 【Administration > アイテムタイプ管理(ItemTypes) > メタデータ (Metadata) 画面】の言語のサブプロパティの"Show List"のチェックを非活性とする。
 
-  - 【v2.1.0】Access Rightsの表示について
-    - weko_search_ui/config.py: WEKO_SEARCH_FIX_ACCESSRIGHTS（既定 False）をTrueに設定している場合、Access Rights（jpcoar_mapping の accessRights.@value にマッピングされた項目）は以下の条件で表示される（レコード取得時に `weko_records.utils.update_embargo_rights` / `check_embargo_rights` で値を読み替える）
-      - Access Rights:embargoed accessの場合（ファイルの accessrole と公開日（date[0].dateValue）で判定する）
-        1. ファイルのアクセスにopen_restrictedが1つでも存在する場合、restricted accessで表示される
-        2. 1を満たさず、アクセスがopen_dateで日付が未来のファイルが存在する場合、embargoed accessのまま表示される
-        3. 1,2を満たさず、ファイルのアクセスにopen_loginが存在する場合、restricted accessで表示される
-        4. ファイルが1件以上あり、すべてのファイルが「open_access」または「アクセスがopen_dateで日付が処理日以前」である場合、open accessで表示される（あわせて accessRights の URI も `ACCESS_RIGHT_TYPE_URI` の値に置き換える）
-        5. 1~4を満たさない場合、embargoed accessのままとなる
-
 2. Permalink欄の表示について
 
   - アイテム詳細画面にPermalinkをラベル無しで表示する。

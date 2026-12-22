@@ -1368,15 +1368,6 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         英語：「ERROR:The specified provinding user policy does not exist in the system」  
         日本語：「エラー：指定する利用規約はシステムに存在しません。」
 
-  - 【v2.1.0】weko_search_ui/config.py: WEKO_SEARCH_FIX_ACCESSRIGHTS（既定 False）を True に設定している場合
-    - インポート処理自体は Access Rights の値を書き換えない。登録されたアイテムは、レコード取得時（`invenio_records.api.Record.get_record`）および検索インデックス作成時（`weko_records.utils.json_loader`）に `weko_records.utils.update_embargo_rights` によって、修正後の Access Rights（jpcoar_mapping の `accessRights.@value` にマッピングされた項目と対応する URI）に読み替えられる
-      - 判定は `check_embargo_rights` による。Access Rights が embargoed access の場合のみ対象で、コンテンツファイルのアクセス（accessrole）と公開日で判定する
-        1. open_restricted のファイルが1つでもある場合、restricted access に修正される
-        2. 1を満たさず、公開日が未来の open_date のファイルがある場合、修正しない（embargoed access のまま）
-        3. 1,2を満たさず、open_login のファイルがある場合、restricted access に修正される
-        4. すべてのファイルが open_access、または公開日が処理日以前の open_date である場合、open access に修正される
-        5. 1~4を満たさない場合（ファイルが無い場合を含む）、embargoed access のままとなる
-
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_search_ui.admin.ItemImportView`（endpoint `items/import`、テンプレート `weko_search_ui/admin/import.html`。3画面は単一SPA）。
