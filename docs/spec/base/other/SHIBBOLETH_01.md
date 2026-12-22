@@ -6,7 +6,7 @@
 
     - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/nginx/login.py>（`/secure/login.py`。nginx の `location ~ /secure/` から fcgiwrap で実行される CGI。v2.0.0 以降の標準。旧 `nginx/login.php` による運用は終了）
 
-    - 【v2.1.0】nginx の `shib_fastcgi_params` で環境変数として渡された属性のうち、`/etc/nginx/shib_fastcgi_params` に `fastcgi_param` として列挙された名前のものと `HTTP_WEKOID`・`HTTP_WEKOSOCIETYAFFILIATION` をフォームデータにして、`/weko/shib/login?next=...` へ POST する（送信先はループバックアドレス `127.0.0.1`、Host ヘッダに公開ホスト名）。`HTTP_WEKOSOCIETYAFFILIATION` が無い場合は、`NO_CHECK_WEKOSOCIETYAFFILIATION=TRUE` でない限り「Permission is invalid」を表示してトップへ戻す
+    - 【v2.0.0】nginx の `shib_fastcgi_params` で環境変数として渡された属性のうち、`/etc/nginx/shib_fastcgi_params` に `fastcgi_param` として列挙された名前のものと `HTTP_WEKOID`・`HTTP_WEKOSOCIETYAFFILIATION` をフォームデータにして、`/weko/shib/login?next=...` へ POST する（送信先はループバックアドレス `127.0.0.1`、Host ヘッダに公開ホスト名）。`HTTP_WEKOSOCIETYAFFILIATION` が無い場合は、`NO_CHECK_WEKOSOCIETYAFFILIATION=TRUE` でない限り「Permission is invalid」を表示してトップへ戻す
 
   - 認証時にIdPより取得した属性情報に基づきログインユーザに対してロール割り当てを行う
 

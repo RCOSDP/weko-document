@@ -57,7 +57,7 @@
 
 【v2.0.6】v2.0.6 では、ウィジェット・ページレイアウト画面が内部で呼び出す API（`weko_gridlayout/views.py`）に認可が追加され、上記サブ表の「自身の管理するコミュニティ」の条件が API 側でも担保されるようになった（issue62569 PR #1901、ウィジェット権限 No.290/303/304 PR #1930、issue62783 PR #1923）。
 
-【v2.1.0】リポジトリスコープ検証は `weko_admin.permissions.repository_scope_required` で行う。
+【v2.0.6】リポジトリスコープ検証は `weko_admin.permissions.repository_scope_required` で行う。
 
 - 未ログインは 401。System / Repository Administrator（`WEKO_PERMISSION_SUPER_ROLE_USER`）は無条件で許可。
 - Community Administrator は、検証対象のリポジトリ ID がすべて `Community.get_repositories_by_user` の返すコミュニティに含まれる場合のみ許可。それ以外は 403。

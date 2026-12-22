@@ -27,7 +27,7 @@ WEKO3 が Invenio3 上に独自実装した機能群。開発の主対象はほ�
 
 ### `weko-accounts`
 
-WEKO 独自の認証連携（Shibboleth／セキュリティ設定）を invenio-accounts に付加。【v2.1.0】v2.1.0 では未認証応答の制御（`unauthorized.py`：API アプリは常に 401 JSON、UI アプリは API/AJAX とみなすリクエストのみ 401 JSON・画面遷移はログイン画面へ。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`）、ログイン API のレート制限、Shibboleth SP 属性の受け付け元制限（`WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`）も担う。
+WEKO 独自の認証連携（Shibboleth／セキュリティ設定）を invenio-accounts に付加。【v2.0.4】v2.1.0 では未認証応答の制御（`unauthorized.py`：API アプリは常に 401 JSON、UI アプリは API/AJAX とみなすリクエストのみ 401 JSON・画面遷移はログイン画面へ。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`）、【v2.0.6】ログイン API のレート制限、Shibboleth SP 属性の受け付け元制限（`WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`）も担う。
 
 - 主なファイル: `views.py`, `rest.py`, `api.py`, `models.py`, `config.py`, `admin.py`, `utils.py`
 - 実装: `modules/weko-accounts/`
