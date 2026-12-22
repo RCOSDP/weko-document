@@ -25,7 +25,7 @@
     - 「JaLC MetaData」：Radioの形式で表示される。
     - 「CiNii MetaData」：Radioの形式で表示される。
     - 「DataCite MetaData」：Radioの形式で表示される。
-    - 【v2.1.0】「arXiv MetaData」：Radioの形式で表示される。
+    - 【v2.2.0以降】「arXiv MetaData」：Radioの形式で表示される。
     - 「メタデータ」（Metadata）：Titleの形式で表示される。
     - 「ファイル名」（File Name）：Inputの形式で表示される。
     - 「公開日」（PubDate）：Inputの形式で表示される。
@@ -42,7 +42,7 @@
     - 「ファイル」（File）：Titleの形式で表示される。
     - 「インデックス」（Index）：CheckBoxの形式で表示される。
 
-  - 【v2.1.0】[取得（Get）]ボタンを押すと、CrossRef MetaData、JaLC MetaData、CiNii MetaData、DataCite MetaData、arXiv MetaDataラジオボタンを非活性から活性に変更する。DOIに該当するメタデータが見つからない場合は下記のメッセージが表示される。
+  - 【v2.2.0以降】[取得（Get）]ボタンを押すと、CrossRef MetaData、JaLC MetaData、CiNii MetaData、DataCite MetaData、arXiv MetaDataラジオボタンを非活性から活性に変更する。DOIに該当するメタデータが見つからない場合は下記のメッセージが表示される。
     メッセージ：「DOIに該当するメタデータが見つかりませんでした。」
 
   - [登録（Register）]ボタンを押すと、weko_workspace.views.item_register_saveが呼び出され、入力された情報がDBとESに保存される。保存が正常終了の場合は下記のメッセージが表示される。
@@ -67,7 +67,7 @@
     - 「JaLC MetaData」：非活性。
     - 「CiNii MetaData」：非活性。
     - 「DataCite MetaData」：非活性。
-    - 【v2.1.0】「arXiv MetaData」：非活性。
+    - 【v2.2.0以降】「arXiv MetaData」：非活性。
     - 「ファイル名」（File Name）：空欄。
     - 「公開日」（PubDate）：デフォルト(当日)。
     - 「タイトル」（Title）：空欄。

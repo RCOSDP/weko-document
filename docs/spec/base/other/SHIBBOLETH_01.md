@@ -162,7 +162,7 @@
 
   - weko_accounts.views.shib_sp_login関数によって、IdPからのリクエストを処理する
 
-    - 【v2.1.0】本関数（`POST /weko/shib/login`）は、Web サーバ上の SP ログインスクリプト（`nginx/login.py`）からの送信だけを受け付ける（デコレータ `weko_accounts.utils.shib_sp_source_required`）。送信元アドレス（`request.remote_addr`）が `WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`（既定 `['127.0.0.1', '::1']`）に含まれない場合は警告ログを出して 403 を返す。ログインスクリプトはループバックアドレス宛てに POST し、Host ヘッダに公開ホスト名を入れる
+    - 【v2.0.6】本関数（`POST /weko/shib/login`）は、Web サーバ上の SP ログインスクリプト（`nginx/login.py`）からの送信だけを受け付ける（デコレータ `weko_accounts.utils.shib_sp_source_required`）。送信元アドレス（`request.remote_addr`）が `WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`（既定 `['127.0.0.1', '::1']`）に含まれない場合は警告ログを出して 403 を返す。ログインスクリプトはループバックアドレス宛てに POST し、Host ヘッダに公開ホスト名を入れる
 
     - WEKO_ACCOUNTS_SHIB_BIND_GAKUNIN_MAP_GROUPSがTrueのとき、mAPグループを `accounts_role` に登録する
 
@@ -358,4 +358,4 @@
 - config 実値：`WEKO_ACCOUNTS_SHIB_ROLE_RELATION = {'管理者':'System Administrator','図書館員':'Repository Administrator','教員':'Contributor','教官':'Contributor'}`。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` は `role_keyword='ro'`、`role_mapping={'radm':'Repository Administrator','cadm':'Community Administrator','cont':'Contributor'}`（グループ名例は `jc_<fqdn>_ro_radm` 等）。`WEKO_ACCOUNTS_IDP_ENTITY_ID` の既定は空文字。
 - table `shibboleth_user`（`ShibbolethUser`）＋中間表 `shibboleth_userrole`。紐づけキーは `shib_eppn`。ブロックユーザーは AdminSettings `blocked_user_settings.blocked_ePPNs` で拒否。関連：[AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md)。
 
-- 【v2.1.0】実装補足（v2.1.0、AMS経路）：`shib_sp_login`／`shib_auto_login`／`confirm_user`／`confirm_user_without_page`／`shib_login` の各ビューは、`next` クエリの値が `ams`（`ams_login`）の場合に AMS ログイン経路へ分岐する。この場合、失敗時は WEKO のログイン画面へ flash せず外部 AMS ログイン画面（`WEKO_ACCOUNTS_SHIB_AMS_LOGIN_URL`）へエラー付きでリダイレクトし、成功時は `/?next=ams` へ遷移する。詳細は [AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md) を参照。
+- 【v2.2.0以降】実装補足（v2.1.0、AMS経路）：`shib_sp_login`／`shib_auto_login`／`confirm_user`／`confirm_user_without_page`／`shib_login` の各ビューは、`next` クエリの値が `ams`（`ams_login`）の場合に AMS ログイン経路へ分岐する。この場合、失敗時は WEKO のログイン画面へ flash せず外部 AMS ログイン画面（`WEKO_ACCOUNTS_SHIB_AMS_LOGIN_URL`）へエラー付きでリダイレクトし、成功時は `/?next=ams` へ遷移する。詳細は [AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md) を参照。
