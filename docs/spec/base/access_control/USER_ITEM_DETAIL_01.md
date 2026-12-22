@@ -707,7 +707,7 @@
 - 【v2.1.0】**閲覧数・ファイル統計**（`invenio_stats.views.QueryRecordViewCount`・`QueryFileStatsCount`）：詳細画面と同じ閲覧権限（`page_permission_factory`）を要求し、不正な ID は 400、該当なしは 404、閲覧不可は 403（`record_view_permission_required`／`bucket_view_permission_required`）。
 - 【v2.0.5】**signposting**（`HEAD /records/<pid_value>`）：`page_permission_factory` を権限ファクトリとして設定し、詳細画面を閲覧できないレコードには応答しない。
 - 【v2.1.0】**IIIF マニフェスト**：`IIIF_MANIFEST_ENDPOINTS` に `page_permission_factory` を設定し、閲覧不可は未ログイン 401／ログイン済み 403。マニフェストに列挙する画像はファイルのダウンロード権限があるものに限る。
-- 【v2.1.0】**シークレットURL設定の取得**（`/get-secret-settings`）・**URI 取得**（`/get_uri`、編集権限 `record_edit_permission_required(param='pid_value')`）に `@login_required` を追加。PDF カバーページ設定（`/admin/pdfcoverpage`）は System/Repository Administrator に限定。
+- 【v2.0.4】**シークレットURL設定の取得**（`/get-secret-settings`）・【v2.0.5】**URI 取得**（`/get_uri`、編集権限 `record_edit_permission_required(param='pid_value')`）に `@login_required` を追加。【v2.0.0】PDF カバーページ設定（`/admin/pdfcoverpage`）は System/Repository Administrator に限定。
 - 未ログインでの AJAX/fetch 呼び出しが `@login_required` に当たった場合は 401 JSON を返し、通常の画面遷移・iframe 内の遷移はログイン画面へ遷移する（`weko_accounts.unauthorized.wants_json`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`）。
 - 上記 v2.0.2 注記のうち、リクエストメール POST（`RequestMail.post_v1`）に認可が無い点、`prepare_edit_item` が `get_user_roles(is_super_role=True)` により任意の Community Administrator に編集を許す点は release_v2.1.0 でも変わらない。
 

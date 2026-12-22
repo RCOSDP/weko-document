@@ -387,11 +387,11 @@
 |21| |biblio_flag|None| |
 |22|閲覧権限|browsing_role|3,-98,-99|ロールID|
 |23| |recursive_browsing_role|false| |
-|【v2.1.0】24| |browsing_group|(現在存在するすべてのグループを許可),-89| |
+|24| |browsing_group|(現在存在するすべてのグループを許可)| |
 |25| |recursive_browsing_group|false| |
 |26|投稿権限|contribute_role|1,2,3,4,-98,-99| |
 |27| |recursive_contribute_role|false| |
-|【v2.1.0】28| |contribute_group|(現在存在するすべてのグループを許可),-89| |
+|28| |contribute_group|(現在存在するすべてのグループを許可)| |
 |29| |recursive_contribute_group|false| |
 |30|表示形式|display_format|1(一覧形式を表す)|1:一覧形式, 2:目次形式|
 |31|サムネイル|image_name|None|値に入るのはサムネイル画像のパスを表す文字列|
