@@ -232,7 +232,7 @@ curl -X DELETE https://192.168.56.101/sword/deposit/1 -H "Authorization:Bearer D
 ※ 〇：利用可能、△：一部機能のみ利用可能、×：利用不可
 
 - アイテムを操作可能なAPIは、システム管理者、リポジトリ管理者、コミュニティ管理者、および Contributor ロールを持つ登録ユーザーが利用可能（[設定値:22](#conf22) `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE`）。
-- 【v2.1.0】v2.1.0 では、登録可能ロールの設定はリクエストごとに `current_app.config` から参照される（`decorators.check_deposit_role`）。このため instance.cfg 等で `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE` を上書きした場合、その値が POST/PUT/DELETE のロール判定に反映される（v2.0.x まではモジュール読み込み時の既定値で固定されており、上書きが効かなかった）。ロールを持たない場合は 403（`Forbidden` の[エラードキュメント](#エラードキュメント)）となる。
+- 【v2.0.6】v2.1.0 では、登録可能ロールの設定はリクエストごとに `current_app.config` から参照される（`decorators.check_deposit_role`）。このため instance.cfg 等で `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE` を上書きした場合、その値が POST/PUT/DELETE のロール判定に反映される（v2.0.x まではモジュール読み込み時の既定値で固定されており、上書きが効かなかった）。ロールを持たない場合は 403（`Forbidden` の[エラードキュメント](#エラードキュメント)）となる。
 
 ## 機能内容
 
@@ -476,7 +476,7 @@ DELETE /sword/deposit/&lt;recid&gt;
 | `state[].@id`        | `http://purl.org/net/sword/3.0/state/ingested`                                          | `http://purl.org/net/sword/3.0/state/inWorkflow`                                                                                                                       |
 | `eTag`               | 出力する（レコードのリビジョン番号）                                                    | **出力しない**（単一・複数いずれの場合も）                                                                                                                          |
 | 【v2.1.0】`links`              | レコード詳細画面URL → 各ファイル → DOI/CNRIハンドル（permalink）                       | **先頭にアクティビティ詳細画面URL** → レコード詳細画面URL → 各ファイル<br/>DOI/CNRIハンドルのリンクは出力しない（単一アイテム時）                                   |
-| 【v2.1.0】ファイルのリンク元   | レコードのメタデータ（`_get_file_info`）                                                | アクティビティの一時データ（`workflow_activity.temp_data`）。URLは `https://[INVENIO_WEB_HOST_NAME]/record/[recid]/files/[ファイル名]` 形式となる。一時データが無い場合はレコードのメタデータを参照する。 |
+| 【v2.2.0以降】ファイルのリンク元   | レコードのメタデータ（`_get_file_info`）                                                | アクティビティの一時データ（`workflow_activity.temp_data`）。URLは `https://[INVENIO_WEB_HOST_NAME]/record/[recid]/files/[ファイル名]` 形式となる。一時データが無い場合はレコードのメタデータを参照する。 |
 | アクティビティID     | －                                                                                      | 登録・更新のアクティビティは `A-YYYYMMDD-NNNNN`、削除のアクティビティは `D-YYYYMMDD-NNNNN` 形式となる。                                                             |
 
 【v2.1.0】`links` に出力されるURLは項目ごとに生成元が異なる（実装上、下記の3系統が混在する）。
@@ -486,7 +486,7 @@ DELETE /sword/deposit/&lt;recid&gt;
 - レコード詳細画面URL（`links[].@id`、`derivedFrom`）：`request.url_root`（リクエストのホスト）
 - ファイルURL：ワークフロー経由時は環境変数 `INVENIO_WEB_HOST_NAME`、直接登録時（およびレコード参照時）はレコードのメタデータに保存されたURL
 
-【v2.1.0】また、階層を持つファイル（例 `data/sample.rst`）はインポート時にファイル名がURLエンコードされて
+【v2.2.0以降】また、階層を持つファイル（例 `data/sample.rst`）はインポート時にファイル名がURLエンコードされて
 フラット化されるため、ファイルURLは `.../files/data%2Fsample.rst` のような形になる。
 
 #### レスポンス例：POST /sword/service-document（直接登録・201）
@@ -565,13 +565,13 @@ Content-Type: application/json
 
 - 先頭の `links` がアクティビティ詳細画面のURLであり、クライアントはこのURLから承認状況を確認する。
 - `eTag` は出力されない。また `@type` は `Status` ではなく `ServiceDocument` となる。
-- 【v2.1.0】ファイルのリンクはアクティビティの一時データ（`workflow_activity.temp_data`）から生成されるため、
+- 【v2.2.0以降】ファイルのリンクはアクティビティの一時データ（`workflow_activity.temp_data`）から生成されるため、
   この時点ではファイルURLのホストが環境変数 `INVENIO_WEB_HOST_NAME` に基づく。
 - 承認不要のワークフローで最後まで実行された場合も、レスポンスコードが 201 になるだけでボディの `state` は `inWorkflow` のままとなる（次の例を参照）。
 
 #### レスポンス例：POST /sword/service-document（ワークフロー登録・アイテム分割）
 
-【v2.1.0】[アイテム分割機能](#アイテム分割機能)により複数アイテムが登録された場合は `_get_status_multi_document` が使用され、
+【v2.2.0以降】[アイテム分割機能](#アイテム分割機能)により複数アイテムが登録された場合は `_get_status_multi_document` が使用され、
 アクティビティ詳細画面URL、レコード詳細画面URL、ファイルの順に整列した `links` を返す。
 アイテムリンクが設定されている場合、リンク先アイテムの情報を `log` に出力する。
 
@@ -649,7 +649,7 @@ Content-Type: application/json
 
 #### レスポンス例：POST /sword/service-document（直接登録・アイテム分割・201）
 
-【v2.1.0】同じリクエストを直接登録の設定で実行した場合の実測値。
+【v2.2.0以降】同じリクエストを直接登録の設定で実行した場合の実測値。
 アクティビティのリンクが出力されず、`state` は `ingested`、`eTag`（最後に登録したアイテムのリビジョン番号）が出力される。
 
 ```http
@@ -731,7 +731,7 @@ Content-Type: text/html; charset=utf-8
     - `eTag`：アイテムのリビジョン番号。ワークフローの進行によりレコードが更新されると値が増加する（実測では承認前 `3` → 承認後 `7`）。
     - `links`：DOI・CNRIハンドルが付与された後は permalink のリンクが追加される。
       また、レコードにファイル情報が反映されるとファイルのリンク（`rel:["http://purl.org/net/sword/3.0/terms/fileSetFile"]`）が増減する。
-- 【v2.1.0】ファイルのリンクは承認前から出力される。アイテム登録アクションの時点でメタデータとファイル情報が
+- 【v2.2.0以降】ファイルのリンクは承認前から出力される。アイテム登録アクションの時点でメタデータとファイル情報が
   レコード（デポジット）に保存されるため、承認待ちの状態でもレコードのメタデータからファイルのリンクが生成される。
 - アクティビティ詳細画面のURLは POST / PUT のレスポンスにのみ含まれ、`GET /sword/deposit/<recid>` のレスポンスには含まれない。
 - ただし、**削除をワークフロー経由で行った場合のみ**、承認によってアイテムが削除されるため、
@@ -1135,7 +1135,7 @@ Content-Type: application/json
       登録するようにメタデータを作成する。
     - マッピング先が無いメタデータはテキストエリアに保存する。
     - メタデータ自動補完フラグ（[wk:metadataAutoFill](../admin/ADMIN_2_5.md#wkmetadataautofillメタデータ自動補完フラグ)）が有効で、補完にもちいるDOIが指定されていれば、メタデータ補完APIを呼び出し、メタデータを補完する。
-    - 【v2.1.0】researchmap連携フラグ（`wk:researchmapLinkage`）が有効な場合、ワークフロー経由での登録時にresearchmap業績連携（`cris_linkage.researchmap`）を有効化する。フラグは `JsonLdMapper` が `system_info["researchmap_linkage"]`（既定 `False`）として取得し、`weko_swordserver/views.py`（`post_service_document` / `put_object`）が `item["metadata"]["researchmap"]` に設定、`weko_workflow/headless/activity.py`（`HeadlessActivity`）がアクティビティ登録データの `cris_linkage.researchmap` へ引き渡す。
+    - 【v2.2.0以降】researchmap連携フラグ（`wk:researchmapLinkage`）が有効な場合、ワークフロー経由での登録時にresearchmap業績連携（`cris_linkage.researchmap`）を有効化する。フラグは `JsonLdMapper` が `system_info["researchmap_linkage"]`（既定 `False`）として取得し、`weko_swordserver/views.py`（`post_service_document` / `put_object`）が `item["metadata"]["researchmap"]` に設定、`weko_workflow/headless/activity.py`（`HeadlessActivity`）がアクティビティ登録データの `cris_linkage.researchmap` へ引き渡す。
     - ファイルが階層化されている場合、weko3のストレージでは階層を維持できないため、あらかじめ相対パスをURLエンコードしてファイル名を改め、`/data/`フォルダ直下に配置する。  
       例：`/data/20230101/sample.pdf` → `/data/20230101%2Fsample.pdf`
 
@@ -1221,7 +1221,7 @@ Content-Type: application/json
 - 論文アイテムから論拠データアイテムへのアイテムリンクのリレーションタイプは`isSupplementedBy`、論拠データアイテムから論文アイテムへのアイテムリンクのリレーションタイプは`isSupplementTo`である。
 - アイテムリンクにはアイテムIDが必要なため、先に論拠データを登録しそのアイテムIDを取得し、論文アイテムを登録する際に相互にアイテムリンクを設定する。 
 - 【v2.1.0】生成されるアイテムURLおよびワークフローがある場合はそれらのURLをレスポンスで返す。
-- 【v2.1.0】分割アイテム間で設定したリンク情報は、ステータスドキュメントの"log"フィールドに含めて返却される。
+- 【v2.2.0以降】分割アイテム間で設定したリンク情報は、ステータスドキュメントの"log"フィールドに含めて返却される。
 - このとき、`isSupplementTo`のアイテムリンク先をもつ論拠データアイテムを先に登録するように、アイテムの登録順を制御する。
 
 ### 処理に関するエトセトラ
@@ -1289,7 +1289,7 @@ Content-Type: application/json
   ```python
   "Item check error: [エラーメッセージ]"
   ```
-  【v2.1.0】当該アイテムに警告（warnings）が存在する場合は、エラーメッセージに `, 'warnings': [...]` を連結して併記する（`weko_swordserver/views.py` の `post_service_document` / `put_object`）。
+  【v2.2.0以降】当該アイテムに警告（warnings）が存在する場合は、エラーメッセージに `, 'warnings': [...]` を連結して併記する（`weko_swordserver/views.py` の `post_service_document` / `put_object`）。
 
 12. アイテムが既に登録されている場合<span id="err12">
   ```python
@@ -1534,7 +1534,7 @@ Content-Type: application/json
     WEKO_SWORDSERVER_BAGIT_VERIFICATION = True
     ```
 
-24. 【v2.1.0】ファイルリンク（fileSetFile）の rel を生成するためのパス<span id="conf24">
+24. 【v2.2.0以降】ファイルリンク（fileSetFile）の rel を生成するためのパス<span id="conf24">
 
     `WEKO_SWORDSERVER_SWORD_VERSION`（[設定値:1](#conf01)）と連結して、ステータスドキュメントの各ファイルリンク（`links[].rel`）を生成する。
     release_v2.1.0 では `scripts/instance.cfg` での設定が削除され（#63281）、`weko_swordserver/config.py` の既定値が使われる。
@@ -1545,7 +1545,7 @@ Content-Type: application/json
 ## 実装補足（v2.0.2）
 
 - 中核実装モジュールは **weko-swordserver**（`invenio-sword` は同梱されず、SWORD処理は自作の weko-swordserver に集約）。エンドポイント（`views.py`、Blueprint `url_prefix="/sword"`）：`get_service_document` / `post_service_document`（GET/POST `/sword/service-document`）、`get_status_document` / `put_object` / `delete_object`（GET/PUT/DELETE `/sword/deposit/<recid>`）。
-- 【v2.1.0】認証は Bearer/OAuth2（`before_request` の `verify_oauth_token_and_set_current_user` ＋ `@oauth2.require_oauth()`）。スコープ：`deposit:write` / `deposit:actions`（invenio-deposit）、`item:create` / `item:update` / `item:delete`（weko-items-ui）、Workflow登録時は `user:activity`（weko-workflow）。POST/PUT/DELETE は `decorators.check_deposit_role()`（v2.1.0 で `@roles_required(WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE)` から置き換え。リクエスト時に `current_app.config["WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE"]` を読み、`weko_accounts.utils.roles_required` で判定）。
+- 【v2.0.6】認証は Bearer/OAuth2（`before_request` の `verify_oauth_token_and_set_current_user` ＋ `@oauth2.require_oauth()`）。スコープ：`deposit:write` / `deposit:actions`（invenio-deposit）、`item:create` / `item:update` / `item:delete`（weko-items-ui）、Workflow登録時は `user:activity`（weko-workflow）。POST/PUT/DELETE は `decorators.check_deposit_role()`（v2.1.0 で `@roles_required(WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE)` から置き換え。リクエスト時に `current_app.config["WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE"]` を読み、`weko_accounts.utils.roles_required` で判定）。
 - 関連モジュール：weko-swordserver（本体）、weko-search-ui（`import_items_to_system` / `import_items_to_activity` / `delete_items_with_activity`、BagIt `bagit>=1.7.0`）、weko-records（`ItemTypeJsonldMapping` ＝ `jsonld_mappings`）、weko-items-ui、weko-admin（一時ディレクトリ `TempDirInfo`）、weko-accounts（`roles_required` / `limiter`）、weko-logging、weko-notifications、invenio-files-rest、invenio-oaiserver（`OaiIdentify`）。
 - DELETE 成功時、アクティビティ使用時のURLは **Location** ヘッダーに含まれる。
 - レート制限（`@limiter.limit`）により超過時は 429（`TooManyRequests`）。

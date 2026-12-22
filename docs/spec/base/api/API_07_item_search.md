@@ -27,7 +27,6 @@
 | wid |  | Int | 作成者（著者）識別子（`creator.nameIdentifier`）を指定して検索。※「アイテムIDを指定」ではない点に注意 |
 | iid |  | Int | インデックスID（`path.tree`）を指定して検索 |
 | date_range1_from<br>date_range1_to |  | yyymmdd | dte_range1 に対して期間の範囲を指定して検索 |
-| 【v2.1.0】accessrights |  | string（カンマ区切り） | アクセス権（`open access` / `embargoed access` / `restricted access` / `metadata only access`＝`WEKO_ACCESS_RIGHTS_CHOICES`）で絞り込む。`WEKO_SEARCH_FIX_ACCESSRIGHTS`=True の環境ではエンバーゴ状態（ファイルの `accessrole`・公開日・現在日）を考慮して出し分ける。既定（`WEKO_SEARCH_FIX_ACCESSRIGHTS`=False）は素の term/terms 一致による従来動作。 |
 
 レスポンス例：
 
