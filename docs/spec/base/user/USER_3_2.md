@@ -754,7 +754,7 @@
 
   - ファイルプレビューのビューアは、ファイルのアクセス権限と同様。  
     ファイルのアクセス権限がないユーザーは、ファイルプレビュー及びファイルの情報を見ることはできない
-  - 【v2.1.0】プレビュー表示（`RECORDS_UI_ENDPOINTS` の `recid_preview`、`/record/<pid_value>/preview/<path:filename>`）のビュー `weko_records_ui.preview.preview` にはデコレータ `weko_records_ui.permissions.file_permission_required` が付く。プレビューアと同じ方法（`current_previewer.record_file_factory`）で対象ファイルを解決し、ダウンロードと同じ `file_permission_factory`（`check_file_download_permission`）で判定する。権限がない場合、未ログインならログイン画面へ誘導し（`weko_accounts.views._redirect_method`）、ログイン済みなら 403 を返す。ファイルが存在しない場合はビュー側で 404 とする。プレビューは iframe 内に表示されるが、未ログイン時はその iframe 内でもログイン画面へ遷移する（[ログイン](./USER_8_2.md) の実装補足を参照）。
+  - 【v2.0.6】プレビュー表示（`RECORDS_UI_ENDPOINTS` の `recid_preview`、`/record/<pid_value>/preview/<path:filename>`）のビュー `weko_records_ui.preview.preview` にはデコレータ `weko_records_ui.permissions.file_permission_required` が付く。プレビューアと同じ方法（`current_previewer.record_file_factory`）で対象ファイルを解決し、ダウンロードと同じ `file_permission_factory`（`check_file_download_permission`）で判定する。権限がない場合、未ログインならログイン画面へ誘導し（`weko_accounts.views._redirect_method`）、ログイン済みなら 403 を返す。ファイルが存在しない場合はビュー側で 404 とする。プレビューは iframe 内に表示されるが、未ログイン時はその iframe 内でもログイン画面へ遷移する（[ログイン](./USER_8_2.md) の実装補足を参照）。
 
 #### (4)マルチパートダウンロード処理について
   
@@ -807,7 +807,7 @@
 `check_file_download_permission(record, fjson, is_display_file_info, item_type)` は `fjson['accessrole']` で分岐する。分岐前に以下の「無条件許可」が先に評価される。
 
 - 登録者系：`current_user.id` が `user_id_list`（`record._deposit.created_by` / `record.owner` / `record.weko_shared_ids`。`WEKO_ITEMS_UI_PROXY_POSTING` が True なら全共有者、False なら最後の1件）に含まれれば許可。
-- 【v2.1.0】スーパーユーザー系：`is_superuser_or_record_comadmin(record)` が真なら許可。`current_user` のロール名が `WEKO_PERMISSION_SUPER_ROLE_USER`（システム管理者・リポジトリ管理者）に含まれれば無条件で許可し、`WEKO_PERMISSION_ROLE_COMMUNITY`（コミュニティ管理者）の場合は `has_comadmin_permission(record)` により自コミュニティ配下のインデックスに属するアイテムに限って許可する（`check_created_id` と同じ管轄判定。v2.1.0 で変更。以前はコミュニティ管理者ロールを持てば全アイテムで許可していた）。所有者・管理者判定 `is_owners_or_superusers` も同じ判定を使う。
+- 【v2.0.6】スーパーユーザー系：`is_superuser_or_record_comadmin(record)` が真なら許可。`current_user` のロール名が `WEKO_PERMISSION_SUPER_ROLE_USER`（システム管理者・リポジトリ管理者）に含まれれば無条件で許可し、`WEKO_PERMISSION_ROLE_COMMUNITY`（コミュニティ管理者）の場合は `has_comadmin_permission(record)` により自コミュニティ配下のインデックスに属するアイテムに限って許可する（`check_created_id` と同じ管轄判定。v2.1.0 で変更。以前はコミュニティ管理者ロールを持てば全アイテムで許可していた）。所有者・管理者判定 `is_owners_or_superusers` も同じ判定を使う。
 - 上記に該当しない場合のみ accessrole 別判定へ進む。処理中の例外は `abort(500)`。
 
 | accessrole | ダウンロード可否の条件 |

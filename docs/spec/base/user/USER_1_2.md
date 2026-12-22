@@ -82,7 +82,6 @@
 | 24 | テキスト1 (text1) | テキストボックス |
 | 25 | float_JA_1 | 数値範囲入力 |
 | 26 | geopoint_JA_1 | geo_distance |
-| 【v2.1.0】27 | アクセス権 (Access Rights) | チェックボックス |
 
 検索項目ごとにある「X」ボタンを押すことで、検索条件を削除できる。
 
@@ -193,7 +192,6 @@
 | 24 | テキスト1 (text1) | Keyword | Text1 | |
 | 25 | float_JA_1 | float_range | float_range1 | |
 | 26 | geopoint_JA_1 | geo_point | geo_point1 | |
-| 【v2.1.0】27 | アクセス権 (Access Rights) | Keyword | accessRights | 検索パラメータ `accessrights`（選択肢 embargoed access / metadata only access / open access / restricted access、複数選択時は OR）。WEKO_SEARCH_FIX_ACCESSRIGHTS が True の場合はファイルのアクセス（accessrole）と公開日も考慮して検索する（下記実装補足参照） |
 
 表 1-2-3　 IDの選択肢と対応するキー
 
