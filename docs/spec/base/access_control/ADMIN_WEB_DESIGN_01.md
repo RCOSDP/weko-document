@@ -55,7 +55,7 @@
 
 ### 実装上の変更（v2.1.0：ウィジェット関連 API の認可強化）
 
-【v2.1.0】release_v2.1.0 では、ウィジェット・ページレイアウト画面が内部で呼び出す API（`weko_gridlayout/views.py`）に認可が追加され、上記サブ表の「自身の管理するコミュニティ」の条件が API 側でも担保されるようになった（issue62569 PR #1901、ウィジェット権限 No.290/303/304 PR #1930、issue62783 PR #1923）。
+【v2.0.6】release_v2.1.0 では、ウィジェット・ページレイアウト画面が内部で呼び出す API（`weko_gridlayout/views.py`）に認可が追加され、上記サブ表の「自身の管理するコミュニティ」の条件が API 側でも担保されるようになった（issue62569 PR #1901、ウィジェット権限 No.290/303/304 PR #1930、issue62783 PR #1923）。
 
 【v2.1.0】リポジトリスコープ検証は `weko_admin.permissions.repository_scope_required` で行う。
 
@@ -65,13 +65,13 @@
 
 | API | 追加された認可 |
 | --- | --- |
-| 【v2.1.0】`POST /api/admin/load_widget_list_design_setting` | `repository_scope_required(repository_id_param='repository_id')` |
-| 【v2.1.0】`POST /api/admin/save_widget_layout_setting` | `repository_scope_required(repository_id_param='repository_id', id_param='page_id', id_model=WidgetDesignPage)` |
-| 【v2.1.0】`POST /api/admin/save_widget_design_page` | 同上 |
-| 【v2.1.0】`POST /api/admin/delete_widget_design_page` | `repository_scope_required(id_param='page_id', id_model=WidgetDesignPage)` |
-| 【v2.1.0】`POST /api/admin/save_widget_item` | `repository_scope_required(repository_id_param='data.repository', id_param='data_id', id_model=WidgetItem, pk_attr='widget_id')` |
-| 【v2.1.0】`POST /api/admin/delete_widget_item` | `repository_scope_required(id_param='data_id', id_model=WidgetItem, pk_attr='widget_id')` |
-| 【v2.1.0】`GET /api/admin/load_widget_type` | `login_required` ＋ `roles_required`（System / Repository / Community Administrator） |
+| 【v2.0.6】`POST /api/admin/load_widget_list_design_setting` | `repository_scope_required(repository_id_param='repository_id')` |
+| 【v2.0.6】`POST /api/admin/save_widget_layout_setting` | `repository_scope_required(repository_id_param='repository_id', id_param='page_id', id_model=WidgetDesignPage)` |
+| 【v2.0.6】`POST /api/admin/save_widget_design_page` | 同上 |
+| 【v2.0.6】`POST /api/admin/delete_widget_design_page` | `repository_scope_required(id_param='page_id', id_model=WidgetDesignPage)` |
+| 【v2.0.6】`POST /api/admin/save_widget_item` | `repository_scope_required(repository_id_param='data.repository', id_param='data_id', id_model=WidgetItem, pk_attr='widget_id')` |
+| 【v2.0.6】`POST /api/admin/delete_widget_item` | `repository_scope_required(id_param='data_id', id_model=WidgetItem, pk_attr='widget_id')` |
+| 【v2.0.6】`GET /api/admin/load_widget_type` | `login_required` ＋ `roles_required`（System / Repository / Community Administrator） |
 | `POST /widget/uploads/<community_id>`、`POST /widget/uploads/`（ウィジェット用ファイルのアップロード） | `login_required` |
 | `GET /widget/uploaded/<filename>`、`GET /widget/uploaded/<filename>/<community_id>`（アップロード済みファイルの取得） | なし（公開ページのウィジェットから読み込まれるため、未ログインでも取得できる） |
 | `POST /api/admin/widget/unlock` | `login_required` |
