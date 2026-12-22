@@ -46,7 +46,7 @@
       - 「Title」  
       設定されたコミュニティタイトルである
       - 「Owner.Name」  
-      【v2.1.0】指定された所有者のロールを表示する。GakuNin mAP 由来のロール名は表示用名称に変換される（`sysadm_group`＝`jc_roles_sysadm`→`WEKO_ADMIN_PERMISSION_ROLE_SYSTEM`（System Administrator）、`<prefix>_<FQDN>_<role_keyword>_<radm/cadm/cont>`→`role_mapping` の表示名）。変換は WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT と WEKO_ACCOUNTS_IDP_ENTITY_ID の両方が設定されている場合のみ行われる。変換は `Community.owner_display` による。
+      【v2.2.0以降】指定された所有者のロールを表示する。GakuNin mAP 由来のロール名は表示用名称に変換される（`sysadm_group`＝`jc_roles_sysadm`→`WEKO_ADMIN_PERMISSION_ROLE_SYSTEM`（System Administrator）、`<prefix>_<FQDN>_<role_keyword>_<radm/cadm/cont>`→`role_mapping` の表示名）。変換は WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT と WEKO_ACCOUNTS_IDP_ENTITY_ID の両方が設定されている場合のみ行われる。変換は `Community.owner_display` による。
       - 「Index」  
       選択されたコミュニティを設定しているインデックス名である
       - 「Deleted At」
