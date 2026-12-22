@@ -257,7 +257,7 @@
 - 画面/ハンドラ：`weko_items_ui.views.ranking`（route `/items/ranking`）。設定は `weko_admin.models.RankingSettings`（table `ranking_settings`）、取得 `weko_items_ui.utils.get_ranking` / `get_permission_record`。
 - ランキング集計モジュールは `invenio_stats.utils` の `QueryRankingHelper` / `WekoQueryRankingHelper`。ランキングはリクエスト毎に Elasticsearch からライブ算出される（ES の統計インデックスは `invenio_stats` の process/aggregate タスクが populate）。範囲 1-30/1-3650/1-100 はUIのみ。config `WEKO_ITEMS_UI_RANKING_*`。
 
-- 【v2.2.0以降】実装補足（v2.1.0、ランキング結果のキャッシュ）：`weko_items_ui.utils.get_ranking` の結果は invenio-cache（Redis）に短時間キャッシュされる（v2.1.0 の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）。キーは `get_ranking_<INVENIO_WEB_HOST_NAME>_<言語>_<当日日付>_<ユーザー（ログインユーザーは u<id>、未ログインは guest）>_<ランキング設定（statistical_period／display_rank／new_item_period／rankings）のハッシュ>` で、利用者ごとの権限フィルタ結果が他の利用者に見えないようにしている。有効期間は `WEKO_ITEMS_UI_RANKING_CACHE_TTL`（既定 300 秒）。このため、新規アイテムや閲覧数の変化はキャッシュ期間内は反映されない（ランキング設定の変更はキーが変わるため即時反映）。
+- 【v2.2.0以降】実装補足（v2.2.0 以降、ランキング結果のキャッシュ）：`weko_items_ui.utils.get_ranking` の結果は invenio-cache（Redis）に短時間キャッシュされる（v2.2.0 以降の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）。キーは `get_ranking_<INVENIO_WEB_HOST_NAME>_<言語>_<当日日付>_<ユーザー（ログインユーザーは u<id>、未ログインは guest）>_<ランキング設定（statistical_period／display_rank／new_item_period／rankings）のハッシュ>` で、利用者ごとの権限フィルタ結果が他の利用者に見えないようにしている。有効期間は `WEKO_ITEMS_UI_RANKING_CACHE_TTL`（既定 300 秒）。このため、新規アイテムや閲覧数の変化はキャッシュ期間内は反映されない（ランキング設定の変更はキーが変わるため即時反映）。
 
 ## 更新履歴
 

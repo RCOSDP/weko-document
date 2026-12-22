@@ -54,7 +54,7 @@
 ## キャッシュ
 
 - Redis（invenio-cache、`CACHE_TYPE` / `CACHE_REDIS_URL`）。セッションは別 DB（`ACCOUNTS_SESSION_REDIS_URL`）
-- 【v2.2.0以降】v2.1.0 の短 TTL キャッシュ（検索設定・`AdminSettings`・ランキング・詳細検索条件・Google 用 XML）: [アーキテクチャ › キャッシュ](ARCHITECTURE.md)
+- 【v2.2.0以降】v2.2.0 以降の短 TTL キャッシュ（検索設定・`AdminSettings`・ランキング・詳細検索条件・Google 用 XML）: [アーキテクチャ › キャッシュ](ARCHITECTURE.md)
 
 ## ログ
 

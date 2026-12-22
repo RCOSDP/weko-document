@@ -232,7 +232,7 @@ curl -X DELETE https://192.168.56.101/sword/deposit/1 -H "Authorization:Bearer D
 ※ 〇：利用可能、△：一部機能のみ利用可能、×：利用不可
 
 - アイテムを操作可能なAPIは、システム管理者、リポジトリ管理者、コミュニティ管理者、および Contributor ロールを持つ登録ユーザーが利用可能（[設定値:22](#conf22) `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE`）。
-- 【v2.0.6】v2.1.0 では、登録可能ロールの設定はリクエストごとに `current_app.config` から参照される（`decorators.check_deposit_role`）。このため instance.cfg 等で `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE` を上書きした場合、その値が POST/PUT/DELETE のロール判定に反映される（v2.0.x まではモジュール読み込み時の既定値で固定されており、上書きが効かなかった）。ロールを持たない場合は 403（`Forbidden` の[エラードキュメント](#エラードキュメント)）となる。
+- 【v2.0.6】v2.0.6 では、登録可能ロールの設定はリクエストごとに `current_app.config` から参照される（`decorators.check_deposit_role`）。このため instance.cfg 等で `WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE` を上書きした場合、その値が POST/PUT/DELETE のロール判定に反映される（v2.0.x まではモジュール読み込み時の既定値で固定されており、上書きが効かなかった）。ロールを持たない場合は 403（`Forbidden` の[エラードキュメント](#エラードキュメント)）となる。
 
 ## 機能内容
 
@@ -953,7 +953,7 @@ Content-Type: application/json
 | metadata.eTag                | string  | メタデータのeTag。                                                                                                                     |
 | service                      | string  | サービスドキュメントのURL。                                                                                                            |
 | state                        | array   | アイテムがサーバー上にある状態のリスト。                                                                                               |
-| state[].@id                  | string  | 状態の識別子。直接登録の場合は"http://purl.org/net/sword/3.0/state/ingested"（`_get_status_document`、eTag=リビジョン番号）、ワークフロー経由登録の場合は"http://purl.org/net/sword/3.0/state/inWorkflow"（`_get_status_workflow_document`）を出力する。複数アイテム登録時は、v2.1.0 で追加された `_get_status_multi_document` が登録方式に応じて状態を決定する。 |
+| state[].@id                  | string  | 状態の識別子。直接登録の場合は"http://purl.org/net/sword/3.0/state/ingested"（`_get_status_document`、eTag=リビジョン番号）、ワークフロー経由登録の場合は"http://purl.org/net/sword/3.0/state/inWorkflow"（`_get_status_workflow_document`）を出力する。複数アイテム登録時は、v2.2.0 以降で追加された `_get_status_multi_document` が登録方式に応じて状態を決定する。 |
 | state[].description          | string  | 状態の説明                                                                                                                             |
 
 ### エラードキュメント
@@ -1545,7 +1545,7 @@ Content-Type: application/json
 ## 実装補足（v2.0.2）
 
 - 中核実装モジュールは **weko-swordserver**（`invenio-sword` は同梱されず、SWORD処理は自作の weko-swordserver に集約）。エンドポイント（`views.py`、Blueprint `url_prefix="/sword"`）：`get_service_document` / `post_service_document`（GET/POST `/sword/service-document`）、`get_status_document` / `put_object` / `delete_object`（GET/PUT/DELETE `/sword/deposit/<recid>`）。
-- 【v2.0.6】認証は Bearer/OAuth2（`before_request` の `verify_oauth_token_and_set_current_user` ＋ `@oauth2.require_oauth()`）。スコープ：`deposit:write` / `deposit:actions`（invenio-deposit）、`item:create` / `item:update` / `item:delete`（weko-items-ui）、Workflow登録時は `user:activity`（weko-workflow）。POST/PUT/DELETE は `decorators.check_deposit_role()`（v2.1.0 で `@roles_required(WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE)` から置き換え。リクエスト時に `current_app.config["WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE"]` を読み、`weko_accounts.utils.roles_required` で判定）。
+- 【v2.0.6】認証は Bearer/OAuth2（`before_request` の `verify_oauth_token_and_set_current_user` ＋ `@oauth2.require_oauth()`）。スコープ：`deposit:write` / `deposit:actions`（invenio-deposit）、`item:create` / `item:update` / `item:delete`（weko-items-ui）、Workflow登録時は `user:activity`（weko-workflow）。POST/PUT/DELETE は `decorators.check_deposit_role()`（v2.0.6 で `@roles_required(WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE)` から置き換え。リクエスト時に `current_app.config["WEKO_SWORDSERVER_DEPOSIT_ROLE_ENABLE"]` を読み、`weko_accounts.utils.roles_required` で判定）。
 - 関連モジュール：weko-swordserver（本体）、weko-search-ui（`import_items_to_system` / `import_items_to_activity` / `delete_items_with_activity`、BagIt `bagit>=1.7.0`）、weko-records（`ItemTypeJsonldMapping` ＝ `jsonld_mappings`）、weko-items-ui、weko-admin（一時ディレクトリ `TempDirInfo`）、weko-accounts（`roles_required` / `limiter`）、weko-logging、weko-notifications、invenio-files-rest、invenio-oaiserver（`OaiIdentify`）。
 - DELETE 成功時、アクティビティ使用時のURLは **Location** ヘッダーに含まれる。
 - レート制限（`@limiter.limit`）により超過時は 429（`TooManyRequests`）。

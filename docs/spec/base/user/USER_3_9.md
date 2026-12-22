@@ -96,7 +96,7 @@ jpcoarマッピングとGoogle Dataset meta tagとの対応:
 
 - 関数名は `weko_records_ui.utils.get_google_detaset_meta`（ソースの綴りが "detaset"）。出力は dict（`@context`/`@type`:Dataset ...）。config `WEKO_RECORDS_UI_GOOGLE_DATASET_RESOURCE_TYPE`/`_DESCRIPTION_MIN`(50)/`_MAX`(5000)。`WEKO_RECORDS_UI_GOOGLE_DATASET_DISP_FLG` は定義のみで未使用。出力可否は Scholar 用 resource_type config を参照する。
 
-- 【v2.2.0以降】実装補足（v2.1.0、XML のキャッシュ）：アイテム詳細画面でメタタグ生成のために組み立てる JPCOAR 形式の OAI-PMH XML（`getrecord(metadataPrefix='jpcoar')`）は invenio-cache に `record_jpcoar_xml_<OAI ID>_<レコードの revision_id>` をキーとしてキャッシュされる（v2.1.0 の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない。`weko_records_ui.views.default_view_method`）。アイテム編集で revision が上がると別キーになり即時反映される。有効期間 `WEKO_RECORDS_UI_GOOGLE_XML_CACHE_TTL`（既定 300 秒）は、revision に表れない変更（アイテムタイプのマッピング変更等）の反映遅延の上限となる。
+- 【v2.2.0以降】実装補足（v2.2.0 以降、XML のキャッシュ）：アイテム詳細画面でメタタグ生成のために組み立てる JPCOAR 形式の OAI-PMH XML（`getrecord(metadataPrefix='jpcoar')`）は invenio-cache に `record_jpcoar_xml_<OAI ID>_<レコードの revision_id>` をキーとしてキャッシュされる（v2.2.0 以降の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない。`weko_records_ui.views.default_view_method`）。アイテム編集で revision が上がると別キーになり即時反映される。有効期間 `WEKO_RECORDS_UI_GOOGLE_XML_CACHE_TTL`（既定 300 秒）は、revision に表れない変更（アイテムタイプのマッピング変更等）の反映遅延の上限となる。
 
 ## 更新履歴
 

@@ -45,7 +45,7 @@ WEKO3 が提供する各種 WEB API の仕様をまとめる。REST API はAPI�
 
 | エンドポイント | モジュール | 認可・応答（release_v2.1.0） | 参照 |
 | --- | --- | --- | --- |
-| 【v2.0.6】`POST /api/<v>/login`、`POST /api/<v>/logout` | weko-accounts（`rest.WekoLogin` / `WekoLogout`） | 上記「ログインAPI」参照（v2.1.0） | [ログイン](../access_control/API_LOGIN_01.md) |
+| 【v2.0.6】`POST /api/<v>/login`、`POST /api/<v>/logout` | weko-accounts（`rest.WekoLogin` / `WekoLogout`） | 上記「ログインAPI」参照（v2.0.6） | [ログイン](../access_control/API_LOGIN_01.md) |
 | `GET /api/<v>/records/<pid>/files/<filename>`、`.../files/all`、`POST .../files/selected`、`GET /api/<v>/records/<pid>/stats`、`.../files/<filename>/stats` | weko-records-ui（`rest.WekoFilesGet` 他） | レコード stats は `item:read`、ファイル系は `file:read` スコープ＋詳細画面と同じ閲覧権限（`page_permission_factory`）。ファイル取得はダウンロード権限も判定 | [ファイル](../access_control/API_FILE_01.md) |
 | `GET /api/<v>/ranking/<ranking_type>`、`/api/<v>/ranking/<pid>/files` | weko-items-ui（`rest`） | `ranking:read` スコープ | [ファイル](../access_control/API_FILE_01.md) |
 | `POST /api/<v>/oa_status/callback` | weko-records | OA Assist 連携 | [OAステータス](../access_control/API_OA_STATUS_01.md) |
@@ -56,8 +56,8 @@ WEKO3 が提供する各種 WEB API の仕様をまとめる。REST API はAPI�
 | 【v2.1.0】`GET /api/iiif/v2/records/<pid_value>/manifest.json` | invenio-iiif（`views.manifest_view`） | v2.1.0：`IIIF_MANIFEST_ENDPOINTS['recid']['permission_factory_imp']`＝`page_permission_factory`。閲覧不可は未ログイン 401／ログイン済み 403。マニフェストにはダウンロード可能なファイルのみ列挙 | － |
 | `POST /api/schemas/`、`POST /api/schemas/<pid_value>`、`PUT /api/schemas/put/<pid_value>/<path:key>` | weko-schema-ui（`rest.SchemaFilesResource`） | v2.0.4：`@login_required`（未認証 401）＋`schema_permission`（`schema-access` アクション、不足は 403）。OAIスキーマ管理画面から利用（`require_api_auth` から変更） | [OAIスキーマ](../admin/ADMIN_1_3.md) |
 | `PUT/POST /api/deposits/redirect/<pid_value>`、`PUT /api/deposits/publish/<pid_value>` | weko-deposit（`rest.ItemResource` / `publish`） | v2.0.4：未認証 401、対象アイテムの編集権限（`weko_items_ui.permissions.edit_permission_factory`）が無い場合 403、アイテム不存在 404（`require_item_edit_permission`、publish は `@login_required`＋同判定）。バージョン付き pid は親 recid で判定 | － |
-| 【v2.0.6】`GET/PUT/DELETE /api/deposits/items/<pid_value>` 等（invenio-deposit 系 depid ルート） | weko-deposit（`DEPOSIT_REST_ENDPOINTS['depid']`） | v2.1.0：更新系の権限判定 `update_permission_factory_imp` に `weko_items_ui.permissions:edit_permission_factory` を設定（従来は未設定） | － |
-| 【v2.0.6】`/api/files/<bucket_id>/<key>` 等（ファイル操作） | invenio-files-rest | v2.1.0：ゲスト（未ログイン、ゲストトークンでのアクティビティ）による操作は、当該トークンのアクティビティのアイテム（およびその親バージョン）のバケットに限定（`permissions.get_guest_activity_bucket_ids`） | － |
+| 【v2.0.6】`GET/PUT/DELETE /api/deposits/items/<pid_value>` 等（invenio-deposit 系 depid ルート） | weko-deposit（`DEPOSIT_REST_ENDPOINTS['depid']`） | v2.0.6：更新系の権限判定 `update_permission_factory_imp` に `weko_items_ui.permissions:edit_permission_factory` を設定（従来は未設定） | － |
+| 【v2.0.6】`/api/files/<bucket_id>/<key>` 等（ファイル操作） | invenio-files-rest | v2.0.6：ゲスト（未ログイン、ゲストトークンでのアクティビティ）による操作は、当該トークンのアクティビティのアイテム（およびその親バージョン）のバケットに限定（`permissions.get_guest_activity_bucket_ids`） | － |
 | 【v2.1.0】`GET /get_path_name_dict/<path_str>`（インデックス名取得） | weko-search-ui（UI アプリ） | v2.1.0：`path_str` の各要素が数値（1〜18桁）でない場合 400。閲覧権限（`check_index_permissions`）の無いインデックスは結果に含めない | － |
 | 【v2.1.0】`HEAD /records/<pid_value>`（Signposting） | weko-signposting（`RECORDS_UI_ENDPOINTS['recid_signposting']`） | v2.1.0：アイテム詳細画面と同じ閲覧権限（`permission_factory_imp`＝`page_permission_factory`）を適用 | [Signposting](../other/SIGNPOSTING_01.md) |
 | 【v2.1.0】`/resync/...`、`/.well-known/resourcesync`（ResourceSync） | invenio-resourcesyncserver | v2.1.0：レコード単位のルート（`file_content.zip`、`resourcedump_manifest.xml`、`changedump_manifest.xml`、`change_dump_content.zip`）は公開アイテム（公開状態・公開日到来・公開インデックス）以外 404（`permissions.public_record_required`）。変更リストの検索対象は公開・削除状態のアイテムに限定。manifest に列挙するファイルはダウンロード可能なもの（`can_download_file`）に限定 | [ResourceSync](../access_control/ADMIN_RESOURCE_SYNC_01.md) |

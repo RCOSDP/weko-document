@@ -228,7 +228,7 @@
 > 【v2.1.0】実装補足（v2.1.0）：
 >
 > - 「初期表示インデックス」のツリー取得 API `GET /api/admin/search/init_display_index/<selected_index>`（`weko_admin.views.get_search_init_display_index`）は、本画面と同じく login_required ＋ System/Repository Administrator のみに制限された（未ログインは 401、他ロールは 403）。
-> - 設定値のキャッシュ（v2.1.0 の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）：`weko_admin.utils.get_search_setting()` の結果は invenio-cache（Redis）に `WEKO_ADMIN_SETTINGS_CACHE_TTL`（既定 300 秒、0 で無期限）の間キャッシュされる。本画面の保存（`SearchManagement.create` / `update`）時に `delete_search_setting_cache()` で即時に破棄されるため、画面からの変更は即時に反映される。DB を直接更新した場合は最大で TTL の間、旧設定が使われる。
+> - 設定値のキャッシュ（v2.2.0 以降の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）：`weko_admin.utils.get_search_setting()` の結果は invenio-cache（Redis）に `WEKO_ADMIN_SETTINGS_CACHE_TTL`（既定 300 秒、0 で無期限）の間キャッシュされる。本画面の保存（`SearchManagement.create` / `update`）時に `delete_search_setting_cache()` で即時に破棄されるため、画面からの変更は即時に反映される。DB を直接更新した場合は最大で TTL の間、旧設定が使われる。
 > - 詳細検索条件（`weko_search_ui.api.get_search_detail_keyword`）も `WEKO_SEARCH_DETAIL_KEYWORD_CACHE_TTL`（既定 300 秒）の間キャッシュされる。キャッシュキーにホスト・言語・ユーザーのロール/グループ・`search_conditions` の署名を含むため検索条件設定の変更は即時に反映されるが、アイテムタイプやインデックスの追加・変更が詳細検索の選択肢に反映されるまで最大で TTL の遅延がある。
 
 ## 更新履歴

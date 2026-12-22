@@ -116,7 +116,7 @@
 
 - 制限公開ファイルのメール入力→ダウンロードは `weko_records_ui.fd.file_download_onetime` → `_download_file`。権限は `permissions.check_file_download_permission` → `check_open_restricted_permission`。文言「Could not download file.」「Please input email address.」。関連モジュール：weko-records-ui（＋ guest activity は weko-workflow）。
 
-- 【v2.0.5】実装補足（v2.1.0、ゲストトークンでのファイル操作）：ゲストトークン（セッションの `guest_token`）を持つ未ログインセッションに許可する Invenio-Files-REST のファイル操作（`files-rest-object-read`／`files-rest-bucket-update`／`files-rest-object-delete`／`files-rest-object-delete-version`）は、トークンに対応するゲストアクティビティのアイテム（およびそのルートバージョン）に紐づくバケットに限られる（`invenio_files_rest.views.is_guest_login_can_access_file` → `permissions.get_guest_activity_bucket_ids`）。他のバケットへの操作は許可されない。
+- 【v2.0.5】実装補足（v2.0.5、ゲストトークンでのファイル操作）：ゲストトークン（セッションの `guest_token`）を持つ未ログインセッションに許可する Invenio-Files-REST のファイル操作（`files-rest-object-read`／`files-rest-bucket-update`／`files-rest-object-delete`／`files-rest-object-delete-version`）は、トークンに対応するゲストアクティビティのアイテム（およびそのルートバージョン）に紐づくバケットに限られる（`invenio_files_rest.views.is_guest_login_can_access_file` → `permissions.get_guest_activity_bucket_ids`）。他のバケットへの操作は許可されない。
 
 ## 更新履歴
 
