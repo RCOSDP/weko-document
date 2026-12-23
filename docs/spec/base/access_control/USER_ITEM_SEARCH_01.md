@@ -167,7 +167,7 @@
 
 ※2 自身が管理するインデックスに限ります。
 
-> 【v2.0.6】実装補足：条件4は `weko_index_tree.utils.check_roles` で判定され、ユーザーのロールのいずれかがインデックスの閲覧ロールに含まれれば可となる（グループ条件との AND は無く、mAPグループもロールとして扱う）。管理者ロール（`get_user_roles` の第1要素。呼び出し元により System/Repository Administrator、`is_super_role=True` の場合は Community Administrator も含む）は判定前にバイパスされ、インデックスツリーの絞り込み（`reduce_index_by_role`）では Community Administrator は自身が管理するインデックス（`check_comadmin`）のみバイパスされる。
+> 【v2.0.6】実装補足：条件4は `weko_index_tree.utils.check_roles` で判定され、ユーザーのロールのいずれかがインデックスの閲覧ロールに含まれれば可となる（グループ条件との AND は無く、mAPグループもロールとして扱う）。管理者ロール（`get_user_roles` の第1要素。呼び出し元により System/Repository Administrator、`is_super_role=True` の場合は Community Administrator も含む）は判定前にバイパスされ、インデックスツリーの絞り込み（`reduce_index_by_role`）では Community Administrator は自身が管理するインデックス（`weko_index_tree.scope.managed_scope`）のみバイパスされる。
 > - ロール条件：ユーザーのロール（ログイン中は「Authenticated User」(-98)、未ログインは「Guest」(-99) を自動付与）のいずれかがインデックスの閲覧ロールに含まれること。
 
 ## 実装（アクセス制御の担保）
@@ -176,7 +176,7 @@
 
 ### 実装上の変更（release_v2.1.0：認可の強化）
 
-- 【v2.0.6】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。`path_str` の要素が数字でない場合も 400 にはせず、応答から除外される。
+- 【v2.0.5】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。`path_str` の要素が数字でない場合も 400 にはせず、応答から除外される。
 - 【v2.0.5】**雑誌情報**（`weko_search_ui.views.journal_detail`、`/journal_info/<index_id>`）：閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）は、空の応答（`{}`）を 200 で返す。
 - **検索画面のフィードバックメール一覧**（`/search/feedback_mail_list`）：`@login_required` に加えシステム管理者・リポジトリ管理者・コミュニティ管理者に限定（`roles_required`。それ以外は 403）。
 - 未ログインでの AJAX 呼び出しが `@login_required` に当たった場合、ログイン画面への 302 ではなく 401 JSON（`{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON` 既定 True）。通常の画面遷移・iframe 内の遷移は従来どおりログイン画面へ遷移する。
