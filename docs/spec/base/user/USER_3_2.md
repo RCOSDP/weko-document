@@ -795,7 +795,7 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 権限判定：`weko_records_ui.permissions.check_file_download_permission`（内部ヘルパー `__check_user_permission`）/ `check_open_restricted_permission` / `check_user_group_permission`。ダウンロード処理は `weko_records_ui.fd`（`file_download_ui` / `file_preview_ui` / `_download_file`）。ワンタイム／シークレットURLモデルは `file_onetime_download` / `file_secret_download` / `file_url_download_log`。`WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` は weko-admin、プレビューサイズ上限 `WEKO_ITEMS_UI_FILE_SISE_PREVIEW_LIMIT` は weko-items-ui（形式別 dict）。
-- 【v2.0.5】実装補足（IIIF の権限判定）：IIIF 画像 API（`/api/iiif/v2/<bucket_id>:<version_id>:<key>/...` の画像・info.json。invenio-iiif の `handlers.protect_api`）は、対象ファイルが属するレコードについて `page_permission_factory`（詳細画面と同じ閲覧権限）と `check_file_download_permission`（ファイルのダウンロード権限）の両方を満たす場合のみ応答し、満たさない場合は 403、オブジェクトが無い場合は 404 とする（`invenio_iiif.handlers.can_view_bucket`。レコードに属さないバケットは拒否する）。
+- 【v2.0.5】実装補足（IIIF の権限判定）：IIIF 画像 API（`/api/iiif/v2/<bucket_id>:<version_id>:<key>/...` の画像・info.json。invenio-iiif の `handlers.protect_api`）は、対象ファイルが属するレコードについて `page_permission_factory`（詳細画面と同じ閲覧権限）と `check_file_download_permission`（ファイルのダウンロード権限）の両方を満たす場合のみ応答し、満たさない場合は 403、オブジェクトが無い場合は 404 とする（`invenio_iiif.handlers.can_view_bucket`。レコードに属さないバケットは拒否する）。サムネイル作成の Celery タスク `invenio_iiif.tasks.create_thumbnail` は利用者のリクエスト外の内部処理で、画像 API を直接呼ぶため、この権限判定を通らない。
 - 【v2.0.6】IIIF マニフェスト（`IIIF_MANIFEST_ENDPOINTS` の `recid`、`IIIF_API_PREFIX` 配下の `records/<pid_value>/manifest.json`）は `weko_records_ui.permissions.check_record_visible` によりレコードの閲覧権限を確認し（閲覧できないレコードは存在しないものとして扱う）、マニフェストに含める画像もファイル権限を満たすものに限る。
 - 大容量（マルチパート）ダウンロードの閾値・パートサイズは S3 サーバ側転送用の `WEKO_RECORDS_UI_S3_TRANSFER_MULTIPART_THRESHOLD` / `_CHUNKSIZE` で設定する。
 
