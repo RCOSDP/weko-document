@@ -815,7 +815,8 @@
 | --- | --- |
 | `open_access` | ファイル情報表示は常に可。実DLは `fjson.date[0].dateValue` が未来日でなければ可（未設定は可）。 |
 | `open_date` | 情報表示は常に可。実DLは (a) 公開日 `fjson.accessdate`（無ければ `date[0].dateValue`）が未来でない、(b) `record.publish_date` が未来でない、(c) ロール条件（`fjson.roles` 一致、未指定は可）の AND。不可でも `site_license_check`（アイテムタイプ `has_site_license` かつ IP 判定 or `check_user_group_permission`）が真なら可。 |
-| 【v2.0.6】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金条件（`fjson.groupsprice` があれば不可、無ければ `fjson.groups` 未設定は可。グループ所属では許可しない。課金条件が偽でも `site_license_check` が真ならサイトライセンス利用者として可）の AND。 |
+| 【v2.0.6】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金条件（`fjson.groupsprice` があれば不可、無ければ `fjson.groups` 未設定は可。グループ所属では許可しない）の AND。`fjson.groupsprice` が無く課金条件が偽のときだけ、`site_license_check` が真ならサイトライセンス利用者として可。 |
+| 【v2.2.0以降】`open_login` | 実DLは上の (a)〜(c) の AND が偽でも、`site_license_check` が真ならサイトライセンス利用者として可（`fjson.groupsprice` がある場合も含む）。 |
 | `open_no` | 情報表示は原則可だが未ログイン・非許可・サイトライセンス該当時は非表示。実DLは `current_user.email` が登録者メール一覧に含まれる場合のみ可。 |
 | 【v2.1.0】`open_restricted` | `check_open_restricted_permission` に委譲。承認済み `FilePermission`（`status==1`）が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。**ただし判定が偽でも `site_license_check` が真ならサイトライセンス利用者として可**。 |
 
