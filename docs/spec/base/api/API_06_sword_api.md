@@ -199,7 +199,8 @@ curl -X PUT https://192.168.56.101/sword/deposit/1   -F "file=@import.zip;type=a
 
   - recid
       - アイテムIDを指定する
-      - 【v2.1.0】更新ファイル内のアイテムIDは recid と一致している必要がある（一致しない場合は 400 `BadRequest`：`Item id does not match. ...`）。ファイルにアイテムIDが無い場合は、`weko_search_ui.utils.handle_check_exist_record` がリクエストURLの recid（`request.view_args`）で補完し、URIが無い場合は `<host>/records/<アイテムID>` で補完する。補完後のIDが既存アイテムとして存在しない（status=new）場合は 400
+      - 【v2.0.0】更新ファイル内のアイテムIDは recid と一致している必要がある（一致しない場合は 400 `BadRequest`：`Item id does not match. ...`）。ファイル内のアイテムIDが既存アイテムとして存在しない（status=new）場合は 400
+      - 【v2.2.0以降】ファイルにアイテムIDが無い場合は、`weko_search_ui.utils.handle_check_exist_record` がリクエストURLの recid（`request.view_args`）で補完し、URIが無い場合は `<host>/records/<アイテムID>` で補完する。補完後のIDが既存アイテムとして存在しない（status=new）場合は 400
 
   - -F オプション
       - POSTするファイルを指定する。自動的にContent-Typeは"multipart/form-data"となる
@@ -467,7 +468,7 @@ DELETE /sword/deposit/&lt;recid&gt;
 
 | 観点                 | 直接登録（Direct）                                                                     | ワークフロー登録（Workflow）                                                                                                                                       |
 | -------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 【v2.1.0】ドキュメント生成処理 | `_get_status_document`<br/>（複数アイテム時 `_get_status_multi_document(register_type="Direct")`） | `_get_status_workflow_document`<br/>（複数アイテム時 `_get_status_multi_document(register_type="Workflow")`）                                                       |
+| 【v2.0.0】ドキュメント生成処理 | `_get_status_document`<br/>【v2.2.0以降】（複数アイテム時 `_get_status_multi_document(register_type="Direct")`） | `_get_status_workflow_document`<br/>【v2.2.0以降】（複数アイテム時 `_get_status_multi_document(register_type="Workflow")`）                                                       |
 | 必要スコープ         | `deposit:write`、`deposit:actions`、`item:create`／`item:update`／`item:delete`        | 上記に加えて `user:activity` が必須。付与されていない場合は 403（`Forbidden`）を返す。                                                                             |
 | POST のレスポンスコード | 201                                                                                   | 承認アクションで停止した場合：**202**<br/>承認不要のワークフローで最後（`end_action`）まで完了した場合：**201**                                                    |
 | PUT のレスポンスコード  | 200                                                                                   | 承認アクションで停止した場合：**202**<br/>承認不要のワークフローで完了した場合：**200**                                                                            |
@@ -475,16 +476,16 @@ DELETE /sword/deposit/&lt;recid&gt;
 | `@type`              | `Status`                                                                                | 単一アイテム時は **`ServiceDocument`**（実装上そのように出力される）<br/>複数アイテム時は `Status`                                                                  |
 | `state[].@id`        | `http://purl.org/net/sword/3.0/state/ingested`                                          | `http://purl.org/net/sword/3.0/state/inWorkflow`                                                                                                                       |
 | `eTag`               | 出力する（レコードのリビジョン番号）                                                    | **出力しない**（単一・複数いずれの場合も）                                                                                                                          |
-| 【v2.1.0】`links`              | レコード詳細画面URL → 各ファイル → DOI/CNRIハンドル（permalink）                       | **先頭にアクティビティ詳細画面URL** → レコード詳細画面URL → 各ファイル<br/>DOI/CNRIハンドルのリンクは出力しない（単一アイテム時）                                   |
+| 【v2.0.0】`links`              | レコード詳細画面URL → DOI/CNRIハンドル（permalink）<br/>【v2.2.0以降】レコード詳細画面URL → 各ファイル → DOI/CNRIハンドル（permalink）                       | アクティビティ詳細画面URLのみ<br/>【v2.2.0以降】**先頭にアクティビティ詳細画面URL** → レコード詳細画面URL → 各ファイル<br/>DOI/CNRIハンドルのリンクは出力しない（単一アイテム時）                                   |
 | 【v2.2.0以降】ファイルのリンク元   | レコードのメタデータ（`_get_file_info`）                                                | アクティビティの一時データ（`workflow_activity.temp_data`）。URLは `https://[INVENIO_WEB_HOST_NAME]/record/[recid]/files/[ファイル名]` 形式となる。一時データが無い場合はレコードのメタデータを参照する。 |
 | アクティビティID     | －                                                                                      | 登録・更新のアクティビティは `A-YYYYMMDD-NNNNN`、削除のアクティビティは `D-YYYYMMDD-NNNNN` 形式となる。                                                             |
 
-【v2.1.0】`links` に出力されるURLは項目ごとに生成元が異なる（実装上、下記の3系統が混在する）。
+【v2.0.0】`links` に出力されるURLは項目ごとに生成元が異なる（実装上、下記の系統が混在する）。
 リバースプロキシ配下などで各設定値が一致していない場合、1つのレスポンス内でホスト名が揃わないことがある。
 
 - アクティビティ詳細画面URL・ステータスドキュメントの `@id`：`url_for(..., _external=True)`（`SERVER_NAME`）
-- レコード詳細画面URL（`links[].@id`、`derivedFrom`）：`request.url_root`（リクエストのホスト）
-- ファイルURL：ワークフロー経由時は環境変数 `INVENIO_WEB_HOST_NAME`、直接登録時（およびレコード参照時）はレコードのメタデータに保存されたURL
+- レコード詳細画面URL（`links[].@id`、【v2.2.0以降】`derivedFrom`）：`request.url_root`（リクエストのホスト）
+- 【v2.2.0以降】ファイルURL：ワークフロー経由時は環境変数 `INVENIO_WEB_HOST_NAME`、直接登録時（およびレコード参照時）はレコードのメタデータに保存されたURL
 
 【v2.2.0以降】また、階層を持つファイル（例 `data/sample.rst`）はインポート時にファイル名がURLエンコードされて
 フラット化されるため、ファイルURLは `.../files/data%2Fsample.rst` のような形になる。
@@ -931,7 +932,7 @@ Content-Type: application/json
 | fileSet                      | object  | ファイルセットを示すオブジェクト。  現時点では空オブジェクトを返す。                                                                   |
 | fileSet.@id                  | string  | ファイルセットのURL。                                                                                                                  |
 | fileSet.eTag                 | string  | ファイルセットのeTag。                                                                                                                 |
-| 【v2.1.0】links                        | array   | アイテムのリンクを示すオブジェクト。  アイテム詳細ページのURL（`rel:["alternate"]`）を出力する。DOIやCNRIハンドル（permalink/DOI）を持つ場合も同様に出力する。加えて、アイテムの各ファイルへのリンク（`rel:["http://purl.org/net/sword/3.0/terms/fileSetFile"]`、`derivedFrom` にレコードURL。生成は `_get_file_info`）を出力する。ワークフロー経由の複数アイテム登録時は、アクティビティ詳細画面URL（`rel:["alternate"]`）とレコード間参照の `log` も出力する。並び順は `_sort_links_for_status`（activity→record→file→other）で整列する。 |
+| 【v2.0.0】links                        | array   | アイテムのリンクを示すオブジェクト。  アイテム詳細ページのURL（`rel:["alternate"]`）を出力する。DOIやCNRIハンドル（permalink/DOI）を持つ場合も同様に出力する。【v2.2.0以降】加えて、アイテムの各ファイルへのリンク（`rel:["http://purl.org/net/sword/3.0/terms/fileSetFile"]`、`derivedFrom` にレコードURL。生成は `_get_file_info`）を出力する。ワークフロー経由の複数アイテム登録時は、アクティビティ詳細画面URL（`rel:["alternate"]`）とレコード間参照の `log` も出力する。並び順は `_sort_links_for_status`（activity→record→file→other）で整列する。 |
 | links[].@id                  | string  | リソースのURL。                                                                                                                        |
 | links[].byReference          | string  | byReference deposit の際の参照元URL。                                                                                                  |
 | links[].contentType          | string  | リソースのコンテンツタイプ。                                                                                                           |
@@ -945,7 +946,7 @@ Content-Type: application/json
 | links[].eTag                 | string  | リソースのeTag。                                                                                                                       |
 | links[].log                  | string  | クライアントが知っておくべきデポジットに関連する情報。                                                                                 |
 | links[].packaging            | string  | リソースがパッケージである場合、パッケージ形式の識別子を示す。                                                                         |
-| 【v2.1.0】links[].rel                  | string  | リソースとオブジェクトの関係。  以下の何れかの文字列を持つ。<ul><li>alternate</li><li>packaging</li><li>depositedOn</li><li>depositedOnBehalfOf</li><li>status</li><li>log</li><li>dcterms:relation</li><li>dcterms:replaces</li><li>dcterms:isReplacedBy</li><li>versionReplaced</li><li>eTag</li><li>byReference</li><li>derivedFrom</li><li>metadataFormat</li><li>http://purl.org/net/sword/3.0/terms/fileSetFile</li></ul>（`fileSetFile` は `WEKO_SWORDSERVER_SWORD_VERSION` と `WEKO_SWORDSERVER_FILE_SET_FILE` の連結で生成する） |
+| 【v2.0.0】links[].rel                  | string  | リソースとオブジェクトの関係。  以下の何れかの文字列を持つ。<ul><li>alternate</li><li>packaging</li><li>depositedOn</li><li>depositedOnBehalfOf</li><li>status</li><li>log</li><li>dcterms:relation</li><li>dcterms:replaces</li><li>dcterms:isReplacedBy</li><li>versionReplaced</li><li>eTag</li><li>byReference</li><li>derivedFrom</li><li>metadataFormat</li><li>【v2.2.0以降】http://purl.org/net/sword/3.0/terms/fileSetFile</li></ul>【v2.2.0以降】（`fileSetFile` は `WEKO_SWORDSERVER_SWORD_VERSION` と `WEKO_SWORDSERVER_FILE_SET_FILE` の連結で生成する） |
 | links[].status               | string  | 取り込みに関するリソースのステータス。                                                                                                 |
 | links[].versionReplacedOn    | string  | 現在のリソースが新しいリソースに置き換えられた日付。                                                                                   |
 | metadata                     | object  | メタデータを示すオブジェクト。  現時点では空オブジェクトを返す。                                                                       |
@@ -1159,7 +1160,8 @@ Content-Type: application/json
     - 承認不要のワークフローの場合はワークフローを最後まで実行し登録を完了させる。
     - 承認が必要なワークフローの場合はアクティビティを承認アクションまで進める。
     - アクティビティの進行に必要なのメタデータが存在しない場合はアクティビティを停止し、どのメタデータが必須かエラーメッセージをJSON-LD形式で返却する。
-    - 【v2.1.0】アイテムのPIDと、レコードのURL、アクティビティ詳細画面のURL、ファイル情報がある場合ファイルリンクを返却する。
+    - 【v2.0.0】アイテムのPIDと、レコードのURL、アクティビティ詳細画面のURLを返却する。
+    - 【v2.2.0以降】ファイル情報がある場合ファイルリンクを返却する。
 
     ※ メタデータ形式がXML形式の場合、現時点ではインデックスを指定することができないため、直接登録は行えない。  
       また、ワークフロー経由で登録する場合、ワークフローに登録先インデックスが指定されていなければ、アクティビティにメタデータとファイルを登録して停止する。
@@ -1167,7 +1169,8 @@ Content-Type: application/json
     アイテムの登録処理に失敗した場合は、エラー（[メッセージ:14](#err14)）とする。
 
 5. レスポンスを返却する
-   - 【v2.1.0】登録されたアイテムのURL、ファイル情報がある場合はそのファイルのURLをステータスドキュメントに含めて返却する。ワークフロー経由の場合は、承認待ちで停止したか最後まで完了したかに関わらず、アクティビティ詳細画面のURLも含める（直接登録の場合は含まない）。
+   - 【v2.0.0】直接登録の場合は、登録されたアイテムのURLをステータスドキュメントに含めて返却する。ワークフロー経由の場合は、承認待ちで停止したか最後まで完了したかに関わらず、アクティビティ詳細画面のURLを含める。
+   - 【v2.2.0以降】登録されたアイテムのURL、ファイル情報がある場合はそのファイルのURLをステータスドキュメントに含めて返却する。ワークフロー経由の場合は、承認待ちで停止したか最後まで完了したかに関わらず、アクティビティ詳細画面のURLも含める（直接登録の場合は含まない）。
    - レスポンスコードは、直接登録は 201、ワークフロー経由は最後のアクションが `end_action` まで進んだ場合 201、それ以外（承認待ち等）は 202 とする（[ワークフロー有無によるレスポンスの違い](#ワークフロー有無によるレスポンスの違い)）。
    - 一連の登録処理に問題がありエラーが発生した場合は、エラードキュメントを返却する。
 
@@ -1188,7 +1191,8 @@ Content-Type: application/json
 
 - アイテムの分割は許可されない
 - 更新ファイルから読み取ったアイテムID（`item["id"]`）が、リクエストURLのパスパラメータで指定されたアイテムID（recid）と一致しない場合は 400（`BadRequest`、`Item id does not match. item: ..., request: ...`）とする。また、アイテムが未登録（`status` が `new`）と判定された場合も 400（`This item is not registered yet: ...`）とする。
-  - 【v2.1.0】更新ファイルに アイテムID（`identifier`）が無い場合は、`check_import_items` → 各形式の `check_*_import_items` → `weko_search_ui.utils.handle_check_exist_record` で、リクエストURLの recid（`request.view_args`）によりアイテムIDが補完される。URI（`uri`）が無い場合は `<host>/records/<アイテムID>` で補完される。ファイルに記載したアイテムIDが recid と異なる場合は 400（`Item id does not match. ...`）。
+  - 【v2.2.0以降】更新ファイルに アイテムID（`identifier`）が無い場合は、`check_import_items` → 各形式の `check_*_import_items` → `weko_search_ui.utils.handle_check_exist_record` で、リクエストURLの recid（`request.view_args`）によりアイテムIDが補完される。URI（`uri`）が無い場合は `<host>/records/<アイテムID>` で補完される。
+  - 【v2.0.0】ファイルに記載したアイテムIDが recid と異なる場合は 400（`Item id does not match. ...`）。
 - SWORD v3プロトコルでは、PUTメソッドはアイテムのメタデータとファイルすべての置き換えを意味するが、
   例外として[メタデータのみ置換フラグ](../admin/ADMIN_2_5.md#wkmetadatareplaceメタデータのみ置換フラグ)が有効な場合は、
   メタデータのみを置き換え、ファイルを維持する。  
@@ -1220,7 +1224,8 @@ Content-Type: application/json
 - 分割されるアイテムは、論文アイテムと論拠データアイテムの2種に分類され、相互にアイテムリンクされる。
 - 論文アイテムから論拠データアイテムへのアイテムリンクのリレーションタイプは`isSupplementedBy`、論拠データアイテムから論文アイテムへのアイテムリンクのリレーションタイプは`isSupplementTo`である。
 - アイテムリンクにはアイテムIDが必要なため、先に論拠データを登録しそのアイテムIDを取得し、論文アイテムを登録する際に相互にアイテムリンクを設定する。 
-- 【v2.1.0】生成されるアイテムURLおよびワークフローがある場合はそれらのURLをレスポンスで返す。
+- 【v2.0.0】レスポンスには、最後に登録したアイテムのステータスドキュメントを返す。
+- 【v2.2.0以降】生成されるアイテムURLおよびワークフローがある場合はそれらのURLをレスポンスで返す。
 - 【v2.2.0以降】分割アイテム間で設定したリンク情報は、ステータスドキュメントの"log"フィールドに含めて返却される。
 - このとき、`isSupplementTo`のアイテムリンク先をもつ論拠データアイテムを先に登録するように、アイテムの登録順を制御する。
 

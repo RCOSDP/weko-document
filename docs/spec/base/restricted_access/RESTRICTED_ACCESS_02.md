@@ -89,7 +89,7 @@
 - ゲスト（非ログインユーザ）の利用申請開始（`POST /workflow/activity/init-guest`、`weko_workflow.views.init_activity_guest`）
 - ゲストアクティビティでのファイル操作
   - 【v2.0.6】メールのリンクから利用申請ワークフローに入ったゲストは、セッションの `guest_token` によりファイル操作（`files-rest-object-read` / `files-rest-bucket-update` / `files-rest-object-delete` / `files-rest-object-delete-version`）が許可されるが、v2.0.6 から対象は当該ゲストアクティビティのバケットに限定された（`invenio_files_rest.views.is_guest_login_can_access_file` → `invenio_files_rest.permissions.get_guest_activity_bucket_ids`：`GuestActivity.token` からアクティビティを引き、その `item_id` のレコードと、そのアイテムの親（バージョン無し recid）レコードに紐づくバケットのみ）。他のバケットへの操作は権限エラーとなる
-  - 【v2.1.0】アクティビティ削除確認（`GET /workflow/verify_deletion/<activity_id>`）は、ゲストの場合 `guest_token` をデコードして得たアクティビティ ID とパスの `activity_id` が一致する場合のみ、ログインユーザーの場合は申請者本人または管理者（`check_authority_by_admin`：System/Repository Administrator、または担当コミュニティの Community Administrator）のみ許可し、それ以外は 403（`{"code": 403, "msg": "Authorization required"}`）を返す（v2.1.0 で追加）
+  - 【v2.0.6】アクティビティ削除確認（`GET /workflow/verify_deletion/<activity_id>`）は、`login_required_customize` と `check_activity_visible` により、当該アクティビティを閲覧できる利用者のみ許可し、存在しない・閲覧できないアクティビティは 404（`{"code": 404, "msg": "Not Found"}`）または 403（`{"code": 403, "msg": "Forbidden"}`）を返す
 - ゲストの確定ダウンロード（POST）
   - route `recid_guest_file_download` → メール／パスワード照合 → `process_onetime_file_download`
 - ダウンロード可否の検証（`validate_url_download`、`weko-records-ui/weko_records_ui/utils.py`）

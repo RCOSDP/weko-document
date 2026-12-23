@@ -795,7 +795,8 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 権限判定：`weko_records_ui.permissions.check_file_download_permission`（内部ヘルパー `__check_user_permission`）/ `check_open_restricted_permission` / `check_user_group_permission`。ダウンロード処理は `weko_records_ui.fd`（`file_download_ui` / `file_preview_ui` / `_download_file`）。ワンタイム／シークレットURLモデルは `file_onetime_download` / `file_secret_download` / `file_url_download_log`。`WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` は weko-admin、プレビューサイズ上限 `WEKO_ITEMS_UI_FILE_SISE_PREVIEW_LIMIT` は weko-items-ui（形式別 dict）。
-- 【v2.1.0】実装補足（v2.1.0、IIIF の権限判定）：IIIF 画像 API（`/api/iiif/v2/<bucket_id>:<version_id>:<key>/...` の画像・info.json。invenio-iiif の `handlers.protect_api`）は、対象ファイルが属するレコードについて `page_permission_factory`（詳細画面と同じ閲覧権限）と `check_file_download_permission`（ファイルのダウンロード権限）の両方を満たす場合のみ応答し、満たさない・オブジェクトが無い場合は 404 とする（`invenio_iiif.permissions.iiif_object_permission_factory`。レコードのファイルでないオブジェクトは Invenio-Files-REST の `object-read` 権限で判定）。IIIF マニフェスト（`IIIF_MANIFEST_ENDPOINTS` の `recid`、`IIIF_API_PREFIX` 配下の `records/<pid_value>/manifest.json`）は `permission_factory_imp='weko_records_ui.permissions:page_permission_factory'` によりレコードの閲覧権限を確認し（未ログインは 401、ログイン済みで権限なしは 403）、マニフェストに含める画像もファイル権限を満たすものに限る。サムネイル作成の Celery タスク `invenio_iiif.tasks.create_thumbnail` は利用者のリクエスト外の内部処理のため、利用者の権限を確かめずに対象オブジェクトを解決する（`g.obj` に設定して `image_opener` に使わせる）。
+- 【v2.0.5】実装補足（IIIF の権限判定）：IIIF 画像 API（`/api/iiif/v2/<bucket_id>:<version_id>:<key>/...` の画像・info.json。invenio-iiif の `handlers.protect_api`）は、対象ファイルが属するレコードについて `page_permission_factory`（詳細画面と同じ閲覧権限）と `check_file_download_permission`（ファイルのダウンロード権限）の両方を満たす場合のみ応答し、満たさない場合は 403、オブジェクトが無い場合は 404 とする（`invenio_iiif.handlers.can_view_bucket`。レコードに属さないバケットは拒否する）。
+- 【v2.0.6】IIIF マニフェスト（`IIIF_MANIFEST_ENDPOINTS` の `recid`、`IIIF_API_PREFIX` 配下の `records/<pid_value>/manifest.json`）は `weko_records_ui.permissions.check_record_visible` によりレコードの閲覧権限を確認し（閲覧できないレコードは存在しないものとして扱う）、マニフェストに含める画像もファイル権限を満たすものに限る。
 - 大容量（マルチパート）ダウンロードの閾値・パートサイズは S3 サーバ側転送用の `WEKO_RECORDS_UI_S3_TRANSFER_MULTIPART_THRESHOLD` / `_CHUNKSIZE` で設定する。
 
 ## 詳細リファレンス（v2.0.2 実装：エラー処理・分岐・データモデル）
@@ -814,11 +815,13 @@
 | --- | --- |
 | `open_access` | ファイル情報表示は常に可。実DLは `fjson.date[0].dateValue` が未来日でなければ可（未設定は可）。 |
 | `open_date` | 情報表示は常に可。実DLは (a) 公開日 `fjson.accessdate`（無ければ `date[0].dateValue`）が未来でない、(b) `record.publish_date` が未来でない、(c) ロール条件（`fjson.roles` 一致、未指定は可）の AND。不可でも `site_license_check`（アイテムタイプ `has_site_license` かつ IP 判定 or `check_user_group_permission`）が真なら可。 |
-| 【v2.1.0】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金/グループ条件（`fjson.groupsprice` があれば該当グループ所属、無ければ `fjson.groups` 所属、未設定は可）の AND。**AND の結果が偽でも `site_license_check`（アイテムタイプ `has_site_license` が真、かつ IP 判定 or グループ課金）が真ならサイトライセンス利用者として可**。 |
+| 【v2.0.6】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金条件（`fjson.groupsprice` があれば不可、無ければ `fjson.groups` 未設定は可。グループ所属では許可しない。課金条件が偽でも `site_license_check` が真ならサイトライセンス利用者として可）の AND。 |
 | `open_no` | 情報表示は原則可だが未ログイン・非許可・サイトライセンス該当時は非表示。実DLは `current_user.email` が登録者メール一覧に含まれる場合のみ可。 |
 | 【v2.1.0】`open_restricted` | `check_open_restricted_permission` に委譲。承認済み `FilePermission`（`status==1`）が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。**ただし判定が偽でも `site_license_check` が真ならサイトライセンス利用者として可**。 |
 
-【v2.1.0】補足：`fd.py` の `file_ui` の実DL時、`open_restricted` で所有者・スーパーユーザーでなければ有効なワンタイムDLを取得（無ければ `abort(403)`）し token を生成して `validate_onetime_token` に委譲する。ファイル未存在は `abort(404)`、未ログインはログイン要求。**ただしサイトライセンス利用者（`weko_records_ui.ipaddr.check_site_license_permission()` が真）は、この open_restricted のワンタイムDL強制フローをスキップして直接DLする。**
+【v2.0.0】補足：`fd.py` の `file_ui` の実DL時、`open_restricted` で所有者・スーパーユーザーでなければ有効なワンタイムDLを取得（無ければ `abort(403)`）し token を生成して `validate_onetime_token` に委譲する。ファイル未存在は `abort(404)`、未ログインはログイン要求。
+
+【v2.2.0以降】**ただしサイトライセンス利用者（`weko_records_ui.ipaddr.check_site_license_permission()` が真）は、この open_restricted のワンタイムDL強制フローをスキップして直接DLする。**
 
 ### 2. ワンタイム／シークレットURL のエラー・分岐
 
