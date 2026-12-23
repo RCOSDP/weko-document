@@ -188,7 +188,9 @@
 
 ### 実装上の変更（v2.2.0 以降：mAPグループの判定条件）
 
-【v2.1.0】ユーザー編集画面（/admin/user/）の「Roles」「Groups」選択肢に関わる mAPグループの判定が、release_v2.1.0 で変更された（PR #1891）。`invenio_accounts/admin.py` の `UserView` は、「Roles」の選択肢をロール（mAPグループを除く）、「Groups」の選択肢を mAPユーザー定義グループとし、既存ユーザーの初期値も `is_map_group` で振り分ける。
+【v2.0.0】ユーザー編集画面（/admin/user/、`invenio_accounts/admin.py` の `UserView`）は、「Roles」の選択肢を名前に `_groups_` を含まないロール、「Groups」の選択肢を名前に `_groups_` を含むロールとし、既存ユーザーの初期値も名前に `_groups_` を含むかで振り分ける。
+
+【v2.2.0以降】ユーザー編集画面（/admin/user/）の「Roles」「Groups」選択肢に関わる mAPグループの判定が変更される（PR #1891）。`invenio_accounts/admin.py` の `UserView` は、「Roles」の選択肢をロール（mAPグループを除く）、「Groups」の選択肢を mAPユーザー定義グループとし、既存ユーザーの初期値も `is_map_group` で振り分ける。
 
 判定は `weko_accounts/api.py` の関数に集約された（`map_role_condition` / `map_group_condition` / `is_map_role` / `is_map_group` / `is_map_managed_name` / `is_map_sysadm_role`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`prefix`、`role_keyword`、`group_keyword`（v2.2.0 以降で追加、既定 `gr`）、`sysadm_group`、`role_mapping`）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` の両方が設定されている場合のみ有効で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` のホスト名の `.`・`-` を `_` に置換した値（`create_fqdn_from_entity_id`）。
 
