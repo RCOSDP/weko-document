@@ -87,7 +87,7 @@
 - ワンタイムURLによるダウンロード（GET：検証）
   - route `recid_guest_onetime_validation` → `fd` のトークン検証 → `validate_onetime_token`（`DISPLAY_FLAG` チェック → `validate_url_download` → ゲストなら `validate_onetime_guest`）→ `process_onetime_file_download` → `check_and_send_usage_report` / ダウンロードログ保存 / `DownloadMixin.increment_download_count`
 - ゲスト（非ログインユーザ）の利用申請開始（`POST /workflow/activity/init-guest`、`weko_workflow.views.init_activity_guest`）
-- ゲストアクティビティでのファイル操作（v2.1.0）
+- ゲストアクティビティでのファイル操作
   - 【v2.0.6】メールのリンクから利用申請ワークフローに入ったゲストは、セッションの `guest_token` によりファイル操作（`files-rest-object-read` / `files-rest-bucket-update` / `files-rest-object-delete` / `files-rest-object-delete-version`）が許可されるが、v2.0.6 から対象は当該ゲストアクティビティのバケットに限定された（`invenio_files_rest.views.is_guest_login_can_access_file` → `invenio_files_rest.permissions.get_guest_activity_bucket_ids`：`GuestActivity.token` からアクティビティを引き、その `item_id` のレコードと、そのアイテムの親（バージョン無し recid）レコードに紐づくバケットのみ）。他のバケットへの操作は権限エラーとなる
   - 【v2.1.0】アクティビティ削除確認（`GET /workflow/verify_deletion/<activity_id>`）は、ゲストの場合 `guest_token` をデコードして得たアクティビティ ID とパスの `activity_id` が一致する場合のみ、ログインユーザーの場合は申請者本人または管理者（`check_authority_by_admin`：System/Repository Administrator、または担当コミュニティの Community Administrator）のみ許可し、それ以外は 403（`{"code": 403, "msg": "Authorization required"}`）を返す（v2.1.0 で追加）
 - ゲストの確定ダウンロード（POST）
