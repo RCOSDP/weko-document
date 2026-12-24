@@ -55,6 +55,6 @@ WEKO3 では、出自と保存先の異なる複数の概念を「ロール」�
   | 画面 | 「ロール」として表示するもの | 「グループ」として表示するもの |
   | --- | --- | --- |
   | ユーザー管理（管理画面） | ロール（mAPロールグループを除く） | mAPユーザー定義グループ（`invenio_accounts.admin.UserView`） |
-  | インデックスの閲覧・投稿権限設定 | ロール（`WEKO_PERMISSION_SUPER_ROLE_USER` と mAPロールグループを除く）、ゲスト / ログインユーザー | WEKOグループ、No Group（`-89`）、mAPユーザー定義グループ（`weko_index_tree.api.Indexes.get_index_with_role`） |
+  | インデックスの閲覧・投稿権限設定 | ロール（`WEKO_PERMISSION_SUPER_ROLE_USER` と mAPロールグループを除く）、ゲスト / ログインユーザー | mAPユーザー定義グループ（`weko_index_tree.api.Indexes.get_index_with_role`） |
 
-- インデックスの権限設定では、mAPユーザー定義グループは `browsing_role` / `contribute_role` 列に、WEKOグループは `browsing_group` / `contribute_group` 列に保存される。判定時は `weko_index_tree.utils.get_user_roles_and_groups` で `*_role` 列からmAPユーザー定義グループを分離し、WEKOグループと合わせて「グループ」として扱う。
+- インデックスの権限設定では、グループ権限で許可した mAPユーザー定義グループは `browsing_role` / `contribute_role` 列に保存され、`browsing_group` / `contribute_group` 列は空になる。判定時は `weko_index_tree.utils.check_roles` で `*_role` 列だけを見て、mAPユーザー定義グループもロールと同じに扱う（利用者のロールのいずれか1つが含まれれば許可）。

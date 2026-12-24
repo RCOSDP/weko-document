@@ -162,31 +162,29 @@
       - グループ権限の設定には、  
         「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）エリアを設ける。
 
-          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、以下の権限が表示される。
+          - 「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）には、学認mAP連携機能で登録された mAPユーザー定義グループが表示される（学認mAP連携が無効な場合は何も表示されない）。
 
-            - 登録されている全てのグループ
-
-            - 【v2.1.0】No Group : -89
+          - グループ権限で許可した mAPユーザー定義グループは、ロールとして閲覧権限（browsing_role）に保存される。browsing_group には何も保存されない。
         
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
       - 学認mAP連携機能が有効な場合、閲覧権限の設定に mAPユーザー定義グループを利用できる。
 
-         - 【v2.1.0】学認mAP連携として扱われるのは、設定値 WEKO\_ACCOUNTS\_GAKUNIN\_GROUP\_PATTERN\_DICT と WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID（既定は空）の両方が設定されている場合のみである。未設定の場合は「jc\_」で始まるロールも通常のロールとして扱われる。
+         - 【v2.0.6】学認mAP連携として扱われるのは、設定値 WEKO\_ACCOUNTS\_GAKUNIN\_GROUP\_PATTERN\_DICT と WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID（既定は空）の両方が設定されている場合のみである。未設定の場合は「jc\_」で始まるロールも通常のロールとして扱われる。
 
-         - 【v2.1.0】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは非表示となり、閲覧権限の判定時に無視される。
+         - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは画面に表示されない。インデックスに既に設定されている mAPロールグループは、画面で保存しても残る。mAPロールグループに所属する利用者には、ロール種別に対応するロール（設定値の role\_mapping。既定では radm → Repository Administrator、cadm → Community Administrator、cont → Contributor）が付与され、そのロールで閲覧権限が判定される。
 
-              - 【v2.1.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
+              - 【v2.0.6】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
-              - 【v2.1.0】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も非表示となり、閲覧権限の判定時に無視される。
+              - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も mAPロールグループとして扱われ、画面に表示されない。
 
-              - 【v2.1.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
+              - 【v2.0.6】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
-         - 【v2.1.0】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループIDはグループ権限として表示され、閲覧権限を変更できる。権限判定でグループとして扱われるのは「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;group\_keyword&gt;\_」（既定値では「jc\_&lt;institution\_fqdn&gt;\_gr\_」）で始まるもの（`weko_accounts.api.map_group_condition`）である。
+         - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、閲覧権限を変更できる。
 
-              - 【v2.1.0】mAPユーザー定義グループは `accounts_role` に登録されるが、グループとして扱われる。
+              - mAPユーザー定義グループは `accounts_role` に登録され、権限の判定ではロールと同じに扱われる。
 
          - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する閲覧権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSIONの真偽値から権限有無を決定する。
 
@@ -213,32 +211,30 @@
 
       - グループ権限の設定には、  
         「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）エリアを設ける。
-        
-          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、以下の権限が表示される。
 
-            - 登録されている全てのグループ
+          - 「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）には、学認mAP連携機能で登録された mAPユーザー定義グループが表示される（学認mAP連携が無効な場合は何も表示されない）。
 
-            - 【v2.1.0】No Group : -89
+          - グループ権限で許可した mAPユーザー定義グループは、ロールとして投稿権限（contribute_role）に保存される。contribute_group には何も保存されない。
         
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
       - 学認mAP連携機能が有効な場合、投稿権限の設定に mAPユーザー定義グループを利用できる。
 
-         - 【v2.1.0】学認mAP連携として扱われる条件（WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT と WEKO_ACCOUNTS_IDP_ENTITY_ID の両方が設定済み）は閲覧権限と同じである。
+         - 【v2.0.6】学認mAP連携として扱われるのは、設定値 WEKO\_ACCOUNTS\_GAKUNIN\_GROUP\_PATTERN\_DICT と WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID（既定は空）の両方が設定されている場合のみである。未設定の場合は「jc\_」で始まるロールも通常のロールとして扱われる。
 
-         - 【v2.1.0】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは非表示となり、投稿権限の判定時に無視される。
+         - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは画面に表示されない。インデックスに既に設定されている mAPロールグループは、画面で保存しても残る。mAPロールグループに所属する利用者には、ロール種別に対応するロール（設定値の role\_mapping。既定では radm → Repository Administrator、cadm → Community Administrator、cont → Contributor）が付与され、そのロールで投稿権限が判定される。
 
-              - 【v2.1.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される。
+              - 【v2.0.6】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
-              - 【v2.1.0】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も非表示となり、投稿権限の判定時に無視される。
+              - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も mAPロールグループとして扱われ、画面に表示されない。
 
-              - 【v2.1.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
+              - 【v2.0.6】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
-         - 【v2.1.0】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループIDはグループ権限として表示され、投稿権限を変更できる。権限判定でグループとして扱われるのは「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;group\_keyword&gt;\_」（既定値では「jc\_&lt;institution\_fqdn&gt;\_gr\_」）で始まるものである。
+         - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、投稿権限を変更できる。
 
-              - 【v2.1.0】mAPユーザー定義グループは `accounts_role` に登録されるが、グループとして扱われる。
+              - mAPユーザー定義グループは `accounts_role` に登録され、権限の判定ではロールと同じに扱われる。
 
          - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する投稿権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSIONの真偽値から権限有無を決定する。
 
@@ -307,7 +303,7 @@
 
   - アイテムインポート中はインデックスを削除できない。
 
-  - 【v2.1.0】削除対象のインデックスが既に存在しない（他の操作で削除済み等で `Indexes.get_self_path` が取得できない）場合、`perform_delete_index` はロールバックしてエラー「Index with ID {インデックスID} does not exist.」をエラー一覧に格納して返す（#61297。従来は例外として扱われていた）。また `Indexes.get_self_path` は対象が見つからない場合に例外とせず空を返す。
+  - 【v2.0.6】削除対象のインデックスが既に存在しない（他の操作で削除済み等で `Indexes.get_self_path` が取得できない）場合、`perform_delete_index` はロールバックしてエラー「Index with ID {インデックスID} does not exist.」をエラー一覧に格納して返す（従来は例外として扱われていた）。また `Indexes.get_self_path` は対象が見つからない場合に例外とせず空を返す。
 
 4\. インデックスツリーを移動する。
 
@@ -391,11 +387,11 @@
 |21| |biblio_flag|None| |
 |22|閲覧権限|browsing_role|3,-98,-99|ロールID|
 |23| |recursive_browsing_role|false| |
-|【v2.1.0】24| |browsing_group|(現在存在するすべてのグループを許可),-89| |
+|24| |browsing_group|（空）|グループ権限で許可した mAPユーザー定義グループは browsing_role に保存される|
 |25| |recursive_browsing_group|false| |
 |26|投稿権限|contribute_role|1,2,3,4,-98,-99| |
 |27| |recursive_contribute_role|false| |
-|【v2.1.0】28| |contribute_group|(現在存在するすべてのグループを許可),-89| |
+|28| |contribute_group|（空）|グループ権限で許可した mAPユーザー定義グループは contribute_role に保存される|
 |29| |recursive_contribute_group|false| |
 |30|表示形式|display_format|1(一覧形式を表す)|1:一覧形式, 2:目次形式|
 |31|サムネイル|image_name|None|値に入るのはサムネイル画像のパスを表す文字列|
@@ -419,8 +415,8 @@
 - 画面/ハンドラ：`weko_index_tree.admin.IndexEditSettingView.index`（画面）＋ REST。追加/編集/削除は `weko_index_tree.rest.IndexActionResource.post/put/delete`（→ `Indexes.create/update`、`utils.perform_delete_index` は論理削除 `is_deleted`）、移動は `IndexTreeActionResource.put`（→ `Indexes.move`、`parent`/`position` 更新）。キャッシュ更新は `save_index_trees_to_redis`。
 - 再帰フラグ：再帰対象は #10 `recursive_public_state` / #18 `recursive_coverpage_check` / #21 `biblio_flag` / #23 `recursive_browsing_role` / #25 `recursive_browsing_group` / #27 `recursive_contribute_role` / #29 `recursive_contribute_group`（#8 public_state・#16 rss_status には再帰なし）。カラム名は `recursive_coverpage_check`。テーブルには `is_deleted` / `owner_user_id` / `cnri` / `index_url` / `harvest_spec` 等の列もある。
 - config：`WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING/CONTRIBUTE_PERMISSION` は **weko-accounts/config.py** に定義。関連モジュール（追記）：weko-accounts / weko-handle / weko-workflow / weko-logging。
-- 【v2.1.0】既定グループとNo Group：`Indexes.get_account_group`（`weko_index_tree.api`）が既定のグループ一覧に仮想グループ「No Group」（内部ID `-89`）を含め、新規インデックスの既定 `browsing_group`/`contribute_group` に `-89` を設定する。既存インデックスへは `postgresql/ddl/W2025-61a.sql` で `-89` を追記する。
-- 【v2.1.0】アクセス可否判定：閲覧・投稿いずれのアクセス可否も `weko_index_tree.utils.check_index_permission_by_role_and_group` により、ロール権限の一致（`check_roles`。認証済みユーザーに `-98`、ゲストに `-99` を自動付与し、いずれか1つでも一致すれば許可＝ANY 一致）とグループ権限の一致（`check_groups`。グループ未所属の認証ユーザー／ゲストは `-89`（No Group）扱い。mAPユーザー定義グループを含めて ANY 一致）の **両方**（AND）を満たす場合に許可される。管理者ロールは常に許可。ロールとグループの振り分けは `get_user_roles_and_groups` で行い（#1891 で map conditions に統一）、`weko_accounts.api.map_group_condition`（`<prefix>_<FQDN>_<group_keyword>_` で始まる名前）に一致するものをグループ、`map_role_condition`（`sysadm_group` と一致、または `<prefix>_<FQDN>_<role_keyword>_` で始まる名前）に一致する mAPロールグループは判定対象から除外する。FQDN は `WEKO_ACCOUNTS_IDP_ENTITY_ID` から生成され、同 config または `WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` が未設定の場合は両条件とも偽（mAP 扱いなし）。画面側の振り分けは `Indexes.filter_roles`（`is_map_managed_name`／`is_map_role`）と `get_index_with_role`。呼び出しは `filter_index_list_by_role` / `reduce_index_by_role` / `check_index_permissions`。
+- 【v2.0.6】既定のグループ：新規インデックスの `browsing_group`/`contribute_group` は空とする（`Indexes.create`）。インデックスの保存時も、グループ権限の許可は `browsing_role`/`contribute_role` に入れ、`browsing_group`/`contribute_group` は空にする（`Indexes.update`）。新規インデックスの既定の `browsing_role`/`contribute_role` に mAPグループ（`is_map_managed_name`）を含めるのは、WEKO\_INDEXTREE\_GAKUNIN\_GROUP\_DEFAULT\_BROWSING/CONTRIBUTE\_PERMISSION が True の場合だけである（`Indexes.bind_roles_including_permission`）。
+- 【v2.0.6】アクセス可否判定：閲覧・投稿いずれのアクセス可否も `weko_index_tree.utils.check_roles` により、利用者のロールのいずれか1つがインデックスのロール（`browsing_role`/`contribute_role`）に含まれていれば許可する（ANY 一致）。ログイン済みの利用者には `-98`（Authenticated User）、ログインしていない利用者には `-99`（Guest）だけを与えて判定する。管理者ロールは常に許可。グループ（`browsing_group`/`contribute_group`）は判定に使わない。mAPユーザー定義グループ・mAPロールグループも `accounts_role` に登録され、ロールと同じに判定される。画面側の振り分けは `Indexes.filter_roles`（`is_map_managed_name`／`is_map_role`）と `get_index_with_role`。mAPロールグループは画面に出さず、保存時は `Indexes.get_map_role_group_ids` で既存の設定を残す。呼び出しは `filter_index_list_by_role` / `reduce_index_by_role` / `check_index_permissions`。
 
 ## 更新履歴
 
@@ -434,6 +430,6 @@
 | 2025/10/10|3581747ebfbda5f623e7b8da759293d2090c4112|インデックス公開ロック機能追加|
 | 2025/11/12|5254da1cf9caafb27a27f361ae36099da4f2c042|キャッシュ機能の改善|
 | 2025/11/14|213e1edb08782bee732b86d55c34240bc9758867|インデックス権限判定の修正|
-| 2026/07/17|-|v2.1.0差分反映：No Group(-89)既定・閲覧/投稿の「ロールAND グループ」判定・mAPロール除外を追記|
+| 2026/07/17|-|v2.1.0差分反映：mAPロール除外を追記|
 | 2026/10/05 | 508030789 | release\_v2.1.0突合：学認mAPロール/グループの判定条件（map conditions #1891：`<prefix>_<FQDN>_<role_keyword>_`／`<group_keyword>_`、WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID 必須）を実装準拠に修正、削除済みインデックス削除時のエラー（#61297）を追記 |
 | 2026/10/26 |  | 用語集（ロールとグループ）に合わせて mAPグループ関連の表記を統一 |

@@ -805,9 +805,9 @@ Table 1-1. Terms used in the System
 <td>Refers to the papers and other files that make up an item.</td>
 </tr>
 <tr class="odd">
-<td>[v2.1.0] Group</td>
-<td><p>A unit for grouping users. The browsing and contribution permissions of an index are set by combining roles and groups. Users other than system administrators and repository administrators can browse an index or contribute items to it only when they satisfy both the role condition and the group condition.</p>
-<p>Logged-in users who do not belong to any group, and users who are not logged in (guests), are treated as members of the group "No Group".</p></td>
+<td>Group</td>
+<td><p>When GakuNin mAP integration is configured, a group of users created according to the information from GakuNin mAP when users log in through the academic federation (GakuNin). Groups are set in "Group Authorized" of the browsing and deposit privileges of an index.</p>
+<p>Groups are checked in the same way as roles: users other than system administrators and repository administrators can browse an index or contribute items to it when they have at least one of the roles or groups given the privilege.</p></td>
 </tr>
 <tr class="even">
 <td>System</td>
@@ -9924,32 +9924,32 @@ Table 4-1. The elements in "Index Edit"
 <tr class="even">
 <td>Browsing Privilege</td>
 <td><p>Specify the browsing privileges for viewing the index.</p>
-<p>[v2.1.0] Users who have at least one of the roles listed in "Role Authorized" and also belong to at least one of the groups listed in "Group Authorized" can view the index.</p>
-<p>[v2.1.0] "Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in. "No Group" is a group that refers to users who are not logged in and logged-in users who do not belong to any group (including GakuNin mAP groups).</p>
+<p>Users who have at least one of the roles listed in "Role Authorized" or the groups listed in "Group Authorized" can view the index.</p>
+<p>"Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in.</p>
 <p>Users with the system administrator or repository administrator role can view all indexes regardless of this setting. Therefore, these roles are not shown in the role list.</p>
-<p>When you add a new index, unless recursive application is set in the parent index, the index is created with privileges granted to all roles and all groups (including "No Group"). GakuNin mAP groups are granted the privilege only when the default privilege is enabled in the configuration file described below.</p>
+<p>When you add a new index, unless recursive application is set in the parent index, the index is created with privileges granted to all roles. GakuNin mAP groups are granted the privilege only when the default privilege is enabled in the configuration file described below.</p>
 <ul>
 <li><p>Role</p></li>
 </ul>
-<p>[v2.1.0] Specify the browsing privilege for each user role. Even if GakuNin mAP integration is configured, GakuNin mAP roles (roles created from the group information of GakuNin mAP) are not shown in the role list and are not used to determine the browsing privilege. If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
+<p>Specify the browsing privilege for each user role. Even if GakuNin mAP integration is configured, GakuNin mAP roles (roles created from the group information of GakuNin mAP) are not shown in the role list. Users with a GakuNin mAP role are given the corresponding role (System Administrator, Repository Administrator, Community Administrator or Contributor) and are checked by that role. If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
 <ul>
 <li><p>Group</p></li>
 </ul>
 <p>Specify the browsing privilege for each group to which users belong. If you check "Set the group authorities of child indexes recursively", the group setting will be recursively applied to all child and descendant indexes.</p>
-<p>[v2.1.0] If GakuNin mAP integration is configured, the group list shows, in addition to WEKO3 groups, the groups created according to the information from GakuNin mAP when users log in through the academic federation (GakuNin). A user satisfies the group condition if either a WEKO3 group or a GakuNin mAP group has the privilege.</p>
+<p>If GakuNin mAP integration is configured, the group list shows the groups created according to the information from GakuNin mAP when users log in through the academic federation (GakuNin). If GakuNin mAP integration is not configured, the group list is empty.</p>
 <p>Roles and groups are treated as GakuNin mAP roles and groups when "WEKO_ACCOUNTS_IDP_ENTITY_ID" is set in the configuration file (instance.cfg) and their names start with the prefix for this repository (with the default settings, roles starting with "jc_{FQDN}_ro_", groups starting with "jc_{FQDN}_gr_", and "jc_roles_sysadm", which represents system administrators; {FQDN} is the host name of "WEKO_ACCOUNTS_IDP_ENTITY_ID" with "." and "-" replaced by "_"). Roles with prefixes for other repositories are treated as ordinary roles.</p>
 <p>To grant the browsing privilege to GakuNin mAP groups by default, set "WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSION = True" in the configuration file (instance.cfg) (default: False). When enabled, a newly created GakuNin mAP group is added to the browsing privileges of all indexes.</p></td>
 </tr>
 <tr class="odd">
 <td>Deposit Privilege</td>
 <td><p>Specify the privileges for depositing items to the index.</p>
-<p>[v2.1.0] Users who have at least one of the roles listed in "Role Authorized" and also belong to at least one of the groups listed in "Group Authorized" can register items to the index.</p>
-<p>[v2.1.0] "Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in. "No Group" is a group that refers to users who are not logged in and logged-in users who do not belong to any group (including GakuNin mAP groups).</p>
+<p>Users who have at least one of the roles listed in "Role Authorized" or the groups listed in "Group Authorized" can register items to the index.</p>
+<p>"Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in.</p>
 <p>As with the browsing privilege, the system administrator and repository administrator roles are not shown in the role list.</p>
 <ul>
 <li><p>Role</p></li>
 </ul>
-<p>[v2.1.0] Specify the deposit privilege for the base authority of each user role. GakuNin mAP roles are not shown in the role list and are not used to determine the deposit privilege.</p>
+<p>Specify the deposit privilege for the base authority of each user role. GakuNin mAP roles are not shown in the role list. As with the browsing privilege, users with a GakuNin mAP role are checked by the corresponding role.</p>
 <p>If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
 <ul>
 <li><p>Group</p></li>

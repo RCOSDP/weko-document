@@ -836,7 +836,7 @@ If child indexes are placed under the index, the "Index List" screen will appear
 
 A list of child indexes belonging to the index appears in the "Index List" screen. Private indexes are not displayed for guest users.
 
-[v2.1.0] Note: Only the indexes you are allowed to view are displayed in "Index Tree" and "Index List". You can view an index when the index is public (and its publish date, if set, has passed), you have at least one of the roles specified in the browsing privileges of the index, and you belong to one of the groups specified in the browsing privileges. Logged-in users who do not belong to any group and guest users are treated as belonging to "No Group". See the System Administration Manual for details on setting browsing privileges.
+[v2.0.6] Note: Only the indexes you are allowed to view are displayed in "Index Tree" and "Index List". You can view an index when the index is public (and its publish date, if set, has passed) and you have at least one of the roles or groups specified in the browsing privileges of the index. See the System Administration Manual for details on setting browsing privileges.
 
 Each index shows the number of items it contains. Public and private items are counted as follows.
 
