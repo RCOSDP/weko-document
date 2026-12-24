@@ -1309,7 +1309,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Location</td>
 <td>〇</td>
-<td>〇 (*1)</td>
+<td>〇 (*4)</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1665,6 +1665,8 @@ Legend: 〇: Feature available, ×: Feature not available
 \*2: Available only for the targets (communities and their indexes) managed by the administrator.
 
 \*3: The menu appears only when the feature is enabled by a setting. "Mail Templates" appears when editing mail templates is enabled in the restricted access settings. "Restricted Access" appears when WEKO\_ADMIN\_DISPLAY\_RESTRICTED\_SETTINGS in the configuration file (instance.cfg) is True (default).
+
+\*4: The Location set as the default is not shown in the list, and cannot be viewed, edited, or deleted.
 
   - The menu on the left side of the "Administration" screen shows only the menus available to the roles of the logged-in user. A user with multiple roles can use all the menus available to any of those roles.
 
@@ -14499,7 +14501,7 @@ The records are deleted.
 
 This chapter provides information on how to manage files.
 
-[v2.1.0] \* Among the Files menus, repository administrators can use only "Location" (read access only). The other menus can be used only by system administrators.
+\* Among the Files menus, repository administrators can use only "Location" (the Location set as the default is not shown). The other menus can be used only by system administrators.
 
 ## Manage Buckets
 
@@ -14615,7 +14617,7 @@ The "List" tab shows a list of Locations. You can filter the list by selecting c
 
 The details appear.
 
-[v2.1.0] \* Only system administrators can create, edit, and delete Locations. Repository administrators can view the list and details of Locations, including the Location set as the default, but cannot create, edit, or delete them (the "Create" tab, the pencil icon, and the trash can icon are not displayed).
+[v2.0.5] \* System administrators and repository administrators can create, edit, and delete Locations. The Location set as the default is not shown in the list to repository administrators, and they cannot view, edit, or delete it.
 
 \* Warning messages: A warning message appears at the top of the list screen when there are zero or two or more Locations set as the default.
 
@@ -14625,7 +14627,7 @@ The details appear.
 
 ### Create a Location
 
-[v2.1.0] This section explains how to create a Location. Only system administrators can create Locations.
+This section explains how to create a Location.
 
 1.  Click on the "Create" tab.
 
@@ -14645,7 +14647,7 @@ Table 14-2. The elements in the "Create" tab
 | Quota Size | Specify an upper limit for the capacity.           |
 | Default    | Check if you want to use it as the default.<br>\* If another Location is already set as the default, this element is grayed out (inactive) and cannot be selected. You can set a new Location as the default after clearing the existing default Location. |
 
-[v2.1.0] If you select "S3 Path" or "S3 Virtual Host" for Type, the following elements appear. Only system administrators can create and edit Locations.
+If you select "S3 Path" or "S3 Virtual Host" for Type, the following elements appear.
 
 Table 14-3. The elements for S3-compatible object storage
 
@@ -14660,7 +14662,7 @@ Table 14-3. The elements for S3-compatible object storage
 | default\_block\_size | The block size (bytes) used when uploading a file to the storage in parts. If left blank, 5242880 is set. |
 | maximum\_number\_of\_parts | The maximum number of parts for multipart upload. If left blank, 10000 is set. |
 | region\_name | Enter the region name of the S3-compatible object storage. This element is required. |
-| signature\_version | Select s3 or s3v4. Select s3v4 unless there is a specific reason.<br>\* The value is not saved when a Location is created. Set it on the edit screen after creation. |
+| signature\_version | Select s3 or s3v4. Select s3v4 unless there is a specific reason (default: s3v4).<br>[v2.0.6] \* The selected value is saved also when a Location is created, and is applied to each Location. |
 | url\_expiration | The validity period (seconds) of the presigned URL for downloading. If left blank, 60 is set. |
 
 2.  Click "Save".
@@ -14669,7 +14671,7 @@ The location is created.
 
 ### Edit a Location
 
-[v2.1.0] This section explains how to edit a Location. Only system administrators can edit Locations.
+This section explains how to edit a Location.
 
 1.  > In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
@@ -14687,7 +14689,7 @@ The setting is saved.
 
 ### Delete Locations
 
-[v2.1.0] This section explains how to delete Locations. Only system administrators can delete Locations.
+This section explains how to delete Locations.
 
 To delete Locations individually, do the following:
 
@@ -14752,7 +14754,7 @@ The details appear.
 
 The institutional storage feature allows you to add a storage (Location) as a destination for storing repository data. It is provided as an option for cases where the storage provided by JAIRO Cloud is not sufficient.
 
-[v2.1.0] Only system administrators can create, edit, and delete Locations. Repository administrators cannot add or change Locations; they can only view the list and details. Repository administrators can select the storage destination for each workflow. For example, you can store data registered through the research data registration workflow in the institutional storage, and data registered through other workflows in the JAIRO Cloud storage.
+Repository administrators can select the storage destination for each workflow. For example, you can store data registered through the research data registration workflow in the institutional storage, and data registered through other workflows in the JAIRO Cloud storage.
 
 Note that the storage destination cannot be changed after an item is registered. To change the storage destination, you need to upload the files again.
 
@@ -14768,11 +14770,11 @@ To use an institutional storage, contact the JAIRO Cloud help desk with the foll
 
 ### Add an institutional storage
 
-1.  [v2.1.0] Add an institutional storage on the Administration screen. Log in as a system administrator and access the Administration screen. Repository administrators cannot add institutional storages (Locations); a system administrator adds one after the help desk above has been contacted.
+1.  Add an institutional storage on the Administration screen. Log in as a repository administrator and access the Administration screen.
 
 2.  Click "Files", and then click "Location".
 
-[v2.1.0] The list of Locations appears.
+The list of Locations, excluding the default setting, appears.
 
 3.  Click on the "Create" tab.
 
@@ -14792,7 +14794,7 @@ Table 14-4. Example settings for an institutional storage
 
 5.  Click "Save".
 
-6.  In the list screen, click on the pencil icon displayed at the beginning of the line of the created Location to open the edit screen. When a Location is created, send\_file\_directly is saved as checked and signature\_version is not saved, so configure the following settings on the edit screen.
+6.  In the list screen, click on the pencil icon displayed at the beginning of the line of the created Location to open the edit screen. When a Location is created, send\_file\_directly is saved as checked, so configure the following settings on the edit screen.
 
 7.  Make sure that access\_key, secret\_key, readonly\_access\_key, readonly\_secret\_key, endpoint\_url, and region\_name of the institutional storage are set correctly. For readonly\_access\_key and readonly\_secret\_key, set the read-only keys used for read operations such as downloading.
 
