@@ -13833,14 +13833,6 @@ Additional Information:
 
 † Private indexes (private or OAI-PMH private) are not included in the output.
 
-[v2.1.0] Additional Information: Handling of items whose embargo period has ended
-
-If WEKO\_SEARCH\_FIX\_ACCESSRIGHTS is enabled (True) in instance.cfg, the output takes the end of the embargo period (the arrival of the publication date) into account as follows. By default (disabled), the output is determined only by the update date and time of the item, as before.
-
-  - In period specification with from/until for ListRecords and ListIdentifiers, an item whose embargo period has ended is also output if its publication date is within the specified period, in addition to its update date and time.
-
-  - The &lt;datestamp&gt; of an item whose embargo period has ended is the later of the update date and time and the publication date of the item.
-
 # Resource Sync
 
 This chapter provides information on how to manage Resource Sync.
@@ -13990,8 +13982,6 @@ This section explains how to output Change Lists and Change Dumps.
 > The output will only include the latest version of the items.
 > 
 > [v2.1.0] The output also includes only public items and deleted items (to notify the deletion). If you access the URL of a zip file or manifest.xml of a private item, "The page you are looking for could not be found." appears. The zip files and manifest.xml include only the files that the accessing user can download.
-> 
-> [v2.1.0] If WEKO\_SEARCH\_FIX\_ACCESSRIGHTS is enabled (True) in instance.cfg, an item whose embargo period has ended is output in the Change List and Change Dump of the date of its publication date (the end date of the embargo period) if the publication date is later than its update date and time. By default (disabled), it is output for the date of its update date and time.
 
 1.  > Clicking on the link displayed in the "Change List Url" will output the Change Lists for the corresponding index.
 
@@ -16625,10 +16615,6 @@ If the UI is "RangeSlider", only "AND" can be selected.</td>
 </table>
 
 Click on the "Create" tab, and the "Create" screen appears. You can add a facet element by specifying the elements shown.
-
-[v2.1.0] Additional Information:
-
-If "WEKO\_SEARCH\_FIX\_ACCESSRIGHTS" is enabled (True) in the configuration file (default: disabled), the facet for access restrictions (accessRights) is aggregated and filtered taking the embargo state into account. For example, an item whose access right is "embargoed access" but whose publication date has passed and all of whose files are public is treated as "open access". If disabled, the values are aggregated as the access right values registered for the items.
 
 ![](media/media/image395.png)
 

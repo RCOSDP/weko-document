@@ -117,15 +117,6 @@
       - 言語はアイテムリストには表示しない。
       - 【Administration > アイテムタイプ管理(ItemTypes) > メタデータ (Metadata) 画面】の言語のサブプロパティの"Show List"のチェックを非活性とする。
 
-  - 【v2.1.0】Access Rightsの表示について
-    - weko_search_ui/config.py: WEKO_SEARCH_FIX_ACCESSRIGHTS（既定 False）をTrueに設定している場合、Access Rights（jpcoar_mapping の accessRights.@value にマッピングされた項目）は以下の条件で表示される（レコード取得時に `weko_records.utils.update_embargo_rights` / `check_embargo_rights` で値を読み替える）
-      - Access Rights:embargoed accessの場合（ファイルの accessrole と公開日（date[0].dateValue）で判定する）
-        1. ファイルのアクセスにopen_restrictedが1つでも存在する場合、restricted accessで表示される
-        2. 1を満たさず、アクセスがopen_dateで日付が未来のファイルが存在する場合、embargoed accessのまま表示される
-        3. 1,2を満たさず、ファイルのアクセスにopen_loginが存在する場合、restricted accessで表示される
-        4. ファイルが1件以上あり、すべてのファイルが「open_access」または「アクセスがopen_dateで日付が処理日以前」である場合、open accessで表示される（あわせて accessRights の URI も `ACCESS_RIGHT_TYPE_URI` の値に置き換える）
-        5. 1~4を満たさない場合、embargoed accessのままとなる
-
 2. Permalink欄の表示について
 
   - アイテム詳細画面にPermalinkをラベル無しで表示する。
@@ -399,5 +390,5 @@
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2024/07/1 | 7733de131da9ad59ab591b2df1c70ddefcfcad98 | v1.0.7対応 |
-| 2026/10/05 | 508030789 | release_v2.1.0突合：Access Rights 読み替え条件の訂正、バージョン削除の流れを `delete_version` 準拠に訂正、削除・復元等の認可（`record_edit_permission_required`、issue62569/62807）と詳細画面の性能キャッシュを実装補足に追記 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：バージョン削除の流れを `delete_version` 準拠に訂正、削除・復元等の認可（`record_edit_permission_required`、issue62569/62807）と詳細画面の性能キャッシュを実装補足に追記 |
 | （リリース日） | - | アイテム詳細画面のラベルの表示（「公開日」の既定のラベル）を追記 |

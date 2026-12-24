@@ -1283,14 +1283,6 @@ This section explains how to filter items using faceted searches.
 
 See "Section 3.1.3. View the Item Lists" for more information.
 
-[v2.1.0] Note: If `WEKO_SEARCH_FIX_ACCESSRIGHTS = True` is set in the configuration file (instance.cfg), the facet for access rights (accessRights) counts and filters items registered with the access right "embargoed access" according to the current date and the access settings of their content files, as follows (with the default setting, items are counted according to the registered access right value).
-
-  - If all content files are set to "Open access", or to "Input Open Access Date" with a publish date that has passed: "open access"
-
-  - If there is a content file set to "Restricted Access", or there is a content file set to "Registered User Only" and no content file is set to "Input Open Access Date" with a future publish date: "restricted access"
-
-  - Otherwise, if there is a content file set to "Input Open Access Date" with a future publish date or set to "Do not Publish", or if there is no content file: "embargoed access"
-
 # View item details
 
 This chapter describes elements that are included in items.
