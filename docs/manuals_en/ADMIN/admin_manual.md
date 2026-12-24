@@ -682,21 +682,9 @@ The format conventions used in this document are as follows:
 
 [19.4 Manage applications](#manage-applications)
 
-[19.5 Manage groups](#manage-groups)
+[19.5 Modify the session validity time](#modify-the-session-validity-time)
 
-[19.5.1 Accept a request or invitation to join a group](#accept-a-request-or-invitation-to-join-a-group)
-
-[19.5.2 Create a group](#create-a-group)
-
-[19.5.3 Invite members to a group](#invite-members-to-a-group)
-
-[19.5.4 Edit a group](#edit-a-group)
-
-[19.5.5 Delete a group](#delete-a-group)
-
-[19.6 Modify the session validity time](#modify-the-session-validity-time)
-
-[19.7 Access the Administration screen](#access-the-administration-screen-1)
+[19.6 Access the Administration screen](#access-the-administration-screen-1)
 
 [20. Advanced Menu](#advanced-menu)
 
@@ -18608,134 +18596,6 @@ See the Data Registration Guide for information on how to determine which device
 ## Manage applications
 
 See the Data Registration Guide for information on how to manage applications.
-
-## Manage groups
-
-This section explains how to manage groups. To access the screen where you can manage groups, select "Groups" from the user account pull-down menu in the upper right corner of the screen.
-
-Notes:
-
-・[v2.1.0] Creating, editing (managing), and deleting groups, listing members, inviting members, approving join requests, and removing members can be performed only by users with the system administrator, repository administrator, or community administrator role. If other users try these operations, an error (403) occurs.
-
-・[v2.1.0] In addition to the roles above, editing and deleting a group, approving join requests, and removing members can be performed only by the administrator of the group (the creator of the group). Members can be invited by the administrator of the group, and also by members of the group if its join policy is "Open". Groups created on the screen have the join policy "Open with approval" (approval required), so only the administrator of the group can invite members.
-
-・Any logged-in user can accept or reject invitations and join requests, and leave a group.
-
-### Accept a request or invitation to join a group
-
-1.  Select "Groups" from the user account pull-down menu in the upper right corner of the screen.
-
-The "My Groups" screen appears.
-
-![](media/media/image414.png)
-
-2.  Click "Requests" or "Invitations".
-
-The "Pending requests" or "Pending invitations" screen appears.
-
-![](media/media/image415.png)
-
-3.  Click "Accept" to join the group.
-
-Group membership is granted.
-
-### Create a group
-
-This section explains how to create a group.
-
-1.  Click "+New Group" in the "My Groups" screen.
-
-A screen appears where you can create a group.
-
-![](media/media/image416.png)
-
-2.  Enter information for each element.
-
-![](media/media/image417.png)
-
-Table 19-1. The elements in "New group"
-
-| Element     | Description                       |
-| ----------- | --------------------------------- |
-| Name        | Enter a name.                     |
-| Description | Enter a description of the group. |
-
-3.  Click "Create".
-
-The group is created.
-
-### Invite members to a group
-
-This section explains how to invite members to a group.
-
-1.  Click on "Members" for the group you created.
-
-A list of members appears.
-
-![](media/media/image418.png)
-
-2.  Click "+Invite".
-
-A screen appears where you can enter information.
-
-![](media/media/image419.png)
-
-3.  Enter an email address.
-
-Enter one email address per line to send the invitation to multiple addresses.
-
-![](media/media/image420.png)
-
-4.  Click "Invite".
-
-An email is sent out.
-
-### Edit a group
-
-This section explains how to modify the information of a group.
-
-1.  Click on "Manage" for the group you created.
-
-A screen appears where you can edit the setting.
-
-![](media/media/image421.png)
-
-2.  Enter information for each element.
-
-![](media/media/image422.png)
-
-Table 19-2. The input elements
-
-| Element     | Description                       |
-| ----------- | --------------------------------- |
-| Name        | Enter a name.                     |
-| Description | Enter a description of the group. |
-
-3.  Click "Update".
-
-The group information is updated.
-
-### Delete a group
-
-This section explains how to delete a group.
-
-1.  Click on "Manage" for the group you created.
-
-A screen appears where you can edit the setting.
-
-![](media/media/image423.png)
-
-2.  Click "Delete".
-
-You are prompted to confirm the deletion.
-
-![](media/media/image424.png)
-
-3.  Click "Delete".
-
-The group is deleted.
-
-![](media/media/image425.png)
 
 ## Modify the session validity time
 

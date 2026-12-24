@@ -243,21 +243,15 @@ The format conventions used in this document are as follows:
 
 [10.3.3 Add an access token](#add-an-access-token)
 
-[10.4 Join and view a group](#join-and-view-a-group)
+[10.4 Modify the session validity time](#modify-the-session-validity-time)
 
-[10.4.1 Join a group](#join-a-group)
+[10.5 Display the Administration screen.](#display-the-administration-screen)
 
-[10.4.2 View groups](#view-groups)
+[10.6 Display the cookie consent screen](#display-the-cookie-consent-screen)
 
-[10.5 Modify the session validity time](#modify-the-session-validity-time)
+[10.7 Share non-public content using a one-time address](#share-non-public-content-using-a-one-time-address)
 
-[10.6 Display the Administration screen.](#display-the-administration-screen)
-
-[10.7 Display the cookie consent screen](#display-the-cookie-consent-screen)
-
-[10.8 Share non-public content using a one-time address](#share-non-public-content-using-a-one-time-address)
-
-[10.8.1 Secret URL feature](#secret-url-feature)
+[10.7.1 Secret URL feature](#secret-url-feature)
 
 [11. RSS](#rss)
 
@@ -4451,56 +4445,6 @@ Table 10-3. The elements in the "New personal access token" screen
 The access token is added.
 
 Note: A personal access token has no expiration date. Handle it with sufficient care, and be sure to delete it before your account is suspended.
-
-## Join and view a group
-
-This section explains how to join a group and view a group to which you belong.
-
-### Join a group
-
-This section explains how to join a group.
-
-1.  Select "Groups" from the user account pull-down menu in the upper right corner of the screen.
-
-The "Groups" screen appears.
-
-![](media/media/image255.png)
-
-2.  The group to which you belong appears.
-
-If there is an invitation to join a group, the display will look as follows.
-
-![](media/media/image256.png)
-
-Click the "Invitations" button to display the group you are invited to join. Click "Accept".
-
-![](media/media/image257.png)Clicking the "Accept" button will update the display as follows.
-
-![](media/media/image258.png)
-
-### View groups
-
-This section explains how to view groups to which you belong.
-
-1.  Select "Groups" from the user account pull-down menu in the upper right corner of the screen.
-
-The "Groups" screen appears.
-
-![](media/media/image259.png)
-
-2.  The groups to which you belong appear.
-
-If you do not belong to any group, the display will look as follows.
-
-![](media/media/image256.png)
-
-> If you belong to any groups, the display will look as follows.
-> 
-> ![](media/media/image260.png)
-
-Click on the "Members" button to display details on the group.
-
-![](media/media/image261.png)
 
 ## Modify the session validity time
 
