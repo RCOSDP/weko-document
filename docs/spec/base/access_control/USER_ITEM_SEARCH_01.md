@@ -180,7 +180,7 @@
 - 【v2.1.0】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：`path_str` の各要素が数字（1〜18桁）でなければ 400。閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。
 - 【v2.1.0】**雑誌情報**（`weko_search_ui.views.journal_detail`、`/journal_info/<index_id>`）：`weko_search_ui.utils.check_index_permission` デコレータにより、存在しないインデックスは 404、上記条件1〜4（`filter_index_list_by_role`）で閲覧できないインデックスは 403（issue62782/62796）。
 - **検索画面のフィードバックメール一覧**（`/search/feedback_mail_list`）：`@login_required` に加えシステム管理者・リポジトリ管理者・コミュニティ管理者に限定（`roles_required`。それ以外は 403）。
-- 未ログインでの AJAX 呼び出しが `@login_required` に当たった場合、ログイン画面への 302 ではなく 401 JSON（`{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON` 既定 True）。通常の画面遷移・iframe 内の遷移は従来どおりログイン画面へ遷移する。
+- 【v2.0.4】未ログインでの AJAX 呼び出しが `@login_required` に当たった場合、ログイン画面への 302 ではなく 401 JSON（`{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON` 既定 True）。通常の画面遷移・iframe 内の遷移は従来どおりログイン画面へ遷移する。
 
 ## 更新履歴
 

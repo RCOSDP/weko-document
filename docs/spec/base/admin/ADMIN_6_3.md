@@ -112,7 +112,7 @@
   - get_site_license_send_mail_settings メソッド
     - フロントエンドで選択されたリポジトリ ID を取得し、バックエンド API にリクエストを送信する。
       - エンドポイント: /api/admin/get_site_license_send_mail_settings
-      - release_v2.1.0 では本 API に login_required ＋ System/Repository Administrator のロール制限が付いている（issue62569）。このため Community Administrator がプルダウンを変更すると 403 となり、表と自動送信設定が更新されない（画面初期表示は `SiteLicenseSendMailSettingsView` が担当リポジトリ分を描画する）。
+      - 【v2.0.4】本 API には login_required ＋ System/Repository Administrator のロール制限が付いている。このため Community Administrator がプルダウンを変更すると 403 となり、表と自動送信設定が更新されない（画面初期表示は `SiteLicenseSendMailSettingsView` が担当リポジトリ分を描画する）。
     - サーバー側では、以下の処理を行う。
       - `sitelicense_info` テーブルおよび関連する設定データ（例：`auto_send_flag`）をリポジトリ ID を基に取得する。
       - 取得したデータを JSON 形式で返却する。

@@ -28,7 +28,7 @@ WEKO3 は研究成果（コンテンツファイル）と、その説明情報�
 | 永続識別子 | CNRI Handle Server |
 
 環境変数は `docker-compose2.yml` で管理し、サーバ固有設定は `scripts/instance.cfg` に置く（機密はコード直書きしない）。
-S3 互換ストレージ利用時、v2.1.0 からクライアントへのダウンロード用に読み取り専用アクセスキー（`S3_READONLY_ACCESS_KEY_ID` / `S3_READONLY_SECRET_ACCESS_KEY`、既定 `None`）を設定できる（#61752）。
+【v2.0.3】S3 互換ストレージ利用時、v2.0.3 からクライアントへのダウンロード用に読み取り専用アクセスキー（`S3_READONLY_ACCESS_KEY_ID` / `S3_READONLY_SECRET_ACCESS_KEY`、既定 `None`）を設定できる。
 
 ## プロセス構成（実行時）
 
@@ -113,11 +113,11 @@ WEKO3 の機能は `modules/` 配下の Python パッケージ（Invenio 拡張�
 - 権限判定はロール（システム管理者／リポジトリ管理者／コミュニティ管理者／登録ユーザー／一般ユーザー／ゲスト）ベース。
   画面・API ごとの可否は [アクセスコントロール](access_control/README.md) にまとまっている。
 
-> 実装補足（v2.1.0）：
-> - 未認証時の応答は `weko_accounts.unauthorized` が制御する（`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`、既定 `True`）。API アプリ（`/api`）は常に 401 JSON を返し（従来は `security.login` を解決できず 500）、UI アプリは API/AJAX 呼び出しとみなすリクエストにのみ 401 JSON を返す。通常の画面遷移と iframe 等の埋め込み内の遷移（`Sec-Fetch-Dest` が document / iframe / frame / embed / object）はログイン画面へ遷移する。
-> - 【v2.1.0】認可が未設定だった API への `login_required`／権限チェックの追加（issue62569 ほか）、IIIF・signposting・統計・プレビュー・サイトマップ・ResourceSync 等の閲覧権限判定の統一が行われた。個別の可否は各機能仕様・[アクセスコントロール](access_control/README.md) を参照。
-> - 【v2.1.0】ログイン API（`/api/<version>/login`）は失敗応答を1種類に揃え、ログイン API にだけレート制限（`WEKO_API_LIMIT_RATE_DEFAULT`）をかける（/api 配下の他経路には制限をかけない）。
-> - 【v2.1.0】Shibboleth SP の属性は SP のログインスクリプト（`nginx/login.py`）がループバック宛てに POST したものだけを受け付ける（`WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`、既定 `['127.0.0.1', '::1']`。nginx 側の制限と二重）。
+> 実装補足：
+> - 【v2.0.4】未認証時の応答は `weko_accounts.unauthorized` が制御する（`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`、既定 `True`）。API アプリ（`/api`）は常に 401 JSON を返し（従来は `security.login` を解決できず 500）、UI アプリは API/AJAX 呼び出しとみなすリクエストにのみ 401 JSON を返す。通常の画面遷移と iframe 等の埋め込み内の遷移（`Sec-Fetch-Dest` が document / iframe / frame / embed / object）はログイン画面へ遷移する。
+> - 【v2.0.4】〜【v2.0.6】認可が未設定だった API への `login_required`／権限チェックの追加、IIIF・signposting・統計・プレビュー・サイトマップ・ResourceSync 等の閲覧権限判定の統一が行われた。個別の可否は各機能仕様・[アクセスコントロール](access_control/README.md) を参照。
+> - 【v2.0.6】ログイン API（`/api/<version>/login`）は失敗応答を1種類に揃え、ログイン API にだけレート制限（`WEKO_API_LIMIT_RATE_DEFAULT`）をかける（/api 配下の他経路には制限をかけない）。回数は Redis で数える（待ち時間の上限 `WEKO_ACCOUNTS_RATELIMIT_REDIS_TIMEOUT`）。
+> - 【v2.0.6】Shibboleth SP の属性は SP のログインスクリプト（`nginx/login.py`）がループバック宛てに POST したものだけを受け付ける（`WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`、既定 `['127.0.0.1', '::1']`。nginx 側の制限と二重）。
 
 ### キャッシュ（v2.1.0）
 

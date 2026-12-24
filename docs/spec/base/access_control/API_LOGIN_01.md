@@ -16,7 +16,7 @@
 | メールアドレス、パスワードが正しい | ○                  | ○                    | ○                      | ○            | ○            | ×                       |
 | メールアドレス、パスワードが誤り                                 | ×                  | ×                    | ×                      | ×            | ×            | ×                        |
 
-> 【v2.1.0】実装補足（v2.1.0）：ログインAPI（`weko_accounts.rest.WekoLogin.post_v1`）の判定と応答は以下のとおり。
+> 【v2.0.6】実装補足：ログインAPI（`weko_accounts.rest.WekoLogin.post_v1`）の判定と応答は以下のとおり。
 >
 > | 条件 | 応答 |
 > | ---- | ---- |
@@ -26,7 +26,7 @@
 > | アカウントが無効（`active` が False） | 403 `DisabledUserError`（"Account is disabled."） |
 > | 成功 | 200、`{"id": <ユーザーID>, "email": <メールアドレス>}`。`UserActivityLogger` に LOGIN を記録 |
 >
-> レート制限：ログインAPIのみ、API アプリ専用の `weko_accounts.utils.login_limiter`（Flask-Limiter、既定の制限なし）で回数制限をかける。上限値は `WEKO_API_LIMIT_RATE_DEFAULT`（既定 `['100 per minute']`）で、キーは「エンドポイント名＋接続元 IP アドレス（`get_remote_addr`）」。上限超過時は Flask-Limiter により 429 が返る。API アプリの他のエンドポイントには共有の `limiter` の既定制限は適用されない。
+> レート制限：ログインAPIのみ、API アプリ専用の `weko_accounts.utils.login_limiter`（Flask-Limiter、既定の制限なし）で回数制限をかける。上限値は `WEKO_API_LIMIT_RATE_DEFAULT`（既定 `['100 per minute']`）で、キーは「エンドポイント名＋接続元 IP アドレス（Web サーバが渡す `REMOTE_ADDR`。`login_limit_key`）」。回数は Redis で数え（`ratelimit_storage_uri`）、Redis の接続・コマンドを待つ時間は `WEKO_ACCOUNTS_RATELIMIT_REDIS_TIMEOUT`（既定 2 秒）までとする。上限超過時は Flask-Limiter により 429 が返る。API アプリの他のエンドポイントには共有の `limiter` の既定制限は適用されない。
 
 ## POST `/api/<version>/logout`
 
@@ -48,7 +48,7 @@
 
 ### 実装補足（v2.1.0）
 
-- API アプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、ログイン画面へのリダイレクト（v2.0.x では API アプリに `security` Blueprint が無いため 500 になっていた）ではなく、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`、`WekoAccountsREST.init_unauthorized_handler`）。UI アプリでも、AJAX/fetch 等の機械的な呼び出し（パスが `/api/` で始まる、`X-Requested-With: XMLHttpRequest`、JSON ボディ、`Sec-Fetch-Dest` が document/iframe/frame/embed/object 以外、または Accept で JSON を優先）には同じ 401 JSON を返し、通常の画面遷移や iframe 内のページはログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）を False にすると従来動作に戻る。
+- 【v2.0.4】API アプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、ログイン画面へのリダイレクト（v2.0.3 までは API アプリに `security` Blueprint が無いため 500 になっていた）ではなく、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`、`WekoAccountsREST.init_unauthorized_handler`）。UI アプリでも、AJAX/fetch 等の機械的な呼び出し（パスが `/api/` で始まる、`X-Requested-With: XMLHttpRequest`、JSON ボディ、`Sec-Fetch-Dest` が document/iframe/frame/embed/object 以外、または Accept で JSON を優先）には同じ 401 JSON を返し、通常の画面遷移や iframe 内のページはログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）を False にすると従来動作に戻る。
 - ログアウトAPI（`WekoLogout.post_v1`）は未ログインでも 200（空ボディ）を返し、ログイン中の場合のみログアウトして `UserActivityLogger` に LOGOUT を記録する。
 
 ## 更新履歴

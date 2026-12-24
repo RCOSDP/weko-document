@@ -49,7 +49,7 @@
 
 - セッション: [その他 › セッション管理](other/SESSION_01.md)（`invenio-accounts` ベース。一括登録は `WEKO_ADMIN_IMPORT_PAGE_LIFETIME`）
 - 学認（Shibboleth）: [その他 › Shibboleth対応](other/SHIBBOLETH_01.md)、[ADMIN-14-19](admin/ADMIN_14_19.md)、`weko-accounts`
-- 未認証応答（v2.1.0）: API アプリは 401 JSON、UI アプリは API/AJAX 呼び出しのみ 401 JSON（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`）。概要は [アーキテクチャ › 認証・権限](ARCHITECTURE.md)
+- 未認証応答（v2.0.4）: API アプリは 401 JSON、UI アプリは API/AJAX 呼び出しのみ 401 JSON（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`）。概要は [アーキテクチャ › 認証・権限](ARCHITECTURE.md)
 
 ## キャッシュ
 
