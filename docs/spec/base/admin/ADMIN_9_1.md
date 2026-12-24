@@ -255,6 +255,7 @@ OAI-PMHハーベスト実行履歴の表示件数を設定
 
 - 画面/ハンドラ：`invenio_oaiharvester.admin.HarvestSettingView`（endpoint `harvestsettings`、テーブル `harvest_settings` / `harvest_logs`）。実行は `run`（`run_harvesting.apply_async`）、`pause`（Celery revoke、ステータス Suspended）、`clear`（status=Cancel）、`get_logs` / `get_log_detail` / `set_schedule`。作成タブは既定 `create_view`、編集は `edit_view`。
 - 実装補足：操作ボタンは Run / Resume / Pause / Clear。Resume は専用エンドポイントを持たず `run` を再利用する。`repository_name` は unique・最大20文字。履歴表示件数は `OAIHARVESTER_NUMBER_OF_HISTORIES`（20）。一覧はサブリポジトリ権限で絞り込み（`get_query`/`_index_filter`）。
+- 【v2.0.6】ハーベストで受け取る XML（ResourceSync のクライアント、メタデータの自動入力、ワークスペースで外部から受け取る XML も同じ）は、共通のパーサー（`weko_records.xml_parsing` の `parse_xml_string`・`parse_xml_file`）で読む。このパーサーは文書の外の資源（外部の DTD・エンティティなど）を読み込まない。外の資源を参照する文書は読み込みエラーになる。
 
 ## 更新履歴
 

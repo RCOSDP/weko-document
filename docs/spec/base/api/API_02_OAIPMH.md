@@ -370,6 +370,7 @@ resumptionToken：リポジトリが応答する際に不完全リストとセ�
 > - metadataPrefixの一覧は固定ではなく、管理画面で登録されたスキーマ（`WekoSchema` / `OAIServerSchema`）から `get_oai_metadata_formats` が動的生成する。コード上の既定値は `oai_dc` / `marc21` のみで、`jpcoar` / `jpcoar_2.0` / `ddi` / `lom` 等はスキーマ登録に依存する。
 > - ListRecords / ListIdentifiers が実際に検索するESインデックスは `INDEXER_DEFAULT_INDEX` である（`OAISERVER_RECORD_INDEX` はこの経路では未使用）。
 > - resumptionToken は ES scroll ベースで、ページサイズは `OAISERVER_PAGE_SIZE`（100）。
+> - 【v2.0.5】resumptionToken の有効期間は `OAISERVER_RESUMPTION_TOKEN_EXPIRE_TIME`（既定 `60 * 60` 秒＝1 時間。v2.0.4 までは 24 時間）。同じ値を、トークンの署名の有効期間（`resumption_token.py`）、応答の `expirationDate`（`response.py`）、検索エンジンの scroll の保持時間（`query.py`）に使う。期限を過ぎたトークンは badResumptionToken になる。値を変えるときは、検索エンジンの scroll の保持時間の上限（`search.max_keep_alive`）を超えないようにする。
 > - エラーは marshmallow の `ValidationError` 等を HTTP 422 でXML返却する。`noSetHierarchy` はインデックスを常にsetとして扱うため実装上発行されない。
 > - 主なconfig：`OAISERVER_PAGE_SIZE` / `OAISERVER_GRANULARITY` / `OAISERVER_PROTOCOL_VERSION` / `OAISERVER_RESUMPTION_TOKEN_EXPIRE_TIME` / `OAISERVER_METADATA_FORMATS` / `OAISERVER_CODE_NO_RECORDS_MATCH` / `OAISERVER_MESSAGE_NO_RECORDS_MATCH`、`INDEXER_DEFAULT_INDEX`。
 

@@ -50,6 +50,7 @@
 
 - 【v2.0.4】API アプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、ログイン画面へのリダイレクト（v2.0.3 までは API アプリに `security` Blueprint が無いため 500 になっていた）ではなく、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`、`WekoAccountsREST.init_unauthorized_handler`）。UI アプリでも、AJAX/fetch 等の機械的な呼び出し（パスが `/api/` で始まる、`X-Requested-With: XMLHttpRequest`、JSON ボディ、`Sec-Fetch-Dest` が document/iframe/frame/embed/object 以外、または Accept で JSON を優先）には同じ 401 JSON を返し、通常の画面遷移や iframe 内のページはログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）を False にすると従来動作に戻る。
 - ログアウトAPI（`WekoLogout.post_v1`）は未ログインでも 200（空ボディ）を返し、ログイン中の場合のみログアウトして `UserActivityLogger` に LOGOUT を記録する。
+- 【v2.0.5】`WEKO_PUBLIC_ONLY_MODE`（weko-accounts、v2.0.6 以降の既定は False）が True のときは、ログインAPI・ログアウトAPI（weko-accounts の REST の Blueprint `weko_accounts_rest`）を含むログインの入口に、上の表に関わらず 403 を返す。リクエストの `Authorization` ヘッダは捨てられ、すべてのリクエストが未ログインとして扱われる（`weko_accounts.public_only.apply_public_only`。[アーキテクチャ](../ARCHITECTURE.md#認証権限) 参照）。
 
 ## 更新履歴
 

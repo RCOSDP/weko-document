@@ -121,6 +121,8 @@
 - フロー本体保存：`update_flow`（`POST /<flow_id>`）→ 成功時「Updated flow successfully.」（アクション保存とはメッセージが異なる）
 - 承認者の解決：`WorkActivity.get_activity_action_role` が `action_item_registrant` / `action_request_mail` を owner／リクエスト宛先へ展開
 - 通知メール送信：承認遷移時に `process_send_approval_mails` を呼び出す（`edit_mail_templates_enable` が True のときのみ有効）
+- 【v2.0.6】利用申請の承認の段（承認・承認者・保証人・管理者の承認）では、申請者本人（アクティビティの作成者）は操作できない（`weko_workflow.views._is_applicant_at_approval`）。段に記録した担当者の値は見ず、管理者でも申請者本人なら拒否する。通常の登録の承認は対象外
+- 【v2.0.6】ログインした利用者の利用申請の最後の承認では、申請したファイルだけに権限とワンタイムURLを出す（v2.0.5 までは、そのレコードの制限公開のファイルすべてに出していた）。出す前に、ワンタイムURLを出せる設定であること（公開ページだけのモードでない、制限公開が開いている、ワンタイムURLの設定がある）、申請したファイルが今もそのレコードの制限公開のファイルであること、アイテムが今も公開されていること、申請者が有効な利用者で登録のメールアドレスがあることを確かめ、満たさなければ承認を進めない（400 または 500。`weko_workflow.utils.check_grant_access_rights`・`OnetimeUrlNotIssuable`）。URL の宛先は、送られた値ではなく申請者の登録のメールアドレス。権限・ワンタイムURL・承認日は 1 回の保存（commit）でまとめて保存し、保存できないときは何も保存せず段も進めない。メールは段が進んだ後に送る
 - 「Specify Property」候補：プロパティ定義に `"approval":true` を持つプロパティ名を `get_specified_properties`（`recursive_get_specified_properties`）で収集してモーダルに表示
 
 ## 通知メールと send_mail_setting の対応

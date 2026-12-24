@@ -108,6 +108,10 @@ ID Prefix画面のテンプレートを設定する
 
 - 画面/ハンドラ：`weko_authors.views`（`/authors/search_prefix`（GET）,`/edit_prefix`（POST）,`/delete_prefix/<id>`（DELETE）,`/add_prefix`（PUT））。テーブル `authors_prefix_settings`（`AuthorsPrefixSettings`）＋中間 `author_prefix_community_relations`。scheme は一意制約。URL の `#` は識別子で置換（`views.mapping`）。WEKO（idType=1）は編集不可。
 - config：`WEKO_AUTHORS_LIST_SCHEME` は `e-Rad_Researcher` と `researchmap` を含む全13件、`WEKO_AUTHORS_INDEX_ITEM_OTHER` は `12`。
+- JPCOAR の XML を作るとき（OAI-PMH の出力など。`weko_schema_ui.schema.SchemaTree.create_xml`）は、作成者などの識別子のスキーマ名（`nameIdentifierScheme`）を、スキーマの版に合わせて置き換える（weko-schema-ui の `config.py`）。
+  - JPCOAR 1.0（`WEKO_SCHEMA_JPCOAR_V1_NAMEIDSCHEME_REPLACE = {'e-Rad_Researcher': 'e-Rad'}`）：`e-Rad_Researcher` を `e-Rad` にして出力する。
+  - JPCOAR 2.0（`WEKO_SCHEMA_JPCOAR_V2_NAMEIDSCHEME_REPLACE = {'e-Rad': 'e-Rad_Researcher'}`）：`e-Rad` を `e-Rad_Researcher` にして出力する。
+  - 登録されているアイテムのデータは書き換えない。検索エンジンに入れるデータを作るとき（`replace_field=False`）も置き換えない。
 
 ## 更新履歴
 

@@ -114,6 +114,8 @@
 
 | キー | 既定値 | 用途 |
 | --- | --- | --- |
+| 【v2.0.6】`WEKO_RESTRICTED_ACCESS_ENABLED` | False | 制限公開のスイッチ（weko-accounts）。True でない間は `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` を起動時に False にし、シークレットURL・ワンタイムURLの発行の欄を表示しない（[制限公開のスイッチ](./README.md) 参照） |
+| 【v2.0.6】`WEKO_ITEM_APPLICATION_ENABLED` | False | アイテム単位の利用申請のスイッチ（weko-accounts）。`WEKO_RESTRICTED_ACCESS_ENABLED` も True のときだけ開く |
 | `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` | False | 制限公開機能の表示制御。False時はワンタイムDLを不許可（403） |
 | `WEKO_ADMIN_RESTRICTED_ACCESS_ERROR_MESSAGE` | （JA/EN文言） | 権限不一致時の警告メッセージ既定値（AdminSettingsで編集可） |
 | `WEKO_PERMISSION_SUPER_ROLE_USER` | `['System Administrator','Repository Administrator']` | 管理者権限ロール |

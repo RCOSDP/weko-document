@@ -35,6 +35,7 @@
 - 処理概要
 
   - サーバー負荷軽減のためリクエストのアクセス制限機能をかける（`@limiter.limit`。OAuthデコレータは無く、未ログインでも実行可能）。
+    - 【v2.0.5】上限は `WEKO_RECORDS_UI_REQUEST_MAIL_RATE_LIMIT`（既定 `"5 per minute"`）。超えた場合は 429。
 
   - リクエスト
     - エンドポイント `POST /api/v1/records/<pid_value>/request-mail`（`WEKO_RECORDS_UI_REST_ENDPOINTS['send_request_mail']`）
@@ -53,11 +54,17 @@
 
       - リクエスト送信先が1件もない場合は404エラー。
 
-    - 送信元メールアドレスの必須チェックおよびバリデーション（不正時は400）。
+    - 送信元・件名・本文の必須チェック（不足時は400）。
 
-    - 入力情報を元にリクエスト送信先にメールを送信する。
+    - 【v2.0.5】件名・本文の検査（`_validate_request_mail_text`。不正時は400 `InvalidEmailError`）。件名は改行（CR・LF）を含まず `WEKO_RECORDS_UI_REQUEST_MAIL_SUBJECT_MAX_LEN`（既定 255）文字以内、本文は `WEKO_RECORDS_UI_REQUEST_MAIL_MAX_LEN`（既定 10000）文字以内。
 
-      - 送信元宛には「Cc」ではなく、別途通知メール（recipients＝送信元）を送信する。本文には `WEKO_RECORDS_UI_REQUEST_MESSAGE` / `WEKO_RECORDS_UI_NOTIFICATION_MESSAGE` を連結する。
+    - 送信元メールアドレスのバリデーション（不正時は400）。
+
+    - 【v2.0.5】CAPTCHA の認証トークンを使い切る。1 つのトークンで送れるのは 1 回だけで、2 回目は401エラー。
+
+    - 入力情報を元にリクエスト送信先にメールを送信する。本文は、送信元のメールアドレスに `WEKO_RECORDS_UI_REQUEST_MESSAGE` と入力した本文をつなげたもの。
+
+      - 【v2.0.5】送信元のメールアドレスは確かめていないため、送信元宛てのメール（v2.0.4 までの通知メール）は送らない。
 
 - 更新履歴
 

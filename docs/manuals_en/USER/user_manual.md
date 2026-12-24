@@ -2085,6 +2085,8 @@ Table 5-3. The elements in the thumbnail registration screen
 
 This section explains how to automatically populate metadata from an external database.
 
+[v2.0.6] Automatic metadata input is available only to logged-in users. The button is not displayed to users who are not logged in (including guests making a usage application).
+
 1.  In the Item Registration screen, click the ![](media/media/image114.png) button.
     
     The "Automatic metadata input" screen appears.

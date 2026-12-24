@@ -25,6 +25,7 @@ E-mailの表示/非表示を設定する
 - 【Administration > Setting (設定) > Items (アイテム表示) 画面】の「Display Email」エリアにてE-Mailの表示（Display Email ）/非表示（Hide Email）を設定することができる。本設定によりアイテム詳細画面、ADMIN14-4 PDFカバーページ および <https://redmine.devops.rcos.nii.ac.jp/projects/weko-dev-doc/wiki/JSON>（関係者のみ閲覧可）USER3-7 Export(JSON) 機能 におけるE-Mail出力を制御する。
   - Display Email が設定されている場合、アイテム詳細画面、PDFカバーページおよびJSON Export機能にてメールアドレスを表示する。
   - Hide Email が設定されている場合、アイテム詳細画面、PDFカバーページおよびJSON Export機能にてメールアドレスを表示しない。
+  - 【v2.0.5】対象のメールアドレスは、サブアイテムのキーが `WEKO_RECORDS_UI_EMAIL_ITEM_KEYS`（weko-records-ui の `config.py`。既定 `['creatorMails', 'contributorMails', 'mails', 'subitem_mail_address']`）のもの。v2.0.5 で連絡先のメールアドレス（`subitem_mail_address`）が加わり、作成者・寄与者のメールアドレスと同じく、Hide Email のときやアイテムで非表示にしたときは詳細画面に表示しない。非表示を強制する出力では常に出力しない。
   - 「保存」（Save）ボタンを押すと、設定内容を保存する
 
 - 【Administration > Setting (設定)> Items(アイテム表示) 画面】でのOpen Dateエリアにファイルの公開日の表示/非表示を設定する

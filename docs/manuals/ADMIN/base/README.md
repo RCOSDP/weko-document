@@ -13743,6 +13743,17 @@ PDFファイルのプレビューを設定する方法を説明します。
 
 制限公開（シークレットURL機能、利用申請機能）で使用する設定を説明します。
 
+【v2.0.6】制限公開の機能は、設定ファイル（instance.cfg）で有効にしたときだけ使えます（デフォルトはすべて無効です）。
+
+| 設定 | 有効にすると使えるもの |
+| --- | --- |
+| WEKO_RESTRICTED_ACCESS_ENABLED = True | シークレットURL、ワンタイムURL、利用申請、利用報告 |
+| WEKO_GUEST_ACCESS_ENABLED = True | 制限公開のゲスト（未ログインの利用者）の利用申請に使うゲストトークン。WEKO_RESTRICTED_ACCESS_ENABLED も True にする必要があります |
+| WEKO_ITEM_APPLICATION_ENABLED = True | コンテンツのないアイテムの利用申請。WEKO_RESTRICTED_ACCESS_ENABLED も True にする必要があります |
+
+・値は True（真偽値）で指定してください。それ以外の値では有効になりません。設定を変えた後は WEKO を再起動してください。
+・WEKO_RESTRICTED_ACCESS_ENABLED が True でない間は、利用申請はできません。ファイルのInformation画面のシークレットURL・ワンタイムURLの欄は、URLを発行できる間だけ表示されます。
+
 <!--
 \*本画面は、システム管理者のみアクセスできる画面です。この機能の利用に興味のある方はwekosoftware@nii.ac.jpへお問い合わせください
 -->

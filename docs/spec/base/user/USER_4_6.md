@@ -77,6 +77,10 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
 - アイテムメタデータを自動入力する
     - アイテムメタデータ登録画面に「メタデータをAPIから取得」（Retrieve Metadata from API）ボタンを押すと、メタデータ自動入力のポップアップが表示される  
       「ID選択」プルダウンにタイプを選択し、「取得」（Get）ボタンを押すと書誌情報が取得される形とする
+    - 【v2.0.6】自動入力はログインしているユーザだけが使える。ゲストトークンのセッション（ゲストの利用申請）は未ログインとして扱う
+        - ボタンは `weko_workflow.utils.is_show_autofill_metadata` が True のときだけ表示する（ログインしていない、またはログインの状態を読めないときは False。`WEKO_ITEMS_UI_HIDE_AUTO_FILL_METADATA` に載せたアイテムタイプも False）
+        - 取得の API（`POST /api/autofill/get_auto_fill_record_data`、`weko_items_autofill.views.get_auto_fill_record_data`）は、ログインしていないリクエストを未認証として断る。ボディが JSON のオブジェクトでないときは 400
+        - DOI（`api_type` が `DOI`）での入力はアクティビティに保存したデータを読むため、そのアクティビティを見られる人だけに許す（`check_activity_viewable`）。アクティビティが無い・見られない・ID が正しくないときは 404、制限公開が止まっているときは 403
 
 - CrossRef API経由でアイテムメタデータを入力する
     - 「CrossRef」を選択し、DOIの値をテキストフィールドに入力して「取得」（Get）ボタンを押すと、【Administration > 設定（Setting） > WebAPIアカウント（WebAPI Account）画面】に設定されたAPIの利用にあたり必要なクレデンシャル情報(CrossRef Query Services Account)で書誌情報が取得される

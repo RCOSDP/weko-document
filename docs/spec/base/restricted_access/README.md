@@ -22,6 +22,25 @@
 
 ## 設定
 
+### 【v2.0.6】制限公開のスイッチ（WEKO_RESTRICTED_ACCESS_ENABLED・WEKO_GUEST_ACCESS_ENABLED・WEKO_ITEM_APPLICATION_ENABLED）
+
+制限公開の機能そのものを開くスイッチ。既定はすべて無効（False）で、v2.0.6 以降は設定ファイルで真偽値の True にしたときだけ使える。真偽値でない値（`1`、`'True'` など）は閉じたままとし、起動時に警告をログに出す。起動時に読むため、変えたときは再起動が要る（`weko_accounts.public_only.apply_restricted_access`）。
+
+| 設定 | 既定値 | 開くもの |
+| --- | --- | --- |
+| `WEKO_RESTRICTED_ACCESS_ENABLED` | False | 制限公開（シークレットURL・ワンタイムURL・利用申請・利用報告） |
+| `WEKO_GUEST_ACCESS_ENABLED` | False | 制限公開のゲストトークン（発行・受付）。`WEKO_RESTRICTED_ACCESS_ENABLED` も True のときだけ開く（片方だけ True のときは閉じて警告をログに出す） |
+| `WEKO_ITEM_APPLICATION_ENABLED` | False | コンテンツのないアイテムの利用申請（アイテム単位の利用申請）。`WEKO_RESTRICTED_ACCESS_ENABLED` も True のときだけ開く。両方開いたうえで、制限公開の設定画面でアイテムタイプごとに有効にする |
+
+- 設定場所：`modules/weko-accounts/weko_accounts/config.py`（`instance.cfg` で上書きする）
+- `WEKO_RESTRICTED_ACCESS_ENABLED` が True でない間は、次のようになる。
+  - `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` を起動時に False にする（設定ファイルで True にしていても False になる）。
+  - シークレットURL・ワンタイムURLの発行・削除、利用申請の開始（`weko_records_ui.init_permission`）、アイテム単位の利用申請の保存・取得、メール送信（`weko_workflow.send_mail`）、利用報告（`weko_workflow.usage_report`）のエンドポイントは 403 を返す（`weko_accounts.public_only.RESTRICTED_ACCESS_GATED_ENDPOINTS`。`WEKO_RESTRICTED_ACCESS_EXTRA_GATED_ENDPOINTS` で足せる）。
+  - ファイルの Information 画面のシークレットURL・ワンタイムURLの欄は表示しない。この欄は、URL を発行できる間（`WEKO_PUBLIC_ONLY_MODE` が False で、`WEKO_RESTRICTED_ACCESS_ENABLED` が True）だけ表示する（`weko_records_ui.utils.can_manage_secret_url`・`can_manage_onetime_url`）。
+- `WEKO_ITEM_APPLICATION_ENABLED` が閉じている間は、アイテム単位の利用申請は作れず、表示・保存もしない。保存済みの利用申請と画面の設定は消さずに残す。
+- REST の利用申請（`WEKO_RECORDS_UI_RESTRICTED_API`）は、スイッチに関わらず起動時に False にする。
+- 既存の環境で制限公開を使う手順は、運用手順の `docs/operation/restricted_access_enable_accessRequestFunc.md` を参照。
+
 ### WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG
 
 制限公開機能の管理画面の表示項目を制御する。

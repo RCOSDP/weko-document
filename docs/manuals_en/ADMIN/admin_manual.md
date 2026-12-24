@@ -17444,6 +17444,17 @@ Notes:
 
 This section explains the settings used for restricted access (the secret URL feature and the usage application feature).
 
+[v2.0.6] The restricted access features are available only when they are enabled in the configuration file (instance.cfg). All of them are disabled by default.
+
+| Setting | What it enables |
+| --- | --- |
+| WEKO_RESTRICTED_ACCESS_ENABLED = True | Secret URLs, onetime URLs, usage applications and usage reports |
+| WEKO_GUEST_ACCESS_ENABLED = True | Guest tokens used for usage applications by guests (users who are not logged in). WEKO_RESTRICTED_ACCESS_ENABLED must also be True |
+| WEKO_ITEM_APPLICATION_ENABLED = True | Usage applications for items without contents. WEKO_RESTRICTED_ACCESS_ENABLED must also be True |
+
+・Specify the value as True (a boolean). Any other value does not enable the feature. Restart WEKO after changing the settings.
+・While WEKO_RESTRICTED_ACCESS_ENABLED is not True, usage applications cannot be made. The secret URL and onetime URL areas of the Information screen of a file are displayed only while the URLs can be issued.
+
 \* This screen is the setting screen for the early adopters of the usage application feature. For institutions that have not applied for early use of this feature, only "Secret URL Download" is displayed. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
 
 ![](media/media/image410.png)

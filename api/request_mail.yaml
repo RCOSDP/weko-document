@@ -68,10 +68,14 @@ paths:
                   type: string
                   example: "contributor@example.org"
                 subject:
+                  description: 件名。改行を含まない 255 文字以内（WEKO_RECORDS_UI_REQUEST_MAIL_SUBJECT_MAX_LEN）
                   type: string
+                  maxLength: 255
                   example: "About request mail"
                 message:
+                  description: 本文。10000 文字以内（WEKO_RECORDS_UI_REQUEST_MAIL_MAX_LEN）
                   type: string
+                  maxLength: 10000
                   example: "this is message of request mail."
                 key:
                   description: CAPTCHA画像に紐づくkey値
@@ -99,6 +103,8 @@ paths:
             リクエスト形式不正
             - リクエストボディに必須項目がない
             - 該当項目が空文字
+            - 件名に改行がある、件名・本文が長さの上限を超えている
+            - 送信元のメールアドレスの形式が正しくない
           content:
             application/json:
               schema:
@@ -124,7 +130,7 @@ paths:
         "429":
           description: |-
             リクエスト制限
-            - リミットレートを超えてアクセスされた
+            - リミットレートを超えてアクセスされた（既定は 1 分あたり 5 回。WEKO_RECORDS_UI_REQUEST_MAIL_RATE_LIMIT）
           content:
             application/json:
               schema:

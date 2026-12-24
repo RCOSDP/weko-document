@@ -205,6 +205,12 @@ WEKO_LOGGING_OPERATION_MASTER = {
 
   - テーブル名：user_activity_logs
 
+  - パーティション：`date` の範囲で月ごとに分ける（`PARTITION BY RANGE (date)`）。子のテーブルは `user_activity_logs_YYYYMM`。
+      - その月の子のテーブルが無いと、ログを書き込めない（書き込みのトランザクションがエラーになる）。
+      - 子のテーブルは、コマンド `invenio logging partition create <年> [<月>]` で作る（`weko_logging.cli`。月を省くと、その年の 12 か月分を作る。既にあるものは作らない）。新しく構築するときは、`scripts/populate-instance.sh` が今年と来年の分を作る。
+      - 【v2.0.4】親のテーブルを作ったときは、その月の子のテーブルもいっしょに作る（`weko_logging.models._create_current_month_partition`）。
+      - 運用中の環境では、年が変わる前に、次の年の分をコマンドで作っておく（例：`docker compose -f docker-compose2.yml exec web invenio logging partition create 2028`）。
+
       - log、remarks以外の項目はlog（json）の中に同じ項目を入れる
 
 | 項目名         | カラム名        | データ型                       | Not Null | デフォルト | 説明                                        |
