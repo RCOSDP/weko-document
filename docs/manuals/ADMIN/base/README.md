@@ -425,8 +425,6 @@ SWORD APIの管理に関する操作手順を説明しています。
 
 [14.2.2 ファイルの固定性をチェックする](#ファイルの固定性をチェックする)
 
-[14.2.3 File Instanceを削除する](#file-instanceを削除する)
-
 [14.3 Locationを管理する](#locationを管理する)
 
 [14.3.1 Locationを参照する](#locationを参照する)
@@ -10380,36 +10378,6 @@ File Instanceを参照する方法を説明します。
      ダイアログが表示されます。ファイルの固定性チェックが実行されます。
 
 ![](media/media/image324.png)
-
-#### File Instanceを削除する
-
-【v2.1.0】File Instanceを削除する方法を説明します。
-
-File Instanceを削除すると、File Instanceのレコードが削除され、各Locationの使用容量（Size）が再計算されます。ファイルがサーバ上（ローカルストレージ）に存在する場合は、ファイルの実体も削除されます。削除したファイルは元に戻せませんので注意してください。
-
-File Instanceを１件ずつ削除する場合
-
-1.  ［一覧］タブで、行頭に表示されているゴミ箱のアイコン（![](media/media/image166.png)）をクリックします。
-    
-    削除確認用のダイアログが表示されます。
-
-2.  ［OK］をクリックします。
-    
-    File Instanceが削除されます。
-
-複数のFile Instanceをまとめて削除する場合
-
-1.  ［一覧］タブで、行頭のチェックボックスをチェックします。
-
-2.  ［選択］タブをクリックして、［削除］を選択します。
-    
-    削除確認用のダイアログが表示されます。
-
-3.  ［OK］をクリックします。
-    
-    File Instanceが削除されます。
-
-※Object VersionやMultipart Objectから参照されているFile Instanceは削除できません。削除の前に、一覧の［Objects］のリンクから、File Instanceを参照しているObject Versionがないことを確認してください。
 
 ### Locationを管理する
 

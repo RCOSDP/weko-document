@@ -444,8 +444,6 @@ The format conventions used in this document are as follows:
 
 [14.2.2 Run a fixity check](#run-a-fixity-check)
 
-[14.2.3 Delete File Instances](#delete-file-instances)
-
 [14.3 Manage Locations](#manage-locations)
 
 [14.3.1 View Locations](#view-locations)
@@ -14598,36 +14596,6 @@ This section explains how to run a fixity check to see if any file has been modi
 A dialog appears. A fixity check on the files is performed.
 
 ![](media/media/image321.png)
-
-### Delete File Instances
-
-[v2.1.0] This section explains how to delete File Instances.
-
-When you delete a File Instance, the File Instance record is deleted, and the used capacity (Size) of each Location is recalculated. If the file exists on the server (local storage), the file itself is also deleted. Note that deleted files cannot be restored.
-
-To delete File Instances individually, do the following:
-
-1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line.
-    
-    You are prompted to confirm the deletion.
-
-2.  Click "OK".
-    
-    The File Instance is deleted.
-
-To delete multiple File Instances at once, do the following:
-
-1.  In the "List" tab, check the check boxes at the beginning of the lines.
-
-2.  Click on the "With selected" tab, and select "Delete".
-    
-    You are prompted to confirm the deletion.
-
-3.  Click "OK".
-    
-    The File Instances are deleted.
-
-\* A File Instance referenced by an Object Version or a Multipart Object cannot be deleted. Before deleting, use the link in "Objects" in the list to make sure that no Object Version references the File Instance.
 
 ## Manage Locations
 
