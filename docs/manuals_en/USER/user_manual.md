@@ -2681,9 +2681,8 @@ Table 5-10. The "Access" radio buttons with publishing options
 <tr class="odd">
 <td>3</td>
 <td>Registered User Only</td>
-<td><p>Specify the user's group.</p>
-<p>Only users who belong to the group can download the file.</p>
-<p>See "Figure 5-8. The "Group" text box".</p></td>
+<td><p>Only logged-in users can download the file.</p>
+<p>[v2.0.6] The group feature has been removed. A file for which a group (for a billing file, a price for each group) is set cannot be downloaded even by logged-in users; only the administrator, creator and proxy contributor of the item can download it. Do not set a group.</p></td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -2703,7 +2702,7 @@ Figure 5-7. The "PubDate" text box
 
 ![](media/media/image136.png)
 
-Figure 5-8. The "Group" text box
+Figure 5-8. The "Group" text box (not used from v2.0.6)
 
 ![](media/media/image137.png)
 
@@ -2721,7 +2720,7 @@ Clicking the "Replace" button will open where you can select a replacement file.
 
 #### Set up a billing file
 
-When the metadata attribute is a billing file, you can set a price for each group.
+When the metadata attribute is a billing file, you could set a price for each group. [v2.0.6] Since the group feature has been removed, a price for each group cannot be set (a file for which one is set can be downloaded only by the administrator, creator and proxy contributor of the item).
 
 See Steps 1, 2, and 3 in "(4) Register a file" for information on how to upload a billing file.
 
@@ -2818,15 +2817,14 @@ Table 5-12. The "Access" radio buttons with publishing options
 <ul>
 <li><p>Only logged-in users can download the file before the specified publish date.</p></li>
 <li><p>All users can download the file from the specified publish date.</p>
-<p>See "Figure 5-8. The "Group" text box".</p></li>
+<p>See "Figure 5-7. The "PubDate" text box".</p></li>
 </ul></td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td>Registered User Only</td>
-<td><p>Specify the user's group and price.</p>
-<p>Users will not be able to download the billing file if their group does not have a price set up.<br />
-If the user belongs to more than one group, the lowest applicable price will be used. See "Figure 5-9. The "Group/Price" area".</p></td>
+<td><p>Only logged-in users can download the file.</p>
+<p>[v2.0.6] The group feature has been removed. A file for which a group (for a billing file, a price for each group) is set cannot be downloaded even by logged-in users; only the administrator, creator and proxy contributor of the item can download it. Do not set a group.</p></td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -2836,7 +2834,7 @@ If the user belongs to more than one group, the lowest applicable price will be 
 </tbody>
 </table>
 
-Figure 5-9. The "Group Name/Price" area
+Figure 5-9. The "Group Name/Price" area (not used from v2.0.6)
 
 ![](media/media/image141.png)
 
