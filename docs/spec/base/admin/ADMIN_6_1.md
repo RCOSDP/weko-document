@@ -221,14 +221,13 @@ csvファイルに各定型レポートタイプのヘッダーを設定する
 
 - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L164-L176>
 - 設定キー：WEKO_ADMIN_REPORT_HEADERS
-- 現在の設定値：
+- 現在の設定値（【v2.2.0】見出しは「Number of …」。billing_file_preview は無い）：
 
 ```python
 WEKO_ADMIN_REPORT_HEADERS = {
-    'file_download': _('No. Of File Downloads'),
-    'file_preview': _('No. Of File Previews'),
-    'billing_file_download': _('No. Of Paid File Downloads'),
-    'billing_file_preview': _('No. Of Paid File Previews'),
+    'file_download': _('Number of File Downloads'),
+    'file_preview': _('Number of File Previews'),
+    'billing_file_download': _('Number of Paid File Downloads'),
     'index_access': _('Detail Views Per Index'),
     'detail_view': _('Detail Views Count'),
     'file_using_per_user': _('Usage Count By User'),
@@ -247,8 +246,8 @@ csvファイルに各定型レポートタイプのサブヘッダーを設定�
 
 ```python
 WEKO_ADMIN_REPORT_SUB_HEADERS = {
-    'file_download': _('Open-Access No. Of File Downloads'),
-    'file_preview': _('Open-Access No. Of File Previews'),
+    'file_download': _('Number of Open-Access File Downloads'),
+    'file_preview': _('Number of Open-Access File Previews'),
     'site_access': _('Access Number Breakdown By Site License')
 }
 ```
@@ -263,30 +262,30 @@ WEKO_ADMIN_REPORT_SUB_HEADERS = {
 WEKO_ADMIN_REPORT_COLS = {
     'file_download': [
         _('File Name'), _('Registered Index Name'),
-        _('No. Of Times Downloaded'), _('Non-Logged In User'),
-        _('Logged In User'), _('Site License'), _('Admin'),
+        _('No. Of Times Downloaded'), _('Non-Logged in User'),
+        _('Logged in User'), _('Site License'), _('Admin'),
         _('Registrar')],
     'file_preview': [
         _('File Name'), _('Registered Index Name'),
-        _('No. Of Times Viewed'), _('Non-Logged In User'),
-        _('Logged In User'), _('Site License'), _('Admin'),
+        _('No. Of Times Viewed'), _('Non-Logged in User'),
+        _('Logged in User'), _('Site License'), _('Admin'),
         _('Registrar')],
     'index_access': [_('Index'), _('No. Of Views')],
     'detail_view': [
         _('Title'), _('Registered Index Name'), _('View Count'),
         _('Non-logged-in User')],
     'file_using_per_user': [_('Mail address'),
-        _('Username'),
-        _('File download count'),
-        _('File playing count')],
+                            _('Username'),
+                            _('File download count'),
+                            _('File playing count')],
     'search_count': [_('Search Keyword'), _('Number Of Searches')],
     'top_page_access': [_('Host'), _('IP Address'),
-        _('WEKO Top Page Access Count')],
+                        _('WEKO Top Page Access Count')],
     'user_roles': [_('Role'), _('Number Of Users')],
     'site_access': [_('WEKO Top Page Access Count'),
-        _('Number Of Searches'), _('Number Of Views'),
-        _('Number Of File download'),
-        _('Number Of File Regeneration')]
+                    _('Number Of Searches'), _('Number Of Views'),
+                    _('Number Of File download'),
+                    _('Number Of File Regeneration')]
 }
 ```
 
@@ -294,21 +293,20 @@ WEKO_ADMIN_REPORT_COLS = {
 
 - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L216-L228>
 - 設定キー：WEKO_ADMIN_REPORT_FILE_NAMES
-- 現在の設定値：
+- 現在の設定値（【v2.2.0】課金ファイルのプレビュー（billing_file_preview）は無い）：
 
 ```python
 WEKO_ADMIN_REPORT_FILE_NAMES = {
-    'file_download': _('FileDownload_'),
-    'file_preview': _('FilePreview_'),
-    'billing_file_download': _('PayFileDownload_'),
-    'billing_file_preview': _('PayFilePreview_'),
-    'index_access': _('IndexAccess_'),
-    'detail_view': _('DetailView_'),
-    'file_using_per_user': _('FileUsingPerUser_'),
-    'search_count': _('SearchCount_'),
-    'user_roles': _('UserAffiliate_'),
-    'site_access': _('SiteAccess_'),
-    'top_page_access': _('TopPageAccess_'),
+    'file_download': 'FileDownload_',
+    'file_preview': 'FilePreview_',
+    'billing_file_download': 'PayFileDownload_',
+    'index_access': 'IndexAccess_',
+    'detail_view': 'DetailView_',
+    'file_using_per_user': 'FileUsingPerUser_',
+    'search_count': 'SearchCount_',
+    'user_roles': 'UserAffiliate_',
+    'site_access': 'SiteAccess_',
+    'top_page_access': 'TopPageAccess_',
 }
 ```
 
@@ -456,7 +454,7 @@ Example:
 
 「Custom Report」エリアの「Start Date」「End Date」の入力値のチェックは、以下のようになっている。
 
-- <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/static/js/weko_admin/custom_report.js>
+- <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/assets/bootstrap3/js/weko_admin/custom_report.js>
   - 入力すると、ComponentDatePickerのhandleChangeEventで、以下のどちらかでフォームの外観を変更する。どちらも満たさなくなると元に戻る。
     - JavascriptのDate.parse()メソッドで解釈できない
     - 入力値を「/」で分割した配列の長さが3でない

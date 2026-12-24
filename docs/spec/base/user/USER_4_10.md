@@ -262,10 +262,14 @@ cp ../cnri-handle/privatekey.pem .
 cp ../cnri-handle/certificate_only.pem .
 ```
 
-- ビルドを実施
+- ビルドを実施（v2.2.0 は webpack でビルドする）
 
 ```
-docker-compose exec web invenio collect -v && docker-compose exec web invenio assets build && docker-compose restart web
+docker-compose exec web invenio webpack create && \
+docker-compose exec web bash -c "cd /home/invenio/.virtualenvs/invenio/var/instance/assets && npm install --legacy-peer-deps" && \
+docker-compose exec web invenio collect -v && \
+docker-compose exec web invenio webpack build && \
+docker-compose restart web
 ```
 
 - ハンドル登録が失敗になる場合、ハンドルサーバーのキャッシュを削除する必要である。  
@@ -385,7 +389,7 @@ CNRIハンドルをregister_handleメソッドで付与する
 
 5. アイテム登録画面にて、check_validation_error_msgのAPIを呼び出し、返却された項目名一覧を取得し、赤文字で画面に表示する
 
-   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L2529-L2549>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/assets/bootstrap3/js/weko_items_ui/app.js#L2529-L2549>
 
    <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/views.py#L505-L509>
 
@@ -393,7 +397,7 @@ CNRIハンドルをregister_handleメソッドで付与する
 
 6. アイテム登録画面にて「いずれか必須」の項目を入力されたかチェックする
 
-   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L4415>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/assets/bootstrap3/js/weko_items_ui/app.js#L4415>
 
    入力された場合、次の画面に遷移する
 

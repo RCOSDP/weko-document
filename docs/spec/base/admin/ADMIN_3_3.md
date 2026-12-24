@@ -45,7 +45,7 @@
 
 カスタムソート編集について
 
-- 「対象インデックス」にて編集ボタンを押下すると、「Display Priority」列のテキストボックス全てが活性化し、入力可能になる。並び替えを指定したいテキストボックスに表示順位を入力し、保存ボタンを押下する。そのとき、weko_search_ui.static.js.weko_search_ui.app.searchResCtrl.itemManagementSaveが動き、weko_search_ui.admin.ItemManagementCustomSort.save_sortメソッドが呼び出される。これによってset_item_sort_customメソッドが呼び出され、編集したカスタムソートの順番をindexテーブルのキーitem_custom_sortの値に保存する。
+- 「対象インデックス」にて編集ボタンを押下すると、「Display Priority」列のテキストボックス全てが活性化し、入力可能になる。並び替えを指定したいテキストボックスに表示順位を入力し、保存ボタンを押下する。そのとき、weko_search_ui.assets.bootstrap3.js.weko_search_ui.app.searchResCtrl.itemManagementSaveが動き、weko_search_ui.admin.ItemManagementCustomSort.save_sortメソッドが呼び出される。これによってset_item_sort_customメソッドが呼び出され、編集したカスタムソートの順番をindexテーブルのキーitem_custom_sortの値に保存する。
 - 数字(半角、全角許容)以外、または0以下の値を入力した場合、set_item_sort_customでそのアイテムはカスタムソートのマップから除外され、カスタムソート設定はなくなる。
 
 検索結果にてカスタムソートを選んだ際の処理

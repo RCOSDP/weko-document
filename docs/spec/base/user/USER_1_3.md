@@ -132,10 +132,10 @@
 
 「メインコンテンツ」ウィジェットの［トップ（Top）］タブ内に表示される、［インデックスツリー］エリア内のインデックスのリンクを押下する、または、[インデックスリンク]エリアのプルダウンからインデックスを選択する。この操作によって以下の処理をする。
 
-- 【v2.0.5】weko\_search\_ui.static.js.weko\_search\_ui.app getPathNameメソッドを呼び出す。そして、get\_path\_name\_dictメソッド（`GET /get_path_name_dict/<path_str>`、`path_str` はインデックスIDを `_` で連結したもの）によってindexテーブルより選択したインデックスのパンくずリスト用の名称を取得する。v2.0.5 以降、get\_path\_name\_dict は各IDについて `weko_index_tree.utils.check_index_permissions` で閲覧可否を確認し、閲覧できないインデックスおよび存在しないインデックスは結果に含めない。インデックス ID の形でない要素も結果に含めない（400 にはしない）。なお、権限がないインデックスはfilter\_index\_list\_by\_roleメソッドで非表示になる。`filter_index_list_by_role` / `reduce_index_by_role` はいずれも `check_roles`（ロール ANY 一致。認証ユーザー `-98`／ゲスト `-99`。グループは判定に使わない）で閲覧可否を判定する。
+- 【v2.0.5】weko\_search\_ui.assets.bootstrap3.js.weko\_search\_ui.app getPathNameメソッドを呼び出す。そして、get\_path\_name\_dictメソッド（`GET /get_path_name_dict/<path_str>`、`path_str` はインデックスIDを `_` で連結したもの）によってindexテーブルより選択したインデックスのパンくずリスト用の名称を取得する。v2.0.5 以降、get\_path\_name\_dict は各IDについて `weko_index_tree.utils.check_index_permissions` で閲覧可否を確認し、閲覧できないインデックスおよび存在しないインデックスは結果に含めない。インデックス ID の形でない要素も結果に含めない（400 にはしない）。なお、権限がないインデックスはfilter\_index\_list\_by\_roleメソッドで非表示になる。`filter_index_list_by_role` / `reduce_index_by_role` はいずれも `check_roles`（ロール ANY 一致。認証ユーザー `-98`／ゲスト `-99`。グループは判定に使わない）で閲覧可否を判定する。
 - 選択したインデックスに登録されている公開設定の雑誌情報をweko_search_ui.views.searchメソッドにてget_journal_infoを使って取得し、表示する。処理の詳細についてはUSER-2-3雑誌情報を参照すること
-- weko_search_ui.static.js.weko_search_ui.app.getChildListメソッドを呼び出す。そして、get_child_listメソッドによってindexテーブルより選択したインデックスに所属する子インデックスのデータを取得し、表示する。
-- weko_search_ui.static.js.weko_search_ui.app.dispaly_comment_journalメソッドにて、format_commentを呼び出し、コメントを整形し表示する。
+- weko_search_ui.assets.bootstrap3.js.weko_search_ui.app.getChildListメソッドを呼び出す。そして、get_child_listメソッドによってindexテーブルより選択したインデックスに所属する子インデックスのデータを取得し、表示する。
+- weko_search_ui.assets.bootstrap3.js.weko_search_ui.app.dispaly_comment_journalメソッドにて、format_commentを呼び出し、コメントを整形し表示する。
 - weko_search_ui.rest.IndexSearchResource.getメソッドにて、searchインスタンスで処理を行い、インデックスに所属するアイテムの情報を取得する。
 - invenio_records_rest.serializers.response.search_responsifyメソッドを呼び出し、アイテムリストにて表示する情報(リンク、メタデータ表示設定など)を取得する。
 

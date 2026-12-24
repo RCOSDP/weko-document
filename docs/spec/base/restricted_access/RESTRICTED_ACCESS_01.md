@@ -79,10 +79,10 @@
 
 ## 処理概要
 
-1. アイテム登録画面で制限公開用ファイルをアップロードすると、`weko-items-ui` のJS（`static/js/weko_items_ui/app.js`）が以下を自動設定する
+1. アイテム登録画面で制限公開用ファイルをアップロードすると、`weko-items-ui` のJS（`assets/bootstrap3/js/weko_items_ui/app.js`）が以下を自動設定する
    - ファイル名（`fileInfo['filename'] = fileData.key`。表示名の選択肢連動）
    - フォーマット（`fileData.mimetype`）／サイズ（`bytesToReadableString(size)`）
-2. アイテムタイプのMeta画面では、ファイル系プロパティに対し「Allow Multiple」チェックボックスをオン固定かつ非活性にする（`weko-itemtypes-ui/static/js/weko_itemtypes_ui/create_itemtype.js`）
+2. アイテムタイプのMeta画面では、ファイル系プロパティに対し「Allow Multiple」チェックボックスをオン固定かつ非活性にする（`weko-itemtypes-ui/assets/bootstrap3/js/weko_itemtypes_ui/create_itemtype.js`）
 3. 保存時、フォーマット・サイズ・ファイル名等が記録メタデータとしてDBに格納される（`weko-deposit/weko_deposit/api.py`）
 4. 「アクセス」で「制限公開（open_restricted）」を選択した場合に「提供方法」「利用規約」が有効となり、詳細画面でのアクセス制御・利用申請の入口となる（詳細は [RESTRICTED-ACCESS-2: アイテム詳細(制限公開)](./RESTRICTED_ACCESS_02.md) 参照）
 

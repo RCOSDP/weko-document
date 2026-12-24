@@ -13,6 +13,8 @@ paths:
       summary: 著者情報取得
       description: |-
         指定した著者情報の取得
+
+        ※ v2.2.0 の weko-authors には、このエンドポイント（GET /api/{version}/authors/{author_id}）は無い。/api/{version}/authors/{identifier} は PUT・DELETE だけで、著者の取得は GET /api/{version}/authors（仕様書 API-13 著者DB機能API）で行う。v2.2.0 の OpenSearch 2 の応答には _type が無い。
         |ロール|動作|
         |----|----|
         |システム管理者|使用可能|
@@ -212,8 +214,6 @@ components:
           type: integer
         _shards:
           $ref: "#/components/schemas/shards"
-        _type:
-          type: string
         _version:
           type: integer
         result:

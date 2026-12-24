@@ -13,6 +13,8 @@ paths:
       summary: 著者検索
       description: |-
         指定したファイルの取得
+
+        ※ v2.2.0 の weko-authors には、このエンドポイント（GET /api/{version}/authors/search）は無い。REST の定義（WEKO_AUTHORS_REST_ENDPOINTS）は GET /api/{version}/authors/count、GET・POST /api/{version}/authors、PUT・DELETE /api/{version}/authors/{identifier} だけで、著者の検索は GET /api/{version}/authors（仕様書 API-13 著者DB機能API）で行う。
         |ロール|動作|
         |----|----|
         |システム管理者|使用可能|
@@ -183,7 +185,14 @@ components:
       type: object
       properties:
         total:
-          type: integer
+          type: object
+          description: 検索に合う件数（v2.2.0 の OpenSearch 2 は数値ではなく value・relation を持つオブジェクトを返す）
+          properties:
+            value:
+              type: integer
+            relation:
+              type: string
+              example: eq
         max_score:
           type: integer
         hits:

@@ -41,8 +41,8 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
     - 入力方法はカレンダー入力、または手入力である
     - デフォルト値はサーバ日付（/api/admin/get_server_date）を利用する
     - 無効な日付が入力された場合のチェックを行う
-        - modules/weko-theme/weko_theme/static/js/weko_theme/search_detail.js
-        - modules/weko-theme/weko_theme/static/js/weko_theme/top_page.js
+        - modules/weko-theme/weko_theme/assets/bootstrap3/js/weko_theme/search_detail.js
+        - modules/weko-theme/weko_theme/assets/bootstrap3/js/weko_theme/top_page.js
 
 - 「作成者」、「寄与者」、「権利者情報」の識別子Schemeの選択肢は ID Prefix から自動で取得する （v2.0.0）
 - 「作成者」、「寄与者」の所属機関識別子Schemeの選択肢は Affiliation ID から自動で取得する （v2.0.0）

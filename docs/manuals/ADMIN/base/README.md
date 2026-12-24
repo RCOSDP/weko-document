@@ -2415,7 +2415,7 @@ SWORD APIの管理に関する操作手順を説明しています。
 
 ・本機能は、試験的な機能です。JAIRO Cloud環境で提供しておりません
 
-管理者は、環境設定ファイル(instance.cfg)に WEKO_ITEMTYPES_UI_FORCED_IMPORT_ENABLED = True を手動で設定することで、未登録のプロパティが含まれていてもインポートを実行する「強制インポート」機能を有効化することができます（既定は False）。
+管理者は、環境設定ファイル(instance.cfg)に WEKO_ITEMTYPES_UI_FORCED_IMPORT_ENABLED = True を手動で設定することで、未登録のプロパティが含まれていてもインポートを実行する「強制インポート」機能を有効化することができます（既定は weko_itemtypes_ui の config.py の False です。標準の instance.cfg にはこの設定が無いため、追記してください）。
 
 この機能を使用するとアイテムタイプのインポート時、未登録のプロパティも同時にWEKOに登録されます。
 

@@ -182,7 +182,7 @@
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- バージョン一覧は `weko_records_ui.views.default_view_method` が `PIDVersioning`（`active_versions`/`all_versions`）から構築し、`_deposit.status == 'draft'` のバージョンを `active_versions` から除外。テンプレート `box/versions.html`。
+- バージョン一覧は `weko_records_ui.views.default_view_method` が `PIDNodeVersioning(pid=…)`（【v2.2.0】`PIDVersioning` から変わった。親 PID の子を `active_versions`/`all_versions` にする）から構築し、`_deposit.status == 'draft'` のバージョンを `active_versions` から除外。テンプレート `box/versions.html`。
 
 ## 更新履歴
 

@@ -65,21 +65,21 @@
 
 - 一括出力（一括エクスポート）画面表示時に以下の処理が行われる。
   - weko_search_ui.admin.ItemBulkExport.indexメソッドが呼び出され画面を表示する。
-  - weko_search_ui.static.js.weko_search_ui.export.getLastItemIdメソッドによってget_last_item_idが呼び出され、一番大きなキーidを取得する。
+  - weko_search_ui.assets.bootstrap3.js.weko_search_ui.export.getLastItemIdメソッドによってget_last_item_idが呼び出され、一番大きなキーidを取得する。
     - Elasticsearchから以下の条件でアイテムを検索し、control_numberの最大値を取得する
       - サブリポジトリ管理者であれば、サブリポジトリに属するインデックスのリストでpathの中からフィルタリングする。
       - control_numberに.が含まれないものをフィルタリングする。
-  - weko_search_ui.static.js.weko_search_ui.export.getListItemTypeメソッドによってget_itemtypesが呼び出され、アイテムタイプのリストを取得し、json形式にして取得する。
+  - weko_search_ui.assets.bootstrap3.js.weko_search_ui.export.getListItemTypeメソッドによってget_itemtypesが呼び出され、アイテムタイプのリストを取得し、json形式にして取得する。
 
 これらの取得した情報から一括出力画面を表示する。
 
 - 一括出力（一括エクスポート）画面
-  - 一括出力画面を表示している間、３秒ごとにweko_search_ui.static.js.weko_search_ui.export.checkExportStatusメソッドが呼び出される。このメソッド下でcheck_export_statusメソッドが呼び出され、これによってceleryが起動しているか、エクスポートできるかを確認する。
+  - 一括出力画面を表示している間、３秒ごとにweko_search_ui.assets.bootstrap3.js.weko_search_ui.export.checkExportStatusメソッドが呼び出される。このメソッド下でcheck_export_statusメソッドが呼び出され、これによってceleryが起動しているか、エクスポートできるかを確認する。
     - エクスポートが完了済みの場合、キャッシュから一時ディレクトリのパスを取得し、zipファイルを作成する。また一時ディレクトリのttlとしてその時刻からWEKO_SEARCH_UI_EXPORT_FILE_RETENTION_DAYS日を記録する
   - celeryが起動していない、uri_statusがfalseの場合は「エクスポート」ボタンを不活性化する。
-  - アイテムタイプのプルダウンからアイテムタイプを選択すると、そのアイテムタイプに属するアイテムをエクスポート対象になるようweko_search_ui.static.js.weko_search_ui.export.SelectItemChangeメソッドで設定する。
-  - アイテムIDの入力欄に数字を入力すると出力するアイテムIDをweko_search_ui.static.js.weko_search_ui.export.InputItemIdChangeメソッドで制限する。
-  - 「エクスポート」ボタンを押し、更にポップアップの「Excute」ボタンを押下する。その場合、weko_search_ui.static.js.weko_search_ui.export.handleExportメソッドによってexport_allメソッドが呼び出され、更にexport_all_taskメソッドを呼び出す。これらによってエクスポートするアイテムのメタデータを集め、ダウンロードURLを生成し、表示させる。
+  - アイテムタイプのプルダウンからアイテムタイプを選択すると、そのアイテムタイプに属するアイテムをエクスポート対象になるようweko_search_ui.assets.bootstrap3.js.weko_search_ui.export.SelectItemChangeメソッドで設定する。
+  - アイテムIDの入力欄に数字を入力すると出力するアイテムIDをweko_search_ui.assets.bootstrap3.js.weko_search_ui.export.InputItemIdChangeメソッドで制限する。
+  - 「エクスポート」ボタンを押し、更にポップアップの「Excute」ボタンを押下する。その場合、weko_search_ui.assets.bootstrap3.js.weko_search_ui.export.handleExportメソッドによってexport_allメソッドが呼び出され、更にexport_all_taskメソッドを呼び出す。これらによってエクスポートするアイテムのメタデータを集め、ダウンロードURLを生成し、表示させる。
     - export_all_taskでWEKO_SEARCH_UI_BULK_EXPORT_LIMIT件ごとでpickleファイルの作成を行いwrite_files_tasksを実行する
     - write_files_taskでpickleファイルからエクスポート対象のデータを取得し、tsvファイルを作成する
     - export_all_task, write_files_taskでエラーが発生した場合、その回のエクスポートの一時ディレクトリを削除する

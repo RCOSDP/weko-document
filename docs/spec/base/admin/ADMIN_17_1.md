@@ -47,9 +47,9 @@
 - 一括出力（一括エクスポート）画面表示時に以下の処理が行われる。
   - weko_logging.admin.ExportLogAdminView.index メソッドが呼び出され画面を表示する。
 - 一括出力（一括エクスポート）画面
-  - 一括出力画面を表示している間、３秒ごとに weko_logging.static.js.weko_logging.export.js の checkExportStatus メソッドが呼び出される。このメソッド下でcheck_export_statusメソッドが呼び出され、これによってceleryが起動しているか、エクスポートできるかを確認する。
+  - 一括出力画面を表示している間、３秒ごとに weko_logging.assets.bootstrap3.js.weko_logging.export.js の checkExportStatus メソッドが呼び出される。このメソッド下でcheck_export_statusメソッドが呼び出され、これによってceleryが起動しているか、エクスポートできるかを確認する。
   - celeryが起動していない、uri_statusがfalseの場合は「エクスポート」ボタンを不活性化する。
-  - 「エクスポート」ボタンを押し、更にポップアップの「Excute」ボタンを押下する。その場合、weko_logging.static.js.weko_logging.export.js の handleExport メソッドによって export_user_activity_log メソッドが呼び出され、更に export_all_user_activity_logs メソッドを呼び出す。これらによってエクスポートする基本監査ログを集め、ダウンロードURLを生成し、表示させる。
+  - 「エクスポート」ボタンを押し、更にポップアップの「Excute」ボタンを押下する。その場合、weko_logging.assets.bootstrap3.js.weko_logging.export.js の handleExport メソッドによって export_user_activity_log メソッドが呼び出され、更に export_all_user_activity_logs メソッドを呼び出す。これらによってエクスポートする基本監査ログを集め、ダウンロードURLを生成し、表示させる。
     - エクスポートして、URLが表示されるまでの間に、「キャンセル」ボタンを押し、「execute」ボタンを押す。その場合、weko_logging.admin.ExportLogAdminView.cancel_export メソッドが呼び出され、ダウンロードURLの生成、表示をキャンセルする。
   - 画面上に表示されたダウンロードURLを押下する。その場合、weko_logging.admin.ExportLogAdminView.download_user_activity_log メソッドにて、FileInstance.get_by_uriメソッドが呼び出され、ダウンロードファイルを生成し、ダウンロードする。なお、ダウンロードされるファイル形式はzipであり、基本監査ログのファイル形式はtsv形式である。
     - 出力されるtsvファイルのファイル名: `user_activity_logs_yyMMddhhmmss.tsv`

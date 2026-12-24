@@ -6,7 +6,7 @@
 
 ## 利用方法  
 celeryのタスクとして、researchmapへの業績情報の登録処理が実行される。  
-定期的に（例：一日一回）、バッチ処理により実行される（`scripts/instance.cfg` の `CELERY_BEAT_SCHEDULE` に `bulk_post_item_to_researchmap`（`weko_items_ui.tasks.bulk_post_item_to_researchmap`）が毎日 0:00 で登録されている）。  
+定期的に（例：一日一回）、バッチ処理により実行される（`scripts/instance.cfg` の `CELERYBEAT_SCHEDULE` に `bulk_post_item_to_researchmap`（`weko_items_ui.tasks.bulk_post_item_to_researchmap`）が毎日 0:00 で登録されている）。  
 画面からの連携指定は [Item Registration：メタデータ入力](../user/USER_4_6.md) の researchmap連携フラグ、連携結果の表示等は [researchmap連携機能](../user/USER_11_1.md) を参照。
 
 ## 利用可能なロール
@@ -64,13 +64,13 @@ celeryのタスクとして、researchmapへの業績情報の登録処理が実
 > - リトライ：HTTP ステータスが 200/404 以外の場合に config `WEKO_ITEMS_UI_CRIS_LINKAGE_RESEARCHMAP_RETRY_MAX`（既定 5）回まで再送する。401 かつ `invalid_token` の場合はアクセストークンを取り直す。結果確認（`_bulk_results` の URL）は処理中（code 102）の間 10 秒ごとに再取得する。
 > - 結果の記録：`cris_linkage_result` テーブル（主キー recid + cris_institution（`researchmap`）、`succeed`（真偽値。NULL は実行中）、`last_linked_date`、`last_linked_item`、`failed_log`）。結果1行目の code が 200/201/204/304 のとき成功（`succeed = true`、連携日時・アイテムUUIDを更新）、それ以外や例外時は失敗（`succeed = false`、`failed_log` に応答や例外内容）とする。本文中の連携フラグ「0（未連携）」「-2（連携エラー）」の値は実装には存在しない。
 
-- タスクをscripts/instance.cfgのCELERY_BEAT_SCHEDULEに記載し、参照する。
+- タスクをscripts/instance.cfgのCELERYBEAT_SCHEDULEに記載し、参照する。
 
 - 処理キューにレコードIDが入っているアイテムに対して、連携を行う。処理キューに処理を予約するには、「ItemRegistrationにてCRIS連携の機関チェックボックスをONにして登録し、アイテム登録が完了したとき」「連携フラグをTRUEにしてインポートし、登録完了したとき」（[インポート](../admin/ADMIN_2_4.md)を参照）（「JSON-LD形式で連携フラグをTRUEにしてインポート（RO-Crateインポート、SWORD API）し、登録完了したとき」[RO-Crateインポート](../admin/ADMIN_2_5.md)を参照）のいずれかのタイミングで行える。
 
 - Celeryによりバッチ処理として、連携機能がONの場合、WEKOに登録されているアイテムのデータをresearchmapへ業績情報として追加する。
 
-  - 機能のON/OFFは設定ファイルに定義する。（実装上は専用の ON/OFF 設定値はなく、`CELERY_BEAT_SCHEDULE` へのタスク登録の有無と、アイテムごとの連携フラグで制御される）
+  - 機能のON/OFFは設定ファイルに定義する。（実装上は専用の ON/OFF 設定値はなく、`CELERYBEAT_SCHEDULE` へのタスク登録の有無と、アイテムごとの連携フラグで制御される）
 
   - ResearchmapがCRIS連携に指定されているアイテムがキューに入っている場合、そのアイテムをresearchmapへの業績情報登録を行う。ただし、そのアイテムが公開状態であること、「著者」「コントリビュータ」欄（attribute_nameがcreator, contributor）に著者が登録されており、その著者の著者DBにresearchmapへのparmalinkが登録されている必要がある。また、researchmap側の設定としても、対象機関の下にある著者であり、公開状態にあることなど、連携を許可される設定下にある必要がある。（researchmap側の設定については、researchmapの連携API仕様書「3.10 研究者情報、代理人情報における取得・更新範囲」を参照のこと）
 

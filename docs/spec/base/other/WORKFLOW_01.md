@@ -122,7 +122,15 @@
 
 -----
 
-　docker-compose exec web invenio collect -v;docker-compose exec web invenio assets build
+　（v2.2.0 は webpack でビルドする。invenio assets build は無い）
+
+　docker-compose exec web invenio webpack create
+
+　docker-compose exec web bash -c "cd /home/invenio/.virtualenvs/invenio/var/instance/assets && npm install --legacy-peer-deps"
+
+　docker-compose exec web invenio collect -v
+
+　docker-compose exec web invenio webpack build
 
 -----
 ```

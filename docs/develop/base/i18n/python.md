@@ -6,12 +6,12 @@
 
 #### .py の場合
 
-flask_babelexのlazy_gettextを利用する。
+flask_babelのlazy_gettextを利用する（v2.2.0。flask_babelex は使わない）。
 WEKO3では _ に置き換えて利用している。
 
 例：
 ```
-from flask_babelex import lazy_gettext as _ 
+from flask_babel import lazy_gettext as _ 
 
 flash(_("ERROR"), category='error')
 ```

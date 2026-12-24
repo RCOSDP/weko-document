@@ -238,7 +238,7 @@ url, headers, body = oauth.prepare_token_request('https://dev.ir.rcos.nii.ac.jp/
 > 実装補足（v2.0.2）：
 > - `/oauth/authorize` は `methods=['GET','POST']`（GET/POST両対応）。
 > - `grant_type` は `authorization_code` / `client_credentials` / `refresh_token`（`OAUTH2SERVER_ALLOWED_GRANT_TYPES`）、`response_type` は `code` / `token`（`OAUTH2SERVER_ALLOWED_RESPONSE_TYPES`）。
-> - トークン有効期限は `OAUTH2_PROVIDER_TOKEN_EXPIRES_IN`（3600秒）。
+> - トークン有効期限は 3600 秒（Flask-OAuthlib／oauthlib の既定）。【v2.2.0】設定キー `OAUTH2_PROVIDER_TOKEN_EXPIRES_IN` は invenio-oauth2server の `config.py`・`scripts/instance.cfg` のどちらにも定義が無い（invenio-oauth2server 1.0.4 で設定から削除）。
 > - エラー時挙動：クライアントID不在は 404、未ログイン時は `@login_required` により 302 リダイレクト、`client_credentials` を非機密クライアントで用いると `InvalidClientError`。
 > - `weko-accounts` にはOAuth関連の実装は無い（認証基盤としての間接関与のみ）。
 

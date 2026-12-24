@@ -185,15 +185,19 @@
 本画面は、flaskのModelViewでcommunities_communityテーブルのメンテナンスを行う機能である
 本画面を操作すると、ModelView を継承するinvenio_communities.admin. CommunityModelViewクラスのメソッドが呼び出される
 
-一覧（List）タブ表示時、編集（Edit）タブ表示時に、操作するユーザのロールを確認して、それらのidで最小のものが以下のコンフィグで指定する値より大きい場合にはModelViewとは異なる処理を行う
+【v2.0.6】一覧（List）・編集（Edit）・詳細・削除で扱うコミュニティは、操作するユーザが管理するコミュニティだけに絞り込む（weko_index_tree.scope.managed_scope）。ロールの id の最小値と設定値（COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT）を比べる判定は無くなった（v2.0.6 では設定キーは残るが使われない。【v2.2.0】設定キーも無くなった）。
 
-  - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-communities/invenio_communities/config.py#L179>
-  - 設定キー：COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT
+  - システム管理者・リポジトリ管理者（WEKO_PERMISSION_SUPER_ROLE_USER のロール）は全てのコミュニティを扱える
+  - コミュニティ管理者（WEKO_PERMISSION_ROLE_COMMUNITY のロール）は、削除されていないコミュニティのうち、id_role（Owner）または group_id（Group）が自分のロールの id に含まれるものだけを扱える
+  - それ以外のユーザは何も扱えない
 
 一覧（List）タブ表示時に、index_viewメソッド（WEKOソースでオーバーライドされていない）が呼び出される
 
-  - この中で呼び出されるget_queryメソッドとget_count_queryメソッドでは、上記の分岐によるModelViewと異なる処理として、取得するコミュニティの絞り込みを行う
-      - id_roleが操作するユーザのロールのidに含まれるものか、group_idが操作するユーザのロールのidに含まれるものだけに絞り込む
+  - この中で呼び出されるget_queryメソッドとget_count_queryメソッドで、上記の管理するコミュニティだけに絞り込む（managed_scope().filter_communities）
+
+  - get_oneメソッドは、管理しないコミュニティの id を存在しないもの（None）として扱う（編集・詳細・削除の画面）
+
+  - 作成（Create）できるのはシステム管理者・リポジトリ管理者だけ（can_create が managed_scope().is_all）
 
 作成（Create）タブ表示時に、create_viewメソッドが呼び出される
 
@@ -206,7 +210,7 @@
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 画面/ハンドラ：`invenio_communities.admin.CommunityModelView`（テーブル `communities_community`）。`create_view`（`/new/`）/ `edit_view`（`/edit/<id>/`）/ `get_json_schema` / `get_schema_form` を上書き。作成可否は `min(role_ids) <= COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT`（=2、System/Repository）。一覧絞り込みは `get_query`（super-role は全件、他は `role_query_cond`）。
+- 画面/ハンドラ：`invenio_communities.admin.CommunityModelView`（テーブル `communities_community`）。`create_view`（`/new/`）/ `edit_view`（`/edit/<id>/`）/ `get_json_schema` / `get_schema_form` を上書き。作成可否は `min(role_ids) <= COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT`（=2、System/Repository）。一覧絞り込みは `get_query`（super-role は全件、他は `role_query_cond`）。【v2.0.6】作成可否・一覧の絞り込みは `managed_scope`（`weko_index_tree.scope`）に変わり、`COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT` は使われなくなった（本文を参照）。
 - 補足：ID 等のバリデーション（`validate_community_id` / `_validate_input_id`）は作成・編集の両方で実行される。`id_user` は作成時のみ設定され、編集保存では書き換えない。Catalog 入力は `/admin/community/jsonschema`・`/schemaform`（`item_type_property` id=1057）から取得。CNRI 有効時はハンドル登録を行う。
 - 【v2.1.0】Owner 表示・選択肢：一覧/詳細の owner 表示は `Community.owner_display`（`invenio_communities.models`）を使用し、`is_map_sysadm_role` に一致するロール名→`WEKO_ADMIN_PERMISSION_ROLE_SYSTEM`、`<prefix>_<FQDN>_<role_keyword>_<suffix>` と完全一致するロール名は `role_mapping`（`radm`/`cadm`/`cont`）で表示名へ変換する（`column_formatters`、`edit_view` の `form.owner.data`）。「Owner」プルダウン（`CommunityModelView.form_args['owner']` の `query_factory`）は `not_(map_role_condition())`、「Group」プルダウンは `map_group_condition()` で絞り込む（#1891 で map conditions に統一。従来の `_groups_` を含む名前による判定は廃止）。いずれも `WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`group_keyword` 既定 `gr` を追加）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` 由来で、どちらかが未設定なら mAP 判定は常に偽。
 

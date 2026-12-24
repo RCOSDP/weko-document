@@ -56,7 +56,7 @@ researchmapへの連携はCelery beatによるスケジュール処理により�
 デフォルトでは毎日0時0分に実行される。
 
 ```
-CELERY_BEAT_SCHEDULE = {
+CELERYBEAT_SCHEDULE = {
 ~snip~
     'bulk_post_item_to_researchmap': {
         'task': 'weko_items_ui.tasks.bulk_post_item_to_researchmap',

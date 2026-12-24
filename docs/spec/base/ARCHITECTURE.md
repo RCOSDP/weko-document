@@ -66,7 +66,7 @@ WEKO3 の機能は `modules/` 配下の Python パッケージ（Invenio 拡張�
 | `invenio_celery.tasks` | Celery タスクを登録 | `tasks.py` |
 | `invenio_db.models` | SQLAlchemy モデルを登録 | `models.py` |
 | `invenio_db.alembic` | DB マイグレーション（Alembic）を登録 | `alembic/` |
-| `invenio_assets.bundles` | フロントエンドの JS/CSS バンドル（Webpack） | `bundles.py`、`static/`、`templates/` |
+| `invenio_assets.webpack` | フロントエンドの JS/CSS バンドル（Webpack。【v2.2.0】`invenio_assets.bundles` から変わった） | `webpack.py`、`assets/bootstrap3/js/`・`assets/bootstrap3/css/`、`static/`、`templates/` |
 | `invenio_i18n.translations` | 翻訳メッセージ | `translations/` |
 | `invenio_oauth2server.scopes` | WebAPI の OAuth2 スコープ | `scopes.py` |
 | `flask.commands` | CLI コマンド | `cli.py` |

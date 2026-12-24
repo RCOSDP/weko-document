@@ -1,9 +1,11 @@
 # celery タスク
 
-- 定期実行するCeleryタスクはinstance.cfg(invenio.cfg)のCELERY_BEAT_SCHEDULE にて定義する。
+- 定期実行するCeleryタスクはinstance.cfg(invenio.cfg)のCELERYBEAT_SCHEDULE にて定義する。
+
+  - 【v2.2.0】設定名は CELERYBEAT_SCHEDULE（scripts/instance.cfg）。v2.1.0 までの CELERY_BEAT_SCHEDULE の名前で書くと、v2.2.0（Celery 5）では設定として読まれず、警告も出ないまま定期実行されない。既存の invenio.cfg・instance.cfg に旧名で追記したものがあれば名前を直す。
 
 ```python
-CELERY_BEAT_SCHEDULE = {
+CELERYBEAT_SCHEDULE = {
     # Stats
     'stats-process-events': {
         'task': 'invenio_stats.tasks.process_events',
@@ -97,7 +99,7 @@ docker-compose -f docker-compose2.yml exec --user root web celery -A invenio_app
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- `CELERY_BEAT_SCHEDULE` の定義は `scripts/instance.cfg`（jinja テンプレート、`environ()` で invenio.cfg を生成）にあり、各タスクは対応モジュールの `tasks.py` に実在する（`invenio_stats.tasks.process_events`/`aggregate_events`、`weko_indextree_journal.tasks.export_journal_task`、`weko_admin.tasks.*`、`invenio_oaiharvester.tasks.check_schedules_and_run`、`invenio_files_rest.tasks.check_send_alert_mail`/`check_file_storage_time`、`weko_authors.tasks.check_tmp_file_time_for_author`、`weko_sitemap.tasks.update_sitemap`、`invenio_resourcesyncclient.tasks.run_sync_auto`、`weko_workflow.tasks.cancel_expired_usage_report_activities`、`weko_items_ui.tasks.bulk_post_item_to_researchmap`）。
+- `CELERYBEAT_SCHEDULE` の定義は `scripts/instance.cfg`（jinja テンプレート、`environ()` で invenio.cfg を生成）にあり、各タスクは対応モジュールの `tasks.py` に実在する（`invenio_stats.tasks.process_events`/`aggregate_events`、`weko_indextree_journal.tasks.export_journal_task`、`weko_admin.tasks.*`、`invenio_oaiharvester.tasks.check_schedules_and_run`、`invenio_files_rest.tasks.check_send_alert_mail`/`check_file_storage_time`、`weko_authors.tasks.check_tmp_file_time_for_author`、`weko_sitemap.tasks.update_sitemap`、`invenio_resourcesyncclient.tasks.run_sync_auto`、`weko_workflow.tasks.cancel_expired_usage_report_activities`、`weko_items_ui.tasks.bulk_post_item_to_researchmap`）。
 - 補足：`weko_logging.tasks.delete_log`（ログ削除）は実装済みだが beat スケジュールではコメントアウトされ**無効**（定期実行されない）。
 - 【v2.0.5】実装補足（`update_sitemap`）：サイトマップに列挙するアイテムは公開アイテムに限られる（`weko_sitemap.ext.WekoSitemap._generate_all_item_urls`）。アイテム詳細画面のゲスト向け判定と同じく、`weko_records_ui.permissions.check_publish_status`（公開状態かつ公開日到来）と `weko_index_tree.utils.check_index_permissions`（閲覧可能なインデックス配下）の両方を満たすアイテムのみを載せ、判定はバージョン番号を除いたアイテム（`get_item_of_version`）で行う。
 - 【v2.1.0】実装補足（v2.1.0、`invenio_iiif.tasks.create_thumbnail`）：IIIF 画像を開く処理に利用者の権限判定が入ったため、リクエスト外で動く本タスクは利用者の権限を確かめずに対象オブジェクト（`ObjectVersion`）を直接解決して `g.obj` に設定し、画像を開く処理にそれを使わせる。

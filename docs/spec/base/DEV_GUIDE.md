@@ -38,7 +38,7 @@ config／DB／エンドポイント等の横断は [横断索引](CROSS_REFERENC
 | 管理設定（サイト情報／メール／ログ解析等） | [ADMIN-14-*](admin/ADMIN_14_1.md) | `weko-admin` | `views.py`, `models.py`, `config.py` |
 | メール送信・テンプレート | [ADMIN-14-16](admin/ADMIN_14_16.md), [ADMIN-14-22](admin/ADMIN_14_22.md) | `invenio-mail`, `weko-admin` | `models.py`, `templates/` |
 | コミュニティ（サブリポジトリ） | [USER-5-*](user/USER_5_1.md), [ADMIN-8-*](admin/ADMIN_8_1.md) | `invenio-communities` | `models.py`, `views.py` |
-| テーマ・トップページ・共通レイアウト | — | `weko-theme` | `views.py`, `templates/`, `static/` |
+| テーマ・トップページ・共通レイアウト | — | `weko-theme` | `views.py`, `templates/`, `static/`, `assets/bootstrap3/` |
 | 永続識別子（Handle／DOI 等） | [ADMIN-11-1](admin/ADMIN_11_1.md), [USER-4-10](user/USER_4_10.md) | `weko-handle`, `weko-workflow` | `api.py`, `config.py` |
 | ファイル実体の格納・配信 | [ADMIN-12-*](admin/ADMIN_12_1.md), [API-6/File](api/README.md) | `invenio-files-rest`, `invenio-s3` | `views.py`, `models.py` |
 | プッシュ通知（COAR Notify） | [プッシュ通知機能](other/INBOX_01.md) | `weko-notifications` | `views.py`, `models.py` |
@@ -50,7 +50,7 @@ Invenio 拡張は entry_points 経由でアプリに組み込まれる（詳細�
 
 | 変えたいもの | 開くファイル | 対応 entry_points |
 | --- | --- | --- |
-| 画面（UI）の挙動・ルート | `<pkg>/views.py`, `templates/`, `static/js/` | `invenio_base.apps`, `invenio_assets.bundles` |
+| 画面（UI）の挙動・ルート | `<pkg>/views.py`, `templates/`, `assets/bootstrap3/js/`（【v2.2.0】`static/js/` から移った。登録は `webpack.py`） | `invenio_base.apps`, `invenio_assets.webpack` |
 | WebAPI（REST）の挙動・ルート | `<pkg>/rest.py`, `<pkg>/ext.py` | `invenio_base.api_apps` |
 | 管理画面（Flask-Admin）のビュー | `<pkg>/admin.py` | `invenio_admin.views` |
 | データモデル・テーブル | `<pkg>/models.py`（＋ `alembic/` でマイグレーション） | `invenio_db.models`, `invenio_db.alembic` |

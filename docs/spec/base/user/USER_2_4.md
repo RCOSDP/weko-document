@@ -140,7 +140,7 @@
  後者のメソッドでは、アイテムエクスポートの設定、検索結果ロード時の検索設定を取得し、  
  それらが反映したアイテムリストを表示する。
 
-「エクスポート」ボタンを押下するとweko_search_ui.static.js.weko_search_ui.app.exportItemsメソッドが呼び出され、選択したアイテムのメタデータを取得する。  
+「エクスポート」ボタンを押下するとweko_search_ui.assets.bootstrap3.js.weko_search_ui.app.exportItemsメソッドが呼び出され、選択したアイテムのメタデータを取得する。  
 その取得したメタデータに不足した必須項目があるかを `/items/validate_bibtext_export` エンドポイント（bibtex検証）で確認し、足りなかったらエラーメッセージをウェブ上に表示する。  
  問題ない場合、weko_items.ui.views.exportメソッドにてexport_itemsメソッドを呼び出し、zipファイルを出力する。  
 

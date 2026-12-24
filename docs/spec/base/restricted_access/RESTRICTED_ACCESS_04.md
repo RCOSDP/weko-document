@@ -44,7 +44,7 @@
 
 ## メールテンプレート拡張機能
 
-システム管理者は、環境設定ファイル(instance.cfg)に記された定数("INVENIO_MAIL_ADDITIONAL_RECIPIENTS_ENABLED")を編集することで、デフォルトでは無効化されている本機能を有効化することができる
+システム管理者は、環境設定ファイル(instance.cfg)に定数("INVENIO_MAIL_ADDITIONAL_RECIPIENTS_ENABLED = True")を追記することで、デフォルトでは無効化されている本機能を有効化することができる（【v2.2.0】既定は invenio_mail/config.py の False。scripts/instance.cfg には記されていない）
 
 本機能を有効化すると、メールテンプレート編集画面に以下の3つの項目が新たに表示されるようになる
 
@@ -378,7 +378,7 @@ E-mail：[restricted_site_mail]*
 
 ## 関連モジュール
 
-- invenio-mail（メールテンプレート編集画面・保存・宛先検証：`admin.py` / `models.py` / `static/js/invenio_mail/mail_template.js`）
+- invenio-mail（メールテンプレート編集画面・保存・宛先検証：`admin.py` / `models.py` / `assets/bootstrap3/js/invenio_mail/mail_template.js`）
 - weko-admin（`edit_mail_templates_enable` による画面ゲート：`config.py` / `ext.py` / `utils.py`）
 - weko-workflow（送信時のプレースホルダ置換・宛先確定：`utils.py`）
 

@@ -6,7 +6,7 @@
 
 ## 利用方法
 
-Celery のイベント処理タスク（`invenio_stats.tasks.process_events`）および集計タスク（`aggregate_events`）を `CELERY_BEAT_SCHEDULE` で定期実行するよう設定する（下記「機能内容」参照）。
+Celery のイベント処理タスク（`invenio_stats.tasks.process_events`）および集計タスク（`aggregate_events`）を `CELERYBEAT_SCHEDULE` で定期実行するよう設定する（下記「機能内容」参照）。
 
 ## 利用可能なロール
 
@@ -19,10 +19,10 @@ Celery のイベント処理タスク（`invenio_stats.tasks.process_events`）�
 
 - CELERY SCHEDULE 設定  
   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L195>
-  のCELERY_BEAT_SCHEDULE に、以下のように追加する
+  のCELERYBEAT_SCHEDULE に、以下のように追加する
 
 ```
-CELERY_BEAT_SCHEDULE = {
+CELERYBEAT_SCHEDULE = {
   # Stats
   'stats-process-events': {
     'task': 'invenio_stats.tasks.process_events',

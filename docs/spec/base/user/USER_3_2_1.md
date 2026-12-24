@@ -76,7 +76,7 @@ weko/modules/weko-records-ui/weko_records_ui/api.py
       - ローカルの場合は一時URLの発行等は行わない。  
 
     - (2)クライアント側の下記で(1)の返送情報を元に処理を行う。
-      - weko/modules/weko-records-ui/weko_records_ui/static/js/weko_records_ui/bucket.js  
+      - weko/modules/weko-records-ui/weko_records_ui/assets/bootstrap3/js/weko_records_ui/bucket.js  
       - ロケーションがローカルの場合、ファイルアップロードもWEKOで行うため、
         ファイル自体も含める形で再度サーバー側にPOSTする。  
       - ロケーションがS3の場合、一時URLに対してファイルのアップロードを行う。

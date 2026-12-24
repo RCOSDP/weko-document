@@ -114,8 +114,8 @@ WEKO_RECORDS_UI_BULK_UPDATE_FIELDS = {
 
 一括更新の実行
 
-- 「Item list」エリアのチェックボックスにチェックを入れないで「更新ボタン」を押した場合、weko_records_ui.static.js.weko_records_ui.bulk_updateの135行目にてアラートが表示される処理が実行される。
-- 更新をするアイテムにチェックを入れて「更新」ボタンを押下する。その場合、weko_records_ui.static.js.weko_records_ui.bulk_updateの121行目からが呼び出され、それにてget_items_metadataメソッドが呼び出され、アイテムに所属するファイルの情報を取得し、before,afterのポップアップ画面が表示される。
+- 「Item list」エリアのチェックボックスにチェックを入れないで「更新ボタン」を押した場合、weko_records_ui.assets.bootstrap3.js.weko_records_ui.bulk_updateの135行目にてアラートが表示される処理が実行される。
+- 更新をするアイテムにチェックを入れて「更新」ボタンを押下する。その場合、weko_records_ui.assets.bootstrap3.js.weko_records_ui.bulk_updateの121行目からが呼び出され、それにてget_items_metadataメソッドが呼び出され、アイテムに所属するファイルの情報を取得し、before,afterのポップアップ画面が表示される。
   - ポップアップ画面上の「閉じる」ボタンを押下すると、キャンセルされポップアップ画面は閉じる。
   - 「Continue」ボタンを押下した場合、weko_deposit.rest.publishメソッドが複数回呼ばれ、item_metadataテーブル、item_metadata_versionテーブル、records_metadataテーブルにそれぞれ更新内容を登録する。（アクセスタイプならキーaccessroleを、ライセンスならキーlicensetypeを変更して登録する。）
 

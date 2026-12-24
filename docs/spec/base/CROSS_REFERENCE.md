@@ -33,7 +33,7 @@
 ## 非同期タスク（Celery）
 
 - ドキュメント: [その他 › celery タスク](other/CELERY_01.md)
-- 定期実行: `instance.cfg`（`invenio.cfg`）の `CELERY_BEAT_SCHEDULE` で定義。
+- 定期実行: `instance.cfg`（`invenio.cfg`）の `CELERYBEAT_SCHEDULE` で定義。
 - 実装での探し方: 各モジュールの `tasks.py`（`invenio_celery.tasks` entry_points で登録）。
 - 代表例: 統計処理 `invenio_stats.tasks.process_events` / `aggregate_events`、インデックス更新、メール送信、インポート。
 
