@@ -7601,12 +7601,12 @@
 
 - weko-items-ui（ハンドラ `views.get_schema_form`、Blueprint `weko_items_ui`（`url_prefix='/items'`））
 - weko-records（`ItemTypes.get_by_id(item_type_id).form`＝`ItemType.form` カラム）
-- weko-accounts（`utils.login_required_customize`）、weko-groups（グループ `titleMap`）
+- weko-accounts（`utils.login_required_customize`）
 
   - 処理概要
 
 1. エンドポイント `GET /items/schemaform/<int:item_type_id>`（ハンドラ `weko_items_ui.views.get_schema_form`）。権限は `@login_required_customize`（ログイン必須。専用のconfig/REST/OAuthスコープ定義は無い）。
-2. `ItemTypes.get_by_id(item_type_id)` の `form` を JSON で返す。先頭要素が `filemeta` の場合はグループ一覧を `titleMap` に設定し、ユーザーロール別入力制御・多言語名設定・著者テーブル反映を行う。`activity_id` 付きならアクティビティ別フォームで上書き。該当なしは `'["*"]'`、失敗時 `abort(400)`。
+2. `ItemTypes.get_by_id(item_type_id)` の `form` を JSON で返す。ユーザーロール別入力制御・多言語名設定・著者テーブル反映を行う。`activity_id` 付きならアクティビティ別フォームで上書き。該当なしは `'["*"]'`、失敗時 `abort(400)`。
 
   - 更新履歴
 

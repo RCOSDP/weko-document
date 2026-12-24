@@ -57,7 +57,6 @@
     - [Security](USER_ACCOUNT_SETTING_01.md#security)
     - [通知](USER_ACCOUNT_SETTING_01.md#通知)
     - [アプリケーション](USER_ACCOUNT_SETTING_01.md#アプリケーション)
-    - [Groups](USER_ACCOUNT_SETTING_01.md#groups)
     - [セッション](USER_ACCOUNT_SETTING_01.md#セッション)
     - [Administration](USER_ACCOUNT_SETTING_01.md#administration)
     - [Workspace](USER_ACCOUNT_SETTING_01.md#workspace)

@@ -37,7 +37,6 @@ WEKO3 では、出自と保存先の異なる複数の概念を「ロール」�
 | mAPロールグループ | mAP role group | 学認mAPのグループのうち、WEKO3 のロールに対応づくもの。ログイン時に対応するロールをユーザーに付与する | `jc_roles_sysadm`、`jc_<repository_id>_ro_radm` | `accounts_role`（同期により登録） | `weko_accounts.api.is_map_role` / `map_role_condition` |
 | mAPユーザー定義グループ | mAP user-defined group | 学認mAPのグループのうち、リポジトリ管理者が任意に作成するもの。インデックスの閲覧・投稿権限の設定に用いる | `jc_<repository_id>_gr_<任意のID>` | `accounts_role`（同期により登録） | `weko_accounts.api.is_map_group` / `map_group_condition` |
 | mAPグループ | mAP groups | mAPロールグループと mAPユーザー定義グループの総称 | — | `accounts_role` | `weko_accounts.api.is_map_managed_name` |
-| WEKOグループ（非推奨） | WEKO group (deprecated) | `weko-groups` モジュールのグループ。ユーザーのアカウント設定画面（`/accounts/settings/groups/`）で作成・管理する。将来削除する予定 | — | `accounts_group` | `weko_groups.models.Group` |
 
 - mAPロールグループ・mAPユーザー定義グループの名称は、学認mAPのグループを作成する JAIRO Cloud Groups Manager の呼び方（ロールグループ / ユーザー定義グループ）に合わせている。グループ ID の命名規則と同期の仕組みは「[mAPグループ連携](./other/GAKUNIN_MAP_GROUP_CACHE_01.md)」を参照。
 
@@ -47,7 +46,7 @@ WEKO3 では、出自と保存先の異なる複数の概念を「ロール」�
   | --- | --- |
   | mAPロール、学認mAPロール | mAPロールグループ |
   | 学認グループ、学認mAPグループ | mAPグループ（総称）、または mAPロールグループ / mAPユーザー定義グループ |
-  | 修飾なしの「グループ」 | mAPユーザー定義グループ、または WEKOグループ（どちらを指すか明記する） |
+  | 修飾なしの「グループ」 | mAPユーザー定義グループ |
 
 - 保存先のテーブルを指す場合は「ロール」と書かず、`accounts_role` と書く。`accounts_role` にはロールに加えて mAPグループも登録されるため、「mAPグループは内部的にはロールとして扱う」のような書き方は、テーブルの話か概念の話か区別できなくなる。
 
@@ -57,6 +56,5 @@ WEKO3 では、出自と保存先の異なる複数の概念を「ロール」�
   | --- | --- | --- |
   | ユーザー管理（管理画面） | ロール（mAPロールグループを除く） | mAPユーザー定義グループ（`invenio_accounts.admin.UserView`） |
   | インデックスの閲覧・投稿権限設定 | ロール（`WEKO_PERMISSION_SUPER_ROLE_USER` と mAPロールグループを除く）、ゲスト / ログインユーザー | WEKOグループ、No Group（`-89`）、mAPユーザー定義グループ（`weko_index_tree.api.Indexes.get_index_with_role`） |
-  | アカウント設定のグループ画面 | — | WEKOグループ |
 
 - インデックスの権限設定では、mAPユーザー定義グループは `browsing_role` / `contribute_role` 列に、WEKOグループは `browsing_group` / `contribute_group` 列に保存される。判定時は `weko_index_tree.utils.get_user_roles_and_groups` で `*_role` 列からmAPユーザー定義グループを分離し、WEKOグループと合わせて「グループ」として扱う。

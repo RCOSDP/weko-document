@@ -93,14 +93,6 @@ WEKO 独自の認証連携（Shibboleth／セキュリティ設定）を invenio
     - ユーザ機能: [RSS](user/USER_1_5.md)
 - 本文中で言及する機能仕様: 2件
 
-### `weko-groups`
-
-ユーザグループの管理（GakuNin mAP 連携によるグループ取込を含む）。
-
-- 主なファイル: `views.py`, `api.py`, `models.py`
-- 実装: `modules/weko-groups/`
-- 本文中で言及する機能仕様: 3件
-
 ### `weko-handle`
 
 CNRI Handle による永続識別子の発行。
@@ -195,13 +187,6 @@ COAR Notify 準拠のプッシュ通知（inbox）機能。
     - その他/データ構造: [登録完了・承認通知機能](other/INBOX_01.md)
 - 本文中で言及する機能仕様: 3件
 
-### `weko-plugins`
-
-プラグイン機構（flask_plugins）。
-
-- 主なファイル: `views.py`, `config.py`, `admin.py`
-- 実装: `modules/weko-plugins/`
-- 本文中で言及する機能仕様: 1件
 
 ### `weko-records`
 
