@@ -34,6 +34,10 @@
 
       - 設定値によって既定のロールが設定されている場合は、設定値を用いて既定のロールを付与する。
 
+      - 【v2.0.6】既定のロールは、管理画面（[Shibboleth](../admin/ADMIN_14_19.md)）で保存した値（admin_settings の default_role_settings）を使う。レコードがない場合だけ設定ファイル（WEKO_ACCOUNTS_GAKUNIN_ROLE・WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE・WEKO_ACCOUNTS_EXTRA_ROLE）の値を使う。レコードの値が使えない場合は既定のロールを付与しない（weko_accounts.shib_settings.default_role）
+
+      - 【v2.0.6】機関外の Orthros からログインしたユーザーの既定のロールは、設定ファイルの既定値ではロール無し（WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE の defaultRole が 'None'。それまでは 'Community Administrator'）
+
     - isMemberOfの属性値が付与されている場合、mAPグループからロールを割り当てる。
 
       - 以下のフォーマットに従う mAPロールグループを持つ場合、それぞれ以下のロールに割り当てる。
@@ -178,7 +182,9 @@
 
           - mAPグループのインデックスツリーの権限の初期値を併せて登録する
 
-    - リクエストにShib-Session-IDが含まれず、以下のコンフィグWEKO_ACCOUNTS_SHIB_LOGIN_ENABLEDがfalseの場合はエラーとしてWEKOのログイン画面に遷移する
+    - リクエストにShib-Session-IDが含まれず、Shibbolethログインが無効の場合はエラーとしてWEKOのログイン画面に遷移する
+
+      - 【v2.0.6】有効・無効は、管理画面で保存した値（admin_settings の shib_login_enable）を使い、レコードがない場合だけ以下のコンフィグ WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED を使う（weko_accounts.shib_settings.is_shib_login_enabled。WEKO_PUBLIC_ONLY_MODE が True なら常に無効）
 
       - パス（instance.cfg）：  
         <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L579>
@@ -356,6 +362,8 @@
 
 - 実装補足（訂正、v2.0.2）：Shibboleth ログインの実エンドポイントは `POST /weko/shib/login`（`weko_accounts.views.shib_sp_login`）。ロール付与は `ShibUser.check_in`（`gakunin_check_in` というメソッドは存在せず、mAPグループ処理は check_in 内にインライン）→ `_find_organization_name`（organizationName判定。真なら mAPグループ判定 `_assign_roles_to_user` をスキップ）。
 - config 実値：`WEKO_ACCOUNTS_SHIB_ROLE_RELATION = {'管理者':'System Administrator','図書館員':'Repository Administrator','教員':'Contributor','教官':'Contributor'}`。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` は `role_keyword='ro'`、`role_mapping={'radm':'Repository Administrator','cadm':'Community Administrator','cont':'Contributor'}`（グループ名例は `jc_<fqdn>_ro_radm` 等）。`WEKO_ACCOUNTS_IDP_ENTITY_ID` の既定は空文字。
-- table `shibboleth_user`（`ShibbolethUser`）＋中間表 `shibboleth_userrole`。紐づけキーは `shib_eppn`。ブロックユーザーは AdminSettings `blocked_user_settings.blocked_ePPNs` で拒否。関連：[AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md)。
+- table `shibboleth_user`（`ShibbolethUser`）＋中間表 `shibboleth_userrole`。紐づけキーは `shib_eppn`。ブロックユーザーは AdminSettings `blocked_user_settings.blocked_ePPNs` で拒否（【v2.0.6】レコードの値が使えない・読めない場合は一覧が不明として全員を拒否する）。
+- 【v2.0.6】実装補足（設定の読み出し）：Shibboleth ログインの有効・無効、既定のロール、属性マッピング（`attribute_mapping`）、ブロックユーザーは、使うたびに `weko_accounts.shib_settings` が admin_settings から読む。レコードがある場合はその値が設定で、設定ファイルの値には戻さない。レコードがない場合だけ設定ファイルの値を使う。`app.config` を DB の値で書き換えることはしない。初期投入（`scripts/populate-instance.sh`・`postgresql/ddl/W2025-29.sql`）は `shib_login_enable`・`default_role_settings`・`attribute_mapping` のレコードを作らない。
+- 【v2.0.6】実装補足（ログイン後の移動先）：ログイン後に移動する `next` は、自サイト内の相対パス（`/` 1 文字で始まり、続く文字が `/`・`\` でなく、制御文字・改行を含まない。パーセントデコードしても同じ条件を満たす）だけを使い、それ以外（ホスト付きの URL・空・デコードできない値など）は `/` にする（`weko_accounts.utils.safe_next_path`）。`shib_sp_login`・`shib_login` などのリダイレクト、ログイン画面のテンプレート（`weko_safe_next_path`）、`get_sp_info` が保存するセッションの `next` に適用する。`next=ams`（AMS経路）はこの判定の前に分岐する。関連：[AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md)。
 
 - 【v2.1.0】実装補足（v2.1.0、AMS経路）：`shib_sp_login`／`shib_auto_login`／`confirm_user`／`confirm_user_without_page`／`shib_login` の各ビューは、`next` クエリの値が `ams`（`ams_login`）の場合に AMS ログイン経路へ分岐する。この場合、失敗時は WEKO のログイン画面へ flash せず外部 AMS ログイン画面（`WEKO_ACCOUNTS_SHIB_AMS_LOGIN_URL`）へエラー付きでリダイレクトし、成功時は `/?next=ams` へ遷移する。詳細は [AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md) を参照。

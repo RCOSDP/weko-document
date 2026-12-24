@@ -241,6 +241,8 @@ GET /api/&lt;version>/tree/&lt;index_id&gt;：指定したインデックス
 | .index_link_name_english   | string  | 英語のインデックスリンク表示名                 |
 | .value_english             | string  | 英語のインデックス名                           |
 
+- 【v2.0.6】more_check が true で子インデックスの数が display_no を超えるインデックスは、.children に先頭から display_no 件だけを入れ、その後ろに more の項目 `{"id": "more", "value": "<a href=\"#\" class=\"more\">more...</a>"}` を 1 件足して返す（画面のインデックスツリーと同じ）。more の項目はインデックスではないので cid などの項目を持たない。
+
 **異常終了**
 
 | 項目名      | 説明                     |
@@ -423,6 +425,10 @@ DELETE /api/&lt;version>/tree/index/&lt;index_id&gt;
 > - バージョンは `v1` のみ（他は 400 `VersionNotFoundRESTError`）。Content-Type は application/json 必須（400）。`index_id=0`（ルート）への PUT/DELETE 不可（400）。
 > - POST 成功は 201、PUT 成功は 200、いずれもレスポンスはDB全カラム＋`created`/`updated`/`public_date` を含む。DELETE 成功は 204、レスポンスボディは `{"status":204}` を返す。
 > - GET `/tree` は日英ツリーをマージした結果（`index_name` / `index_name_english` / `value_english` 等）を返す。
+
+> 実装補足（v2.0.6）：
+> - GET `/tree`・`/tree/<index_id>` は、日英ツリーをマージするとき more の項目（`id` が `more`）を子インデックスとして扱わず、日本語ツリーのものをそのまま子の末尾に付ける（`merge_index_trees`）。
+> - 親インデックスの取得 GET `/tree/index/<index_id>/parent`（`rest.GetParentIndex`）は more を適用しないツリー（`reset_tree(ignore_more=True)`）から親をたどるので、more の後ろに隠れたインデックスの親も返す。閲覧できないインデックスは存在しないものとして 404 を返す（`get_viewable_index`）。
 
 ## 更新履歴
 

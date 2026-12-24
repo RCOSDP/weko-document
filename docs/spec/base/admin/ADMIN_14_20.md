@@ -152,6 +152,16 @@
 
                       - 英語：「Must set a positive integer for {}. 」
 
+  - 【v2.0.6】シークレットURLの有効期限・ダウンロード回数は無期限・無制限にできない
+
+      - 「有効期限初期値」「ダウンロード回数初期値」は、それぞれ「有効期限上限」「ダウンロード回数上限」以下でなければならない。画面の確かめに加え、保存の処理（weko_admin.utils.update_restricted_access）でも上限と比べ、超える場合は保存しない
+
+      - 保存の処理は、要求に無期限・無制限の印（secret_expiration_date_unlimited_chk・secret_download_limit_unlimited_chk）があっても False として確かめ、False として保存する
+
+      - 「有効期限上限」「ダウンロード回数上限」は正の整数（または数字の文字列。整数に直して保存する）だけを保存する。空・0以下・数字以外の値は保存しない
+
+      - シークレットURLの発行のときも、指定された有効期限・ダウンロード回数をいつも上限と比べる（以前に保存された無期限・無制限の印は読まない）
+
   - 「保存」（Save）ボタンを押すと、設定内容を保存し、メッセージを表示する
 
       - 日本語：「制限公開の設定を変更しました。」
@@ -583,7 +593,7 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_admin.admin.RestrictedAccessSettingView`（endpoint `restricted_access`）。保存は `views.save_restricted_access`（`/restricted_access/save`）→ `utils.update_restricted_access`。設定は `AdminSettings`（name=`restricted_access`。フィールド：`item_application` / `preview_workflow_approval_enable` / `edit_mail_templates_enable` / `display_request_form` / `password_enable` / `secret_URL_file_download` / `content_file_download` / `usage_report_workflow_access` / `terms_and_conditions` / `error_msg`）。
-- 実装補足（追記）：画面（メニュー）の表示可否は `WEKO_ADMIN_DISPLAY_RESTRICTED_SETTINGS`（既定 **True**、`ext.py`）で制御され、各セクションの表示は `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG`（既定 **False**）で制御される（両者は別物）。「無期限」は `WEKO_ADMIN_RESTRICTED_ACCESS_MAX_INTEGER`（9999999）。`edit_mail_templates_enable=False` で保存すると `reset_flow_action_roles_restricted_access` が走る。error_msg 既定は `WEKO_ADMIN_RESTRICTED_ACCESS_ERROR_MESSAGE`。
+- 実装補足（追記）：画面（メニュー）の表示可否は `WEKO_ADMIN_DISPLAY_RESTRICTED_SETTINGS`（既定 **True**、`ext.py`）で制御され、各セクションの表示は `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG`（既定 **False**）で制御される（両者は別物）。「無期限」は `WEKO_ADMIN_RESTRICTED_ACCESS_MAX_INTEGER`（9999999）。【v2.0.6】無期限・無制限の印を値に置き換えるのはコンテンツファイルのダウンロードと利用報告ワークフローへのアクセスだけで、シークレットURLの印は保存のとき False にする。`edit_mail_templates_enable=False` で保存すると `reset_flow_action_roles_restricted_access` が走る。error_msg 既定は `WEKO_ADMIN_RESTRICTED_ACCESS_ERROR_MESSAGE`。
 
 ## 更新履歴
 

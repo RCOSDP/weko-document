@@ -719,6 +719,17 @@ WEKO_ACCOUNTS_GAKUNIN_DEFAULT_GROUP_MAPPING = {
 
 WEKO3を再起動する。
 
+#### 管理画面で保存した設定との関係
+
+Shibbolethログインの有効・無効、既定のロール、属性マッピング、ブロックユーザーは、管理画面（設定 > Shibboleth）で保存した値（DBのadmin_settingsテーブル）が設定となる。
+DBにレコードがある間は、instance.cfgの値（`WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED`、`WEKO_ACCOUNTS_GAKUNIN_ROLE`、`WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE`、`WEKO_ACCOUNTS_EXTRA_ROLE`、`WEKO_ACCOUNTS_ATTRIBUTE_MAP`）を変えても使われない。変えるときは管理画面で設定する。
+instance.cfgの値が使われるのは、DBにレコードがない場合だけである。
+
+- 初期投入（`populate-instance.sh`）では、Shibbolethログインの有効・無効、既定のロール、属性マッピングのレコードを作らない。
+- 起動後の最初のリクエストで、WEKO3がないレコードだけをinstance.cfgの値で作る。既にあるレコードは書き換えない。そのため、instance.cfgの値は最初に起動したときの値がDBに残る。
+- 機関外のOrthrosからログインしたユーザーの既定のロールは、設定ファイルの既定値では「ロール無」である。
+- ログイン後に移動する先（`next`）は、自サイト内のパスだけを受け付ける。それ以外はトップページ（`/`）に移動する。
+
 ### 学認mAPのグループ情報をRedisに書き込む
 
 `WEKO_ACCOUNTS_SHIB_BIND_GAKUNIN_MAP_GROUPS = True` のとき、WEKO3はRedisに書き込まれたグループ情報を読み、mAPグループをロールとして登録する。

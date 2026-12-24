@@ -69,8 +69,8 @@
 
 ## 処理概要
 
-      - 画面表示時に、weko_accounts.admin.ShibSettingView.index 関数を GET で呼び出して、AdminSettings（name=shib_login_enable）から Shibbolethの許可設定を読み込む。<br>
-      AdminSettings に値がない場合は、instance.cfg または weko-accounts の以下のコンフィグをフォールバックとして参照する（両方で設定されている場合、instance.cfgの設定が優先される）。
+      - 画面表示時に、weko_accounts.admin.ShibSettingView.index 関数を GET で呼び出して、AdminSettings（name=shib_login_enable）から Shibbolethの許可設定を読み込む（weko_accounts.shib_settings.saved_login_flag）。<br>
+      【v2.0.6】AdminSettings にレコードがある場合は、その値が設定であり、設定ファイルの値は使わない。レコードがない場合だけ、instance.cfg または weko-accounts の以下のコンフィグを使う（両方で設定されている場合、instance.cfgの設定が優先される）。レコードの値が真偽値として読めない場合は無効として扱う。
 
           - パス（instance.cfg）：  
             <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L579>
@@ -80,23 +80,9 @@
 
           - 設定キー：WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED
 
-      - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index関数をPOSTで呼び出して、Shibbolethの有効/無効設定を AdminSettings（name=shib_login_enable、{"shib_flg": bool}）に永続化する（config 値はフォールバック）。あわせて以下のように in-memory config も更新する。
+      - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index関数をPOSTで呼び出して、Shibbolethの有効/無効設定を AdminSettings（name=shib_login_enable、{"shib_flg": bool}）に保存する。
 
-> _app = LocalProxy(lambda: current_app.extensions['weko-admin'].app)
->
-> ※上記はShibSettingViewクラスの外で定義
->
-> if shib_flg != new_shib_flg:
->
-> shib_flg = request.form.get('shibbolethRadios', '0')
->
-> if shib_flg == '1':
->
-> _app.config['WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED'] = True
->
-> else:
->
-> _app.config['WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED'] = False
+      - 【v2.0.6】ログイン画面・学認ログインの処理は、その都度 AdminSettings の値を読む（weko_accounts.shib_settings.is_shib_login_enabled）。保存した値で in-memory config（WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED）を書き換えることはしない。WEKO_PUBLIC_ONLY_MODE が True の場合は、保存した値によらず無効とする。
 
 ### デフォルトロールの設定
 
@@ -131,7 +117,7 @@
 
               - 機関外の Orthros からログインしたシステム利用者のデフォルトロールを設定できる。
 
-                初期値は「Community Administrator(コミュニティ管理者)」
+                初期値は「ロール無(一般ユーザー)」（【v2.0.6】。それまでは「Community Administrator(コミュニティ管理者)」）
 
                 ※[機関内の Orthros]からログインしたシステム利用者には「Repository Administrator(リポジトリ管理者)」が付与される。
 
@@ -161,49 +147,16 @@
 
 ## 処理概要
 
-      - ログイン時に、weko_accounts.views._adjust_shib_admin_DB 関数で admin_settings テーブルを設定ファイルの内容で新規作成、もしくは更新する。
+      - 【v2.0.6】デフォルトロールは AdminSettings（name=default_role_settings）のレコードがある場合はその値を使い、設定ファイルの値は使わない。レコードがない場合だけ設定ファイルの値を使う（weko_accounts.shib_settings.default_role）。レコードの値が使えない（空・null・キーがない・型が違う）場合は、設定ファイルの値に戻さず、デフォルトロールを付与しない。
 
-        また、画面で設定を変更した場合は、その変更が最優先される。
+      - 【v2.0.6】起動後の最初のリクエストで、weko_accounts.views._adjust_shib_admin_DB 関数が、admin_settings テーブルにないレコード（blocked_user_settings・shib_login_enable・default_role_settings・attribute_mapping）だけを設定ファイルの内容で作成する。既にあるレコードは書き換えない。WEKO_PUBLIC_ONLY_MODE が True の場合、shib_login_enable は作らない。
+
+      - 【v2.0.6】初期投入（scripts/populate-instance.sh、postgresql/ddl/W2025-29.sql）では shib_login_enable・default_role_settings・attribute_mapping のレコードを作らない（レコードがない間は設定ファイルの値を使う）。
 
           - パス（config.py）：  
             <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-accounts/weko_accounts/config.py#L142-L163>
 
           - 設定キー：WEKO_ACCOUNTS_GAKUNIN_ROLE, WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE, WEKO_ACCOUNTS_EXTRA_ROLE
-          > if AdminSettings.query.filter_by(name='default_role_settings').first() is None:
-          >
-          > new_setting = AdminSettings(
-          >
-          > id=8,
-          >
-          > name="default_role_settings",
-          >
-          > settings={
-            >
-          > "gakunin_role": _app.config['WEKO_ACCOUNTS_GAKUNIN_ROLE']['defaultRole'],
-          >
-          > "orthros_outside_role": _app.config['WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE']['defaultRole'],
-          >
-          > "extra_role": _app.config['WEKO_ACCOUNTS_EXTRA_ROLE']['defaultRole']}
-          >
-          > )
-          >
-          > db.session.add(new_setting)
-          >
-          > db.session.commit()
-          >
-          > else:
-          >
-          > setting = AdminSettings.query.filter_by(name='default_role_settings').first()
-          >
-          > setting.settings = {
-          >
-          > "gakunin_role": _app.config['WEKO_ACCOUNTS_GAKUNIN_ROLE']['defaultRole'],
-          >
-          > "orthros_outside_role": _app.config['WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE']['defaultRole'],
-          >
-          > "extra_role": _app.config['WEKO_ACCOUNTS_EXTRA_ROLE']['defaultRole']}
-          >
-          > db.session.commit()
 
       - 選択肢の一覧はコンフィグから読み込んで weko_accounts.shibuser.createDefaultRoleSettingArea 関数 で生成する。
 
@@ -216,32 +169,15 @@
 
                   > role_list = current_app.config['WEKO_ACCOUNTS_ROLE_LIST']
 
-      - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index 関数で、以下のようにして admin_settings テーブルに設定を保存する。
+      - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index 関数で、admin_settings テーブル（name=default_role_settings）に設定を保存する。
 
-          - 最初に roles を宣言する（GET,POST 関わらず）
+          - 現在の値は weko_accounts.shib_settings.saved_default_roles で読む（レコードがない場合は設定ファイルの値）。
 
-            > default_roles = AdminSettings.get('default_role_settings', dict_to_object=False)
-            >
-            > roles = {
-            >
-            > 'gakunin_role': default_roles.get('gakunin_role', current_app.config['WEKO_ACCOUNTS_GAKUNIN_ROLE']['defaultRole']),
-            >
-            > 'orthros_outside_role': default_roles.get('orthros_outside_role', current_app.config['WEKO_ACCOUNTS_ORTHROS_OUTSIDE_ROLE']['defaultRole']),
-            >
-            > 'extra_role': default_roles.get('extra_role', current_app.config['WEKO_ACCOUNTS_EXTRA_ROLE']['defaultRole'])
-            >
-            > }
+          - 【v2.0.6】リストボックスで値が選ばれていない（送られない・空）場合は現在の値のままとする。現在の値でも選択肢（WEKO_ACCOUNTS_ROLE_LIST）でもない値は 400 とし、何も保存しない。
 
-          - POST で更新する
+          - 【v2.0.6】System Administrator・Repository Administrator などの管理者のロールを新たにデフォルトロールにできるのはシステム管理者だけとする。システム管理者以外が選ぶと 400 とする（既に設定されているロールはそのまま残せる）。
 
-            > for key in roles:
-            >
-            > if roles[key] != new_roles[key]:
-            >
-            > roles[key] = new_roles[key]
-            >
-            > flash(_(f'{key.replace("_", " ").title()} was updated.'), category='success')
-            > AdminSettings.update('default_role_settings', roles)
+          - 変わったロールごとにメッセージを表示する。
 
 ### Shibboleth 属性と WEKO3 属性値のマッピング操作
 
@@ -275,30 +211,12 @@
 
 ## 処理概要
 
-      - ログイン時に、weko_accounts.views._adjust_shib_admin_DB 関数で admin_settings テーブルを設定ファイルの内容で新規作成、もしくは更新する。
-
-        また、画面で設定を変更した場合は、その変更が最優先される。
+      - 【v2.0.6】属性マッピングは AdminSettings（name=attribute_mapping）のレコードがある場合はその値を使い、設定ファイルの値は使わない。レコードがない場合だけ設定ファイルの値を使う（weko_accounts.shib_settings.attribute_mapping）。値が空の属性は読まない。レコードの作成は「デフォルトロールの設定」の処理概要（_adjust_shib_admin_DB）と同じ。
 
           - パス（config.py）：  
             <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-accounts/weko_accounts/config.py#L99-L104>
 
           - 設定キー：WEKO_ACCOUNTS_ATTRIBUTE_MAP
-
-            > if AdminSettings.query.filter_by(name='attribute_mapping').first() is None:
-            >
-            > new_setting = AdminSettings(id=9, name="attribute_mapping", settings=_app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP'])
-            >
-            > db.session.add(new_setting)
-            >
-            > db.session.commit()
-            >
-            > else:
-            >
-            > setting = AdminSettings.query.filter_by(name='attribute_mapping').first()
-            >
-            > setting.settings = _app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP']
-            >
-            > db.session.commit()
 
       - 選択肢の一覧はコンフィグから読み込んで weko_accounts.shibuser.createAttrMapSettingArea 関数 で生成する。
 
@@ -313,39 +231,17 @@
 
       - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index 関数で、以下のようにして admin_settings テーブルに設定を保存する。
 
-          - 最初に attributes を宣言する（GET,POST 関わらず）
+          - 現在の値は weko_accounts.shib_settings.saved_attribute_mapping で読む（レコードがない場合は設定ファイルの値）。
 
-            > attribute_mappings = AdminSettings.get('attribute_mapping', dict_to_object=False)
-            >
-            > attributes = {
-            >
-            > 'shib_eppn': attribute_mappings.get('shib_eppn', current_app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP']['shib_eppn']),
-            >
-            > 'shib_role_authority_name': attribute_mappings.get('shib_role_authority_name', current_app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP']['shib_role_authority_name']),
-            >
-            > 'shib_mail': attribute_mappings.get('shib_mail', current_app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP']['shib_mail']),
-            >
-            > 'shib_user_name': attribute_mappings.get('shib_user_name', current_app.config['WEKO_ACCOUNTS_ATTRIBUTE_MAP']['shib_user_name'])
-            >
-            > }
+          - 【v2.0.6】リストボックスで値が選ばれていない場合は現在の値のままとする。現在の値でも選択肢（WEKO_ACCOUNTS_ATTRIBUTE_LIST）でもない値は 400 とし、何も保存しない。
 
-          - POST で更新する
-
-            > for key in attributes:
-            >
-            > if attributes[key] != new_attributes[key]:
-            >
-            > attributes[key] = new_attributes[key]
-            >
-            > flash(_(f'{key.replace("_", " ").title()} mapping was updated.'), category='success')
-            >
-            > AdminSettings.update('attribute_mapping', attributes)
+          - 変わった属性ごとにメッセージを表示する。
 
       - 属性マッピングは Invenio コマンドでも更新出来るようにする。
 
       - weko-admin/cli.py に update_attribute_mapping 関数を作成。
 
-      - マッピングを変更したい属性名(shib_eppn や shib_mail など)と、マッピングしたい属性値（'eduPersonPrincipalName'や'mail'など）をコマンド送信することで更新を行う。
+      - マッピングを変更したい属性名(shib_eppn や shib_mail など)と、マッピングしたい属性値（'eduPersonPrincipalName'や'mail'など）をコマンド送信することで更新を行う。指定しなかった属性は、保存されている値（レコードがない場合は設定ファイルの値）のままとする（【v2.0.6】）。
 
           - コマンド例
             > invenio admin_settings mapping_update --shib_eppn 'eduPersonPrincipalName' --shib_mail 'mail'
@@ -379,23 +275,9 @@
 
       - ブロックユーザーの ePPN 管理は admin_settings テーブルで行う。
 
-      - レコードがない場合、ログイン時に weko_accounts.views._adjust_shib_admin_DB 関数で admin_settings テーブルを設定ファイルの内容で新規作成する。
+      - レコードがない場合、起動後の最初のリクエストで weko_accounts.views._adjust_shib_admin_DB 関数が空の一覧（{"blocked_ePPNs": []}）のレコードを作成する。
 
-        > if AdminSettings.query.filter_by(name='blocked_user_settings').first() is None:
-        >
-        > new_setting = AdminSettings(
-        >
-        > id=6,
-        >
-        > name="blocked_user_settings",
-        >
-        > settings={"blocked_ePPNs": []}
-        >
-        > )
-        >
-        > db.session.add(new_setting)
-        >
-        > db.session.commit()
+      - 【v2.0.6】レコードの値が使えない（blocked_ePPNs が文字列の一覧でない）場合や DB を読めない場合は、一覧が不明として、すべての学認ログインを拒否する。管理画面にはその旨のエラーを表示し、ePPN を追加して保存すると置き換わる。
 
       - システム管理者、およびリポジトリ管理者はブロックしたいユーザーの ePPN を settings.blocked_ePPNs に追加する。<br>
 
@@ -437,26 +319,14 @@
 
       - ［保存（Save）］ボタンを押すと、weko_accounts.admin.ShibSettingView.index 関数を POST で呼び出して、以下のようにしてテーブルを更新する。
 
-        > new_block_user_list = request.form.get('block-eppn-option-list', '0')
-        >
-        > if block_user_list != new_block_user_list:
-        >
-        > new_eppn_list = json.loads(new_block_user_list)
-        >
-        > new_eppn_list.sort()
-        >
-        > updateSettings = {'blocked_ePPNs': new_eppn_list}
-        >
-        > AdminSettings.update('blocked_user_settings', updateSettings)
-        >
-        > flash(_('Blocked user list was updated.'), category='success')
-        >
-         block_user_list = str(new_eppn_list).replace('"', '\\"')
+      - 送られた一覧（JSON）が文字列の一覧でない場合は 400 とする。一覧が送られない・空の場合は保存しない。一覧が変わった場合だけ、並べ替えて blocked_user_settings に保存し、メッセージを表示する。
+
+      - 【v2.0.6】画面の POST はフォームのトークン（flask_admin.form.SecureForm）がないか正しくない場合、何も保存せず 400 とする。保存の前にすべての値を確かめる。
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_accounts.admin.ShibSettingView` ＋ `weko_accounts.views._adjust_shib_admin_DB`。
-- Shibboleth ログインの有効/無効は `AdminSettings`（name=`shib_login_enable`、`{"shib_flg": bool}`）に永続化される（config 値はフォールバック）。デフォルトロール／属性マッピング／ブロックユーザーはそれぞれ `AdminSettings` の `default_role_settings` / `attribute_mapping` / `blocked_user_settings`。属性マッピングCLIは weko-admin の `admin_settings mapping_update`。config：`WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED` / `WEKO_ACCOUNTS_ATTRIBUTE_MAP` / `WEKO_ACCOUNTS_ROLE_LIST` 等。
+- Shibboleth ログインの有効/無効は `AdminSettings`（name=`shib_login_enable`、`{"shib_flg": bool}`）に永続化される（【v2.0.6】レコードがある場合はその値が設定。config 値はレコードがない場合だけ使う。読み出しは `weko_accounts.shib_settings`）。デフォルトロール／属性マッピング／ブロックユーザーはそれぞれ `AdminSettings` の `default_role_settings` / `attribute_mapping` / `blocked_user_settings`。属性マッピングCLIは weko-admin の `admin_settings mapping_update`。config：`WEKO_ACCOUNTS_SHIB_LOGIN_ENABLED` / `WEKO_ACCOUNTS_ATTRIBUTE_MAP` / `WEKO_ACCOUNTS_ROLE_LIST` 等。
 
 ## 更新履歴
 

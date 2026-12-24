@@ -5,6 +5,21 @@
 本手順は、対象機関の状態を事前に確認する「事前準備」と、
 実際に利用申請機能を有効化する「利用申請機能の有効化」の2段階ある。
 
+> **v2.0.6 以降の環境で実施する場合の注意**
+>
+> 本手順は、利用申請機能を先行して利用する機関向けに v2.0.5 以前の環境で行った手順の記録である。
+> v2.0.6 以降では、制限公開（シークレットURL・利用申請・利用報告）は設定 `WEKO_RESTRICTED_ACCESS_ENABLED`（既定 False）で止められており、真偽値の True を設定したときだけ有効になる。
+> コンテンツのないアイテムの利用申請（アイテム単位の利用申請）を使う場合は、`WEKO_ITEM_APPLICATION_ENABLED`（既定 False）も True にする。
+> `tools/restricted_upadate.sh` は `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` などを True にするが、上記の 2 つは書き換えない。`WEKO_RESTRICTED_ACCESS_ENABLED` が True でない間は、`WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` を True にしても制限公開は表示されない。
+> そのため、v2.0.6 以降の環境では「2-6. 利用有効化の確認・反映」でサービスを開始する前に、instance.cfg に次の設定を追記する。
+>
+> ```
+> WEKO_RESTRICTED_ACCESS_ENABLED = True
+> WEKO_ITEM_APPLICATION_ENABLED = True   # アイテム単位の利用申請を使う場合だけ
+> ```
+>
+> 確認スクリプト（`tools/verify_restricted_records.py`・`tools/verify_restricted_update.sh`・`tools/switch_restricted_access/*/get_target_table_hash.sql`・`verify_table.json`）は v2.2.0 の weko に含まれない。1-1 で取得するブランチ（`BRANCH`）は NII 担当者に確認する。
+
 ### 1. 事前準備
 
 事前準備は、対象機関に対して、実際に利用申請機能を有効化する「利用申請機能の有効化」の想定通りの環境となっているかを
@@ -231,6 +246,12 @@ cat ${LOG_DIR}/verify_restricted_records_${REPO//[.-]/_}_after.log | python3 -c 
 ERROR:
 all: expected=['admin_settings', 'index', 'item_type', 'item_type_mapping', 'item_type_name', 'item_type_property', 'mail_template_genres', 'mail_templates', 'workflow_flow_action', 'workflow_flow_define', 'workflow_userrole', 'workflow_workflow'], actual=['mail_template_genres', 'mail_templates']
 no: expected=[], actual=['admin_settings', 'index', 'item_type', 'item_type_mapping', 'item_type_name', 'item_type_property', 'workflow_flow_action', 'workflow_flow_define', 'workflow_userrole', 'workflow_workflow']
+```
+
+1. v2.0.6 以降の環境では、instance.cfg に `WEKO_RESTRICTED_ACCESS_ENABLED = True`（アイテム単位の利用申請を使う場合は `WEKO_ITEM_APPLICATION_ENABLED = True` も）を追記する（冒頭の注意を参照）。
+
+```sh
+$ sudo vi /fs-config/${REPO}/instance.cfg
 ```
 
 1. 設定値を環境に反映させ、サービスを開始する。
