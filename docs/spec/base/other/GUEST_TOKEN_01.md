@@ -24,16 +24,20 @@
 
 | 設定キー | 説明 | 既定値（config.py） | `scripts/instance.cfg` |
 | ---- | ---- | ---- | ---- |
-| WEKO_WORKFLOW_GUEST_TOKEN_ISSUE_ENABLED | ゲストトークンを発行する | False | True |
-| WEKO_WORKFLOW_GUEST_TOKEN_ACCEPT_ENABLED | ゲストトークンを受け付ける | False | True |
+| WEKO_WORKFLOW_GUEST_TOKEN_ISSUE_ENABLED | ゲストトークンを発行する | False | False |
+| WEKO_WORKFLOW_GUEST_TOKEN_ACCEPT_ENABLED | ゲストトークンを受け付ける | False | False |
 
-- 既定値はいずれも False（無効）とする。ゲスト向けの機能を利用するサーバは `instance.cfg` で True を設定する
+- 既定値はいずれも False（無効）とする。`scripts/instance.cfg` もいずれも False とする。ゲスト向けの機能を利用するサーバだけ、`instance.cfg` で True を設定する
 
 - `instance.cfg` に設定キーが無い場合は既定値（無効）となる
 
 - UI アプリと REST API アプリの両方に同じ値を適用する。値の変更はアプリの再起動後に反映する
 
-- 設定値は真偽値として評価する（`bool()`）
+- 設定値が真偽値の True のときだけ有効とする。設定が無い場合や、True 以外の値（文字列の `"True"`、`1` など）の場合は無効とする
+
+- 発行・受付は、上の設定に加えて、制限公開のスイッチ `WEKO_RESTRICTED_ACCESS_ENABLED` と制限公開ゲストのスイッチ `WEKO_GUEST_ACCESS_ENABLED`（weko-accounts の `config.py`。既定値はいずれも False）がどちらも True のときだけ有効となる。どちらかが True でないとき、アプリの起動時に `WEKO_WORKFLOW_GUEST_TOKEN_ISSUE_ENABLED`・`WEKO_WORKFLOW_GUEST_TOKEN_ACCEPT_ENABLED` を False にする（`weko_accounts.public_only.apply_restricted_access`）
+
+- `WEKO_PUBLIC_ONLY_MODE`（weko-accounts の `config.py`。既定値 False）が True のときは、上の設定に関わらず、アプリの起動時に発行・受付をいずれも False にする（`weko_accounts.public_only.apply_public_only`）
 
 ## 4. 機能仕様
 
@@ -70,7 +74,7 @@
 
 | 発行 | 受付 | ゲストの利用 |
 | ---- | ---- | ---- |
-| 有効 | 有効 | ゲストトークンの発行・受付ともに行う（`scripts/instance.cfg` の設定） |
+| 有効 | 有効 | ゲストトークンの発行・受付ともに行う |
 | 有効 | 無効 | ゲスト用アクティビティを作成しメールを送るが、URL を開いてもトークンは無効となる。運用上は推奨しない |
 | 無効 | 有効 | 新規の発行は行わず、発行済みのゲストトークンは有効期限まで利用できる。ゲスト向け機能を段階的に停止する場合に用いる |
 | 無効 | 無効 | ゲスト向けの機能を利用できない（既定値） |
@@ -80,6 +84,8 @@
 - アイテム詳細画面のゲスト向けメール入力モーダル・申請ボタンは、設定に関わらず表示する。発行が無効のときに送信すると、GT-I-01 のとおり失敗する
 
 ## 6. 関連モジュール
+
+- weko-accounts（`config.py`：`WEKO_RESTRICTED_ACCESS_ENABLED`・`WEKO_GUEST_ACCESS_ENABLED`・`WEKO_PUBLIC_ONLY_MODE`、`public_only.py`：`is_guest_access_enabled`・`apply_restricted_access`・`apply_public_only`）
 
 - weko-workflow（`config.py`：設定キー、`utils.py`：`is_guest_token_issue_enabled`・`is_guest_token_accept_enabled`・`guest_token_issue_required`・`clear_guest_session`、`errors.py`：`GuestTokenDisabledError`、`views.py`：`init_activity_guest`・`render_guest_workflow`、`rest.py`：`FileApplicationActivity`、`ext.py`：`before_request` の登録）
 
@@ -96,6 +102,7 @@
 | 観点 | 確認内容 | 対応 ID・節 |
 | ---- | ---- | ---- |
 | 既定値 | `instance.cfg` に設定が無いとき、発行・受付ともに無効となる | 3 |
+| 制限公開のスイッチ | `WEKO_RESTRICTED_ACCESS_ENABLED`・`WEKO_GUEST_ACCESS_ENABLED` のどちらかが True でないとき、発行・受付を True にしても無効となる。`WEKO_PUBLIC_ONLY_MODE` が True のときも無効となる | 3 |
 | 設定の上書き | `instance.cfg` の True が既定値より優先される（UI アプリ・REST API アプリの両方） | 3 |
 | 発行の停止 | 無効時、各入口で 403 となり、アクティビティ・トークン・メールが作られない | GT-I-01, 02, 05 |
 | 入力検証の順序 | 不正なメールアドレスは発行設定に関わらず 400 | GT-I-03 |
