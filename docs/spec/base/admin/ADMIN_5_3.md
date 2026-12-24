@@ -644,7 +644,7 @@
           - **リトライ対象のエラー**
               - 以下の例外が発生した場合にリトライ対象とする：
                   - `SQLAlchemyError`（DB 接続エラー、タイムアウトエラー）
-                  - `ElasticsearchException`（ElasticSearch 接続エラー、タイムアウトエラー）
+                  - `OpenSearchException`（検索エンジン（OpenSearch）の接続エラー、タイムアウトエラー。【v2.2.0】ElasticsearchException から変わった）
                   - `RedisError`（Redis 接続エラー、タイムアウトエラー）
                   - `TimeoutError`（システムタイムアウトエラー）
 
@@ -716,7 +716,7 @@ Prefix/所属機関（`validate_import_data_for_prefix`）：`scheme`/`name` 必
 
 - 主テーブル：`authors`（`Authors`。`id` / `gather_flg` / `is_deleted` / `json`(JSONB)。氏名・外部ID・メール・所属は `json`）／`authors_prefix_settings`（`name`/`scheme`(unique)/`url`）／`authors_affiliation_settings`（同）。
 - 中間テーブル（コミュニティ多対多、FK CASCADE）：`author_community_relations`／`author_prefix_community_relations`／`author_affiliation_community_relations`。各モデルは `add_communities`/`update_communities` を持つ。
-- Elasticsearch：index `WEKO_AUTHORS_ES_INDEX_NAME`（`{prefix}-authors`）、doc type `author-v1.0.0`。`create` は DB追加後 `RecordIndexer().client.index`、`update` は `pk_id` で検索し `client.update`/`index`。更新後は `weko_deposit.tasks.update_items_by_authorInfo` でアイテム側メタデータへ反映。
+- Elasticsearch：index `WEKO_AUTHORS_SEARCH_INDEX_NAME`（`{prefix}-authors`。【v2.2.0】`WEKO_AUTHORS_ES_INDEX_NAME` から改名。doc type の設定 `WEKO_AUTHORS_ES_DOC_TYPE` は無くなった）。`create` は DB追加後 `RecordIndexer().client.index`、`update` は `pk_id` で検索し `client.update`/`index`。更新後は `weko_deposit.tasks.update_items_by_authorInfo` でアイテム側メタデータへ反映。
 - 論理削除：著者は `Authors.is_deleted=True`（ES も同期）。アイテムリンクありは削除不可。Prefix/所属スキームは物理削除だが使用中は不可。
 
 

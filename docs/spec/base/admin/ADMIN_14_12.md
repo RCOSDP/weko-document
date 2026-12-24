@@ -320,7 +320,7 @@
       - マッピング（Mapping）
         
           - ファセット項目で集計対象とするマッピング情報を選択する。プルダウン形式(いずれか１つを選択)で必須項目である。  
-            プルダウンで選択できるリストは、JPCOARの索引定義（/weko-schema-ui/weko_schema_ui/mappings/v6/weko/item-v1.0.0.json）に従う。
+            プルダウンで選択できるリストは、JPCOARの索引定義（/weko-schema-ui/weko_schema_ui/mappings/os-v2/weko/item-v1.0.0.json）に従う。
     
       - UI
         

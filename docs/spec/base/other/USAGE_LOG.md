@@ -31,15 +31,15 @@ CELERY_BEAT_SCHEDULE = {
   },
 ```
 
-- 各種ログはelasticsearchに格納されており、インデックスを指定して取得することができる
+- 各種ログは検索エンジン（【v2.2.0】OpenSearch 2.19.6）に格納されており、インデックスを指定して取得することができる
 
   - インデックスについては[その他-4: elasticsearch](OTHER_elasticsearch.md)を参照
 
-  - 生データである「events-stats-{ログの種類}」から、統計情報「stats-{ログの種類}」を作成している
+  - 【v2.2.0】生データ（イベント）は「{prefix}-events-stats-index」、統計情報（集計結果）は「{prefix}-stats-index」の各 1 本に、すべてのログの種類をまとめて格納する。ログの種類は各ドキュメントの `event_type`（celery-task・file-download・file-preview・item-create・record-view・search・top-view）で見分ける。生データから統計情報を作成するのは従来と同じ
 
 - celery-task ログ
 
-  - http://{Elasticsearch:port} /{stats-celery-task のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `celery-task` のもの。例：`{"query":{"term":{"event_type":"celery-task"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -56,11 +56,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-celery-task-000001",
-        "_type" : "celery-task-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "7b2c80be-4058-360f-a247-d228118032d2",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "celery-task",
           "timestamp" : "2023-05-10T00:00:00",
           "unique_id" : "7b2c80be-4058-360f-a247-d228118032d2",
           "count" : 1,
@@ -83,7 +83,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - file-download ログ
 
-  - http://{Elasticsearch:port} /{ stats-file-download のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `file-download` のもの。例：`{"query":{"term":{"event_type":"file-download"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -100,11 +100,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-file-download-000001",
-        "_type" : "file-download-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "b72c0fab-9215-3a8d-9ba1-bbae7162ea68",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "file-download",
           "timestamp" : "2023-05-11T00:00:00",
           "unique_id" : "b72c0fab-9215-3a8d-9ba1-bbae7162ea68",
           "count" : 1,
@@ -137,7 +137,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - file-preview ログ
 
-  - http://{Elasticsearch:port} /{ stats- file-preview のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `file-preview` のもの。例：`{"query":{"term":{"event_type":"file-preview"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -154,11 +154,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-file-preview-000001",
-        "_type" : "file-preview-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "d665fc18-c050-3868-ae6f-45daaa06495d",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "file-preview",
           "timestamp" : "2023-07-15T00:00:00",
           "unique_id" : "d665fc18-c050-3868-ae6f-45daaa06495d",
           "count" : 1,
@@ -191,7 +191,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - item-create ログ
 
-  - http://{Elasticsearch:port} /{ stats-item-create のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `item-create` のもの。例：`{"query":{"term":{"event_type":"item-create"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -208,11 +208,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-item-create-000001",
-        "_type" : "item-create-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "item_create_11",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "item-create",
           "timestamp" : "2023-06-09T00:00:00",
           "unique_id" : "item_create_11",
           "count" : 1,
@@ -233,7 +233,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - record-view ログ
 
-  - http://{Elasticsearch:port} /{ stats-record-view のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `record-view` のもの。例：`{"query":{"term":{"event_type":"record-view"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -250,11 +250,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-record-view-000001",
-        "_type" : "record-view-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "8eefc281-f477-3639-9475-1d2b2621d33f",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "record-view",
           "timestamp" : "2023-06-09T00:00:00",
           "unique_id" : "8eefc281-f477-3639-9475-1d2b2621d33f",
           "count" : 2,
@@ -279,7 +279,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - search ログ
 
-  - http://{Elasticsearch:port} /{ stats-search のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `search` のもの。例：`{"query":{"term":{"event_type":"search"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -296,11 +296,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-search-000001",
-        "_type" : "search-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "1ef1be2d-9261-3182-91b6-a878ac568e83",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "search",
           "timestamp" : "2023-07-07T00:00:00",
           "unique_id" : "1ef1be2d-9261-3182-91b6-a878ac568e83",
           "count" : 1,
@@ -320,7 +320,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - top-view ログ
 
-  - http://{Elasticsearch:port} /{ stats-top-view のインデックス}/_search?pretty
+  - https://{OpenSearch:port}/{prefix}-stats-index/_search?pretty（`event_type` が `top-view` のもの。例：`{"query":{"term":{"event_type":"top-view"}}}`。https・Basic 認証で接続する。[その他-4: elasticsearch](OTHER_elasticsearch.md) のクエリ例を参照）
 
 ```
 {
@@ -337,11 +337,11 @@ CELERY_BEAT_SCHEDULE = {
     "max_score" : 1.0,
     "hits" : [
       {
-        "_index" : "tenant1-stats-top-view-000001",
-        "_type" : "top-view-day-aggregation",
+        "_index" : "tenant1-stats-index-000001",
         "_id" : "3569afb4-53bd-3ef6-823d-e864be85faee",
         "_score" : 1.0,
         "_source" : {
+          "event_type" : "top-view",
           "timestamp" : "2023-05-09T00:00:00",
           "unique_id" : "3569afb4-53bd-3ef6-823d-e864be85faee",
           "count" : 10,
@@ -379,4 +379,4 @@ CELERY_BEAT_SCHEDULE = {
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 実装補足：利用統計ログは `invenio_stats.tasks.process_events`（生イベント処理）と `aggregate_events`（集計）で処理される。イベント種別は `invenio_stats.contrib.registrations` に登録（celery-task / file-download / file-preview / item-create / record-view / search / top-view）。インデックス名は `SEARCH_INDEX_PREFIX` に依存。関連モジュール：invenio-stats / weko-search-ui / weko-workflow / invenio-oaiharvester。
+- 実装補足：利用統計ログは `invenio_stats.tasks.process_events`（生イベント処理）と `aggregate_events`（集計）で処理される。イベント種別は【v2.2.0】`invenio_stats.config` の `STATS_EVENTS`（テンプレートは全イベント共通の `invenio_stats.contrib.events`）、集計は `STATS_AGGREGATIONS` に定義する（celery-task / file-download / file-preview / item-create / record-view / search / top-view。`contrib/registrations.py` の `register_events` は使わない）。インデックス名は `SEARCH_INDEX_PREFIX` に依存し、イベントは `{prefix}-events-stats-index`、集計結果は `{prefix}-stats-index`（`invenio_stats/aggregations.py`）。関連モジュール：invenio-stats / weko-search-ui / weko-workflow / invenio-oaiharvester。

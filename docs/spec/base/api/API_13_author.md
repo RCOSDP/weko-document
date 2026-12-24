@@ -2150,8 +2150,8 @@ DELETE /api/{version}/authors/{identifier}
 
 ## 実装補足（v2.0.2）
 
-- 関連モジュール：weko-authors（`rest.py`：`AuthorDBManagementAPI` / `Authors`、`scopes.py`、`config.py`：`WEKO_AUTHORS_REST_ENDPOINTS` / `WEKO_AUTHORS_ES_INDEX_NAME`、`schema.py`：`AuthorCreateRequestSchema` / `AuthorUpdateRequestSchema`、`api.py`：`WekoAuthors.create` / `update`、`utils.py`：`validate_community_ids` / `check_delete_author` / `get_author_prefix_obj`、`models.py`：`Authors` / `AuthorsPrefixSettings` / `AuthorsAffiliationSettings`）
-- 各メソッドは `@roles_required([WEKO_ADMIN_PERMISSION_ROLE_SYSTEM, _REPO, _COMMUNITY])`。検索・登録は Elasticsearch の `{prefix}-authors`（`WEKO_AUTHORS_ES_INDEX_NAME`）インデックスを使用する。
+- 関連モジュール：weko-authors（`rest.py`：`AuthorDBManagementAPI` / `Authors`、`scopes.py`、`config.py`：`WEKO_AUTHORS_REST_ENDPOINTS` / `WEKO_AUTHORS_SEARCH_INDEX_NAME`、`schema.py`：`AuthorCreateRequestSchema` / `AuthorUpdateRequestSchema`、`api.py`：`WekoAuthors.create` / `update`、`utils.py`：`validate_community_ids` / `check_delete_author` / `get_author_prefix_obj`、`models.py`：`Authors` / `AuthorsPrefixSettings` / `AuthorsAffiliationSettings`）
+- 各メソッドは `@roles_required([WEKO_ADMIN_PERMISSION_ROLE_SYSTEM, _REPO, _COMMUNITY])`。検索・登録は Elasticsearch の `{prefix}-authors`（`WEKO_AUTHORS_SEARCH_INDEX_NAME`）インデックスを使用する。
 - 削除は論理削除（`is_deleted=True`。DB・ES 双方を更新）。
 - 検索の `idtype` は scheme 文字列で受け取りDBでID変換し、レスポンスでID→schemeへ逆変換する。`idtype` と `authorid` は両方指定または両方省略が必要。
 - POST時、`idType='1'`（WEKO）の `authorIdInfo` は除去される。

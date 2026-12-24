@@ -369,6 +369,8 @@ events-stats があって stats の集計がないものはすべて対象にな
 
 aggregation情報の、ESへの登録、削除を行うコマンド操作についての説明は以下を参考
 
+【v2.2.0】集計結果は {prefix}-stats-index の 1 本にまとめて格納され、集計の種類は各ドキュメントの event_type で見分ける。そのため、以下のコマンドはインデックスを丸ごと消す・作るのではなく、指定した種類（event_type）・期間（timestamp）のドキュメントを消す・登録する。インデックスの接尾辞を指定するオプション（-s/--suffix）は無く、期間は --start-date・--end-date で指定する（invenio_stats/cli.py）。
+
 **ESからaggregation情報を消せるCLI:**
 
 ```
@@ -376,11 +378,12 @@ Usage: invenio stats aggregations delete-index [OPTIONS] [AGGREGATION_TYPES]
 AGGREGATION_TYPES: The aggregation types. (Aggregation type value: celery-task|file-download|file-preview|record-view|item-create|search|top-view)
 
 Options:
-  -b, --bookmark: Delete bookmark index on Elasticsearch.
-  -s, --suffix: Suffix of index, if not entered then default is *. Ex: 2020
-  -f, --force: Ignore Elasticsearch errors when performing Elasticsearch index deletion
-  -v, --verbose: Displays information about indexes to be deleted
-  --yes-i-know: Confirm deletion of the Elasticsearch index
+  -b, --bookmark: Delete bookmark index on search engine.
+  --start-date: Date Format: yyyy-mm-dd|yyyy-mm|yyyy
+  --end-date: Date Format: yyyy-mm-dd|yyyy-mm|yyyy
+  -f, --force: Ignore search engine errors when performing search engine index deletion.
+  -v, --verbose: Displays information about indexes to be deleted.
+  --yes-i-know: Confirm deletion of the search engine index.
 ```
 
 Example:
@@ -400,10 +403,10 @@ Example:
   ```
   invenio stats aggregations delete-index --yes-i-know record-view item-create
   ```
-- d. Exactly delete an index of an aggregation (Ex: tenant1-events-stats-item-create-2020)
+- d. Delete the aggregations of an aggregation type in a period (Ex: item-create in 2020)
 
   ```
-  invenio stats aggregations delete-index -s 2020 --yes-i-know item-create
+  invenio stats aggregations delete-index --start-date 2020 --end-date 2020 --yes-i-know item-create
   ```
 
 **aggregation情報をDBからESに登録できるCLI:**
@@ -413,33 +416,33 @@ Usage: invenio stats aggregations restore [OPTIONS] [AGGREGATION_TYPES]
 AGGREGATION_TYPES: The aggregation types. (Aggregation type value: celery-task|file-download|file-preview|record-view|item-create|search|top-view)
 
 Options:
-  -b, --bookmark: Restore bookmark index on Elasticsearch.
-  -s, --suffix: Suffix of index, if not entered then default is *. Ex:2020
-  -f, --force: Ignore Elasticsearch errors when performing Elasticsearch index restoration.
+  --start-date: Date Format: YYYY-mm-dd|YYYY-mm|YYYY
+  --end-date: Date Format: YYYY-mm-dd|YYYY-mm|YYYY
+  -f, --force: Ignore search engine errors when performing search engine index restoration.
   -v, --verbose: Displays information about indexes to be restored.
 ```
 
 Example:
 
-- a. Command line to restore all aggregation and bookmark data in DB to ES and ignore Elasticsearch error:
+- a. Command line to restore all aggregation data in DB to the search engine and ignore search engine errors:
 
   ```
-  invenio stats aggregation restore -b -f
+  invenio stats aggregations restore -f
   ```
 - b. Restore all data from DB of an aggregation(Ex: record-view).
 
   ```
-  invenio stats aggregation restore record-view
+  invenio stats aggregations restore record-view
   ```
 - c. Restore all data of multiple aggregations from DB (Ex: record-view and item-create)
 
   ```
-  invenio stats aggregation restore record-view item-create
+  invenio stats aggregations restore record-view item-create
   ```
-- d. Exactly restore data of an index of an aggregation (Ex: tenant1-stats-item-create-2020)
+- d. Restore the aggregations of an aggregation type in a period (Ex: item-create in 2020)
 
   ```
-  invenio stats aggregation restore -s 2020 item-create
+  invenio stats aggregations restore --start-date 2020 --end-date 2020 item-create
   ```
 
 **2. 実装方法**

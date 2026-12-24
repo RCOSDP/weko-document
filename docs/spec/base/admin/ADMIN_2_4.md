@@ -1416,7 +1416,7 @@ TSV/CSV/ZIP インポートは「チェック（check）」と「登録（import
 - `import_item` → `import_items_to_system`：new は `create_deposit`、keep/upgrade は `handle_check_item_is_locked` でロック確認＋ES退避。`register_item_metadata` で永続化（weko-deposit）、CNRI/DOI 登録、公開状態を `WEKO_IMPORT_PUBLISH_STATUS`（public=0/private=1）で反映、new は ES へ `item_created`。1トランザクションで commit 後、`call_external_system`・監査ログ（ITEM_CREATE/UPDATE）・researchmap 連携。
 - バージョン管理（`register_item_metadata`）：`upgrade`/`new` は `deposit.newversion(pid)`、`keep` は `merge_data_to_record_without_version(keep_version=True, is_import=True)`。FeedbackMailList/RequestMailList/ItemApplication を制限公開設定に応じ更新。
 - Change Identifier Mode（`handle_set_change_identifier_flag`）：ON なら CSV/TSV 記載の CNRI/DOI をそのまま登録し、プレフィックス整合・重複・取り下げ済み検査が働く。OFF は既存識別子との整合確認が中心。
-- 成功時 `{"success": True, "recid": ...}`。失敗時は `SQLAlchemyError`/`ElasticsearchException`/`RedisError`/一般例外で `handle_remove_es_metadata` によりロールバックし監査ログ error 記録。登録結果一覧は `make_stats_file`（見出し `WEKO_IMPORT_LIST_NAME`、形式 `WEKO_ADMIN_OUTPUT_FORMAT`）。
+- 成功時 `{"success": True, "recid": ...}`。失敗時は `SQLAlchemyError`/`OpenSearchException`/`RedisError`/一般例外で `handle_remove_search_metadata` によりロールバックし監査ログ error 記録。登録結果一覧は `make_stats_file`（見出し `WEKO_IMPORT_LIST_NAME`、形式 `WEKO_ADMIN_OUTPUT_FORMAT`）。
 
 主な設定キー：`WEKO_SEARCH_UI_IMPORT_TMP_PREFIX` / `WEKO_IMPORT_PUBLISH_STATUS`（["public","private"]）/ `WEKO_IMPORT_DOI_TYPE`（JaLC/Crossref/DataCite/NDL JaLC）/ `WEKO_IMPORT_CHECK_LIST_NAME` / `WEKO_IMPORT_LIST_NAME` / `WEKO_IMPORT_VALIDATE_MESSAGE` / `WEKO_ITEMS_UI_ENABLE_DUPLICATE_CHECK` / `WEKO_ADMIN_OUTPUT_FORMAT` / `WEKO_HANDLE_ALLOW_REGISTER_CNRI`。
 

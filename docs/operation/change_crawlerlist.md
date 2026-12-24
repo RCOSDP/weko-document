@@ -112,7 +112,7 @@ curl -k -I -H "User-Agent: alexa" "https://localhost/records/2000001"
 invenio stats events process
 ```
 
-elasticsearch の```-events-stats-record-view```インデックスのドキュメントを確認し、
+elasticsearch の```-events-stats-index```インデックスで ```event_type``` が ```record-view``` のドキュメントを確認し、
 当該リクエストのis_restrictedがtrueとなっていることを確認する。
 
 クローラリストおよびIP除外リストに該当するリクエストは、

@@ -670,7 +670,7 @@ The format conventions used in this document are as follows:
 
 [18. Maintenance](#maintenance)
 
-[18.1 Set up the ElasticSearch index](#set-up-the-elasticsearch-index)
+[18.1 Rebuild the search index](#rebuild-the-search-index)
 
 [19. User Account](#user-account)
 
@@ -18557,13 +18557,13 @@ The "Cancel" button is disabled by default. It is enabled only while an export i
 
 This chapter provides information on maintenance.
 
-## Set up the ElasticSearch index
+## Rebuild the search index
 
-This section explains how to rebuild the ElasticSearch index.
+This section explains how to rebuild the index of the items in the search engine (OpenSearch).
 
-1.  Select "Maintenance" and then "ElasticSearch Index" from the menu.
+1.  Select "Maintenance" and then "Search Index" from the menu.
 
-The "ElasticSearch Index" screen appears.
+The "Search Index" screen appears.
 
 2.  Select either the "reindex Item Index" or the "Reindex Item" radio button.
 

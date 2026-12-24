@@ -35,7 +35,7 @@ Item Registrationの一部として、ファイルをアップロードしてそ
       - Size：ファイル容量のバイト
       - Progress：空白
       - Actions：ごみ箱ボタン
-    - ファイル追加時に全文テキスト抽出対象（WEKO_MIMETYPE_WHITELIST_FOR_ES）の場合は抽出処理を行う。 抽出後の全文テキストサイズはWEKO_DEPOSIT_FILESIZE_LIMIT以下となる。全文テキストとメタデータ合わせてElasticsearchのhttp.max_content_length（デフォルトは100MB）以下である必要がある。
+    - ファイル追加時に全文テキスト抽出対象（WEKO_MIMETYPE_WHITELIST_FOR_SEARCH）の場合は抽出処理を行う。 抽出後の全文テキストサイズはWEKO_DEPOSIT_FILESIZE_LIMIT以下となる。全文テキストとメタデータ合わせてElasticsearchのhttp.max_content_length（デフォルトは100MB）以下である必要がある。
     - 追加したファイルを削除する場合、ファイル行での「Actions」にあるごみ箱ボタンを押すと、該当ファイルを削除する
   - ファイル編集
     - 一括登録を実行中に他端末および実行端末でアイテムの[編集]ボタンを押下した場合  
@@ -382,7 +382,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
 ### weko-deposit
 
 ```python
-WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_ES = [
+WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_SEARCH = [
   'text/plain',
   'text/csv',
   'text/html',
@@ -391,7 +391,7 @@ WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_ES = [
   'application/x-tex',
   'application/x-latex']
 
-WEKO_MIMETYPE_WHITELIST_FOR_ES = [
+WEKO_MIMETYPE_WHITELIST_FOR_SEARCH = [
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     'application/vnd.oasis.opendocument.text',
@@ -402,7 +402,7 @@ WEKO_MIMETYPE_WHITELIST_FOR_ES = [
     'application/vnd.openxmlformats-officedocument.presentationml.presentation',
     'application/vnd.oasis.opendocument.presentation',
     'application/pdf',
-] + WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_ES
+] + WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_SEARCH
 ```
 
 ```python
@@ -413,7 +413,7 @@ WEKO_DEPOSIT_FILESIZE_LIMIT = 2 * 1024 * 1024
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 実装補足：多重（マルチパート）アップロードの config は `invenio_files_rest.config` の `FILES_REST_MULTIPART_CHUNKSIZE_MIN`（5MiB）/ `_CHUNKSIZE_MAX`（5GiB）/ `_MAX_PARTS`（10000）/ `FILES_REST_MULTIPART_EXPIRES`（4日）。ES抽出対象は `WEKO_MIMETYPE_WHITELIST_FOR_ES` 等、サイズ上限 `WEKO_DEPOSIT_FILESIZE_LIMIT`（2MB）。
+- 実装補足：多重（マルチパート）アップロードの config は `invenio_files_rest.config` の `FILES_REST_MULTIPART_CHUNKSIZE_MIN`（5MiB）/ `_CHUNKSIZE_MAX`（5GiB）/ `_MAX_PARTS`（10000）/ `FILES_REST_MULTIPART_EXPIRES`（4日）。ES抽出対象は `WEKO_MIMETYPE_WHITELIST_FOR_SEARCH` 等、サイズ上限 `WEKO_DEPOSIT_FILESIZE_LIMIT`（2MB）。
 
 ## 更新履歴
 

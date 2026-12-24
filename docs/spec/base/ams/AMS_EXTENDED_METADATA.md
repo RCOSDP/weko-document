@@ -57,10 +57,10 @@ JSON-LDマッピング機能を使用してアイテムを登録・更新する�
 - `wk:isSplited` によりアイテムを分割する場合は、分割後の各アイテム（`hasPart` の各要素）ごとに同じ処理を行う
 - 拡張メタデータはファイルとして送られてくるため、もとのJSON-LD内に`extended_metadata`のキーがあっても無視する
 - 既存の本文抽出機能と同様に`WEKO_DEPOSIT_FILESIZE_LIMIT`の値(デフォルト: 2MB)を上限として読み込む
-- 既存の機能と同様、本文抽出の対象は`mimetype`が`WEKO_MIMETYPE_WHITELIST_FOR_ES`であるものとする（対象外の場合、そのファイルの値は空文字列となる）
+- 既存の機能と同様、本文抽出の対象は`mimetype`が`WEKO_MIMETYPE_WHITELIST_FOR_SEARCH`であるものとする（対象外の場合、そのファイルの値は空文字列となる）
 
 
-#### `WEKO_MIMETYPE_WHITELIST_FOR_ES` のデフォルト値
+#### `WEKO_MIMETYPE_WHITELIST_FOR_SEARCH` のデフォルト値
 
 - `text/plain`
 - `text/csv`
@@ -116,9 +116,9 @@ SWORD APIやRO-Crateインポートによる更新で拡張メタデータのフ
 - 指定したファイルがフォルダ内に存在するか確認し、存在しない場合は`FileNotFoundError`を発生させる
 - PDFファイルが壊れていたり、サポートされていない形式であることにより、読み込みや解析に失敗した場合は、`PdfiumError`を発生させる
 - ファイル名から`mimetypes.guess_type`でMIMETYPEを判定する
-- MIMETYPEが設定値の`WEKO_MIMETYPE_WHITELIST_FOR_ES`にない場合、空文字列を返して終了する
-- MIMETYPEが設定値の`WEKO_MIMETYPE_WHITELIST_FOR_ES`にある場合
-    - MIMETYPEが設定値の`WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_ES` にある場合はファイルの内容をそのまま抽出する（`chardet` で文字コードを判定してデコード。判定できない場合は `ValueError`）
+- MIMETYPEが設定値の`WEKO_MIMETYPE_WHITELIST_FOR_SEARCH`にない場合、空文字列を返して終了する
+- MIMETYPEが設定値の`WEKO_MIMETYPE_WHITELIST_FOR_SEARCH`にある場合
+    - MIMETYPEが設定値の`WEKO_DEPOSIT_TEXTMIMETYPE_WHITELIST_FOR_SEARCH` にある場合はファイルの内容をそのまま抽出する（`chardet` で文字コードを判定してデコード。判定できない場合は `ValueError`）
     - MIMETYPEが`application/pdf`の場合は既存の関数の`extract_text_from_pdf`を呼び出し本文を抽出する
     - MIMETYPEがそれ以外の場合は既存の関数の`extract_text_with_tika`を呼び出し本文を抽出する（失敗時は `ValueError`）
     - 上記の3パターンとも、設定値の`WEKO_DEPOSIT_FILESIZE_LIMIT`を上限として読み込む

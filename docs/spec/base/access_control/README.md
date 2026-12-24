@@ -165,7 +165,7 @@
   - [ログ管理](ADMIN_LOGS_01.md#ログ管理)
     - [エクスポート](ADMIN_LOGS_01.md#エクスポート)
   - [メンテナンス](ADMIN_MAINTENANCE_01.md#メンテナンス)
-    - [ElasticSearchインデックス](ADMIN_MAINTENANCE_01.md#elasticsearchインデックス)
+    - [インデックス再作成](ADMIN_MAINTENANCE_01.md#インデックス再作成)
   - [アドバンスド](ADMIN_ADVANCED_01.md#アドバンスド)
     - [プロフィール編集画面](ADMIN_ADVANCED_01.md#プロフィール編集画面)
 - API

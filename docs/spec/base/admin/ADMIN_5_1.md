@@ -315,7 +315,7 @@ Author ID編集画面のテンプレートを設定する。
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 画面/ハンドラ：`weko_authors.admin.AuthorManagementView`（画面描画）＋ `weko_authors.views`（`/authors/search`,`/add`,`/edit`,`/delete`,`/gather`,`/search_edit`。いずれも POST）。初期表示・検索は Elasticsearch（`WEKO_AUTHORS_ES_INDEX_NAME`＝`{prefix}-authors`）を参照する。
+- 画面/ハンドラ：`weko_authors.admin.AuthorManagementView`（画面描画）＋ `weko_authors.views`（`/authors/search`,`/add`,`/edit`,`/delete`,`/gather`,`/search_edit`。いずれも POST）。初期表示・検索は Elasticsearch（`WEKO_AUTHORS_SEARCH_INDEX_NAME`＝`{prefix}-authors`）を参照する。
 - 補足：WEKO 著者IDの採番は DB シーケンス `authors_id_seq`。作成時に `idType:"1"`（WEKO）を自動付与。名寄せ（統合）タスクは `weko_deposit.tasks.update_items_by_authorInfo`。論理削除カラムは `is_deleted`。中間テーブル `author_community_relations`。アイテムにリンク済みは削除不可（`get_count_item_link`）。
 
 ## 更新履歴

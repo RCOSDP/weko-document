@@ -1,5 +1,7 @@
 # インデックス操作
 
+検索エンジン（OpenSearch）への curl の例は、opensearch コンテナの中（`docker compose exec opensearch bash`）で実行する。v2.2.0 の OpenSearch は https で、利用者とパスワードによる認証が要る。利用者とパスワードはコンテナの環境変数 `INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS` から渡す（自己署名の証明書のため `-k` を付ける）。OpenSearch 2 にはドキュメントの型が無いので、URL に型名（`item-v1.0.0`）を入れない。
+
 ## インデックスを削除する
 
 インデックスを削除する場合、アイテムの所属を外していく必要がある。本稿では手動でインデックスの削除を行う手法をまとめる。
@@ -106,29 +108,29 @@ DELETE FROM oaiserver_set WHERE id='1733503950790';
 
 
 ```
-curl http://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503900136"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503900136"}}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" https://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503900136"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503900136"}}}'
 ```
 
 
 ```
-curl http://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503930431"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503930431"}}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" https://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503930431"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503930431"}}}'
 ```
 
 
 ```
-curl http://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503950790"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503950790"}}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" https://localhost:9200/tenant1-weko/_update_by_query?pretty -H 'Content-type: application/json' -d '{"query":{"terms":{"path":["1733503950790"]}},"script":{"lang":"painless","source":"if(ctx._source.path!=null){ctx._source.path.removeIf(item -> item.toString().contains(params.pattern));}if(ctx._source._oai!=null){if(ctx._source._oai.sets!=null){ctx._source._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata.path!=null){ctx._source._item_metadata.path.removeIf(item -> item.toString().contains(params.pattern));}}if(ctx._source._item_metadata!=null){if(ctx._source._item_metadata._oai!=null){if(ctx._source._item_metadata._oai.sets!=null){ctx._source._item_metadata._oai.sets.removeIf(item -> item.toString().contains(params.pattern));}}}","params":{"pattern":"1733503950790"}}}'
 ```
 
 ```
-curl -XDELETE 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/oaiset-1733503900136:1733503930431:1733503950790'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XDELETE 'https://localhost:9200/tenant1-weko-item-v1.0.0/_doc/oaiset-1733503900136:1733503930431:1733503950790'
 ```
 
 ```
-curl -XDELETE 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/oaiset-1733503900136:1733503930431'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XDELETE 'https://localhost:9200/tenant1-weko-item-v1.0.0/_doc/oaiset-1733503900136:1733503930431'
 ```
 
 ```
-curl -XDELETE 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/oaiset-1733503900136'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XDELETE 'https://localhost:9200/tenant1-weko-item-v1.0.0/_doc/oaiset-1733503900136'
 ```
 
 ### インデックスのキャッシュを削除する

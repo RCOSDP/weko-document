@@ -83,7 +83,7 @@
 weko/blob/develop/modules/weko-admin/weko_admin/config.py  
 WEKO_ADMIN_FACET_SEARCH_SETTING_BUCKET_SIZE = 1000
 
-JPCOARの索引定義（/weko-schema-ui/weko_schema_ui/mappings/v6/weko/item-v1.0.0.json）にファセット検索用の項目をマッピングする。
+JPCOARの索引定義（/weko-schema-ui/weko_schema_ui/mappings/os-v2/weko/item-v1.0.0.json）にファセット検索用の項目をマッピングする。
 
 ファセット検索の対象項目のマッピングに対応するデータを持つ登録アイテムが存在する場合、当該ファセット項目のプルダウンに選択肢と、各選択肢に該当する登録アイテム数を表示する。
 

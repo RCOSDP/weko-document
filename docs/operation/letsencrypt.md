@@ -10,10 +10,10 @@ docker-compose run --rm certbot certonly --webroot -w /var/www/html -d <FQDN1> -
 
 ```
 $ docker-compose run --rm certbot certonly --webroot -w /var/www/html -d <FQDN1> -d <FQDN2> --email <Mail address> --agree-tos -n --expand
-WARNING: The ELASTICSEARCH_S3_ACCESS_KEY variable is not set. Defaulting to a blank string.
-WARNING: The ELASTICSEARCH_S3_SECRET_KEY variable is not set. Defaulting to a blank string.
-WARNING: The ELASTICSEARCH_S3_ENDPOINT variable is not set. Defaulting to a blank string.
-WARNING: The ELASTICSEARCH_S3_BUCKET variable is not set. Defaulting to a blank string.
+WARNING: The OPENSEARCH_S3_ACCESS_KEY variable is not set. Defaulting to a blank string.
+WARNING: The OPENSEARCH_S3_SECRET_KEY variable is not set. Defaulting to a blank string.
+WARNING: The OPENSEARCH_S3_ENDPOINT variable is not set. Defaulting to a blank string.
+WARNING: The OPENSEARCH_S3_BUCKET variable is not set. Defaulting to a blank string.
 Creating weko_certbot_run ... done
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 Plugins selected: Authenticator webroot, Installer None

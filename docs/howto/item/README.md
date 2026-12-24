@@ -1,5 +1,7 @@
 # アイテム操作
 
+検索エンジン（OpenSearch）への curl の例は、opensearch コンテナの中（`docker compose exec opensearch bash`）で実行する。v2.2.0 の OpenSearch は https で、利用者とパスワードによる認証が要る。利用者とパスワードはコンテナの環境変数 `INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS` から渡す（自己署名の証明書のため `-k` を付ける）。OpenSearch 2 にはドキュメントの型が無いので、URL に型名（`item-v1.0.0`）を入れない。
+
 ## 削除アイテムを削除前の状態に戻す
 
 削除アイテムを削除前の状態に戻す手法についてまとめる。
@@ -66,17 +68,17 @@ UPDATE 10
 ### 削除アイテムを検索する
 
 ```
-curl -XGET 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/_search_?pretty' -H 'Content-type: application/json' -d '{"query":{"wildcard":{"control_number":"2000002.*"}}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XGET 'https://localhost:9200/tenant1-weko-item-v1.0.0/_search?pretty' -H 'Content-type: application/json' -d '{"query":{"wildcard":{"control_number":"2000002.*"}}}'
 ```
 
 ### 削除アイテムの公開状態を公開にする
 
 ```
-curl -XPOST 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/_update_by_query?pretty' -H 'Content-type: application/json' -d '{"query":{"wildcard":{"control_number":"2000002.*"}},"script":{"lang":"painless","source":"ctx._source.publish_status='0'"}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XPOST 'https://localhost:9200/tenant1-weko-item-v1.0.0/_update_by_query?pretty' -H 'Content-type: application/json' -d '{"query":{"wildcard":{"control_number":"2000002.*"}},"script":{"lang":"painless","source":"ctx._source.publish_status='0'"}}'
 ```
 
 ```
-curl -XPOST 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/_update_by_query?pretty' -H 'Content-type: application/json' -d '{"query":{"term":{"control_number":"2000002"}},"script":{"lang":"painless","source":"ctx._source.publish_status='0'"}}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" -XPOST 'https://localhost:9200/tenant1-weko-item-v1.0.0/_update_by_query?pretty' -H 'Content-type: application/json' -d '{"query":{"term":{"control_number":"2000002"}},"script":{"lang":"painless","source":"ctx._source.publish_status='0'"}}'
 ```
 
 # アイテム検索
@@ -84,7 +86,7 @@ curl -XPOST 'http://localhost:9200/tenant1-weko-item-v1.0.0/item-v1.0.0/_update_
 ## 日時で検索する
 
 ```
-curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"_created":{"lt":"2025-01-11T02:33"}}},"_source":["_id","_created","_updated"]}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" "https://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"_created":{"lt":"2025-01-11T02:33"}}},"_source":["_id","_created","_updated"]}'
 ```
 
 ```
@@ -129,8 +131,10 @@ curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: appli
 ## タイムゾーンを指定した日時で検索する
 
 
+ホストから `docker-compose exec` で実行する場合は、`INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS` をホストのシェルに設定してから実行する。
+
 ```
-$ docker-compose -f docker-compose2.yml exec elasticsearch curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"_created":{"lt":"2025-10-11T02:23:54","time_zone":"+09:00"}}},"_source":["_id","_created","_updated"]}'
+$ docker-compose -f docker-compose2.yml exec opensearch curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" "https://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"_created":{"lt":"2025-10-11T02:23:54","time_zone":"+09:00"}}},"_source":["_id","_created","_updated"]}'
 {
   "took" : 8,
   "timed_out" : false,
@@ -192,7 +196,7 @@ $ docker-compose -f docker-compose2.yml exec elasticsearch curl "http://localhos
 ## 年月で検索する
 
 ```
-curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"publish_date":{"gte":"2025-01"}}},"_source":["_id","publish_date"]}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" "https://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"range":{"publish_date":{"gte":"2025-01"}}},"_source":["_id","publish_date"]}'
 ```
 
 ```
@@ -253,7 +257,7 @@ curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: appli
 ## Created and 日付 で検索する
 
 ```
-curl "http://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"nested":{"path":"date","query":{"bool":{"must":[{"term":{"date.dateType":{"value":"Created"}}},{"range":{"date.value":{"gte":"2025"}}}]}}}},"_source":["_id","date","control_number"]}'
+curl -k -u "${INVENIO_OPENSEARCH_USER}:${INVENIO_OPENSEARCH_PASS}" "https://localhost:9200/tenant1-weko/_search?pretty" -H "Content-type: application/json" -d '{"query":{"nested":{"path":"date","query":{"bool":{"must":[{"term":{"date.dateType":{"value":"Created"}}},{"range":{"date.value":{"gte":"2025"}}}]}}}},"_source":["_id","date","control_number"]}'
 ```
 
 ```

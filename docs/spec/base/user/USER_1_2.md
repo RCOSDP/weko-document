@@ -160,7 +160,7 @@
 - ［検索］ボタンを押下せず、テキストボックス内にカーソルキーがある状態でエンターキーを押下することでも検索処理を実行する。
 - 検索項目の選択肢は、weko_search_ui.config.py WEKO_SEARCH_KEYWORDS_DICTで設定している。
 - 検索項目と対応するキーを表 1-2-2に示す。
-  - weko_schema_ui.mappings.v6.weko.item-v1.0.0.jsonにてElasticsearchでの文字解析方法を設定している。
+  - weko_schema_ui.mappings.os-v2.weko.item-v1.0.0.jsonにてElasticsearchでの文字解析方法を設定している。
   - FullText: 全文検索
 
 表 1-2-2　検索項目と対応するキー

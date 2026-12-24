@@ -173,7 +173,7 @@
     * 基本監査ログ
         * [ADMIN-17-1: エクスポート](./admin/ADMIN_17_1.md)
     * メンテナンス
-        * [ADMIN-15-1: Elasticsearchインデックス](./admin/ADMIN_15_1.md)
+        * [ADMIN-15-1: インデックス再作成](./admin/ADMIN_15_1.md)
     * プロフィール
         * [ADMIN-18-1:プロフィール設定編集機能](./admin/ADMIN_18_1.md)
 * [WebAPI](./api/README.md)

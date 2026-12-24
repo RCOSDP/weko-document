@@ -100,7 +100,7 @@
 
 ## 関連モジュール
 
-  - invenio-stats：register_events 関数にて、各インデックスに対する処理クラス、前処理を設定している
+  - invenio-stats：config.py の STATS_EVENTS にて、各イベントに対する処理クラス、前処理を設定している（【v2.2.0】）
 
   - weko-admin：画面表示と集計除外処理を定義する
 
@@ -174,46 +174,38 @@
 
 3. イベントログ処理
 
-  - modules/invenio-stats/invenio_stats/contrib/registrations.py の register_events 関数で初期化
+  - 【v2.2.0】modules/invenio-stats/invenio_stats/config.py の STATS_EVENTS で設定する（contrib/registrations.py の register_events 関数は無くなった）
 
-  - 下記、register_events 関数にて、各インデックスに対する処理クラス、前処理を設定している。  
+  - 下記、STATS_EVENTS にて、各イベントに対する処理クラス、前処理を設定している。テンプレートは全イベント共通の invenio_stats.contrib.events で、イベントは 1 本のインデックス（{prefix}-events-stats-index）に event_type を付けて格納される。  
     ログ解析機能を利用して設定された情報は flag_restricted 関数内で利用されている。
 
-> 〜省略〜
-> 
-> def register_events():
-> 
-> """Register sample events."""
-> 
-> return [
-> 
-> dict(
-> 
-> event_type='celery-task',
-> 
-> templates='invenio_stats.contrib.celery_task',
-> 
-> processor_class=EventsIndexer,
-> 
-> processor_config=dict(
-> 
-> preprocessors=[
-> 
-> flag_restricted,
-> 
-> flag_robots,
-> 
-> anonymize_user,
-> 
-> build_celery_task_unique_id
-> 
-> ],
-> 
-> suffix="%Y",
-> 
-> )),
-> 
-> 〜省略〜
+```
+〜省略〜
+
+STATS_EVENTS = {
+    "celery-task": {
+        "templates": "invenio_stats.contrib.events",
+        "signal": [
+            "invenio_oaiharvester.signals.oaiharvest_finished",
+            "weko_sitemap.signals.sitemap_finished"
+        ],
+        "event_builders": [
+            "invenio_stats.contrib.event_builders.celery_task_event_builder"
+        ],
+        "cls":EventsIndexer,
+        "params": {
+            "preprocessors": [
+                flag_restricted,
+                flag_robots,
+                anonymize_user,
+                build_celery_task_unique_id
+            ],
+            "suffix": "%Y",
+        }
+    },
+
+〜省略〜
+```
 
   - 上記のflag_restricted関数内でweko_admin.api.is_restricted_user関数を呼び出して対象のログが除外対象かどうかのチェックを行う
     
