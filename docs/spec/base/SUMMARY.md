@@ -169,6 +169,7 @@
         * [ADMIN-14-21: その他](./admin/ADMIN_14_21.md)
         * [ADMIN-14-22: メールテンプレート](./admin/ADMIN_14_22.md)
         * [ADMIN-14-23: CRIS連携](./admin/ADMIN_14_23.md)
+        * [ADMIN-14-24: コミュニティページ](./admin/ADMIN_14_24.md)
     * 基本監査ログ
         * [ADMIN-17-1: エクスポート](./admin/ADMIN_17_1.md)
     * メンテナンス

@@ -26,7 +26,8 @@
 
   - アイテム詳細画面のメタデータのラベルが複数言語表示される
 
-      - ラベルの表示を、【Administration > アイテムタイプ管理(ItemTypes) >メタデータ (Metadata) 画面】の 「Localization Settings」 での「Japanese」/「English」テキストボックスに設定する。
+      - 【Administration > アイテムタイプ管理(ItemTypes) >メタデータ (Metadata) 画面】の 「Localization Settings」 の「Japanese」/「English」に設定した内容を、ラベルに表示する。
+        - 「公開日」については、上記設定が無い場合はコンフィグ（weko-itemtypes-ui の WEKO_ITEMTYPES_UI_PUBDATE_DEFAULT_TITLES）の内容を固定表示する。
 
   - アイテムの詳細画面での作成者について表示する。
 
@@ -399,3 +400,4 @@
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2024/07/1 | 7733de131da9ad59ab591b2df1c70ddefcfcad98 | v1.0.7対応 |
 | 2026/10/05 | 508030789 | release_v2.1.0突合：Access Rights 読み替え条件の訂正、バージョン削除の流れを `delete_version` 準拠に訂正、削除・復元等の認可（`record_edit_permission_required`、issue62569/62807）と詳細画面の性能キャッシュを実装補足に追記 |
+| （リリース日） | - | アイテム詳細画面のラベルの表示（「公開日」の既定のラベル）を追記 |

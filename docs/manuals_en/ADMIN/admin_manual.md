@@ -664,6 +664,8 @@ The format conventions used in this document are as follows:
 
 [16.24.2 Set up the merge mode](#set-up-the-merge-mode)
 
+[16.25 Edit the community tab](#edit-the-community-tab)
+
 [17. Log Management](#log-management)
 
 [17.1 Export the basic audit logs](#export-the-basic-audit-logs)
@@ -1638,6 +1640,14 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>CRIS Linkage</td>
 <td>〇</td>
 <td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Communities Page</td>
+<td>〇</td>
+<td>×</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -7065,7 +7075,15 @@ If you do not enter an item type name, the error message "Item type name is blan
 
 > The newly created item type name is suffixed with "(1)" in the "Standard Item Type" list.
 > 
-> "Publish Date" is always displayed as a default element. Since this is a required field on the item registration screen, the option "Required" is checked and cannot be changed.
+> "Publish Date", "Title" and "Resource Type" are always displayed as default elements. "Title" and "Resource Type" cannot be deleted.
+> 
+> The option "Required" of "Publish Date", "Title" and "Resource Type" is checked and cannot be changed.
+> 
+> The option "Multiple" (Allow Multiple) of "Publish Date" and "Resource Type" is unchecked and cannot be changed.
+> 
+> The option "Allow Multiple" of "Title" is checked and cannot be changed. The options "List Display", "Specify Newline", "Hide" and "Display on one line" of "Title" are unchecked and cannot be changed.
+> 
+> The element name of "Publish Date" can be edited in the same way as other metadata. By default, the value set in the configuration is displayed.
 
 ### Copy item types
 
@@ -18494,6 +18512,67 @@ If no specified document exists, a new achievement is registered. If a similar d
 Even if a similar document exists, the input data is treated as a separate achievement and forcibly registered as new. However, if the similar document has been registered or updated by someone other than the institution (such as the member themselves), the input data cannot be added.
 
 By default, "similar merge(similar data priority)" is selected.
+
+## Edit the community tab
+
+This section explains how to edit the community tab (title, supplement and icon) displayed on the top page and other pages.
+
+1.  Click "Setting", and then click "Communities Page".
+
+The screen for editing the community tab appears.
+
+2.  Specify the elements.
+
+The elements are shown below.
+
+<table>
+<thead>
+<tr class="header">
+<th>Element name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title (English)</td>
+<td><p>Enter the title of the community tab displayed in English.</p>
+<p>The default value is "Communities".</p>
+<p>This element is required. You cannot save it with this element left blank.</p></td>
+</tr>
+<tr class="even">
+<td>Title (Japanese)</td>
+<td><p>Enter the title of the community tab displayed in Japanese.</p>
+<p>The default value is "コミュニティ".</p>
+<p>Click "Title add" to show the field. Click "Delete" to hide the field.</p>
+<p>If the Japanese title is blank, the English title is displayed also in Japanese.</p></td>
+</tr>
+<tr class="odd">
+<td>Supplement</td>
+<td><p>Enter the supplementary text displayed on the community tab.</p>
+<p>The default value is "created and curated by WEKO3 users". If it is blank, the default value is displayed.</p></td>
+</tr>
+<tr class="even">
+<td>Icon</td>
+<td><p>Enter the icon displayed on the community tab as a class name of Font Awesome (4.x).</p>
+<p>The default value is "fa fa-group". If it is blank, the default icon is displayed.</p>
+<p>Click "Draw" to check the icon you entered.</p></td>
+</tr>
+</tbody>
+</table>
+
+3.  Click "Save".
+
+The setting is saved.
+
+Click "here." below the icon field to find the class names of the icons on the following site.
+
+https://fontawesome.com/v4/icons/
+
+If the icon of the class name you entered does not exist, the error message "Invalid icon class." appears when you click "Draw" or "Save".
+
+If you click "Save" with the English title left blank, the error message "Title is blank." appears.
+
+The community tab is displayed when "Display" of "Community" is checked on the "Setting" - "Search" screen (unchecked by default). See "[Configure the index tree/facet display](#configure-the-index-treefacet-display)" for more information.
 
 
 # Log Management

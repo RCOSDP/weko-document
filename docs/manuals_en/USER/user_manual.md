@@ -4263,6 +4263,8 @@ Communities can be explored when the System is configured to display communities
 
 The "Communities" screen appears.
 
+The title, supplement and icon of the "Communities" tab can be edited on "Setting" - "Communities Page" of the Administration screen (System Administrator).
+
 ![](media/media/image237.png)
 
 Table 9-1. The elements in the "Communities" screen

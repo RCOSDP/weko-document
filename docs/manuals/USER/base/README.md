@@ -4895,6 +4895,8 @@ researchmap連携を行う手順について説明します。
 1.  ［ホーム］画面の［Communities］タブをクリックします。
     
     ［Communities］画面が表示されます。
+    
+    ［Communities］タブのタイトル・補足文・アイコンは、管理画面の［設定］-［Communities Page］で編集できます（システム管理者）。
 
 ![](media/media/image270.png)
 
