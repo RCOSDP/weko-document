@@ -4257,7 +4257,17 @@ WEKO_SEARCH_UI_IMPORT_REPLACE_RULE_MAP = {
 <td>各アイテムのアイテムIDが表示されます。</td>
 </tr>
 <tr class="even">
-<td>【v2.1.0】ステータス</td>
+<td>【v2.0.0】ステータス</td>
+<td><p>アイテムのインポート処理の状態が表示されます。</p>
+<ul>
+<li><p>Waiting：処理待ちです。</p></li>
+<li><p>Processing：処理中です。</p></li>
+<li><p>Done：処理が完了しました。</p></li>
+<li><p>FAILURE：処理に失敗しました。</p></li>
+</ul></td>
+</tr>
+<tr class="even">
+<td>【v2.2.0以降】ステータス</td>
 <td><p>アイテムのインポート処理の状態が表示されます。</p>
 <ul>
 <li><p>Start：処理の開始前です。</p></li>
@@ -4267,7 +4277,15 @@ WEKO_SEARCH_UI_IMPORT_REPLACE_RULE_MAP = {
 </ul></td>
 </tr>
 <tr class="odd">
-<td>【v2.1.0】インポート結果</td>
+<td>【v2.0.0】インポート結果</td>
+<td><p>アイテムのインポート結果が表示されます。</p>
+<ul>
+<li><p>Success：インポートに成功しました。</p></li>
+<li><p>Error：インポートに失敗した場合、「Error: 」に続けてその理由（表 3-7のメッセージ、「Elasticsearchの更新に失敗しました。」等）が表示されます。</p></li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td>【v2.2.0以降】インポート結果</td>
 <td><p>アイテムのインポート結果が表示されます。</p>
 <ul>
 <li><p>To Do：処理待ちです。</p></li>

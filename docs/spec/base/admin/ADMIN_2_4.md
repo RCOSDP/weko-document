@@ -228,7 +228,12 @@
 
 ⑥表/ステータス（Status）
 
-  - 【v2.1.0】Celeryタスクの結果（task_result）に応じて以下を表示する。
+  - 【v2.0.0】Celeryタスクの状態（task_status）に応じて以下を表示する。
+      - PENDING→「Waiting」
+      - STARTED→「Processing」
+      - SUCCESS→「Done」
+      - FAILURE→「FAILURE」
+  - 【v2.2.0以降】Celeryタスクの結果（task_result）に応じて以下を表示する。
       - タスク結果が未取得→「Start」
       - 登録成功（task_result.success が真）→「成功」（Success）
       - 実行中（task_status が STARTED）→「Started」
@@ -236,14 +241,18 @@
 
 ⑦表/インポート結果（Import Result）
 
-  - 【v2.1.0】Celeryタスクの状態（task_status）に応じて以下を表示する。
+  - 【v2.0.0】Celeryタスクの結果（task_result）に応じて以下を表示する。
+      - 登録成功→「Success」
+      - 登録失敗→「Error: <翻訳済みメッセージ>」（error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch / failed_to_save_doi の場合。それ以外は空欄）
+      - 結果なし→空欄
+  - 【v2.2.0以降】Celeryタスクの状態（task_status）に応じて以下を表示する。
       - PENDING→「To Do」（日本語訳なし）
       - STARTED→「Doing」（日本語訳なし）
       - SUCCESS かつ登録成功→「完了」（Done）
       - SUCCESS かつ登録失敗→エラーメッセージ。error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch の場合は「Error msg : <翻訳済みメッセージ>」、それ以外は error_id をそのまま表示する
       - FAILURE→「FAILURE」
 
-> 【v2.1.0】実装補足（v2.1.0）：#61684 で列見出しが「Status」「Import Result」に戻された（一時的に存在した「Action」「Work Flow Status」「Processing」「Waiting」のラベルは削除）。終了日（④）は `/check_status`（`ItemImportView.get_status`）でタスクの完了（成功／失敗）を検知した時点の **UTC** 日時（`datetime.utcnow()`）であり、開始日（③）は Celery ワーカーの `datetime.now()`（サーバーのローカル時刻）である。
+> 【v2.2.0以降】実装補足：終了日（④）は `/check_status`（`ItemImportView.get_status`）でタスクの完了（成功／失敗）を検知した時点の **UTC** 日時（`datetime.utcnow()`）であり、開始日（③）は Celery ワーカーの `datetime.now()`（サーバーのローカル時刻）である。
 
 <a id="インポートファイルtsvファイルについて"></a>
 
