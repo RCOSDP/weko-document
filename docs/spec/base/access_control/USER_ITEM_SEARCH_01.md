@@ -175,10 +175,10 @@
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本画面／操作のアクセス可否は、対応するビューの権限ファクトリ・`@login_required`・所有者/ロール判定で担保される。閲覧系は `weko_records_ui.permissions.page_permission_factory` / `check_file_download_permission`、検索系は `weko_search_ui.query.get_permission_filter`、所有者判定は `check_created_id`（`created_by`/`owner`/`weko_shared_ids` のいずれか一致。ロール非依存のため「作成者:自分＝一般ユーザー×」はコード強制でなく実務上の前提）を用いる。
 
-### 実装上の変更（release_v2.1.0：認可の強化）
+### 実装上の変更（認可の強化）
 
-- 【v2.1.0】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：`path_str` の各要素が数字（1〜18桁）でなければ 400。閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。
-- 【v2.1.0】**雑誌情報**（`weko_search_ui.views.journal_detail`、`/journal_info/<index_id>`）：`weko_search_ui.utils.check_index_permission` デコレータにより、存在しないインデックスは 404、上記条件1〜4（`filter_index_list_by_role`）で閲覧できないインデックスは 403（issue62782/62796）。
+- 【v2.0.5】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：インデックス ID の形でない要素、閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。
+- 【v2.0.5】**雑誌情報**（`weko_search_ui.views.journal_detail`、`/journal_info/<index_id>`）：`weko_index_tree.utils.check_index_permissions` でインデックス（とその親インデックスすべて）を閲覧できるか判定し、閲覧できない・存在しない・削除済みのインデックスは空の JSON（`{}`）を返す（雑誌情報を返さない）。
 - **検索画面のフィードバックメール一覧**（`/search/feedback_mail_list`）：`@login_required` に加えシステム管理者・リポジトリ管理者・コミュニティ管理者に限定（`roles_required`。それ以外は 403）。
 - 【v2.0.4】未ログインでの AJAX 呼び出しが `@login_required` に当たった場合、ログイン画面への 302 ではなく 401 JSON（`{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON` 既定 True）。通常の画面遷移・iframe 内の遷移は従来どおりログイン画面へ遷移する。
 

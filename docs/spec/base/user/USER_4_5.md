@@ -186,7 +186,7 @@ Item Registrationの一部として、ファイルをアップロードしてそ
 
 Creative Commonsのライセンス表記を設定する
 
-- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L391>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/config.py>（`scripts/instance.cfg` には定義が無く、weko-records-ui の `config.py` の既定値が使われる）
 - 設定キー： 「WEKO_RECORDS_UI_LICENSE_DICT」
 - 現在の設定値：
 
@@ -208,8 +208,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'cc-0.png',
         'href_pdf': 'https://creativecommons.org/publicdomain/zero/1.0/'
                     'deed.ja',
-        'txt': 'This work is licensed under a Public Domain Dedication '
-               'International License.'
+        'txt': 'This work is dedicated to the public domain under the CC0 1.0 Universal Public Domain Dedication.'
     },
     # version 3.0
     {
@@ -222,7 +221,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by.png',
         'href_pdf': 'http://creativecommons.org/licenses/by/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               ' 3.0 International License.'
+               ' 3.0 Unported License.'
     },
     {
         'name': _(
@@ -236,7 +235,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-sa.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-sa/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-ShareAlike 3.0 International License.'
+               '-ShareAlike 3.0 Unported License.'
     },
     {
         'name': _(
@@ -249,7 +248,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-nd.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-nd/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-NoDerivatives 3.0 International License.'
+               '-NoDerivs 3.0 Unported License.'
 
     },
     {
@@ -264,7 +263,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-nc.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-nc/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-NonCommercial 3.0 International License.'
+               '-NonCommercial 3.0 Unported License.'
     },
     {
         'name': _(
@@ -278,7 +277,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-nc-sa.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-nc-sa/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-NonCommercial-ShareAlike 3.0 International License.'
+               '-NonCommercial-ShareAlike 3.0 Unported License.'
     },
     {
         'name': _(
@@ -292,7 +291,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-nc-nd.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-nc-nd/3.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-NonCommercial-ShareAlike 3.0 International License.'
+               '-NonCommercial-NoDerivs 3.0 Unported License.'
     },
     # version 4.0
     {
@@ -375,7 +374,7 @@ WEKO_RECORDS_UI_LICENSE_DICT = [
         'src_pdf': 'by-nc-nd.png',
         'href_pdf': 'http://creativecommons.org/licenses/by-nc-nd/4.0/',
         'txt': 'This work is licensed under a Creative Commons Attribution'
-               '-NonCommercial-ShareAlike 4.0 International License.'
+               '-NonCommercial-NoDerivatives 4.0 International License.'
     },
 ]
 ```

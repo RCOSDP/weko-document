@@ -63,7 +63,7 @@
     - この操作を行ったレコードは、詳細（Details）タブを表示するとJSONが「null」に変化している
       - 一覧（List）タブでも詳細（Details）タブでもStatusは変化しない
   - レコードメタデータ行にて目アイコンを押すと、該当レコードメタデータの詳細情報を詳細（Details）タブに表示する
-  - レコードメタデータ行にてごみ箱アイコンを押すと、該当レコードメタデータを物理削除し、メッセージを画面上部に表示する  
+  - レコードメタデータ行にてごみ箱アイコンを押すと、「選択▼」の［削除（Delete）］と同じく該当レコードメタデータのJSONを「null」にし、メッセージを画面上部に表示する  
     メッセージ：  
     　日本語：「レコード数＋レコードが正常に削除されました。」  
     　英語：「Record was successfully deleted.」
@@ -91,9 +91,11 @@
   - object_uuidがrecords_metadataテーブルでのidと一致する
 - 詳細（Details）タブでの操作は、以下のように処理される
   - ［削除（Delete）］ボタンを押したときには'/soft_delete/&lt;string:id&gt;'の形で、［復元（Restore）］ボタンを押したときには'/restore/&lt;string:id&gt;'の形でリクエストのURLを作成する
+    - 【v2.0.6】どちらも POST で、詳細画面に埋め込まれたフォームトークン（`csrf_token`。`flask_admin.form.SecureForm`）を送る。トークンが無い・誤っている・期限切れの POST は、何も読み書きせずに 400 を返す。GET では削除・復元できない
+    - 対象のPIDが存在しない場合は 404 を返す
     - ［削除（Delete）］ボタンではweko_records_ui.utils.soft_delete関数、［復元（Restore）］ボタンではweko_records_ui.utils.restore関数が呼び出される
     - 対象レコードがロックされている場合は、削除されずにcode=-1・is_locked=Trueが返る
-- 一覧（List）タブにて、レコードをチェックして「選択▼」（With selected▼）タブの［削除（Delete）］ボタンを押すと、チェックしたレコードごとにinvenio_records.admin.RecordMetadataModelView.delete_modelメソッドが呼び出される
+- 一覧（List）タブにて、レコードをチェックして「選択▼」（With selected▼）タブの［削除（Delete）］ボタンを押すと、または行のごみ箱アイコンを押すと、チェックしたレコード（ごみ箱アイコンはその行のレコード）ごとにinvenio_records.admin.RecordMetadataModelView.delete_modelメソッドが呼び出される（フォームの基底クラスは `SecureForm` で、フォームトークンが必要）
   - 該当レコードのJSONが「null」だった場合は処理を終了する
   - invenio_records.api Record.deleteメソッドによって、該当レコードのJSONを「null」にする
 

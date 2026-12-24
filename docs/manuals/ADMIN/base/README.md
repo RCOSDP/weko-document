@@ -9067,7 +9067,7 @@ Repositoryは「Root Index」を選択します。
      
      詳細が表示されます。
 
-【v2.1.0】学認（GakuNin mAP）連携を設定している場合（WEKO_ACCOUNTS_IDP_ENTITY_ID にIdPのエンティティIDを設定している場合）、一覧・詳細・編集画面の［Owner］には、GakuNin mAPから付与されたロール名が次の表示名に変換されて表示されます。
+【v2.1.0】学認（GakuNin mAP）連携を設定している場合（WEKO_ACCOUNTS_IDP_ENTITY_ID にこのリポジトリのShibboleth SPのエンティティIDを設定している場合。設定名に反してIdPのエンティティIDではありません）、一覧・詳細・編集画面の［Owner］には、GakuNin mAPから付与されたロール名が次の表示名に変換されて表示されます。
 
 | GakuNin mAPのロール | 表示名 |
 | --- | --- |
@@ -9076,7 +9076,7 @@ Repositoryは「Root Index」を選択します。
 | リポジトリ固有のロール（jc_&lt;FQDN&gt;_ro_cadm） | Community Administrator |
 | リポジトリ固有のロール（jc_&lt;FQDN&gt;_ro_cont） | Contributor |
 
-※&lt;FQDN&gt;は、IdPのエンティティIDのホスト名に含まれる「.」「-」を「_」に置き換えた文字列です。
+※&lt;FQDN&gt;は、WEKO_ACCOUNTS_IDP_ENTITY_ID（SPのエンティティID）のホスト名に含まれる「.」「-」を「_」に置き換えた文字列です。
 
 #### コミュニティを作成する
 

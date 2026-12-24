@@ -13333,7 +13333,7 @@ The "List" tab shows a list of communities. ★&lt;You can filter the list by se
 
 The details appear.
 
-[v2.1.0] If GakuNin mAP integration is configured (an IdP entity ID is set in WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID), the role names given by GakuNin mAP are converted to the following display names in "Owner" in the list, details, and edit screens.
+[v2.1.0] If GakuNin mAP integration is configured (the entity ID of the Shibboleth SP of this repository is set in WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID; despite the name, it is not the entity ID of the IdP), the role names given by GakuNin mAP are converted to the following display names in "Owner" in the list, details, and edit screens.
 
 | GakuNin mAP role | Display name |
 | --- | --- |
@@ -13342,7 +13342,7 @@ The details appear.
 | Repository-specific role (jc\_&lt;FQDN&gt;\_ro\_cadm) | Community Administrator |
 | Repository-specific role (jc\_&lt;FQDN&gt;\_ro\_cont) | Contributor |
 
-\* &lt;FQDN&gt; is the host name of the IdP entity ID with "." and "-" replaced by "\_".
+\* &lt;FQDN&gt; is the host name of WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID (the SP entity ID) with "." and "-" replaced by "\_".
 
 ### Create a community
 
