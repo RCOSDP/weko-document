@@ -14222,11 +14222,11 @@ Table 11-3. The elements on the Resync create tab
 </tr>
 <tr class="odd">
 <td>From Date</td>
-<td>Enter the start date and time of the data collection.</td>
+<td>Enter the start date and time of the data collection. *This is valid only when Resync Mode is set to "Incremental".</td>
 </tr>
 <tr class="even">
 <td>Until Date</td>
-<td>Enter the end date and time of the data collection.</td>
+<td>Enter the end date and time of the data collection. *Not currently in use.</td>
 </tr>
 <tr class="odd">
 <td>Target Index<sup>*</sup></td>
@@ -14239,11 +14239,11 @@ Table 11-3. The elements on the Resync create tab
 <p>You have three options: "Baseline", "Incremental" and "Audit".</p>
 <ul>
 <li><blockquote>
-<p>If you select "Baseline", you can specify only the URL of the Resourcelist as the Base URL.<br />
-　★In this case, you do not need to specify "From date" and "Until date" because the data collection is based on the date contained in the ResourceList.</p>
+<p>If you select "Baseline", you can specify the URL of the description, capabilitylist, Resourcelist-Index or Resourcelist as the Base URL.<br />
+　★In this case, you do not need to specify "From date" because the data collection is based on the date contained in the ResourceList.</p>
 </blockquote></li>
 <li><blockquote>
-<p>If you select "Incremental", you can specify only the URL of the Changelist as the Base URL.</p>
+<p>If you select "Incremental", you can specify the URL of the description, capabilitylist, Changelist-Index or Changelist as the Base URL.</p>
 </blockquote></li>
 <li><blockquote>
 <p>If you select "Audit", the Import button will not be displayed; it is a function that checks the sync state with the Source server and any changes to the ResourceList.</p>
@@ -14256,7 +14256,7 @@ Table 11-3. The elements on the Resync create tab
 <tr class="odd">
 <td>Saving Format</td>
 <td><p>Specify a data format to be synchronized with the target repository.</p>
-<p>The supported format is "JPCOAR-XML".</p></td>
+<p>The supported formats are "JPCOAR-XML", "BIOSAMPLE-JSON-LD" and "BIOPROJECT-JSON-LD".</p></td>
 </tr>
 </tbody>
 </table>
@@ -14270,6 +14270,8 @@ Table 11-3. The elements on the Resync create tab
 > The Resync is created.
 > 
 > If you do not specify the required fields, the error message "&lt;element\_name&gt; is required" will be displayed.
+> 
+> If the date format of "From Date" or "Until Date" is incorrect, the error message "The input value for &lt;element\_name&gt; is incorrect." will be displayed.
 
 ### Edit a Resync
 
@@ -16615,6 +16617,10 @@ If "WEKO\_SEARCH\_FIX\_ACCESSRIGHTS" is enabled (True) in the configuration file
 In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The relevant "Delete" screen appears. When you click the "Delete" button, a popup window will appear asking you to confirm the action. Click the \[OK\] button to delete the facet element.
 
 ![](media/media/image396.png)
+
+Additional Information:
+
+Faceted search has a function to display only the values that match the display language, which can be controlled in the config file (WEKO\_SEARCH\_UI\_FACET\_LANG\_DISP\_FLG; default: disabled). When this function is not used, all registered values are displayed regardless of the language, and when it is used, only the values that match the display language are displayed.
 
 ## Configure the site information
 

@@ -47,7 +47,7 @@ resyncを利用して外部機関からデータを収集する
     - Resync mode
       - Baseline/Incremental/Audit
     - Saving format
-      - JPCOAR-XMLのみ
+      - JPCOAR-XML/BIOSAMPLE-JSON-LD/BIOPROJECT-JSON-LD
 
 - 「Create」タブにて「Resync」を作成する
   - 入力情報は以下の通りである
@@ -61,23 +61,25 @@ resyncを利用して外部機関からデータを収集する
       - Statusが「Automatic」の場合のみに表示する
       - 入力欄は空にできず、1以上の整数のみ設定可能
       - デフォルト：1
-    - From Date：期間‐開始日時。カレンダーから選択
-    - Until Date：期間‐開始日時。カレンダーから選択
+    - From Date：期間‐開始日時。カレンダーから選択 ※Resync Modeが「Incremental」の場合のみ有効。
+    - Until Date：期間‐終了日時。カレンダーから選択 ※現在未使用。
     - Target Index：収集されたアイテムに対して登録先インデックスを指定。必須項目。システムに登録されているインデックスツリー一覧から選択。サブリポジトリ管理者の場合はサブリポジトリに属するインデックスのみ表示する。
     - Resync Mode
       - 選択肢：Audit、Baseline、Incremental
-        - Baselineの時に、resourcelistのURLのみを「Base URL」に指定できる  
-          ResourceListを使ってその中の日付をベースにデータを取得しているので、From date/Until dateの指定は不要になる
-        - Incrementialの時に、changelistのURLのみを「Base URL」に指定できる
+        - Baselineの時に、description、capabilitylist、Resourcelist-Index、ResourcelistのURLを「Base URL」に指定できる  
+          ResourceListを使ってその中の日付をベースにデータを取得しているので、From dateの指定は不要になる
+        - Incrementalの時に、description、capabilitylist、Changelist-Index、ChangelistのURLを「Base URL」に指定できる
         - Auditの時に、Sourceサーバーと実行しているかどうか、  
           ResourceListの変更があるかどうかチェックする機能なのでImportボタンを表示されない
       - デフォルト：Baseline
     - Saving format
-      - 値：JPCOAR-XML
+      - 選択肢：JPCOAR-XML、BIOSAMPLE-JSON-LD、BIOPROJECT-JSON-LD
   - ［Create］ボタンを押すと、入力内容をチェックし、問題がなければ、「Resync」のレコードを作成し、「List」タブに移動する
     - エラーの場合は以下の通りである
       - 必須項目を入力しない場合、以下のようなエラーメッセージを表示する  
         エラーメッセージ：「{項目名} is required」
+      - 「From Date」、「Until Date」の日付のフォーマットが正しくない場合、以下のようなエラーメッセージを表示する  
+        エラーメッセージ：「{項目名} の入力値が正しくありません。」
   - ［Create and Add Another］ボタンを押すと、［Create］ボタンを押したときと同様の処理によって設定された内容のレコードを作成して、他の「Resync」を作成可能とする
   - ［Cancel］ボタンを押すと、設定された「Resync」を追加せずに、「List」タブに移動する
 
