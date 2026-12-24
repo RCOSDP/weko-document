@@ -138,6 +138,42 @@ reindex時、ボディサイズがINDEXER_MAX_BODY_SIZEを超える場合は、B
 INDEXER_MAX_BODY_SIZE = 62914560
 ```
 
+## OpenSearch の運用（v2.2.0）
+
+### 接続の設定
+
+WEKO（web・worker）から OpenSearch への接続は、`scripts/instance.cfg` の次の設定で決まる。値は環境変数から入れる（`docker-compose2.yml` の web・worker の `environment`）。
+
+| 設定 | instance.cfg の値 | 内容 |
+| --- | --- | --- |
+| `SEARCH_HOSTS` | 環境変数 `INVENIO_OPENSEARCH_HOST` | 接続先のホスト（docker compose では `opensearch`） |
+| `SEARCH_INDEX_PREFIX` | 環境変数 `SEARCH_INDEX_PREFIX` に `-` を付けたもの | インデックスの接頭辞（例：環境変数が `tenant1` なら `tenant1-`） |
+| `SEARCH_CLIENT_CONFIG` | `http_auth`（環境変数 `INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS`）、`use_ssl: True`、`verify_certs: False`、`timeout: 60`、`max_retries: 5` | https で接続し、Basic 認証を使う。証明書は検証しない |
+
+- `instance.cfg` には `SEARCH_OPENSEARCH_HOSTS`（環境変数 `INVENIO_ELASTICSEARCH_HOST`）も書かれているが、接続先を変えるときは `SEARCH_HOSTS` と環境変数 `INVENIO_OPENSEARCH_HOST` を合わせて変える。
+- OpenSearch のコンテナには、管理者（`admin`）の初めのパスワードを環境変数 `OPENSEARCH_INITIAL_ADMIN_PASSWORD` で渡す。compose ファイルの値は例なので、運用する環境では必ず変える。
+- OpenSearch を見るための画面として、opensearch-dashboards（ポート 5601。任意）を compose に含めている。WEKO の動作には要らない。
+
+### WEKO が使う利用者の作成
+
+WEKO は `admin` ではなく、専用の利用者（環境変数 `INVENIO_OPENSEARCH_USER`。既定の名前は `invenio`）で接続する。新しく構築するときは `scripts/populate-instance.sh` が、OpenSearch のセキュリティの API で作る（`backend_roles` は `admin`）。
+
+```
+curl -ku admin:<admin のパスワード> -XPUT "https://opensearch:9200/_plugins/_security/api/user/invenio" \
+  -H 'Content-Type:application/json' -d '{"password": "<invenio のパスワード>", "backend_roles": ["admin"]}'
+```
+
+パスワードは `INVENIO_OPENSEARCH_PASS` と同じにする。
+
+### 統計のインデックスの ISM ポリシー
+
+統計の 2 本のインデックス（`{prefix}-events-stats-index`・`{prefix}-stats-index`）は、ISM のポリシー `weko_stats_policy` でロールオーバーする。
+
+- 状態は `hot` の 1 つだけで、大きさが 50GB を超えたらロールオーバーする（`rollover.min_size: 50gb`）。
+- `ism_template` の対象は `*-events-stats-index-*` と `*-stats-index-*`。ポリシーは同じクラスタのすべての接頭辞（テナント）に効く。
+- `ism_template` はポリシーより後に作ったインデックスにだけ効くため、最初のインデックス（`{prefix}-stats-index-000001`・`{prefix}-events-stats-index-000001`。書き込み用のエイリアスを付けて作る）には、ポリシーを明示して付ける（`_plugins/_ism/add`）。
+- 新しく構築するときは `scripts/populate-instance.sh` が、ポリシー・最初のインデックス・ポリシーの付与を行う。v2.0.6 から更新するときは `update/v2.2.0/elasticsearch/update_template_and_policies.py` が、統計のテンプレート（`{prefix}-events-v1`・`{prefix}-aggregation-v1`）とポリシーの登録、書き込み用のインデックスへの付与を行う（運用手順の `docs/operation/v2.0.6_v2.2.0.md` を参照）。
+
 ## クエリ例
 
 以下は opensearch コンテナの中（`docker-compose exec opensearch bash`）で実行する例。`PREFIX` はインデックスの接頭辞（`SEARCH_INDEX_PREFIX`）。

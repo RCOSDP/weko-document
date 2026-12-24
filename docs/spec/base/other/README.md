@@ -21,7 +21,7 @@
 | [Shibboleth対応](./SHIBBOLETH_01.md) | 学認／Shibboleth ログイン・ロール付与 |
 | [mAPグループ連携](./GAKUNIN_MAP_GROUP_CACHE_01.md) | Groups Manager / weko-group-cache-db / WEKO3 の構成と Redis キャッシュ形式 |
 | [ゲストトークンの発行・受付設定](./GUEST_TOKEN_01.md) | ゲストトークンの発行・受付の有効・無効（`WEKO_WORKFLOW_GUEST_TOKEN_ISSUE_ENABLED` / `WEKO_WORKFLOW_GUEST_TOKEN_ACCEPT_ENABLED`） |
-| [elasticsearch](./OTHER_elasticsearch.md) | 検索基盤（ES 6.8）・インデックス |
+| [elasticsearch](./OTHER_elasticsearch.md) | 検索基盤（【v2.2.0】OpenSearch 2.19.6。v2.0.6 までは Elasticsearch 6.8）・インデックス・OpenSearch の運用（接続・利用者・ISM ポリシー） |
 | [利用統計ログ](./USAGE_LOG.md) | invenio-stats のイベント／集計 |
 | [基本監査ログ](./USER_ACTIVITY_LOG.md) | weko-logging の操作ログ |
 | [Render](./SCHEMA_1_1.md) / [Schema](./SCHEMA_1_2.md) / [Form](./SCHEMA_1_3.md) | アイテムタイプの render / schema / form 定義のサンプルダンプ |
