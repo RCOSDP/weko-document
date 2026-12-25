@@ -818,7 +818,8 @@
 | 【v2.0.6】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金条件（`fjson.groupsprice` があれば不可、無ければ `fjson.groups` 未設定は可。グループ所属では許可しない）の AND。`fjson.groupsprice` が無く課金条件が偽のときだけ、`site_license_check` が真ならサイトライセンス利用者として可。 |
 | 【v2.2.0以降】`open_login` | 実DLは上の (a)〜(c) の AND が偽でも、`site_license_check` が真ならサイトライセンス利用者として可（`fjson.groupsprice` がある場合も含む）。 |
 | `open_no` | 情報表示は原則可だが未ログイン・非許可・サイトライセンス該当時は非表示。実DLは `current_user.email` が登録者メール一覧に含まれる場合のみ可。 |
-| 【v2.1.0】`open_restricted` | `check_open_restricted_permission` に委譲。承認済み `FilePermission`（`status==1`）が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。**ただし判定が偽でも `site_license_check` が真ならサイトライセンス利用者として可**。 |
+| 【v2.0.0】`open_restricted` | `check_open_restricted_permission` に委譲。承認済みの `FilePermission` が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。 |
+| 【v2.2.0以降】`open_restricted` | 上記に加え、判定が偽でも `site_license_check` が真ならサイトライセンス利用者として可。 |
 
 【v2.0.0】補足：`fd.py` の `file_ui` の実DL時、`open_restricted` で所有者・スーパーユーザーでなければ有効なワンタイムDLを取得（無ければ `abort(403)`）し token を生成して `validate_onetime_token` に委譲する。ファイル未存在は `abort(404)`、未ログインはログイン要求。
 

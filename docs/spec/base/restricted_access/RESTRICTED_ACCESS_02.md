@@ -3,7 +3,7 @@
 - コンテンツのアクセスを「制限公開」とした場合のアイテム詳細画面、ファイル詳細画面の処理
   - 【v2.0.6】アクセスしているユーザーが管理者権限があるかどうかは、「__check_user_permission」のメソッド（`weko-records-ui/weko_records_ui/permissions.py` の `check_file_download_permission` 内）でチェックする。管理者権限ありとして扱われるのは、`WEKO_PERMISSION_SUPER_ROLE_USER`（`['System Administrator', 'Repository Administrator']`）のロールを持つユーザー（全アイテム）と、`WEKO_PERMISSION_ROLE_COMMUNITY`（`['Community Administrator']`）のロールを持ち、かつ当該アイテムが自身の管理するコミュニティ配下のインデックスに所属するユーザーである（`is_superuser_or_record_comadmin` → `has_comadmin_permission`。v2.0.6 で変更。v2.0.x まではコミュニティ管理者は所属コミュニティに関わらず全アイテムで管理者扱いだった）。加えてアイテム登録者本人（`created_by` / `owner` / `weko_shared_ids`）も権限ありとして扱われる。
 - 管理者権限をもつユーザに対して、アイテム詳細画面、ファイル詳細画面に、ファイルの情報を取得し、ダウンロードできる
-- 【v2.1.0】管理者権限・登録者権限が無く、ワンタイムURL発行済みの利用申請（`check_open_restricted_permission`）でも許可されない場合でも、当該アイテムのアイテムタイプでサイトライセンスが有効（`ItemTypeName.has_site_license`）で、アクセス元 IP アドレスがサイトライセンス機関の IP 範囲に含まれる（`weko_records_ui.ipaddr.check_site_license_permission`）か、ファイルに設定されたグループ（`groups`）のメンバーである（`check_user_group_permission`）場合はダウンロードを許可する（`check_file_download_permission` 内の `site_license_check`）
+- 【v2.2.0以降】管理者権限・登録者権限が無く、ワンタイムURL発行済みの利用申請（`check_open_restricted_permission`）でも許可されない場合でも、当該アイテムのアイテムタイプでサイトライセンスが有効（`ItemTypeName.has_site_license`）で、アクセス元 IP アドレスがサイトライセンス機関の IP 範囲に含まれる場合（`weko_records_ui.ipaddr.check_site_license_permission`）はダウンロードを許可する（`check_file_download_permission` 内の `site_license_check`）
 - 権限がないユーザに対して、アイテム詳細画面に「アクセス制限」（英「Restricted Access」）と表示する。ファイル情報のリンクは不活性とし、ファイル詳細画面の「Action」にダウンロードボタンのかわりに「申請」ボタンを表示し、コンテンツ登録時に設定した「提供方法：ロール」のロールに一致するユーザーは「申請」ボタンをクリックことで以下の利用申請を実施することができる
   - 「提供方法：ロール」を「非ログインユーザ」とした場合、ログインしていないユーザは「申請」ボタンをクリックことで以下の利用申請を実施することができる
 - 制限公開用のコンテンツファイルでの提供方法に一致しないユーザが「申請」ボタンを押下した場合はモーダルで警告メッセージを表示する
