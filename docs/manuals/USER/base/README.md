@@ -4821,11 +4821,12 @@ researchmap連携を行う手順について説明します。
 <p>リンクの形式で表示して、リンクをクリックすると、アイテム詳細画面に移動します。</p></td>
 </tr>
 <tr class="even">
-<td>【v2.0.5】4</td>
+<td>4</td>
 <td>［Message］</td>
 <td><p>システムからのメッセージを表示します。</p>
 <p>ファイルのダウンロード権限がない場合、メッセージ「Contains restricted content」が表示されます。</p>
 <p>［Export Format］で［BIBTEX］を選択して出力した際に、BibTeXの必須項目が不足しているアイテムには、メッセージ「必須項目がありません。」（英語表示の場合「Required item is not inputted.」）が表示され、そのアイテムは出力されません。</p></td>
+<p>【v2.0.5】閲覧権限のないアイテムには、メッセージは表示されず、出力もされません。</p>
 </tr>
 <tr class="odd">
 <td>5</td>
