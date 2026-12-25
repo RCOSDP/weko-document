@@ -80,7 +80,7 @@
             <https://schema.irdb.nii.ac.jp/ja/schema/35>  
               
             updatedの日付のマッピングは、Getrecord、ListRecord、ListIdentifierのheaderにおいて、「datestamp=record.updated,」が使用されており、invenio_records.api.get_recordからDBのupdatedを取得している。  
-              
+            
             jpcoarスキーマガイドラインに記載されている以下の項目は不要となる
             
               - datacite:date dateType="Created"
@@ -92,7 +92,7 @@
         
           - DDI : 別紙「USER3-7>DDIハーベスト規格ver2_2019120」を参照。
         
-          - [JPCOAR](https://support.irdb.nii.ac.jp/sites/default/files/2018-08/mapping_jpcoar_v1.0.1_1.pdf) (<https://support.irdb.nii.ac.jp/sites/default/files/2018-08/mapping_jpcoar_v1.0.1_1.pdf>)
+          - [JPCOAR](https://support.irdb.nii.ac.jp/sites/default/files/2024-06/mapping_jpcoar_v1.0.x_0.pdf) (<https://support.irdb.nii.ac.jp/sites/default/files/2024-06/mapping_jpcoar_v1.0.x_0.pdf>)
 
 3. OAI-PMHのプロバイダ機能の有効・無効をインデックスごとに設定可能
 
@@ -124,6 +124,7 @@
 | ListSets | 出力† | 出力† | 出力 |
 | Identify | 出力 | 出力 | 出力 |
 
+
 ※非公開状態にある**アイテム**は出力しない  
 †ただし、非公開インデックス（非公開、OAI-PMH非公開）は出力しない
 
@@ -143,9 +144,9 @@
   - アイテム詳細画面での「OAI-PMH」領域にOAI-PMHスキーマボタンを押すと、該当フォーマットとしてアイテムのメタデータをOAI-PMH出力する
     
       - OAI-PMHの要求リクエストでエラーまたは例外状況が発生した場合に下記のOAI-PMHエラーを返せる  
-        「3.6 エラーと例外状況 」(<https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/OpenArchivesProtocol.htm#ErrorConditions>)  
+        「3.6 エラーと例外状況 」(<http://web.archive.org/web/20201204210635/https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/OpenArchivesProtocol.htm#ErrorConditions>)  
         ※DDIマッピングがない場合のエラーコード修正は以下の様に設定されている。  
-        <https://github.com/RCOSDP/weko/blob/0.9.22/modules/invenio-oaiserver/invenio_oaiserver/config.py#L207-L212>
+        <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-oaiserver/invenio_oaiserver/config.py#L207-L212>
     
       - 公開／非公開インデックスに属するアイテムのOAI-PMHの出力を制御する
         
@@ -305,8 +306,8 @@
     
       - Description: 概要
     
-      - Search Pattern: 検索パターン ※パスの区切りは/(スラッシュ)  
-        例 path:"1628576973067/1628576975817"
+      - Search Pattern: 検索パターン ※当該インデックスのIDを `path:"<インデックスID>"` の形式で設定する（`weko_index_tree.tasks`）  
+        例 path:"1628576975817"
 
 6. Other Formats
 
@@ -316,37 +317,37 @@
         
           - アイテムのメタデータをJSON形式でエクスポートする。
         
-          - アイテム詳細画面のエクスポートエリアに表示されているJSONリンクを押下する。/records/<item_id>/export/json
+          - アイテム詳細画面のエクスポートエリアに表示されているJSONリンクを押下する。/records/&lt;item_id&gt;/export/json
         
           - 表示例は別紙「JSON出力例.txt」を参照。
         
           - 設定
             
-              - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/config.py#L198-L202>
+              - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/config.py#L289-L293>
             
-              - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-records-rest/invenio_records_rest/serializers/__init__.py#L17>
+              - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-records-rest/invenio_records_rest/serializers/__init__.py#L17>
         
           - シリアライザ：
             
-              - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-records-rest/invenio_records_rest/serializers/json.py#L70>
+              - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-records-rest/invenio_records_rest/serializers/json.py#L142>
     
       - BIBTEX
         
           -  アイテムのメタデータをBIBTEX形式でエクスポートする。
         
-          -  アイテム詳細画面のエクスポートエリアに表示されているBIBTEXリンクを押下する。/records/<item_id>/export/bibtex
+          -  アイテム詳細画面のエクスポートエリアに表示されているBIBTEXリンクを押下する。/records/&lt;item_id&gt;/export/bibtex
         
           -  表示例は別紙「BIBTEX出力例.txt」を参照。
         
           -  設定
             
-              -  <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/config.py#L203-L207>
+              -  <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/config.py#L294-L298>
             
-              -  <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/box/export.html>
+              -  <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/box/export.html>
         
           -  シリアライザ：
             
-              -  <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-schema-ui/weko_schema_ui/serializers/WekoBibTexSerializer.py>
+              -  <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-schema-ui/weko_schema_ui/serializers/WekoBibTexSerializer.py>
 
 ## 関連モジュール
 
@@ -361,12 +362,12 @@
   - プロバイダ不可の場合に対してのエラーコードを設定する  
     設定キー：OAISERVER_CODE_NO_RECORDS_MATCH  
     パス：  
-    <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-oaiserver/invenio_oaiserver/config.py#L207>
+    <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-oaiserver/invenio_oaiserver/config.py#L207>
 
   - プロバイダ不可の場合に対してのエラーメッセージを設定する  
     設定キー：OAISERVER_MESSAGE_NO_RECORDS_MATCH  
     パス：  
-    <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-oaiserver/invenio_oaiserver/config.py#L210>
+    <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-oaiserver/invenio_oaiserver/config.py#L210-L212>
 
 2. 実装方法
 
@@ -435,9 +436,9 @@
 
   - DOI、またはHDLのURLがメタデータレコードに含まれない場合、レコードIDを元に、識別子の値を生成し、「system_identifier_doi」プロパティーとし情報を返す
 
-(3)「_init_」メソッドで以下の情報を取得し、メタデータレコードにマッピングデータを組み込む
+(3)「`__init__`」メソッドで以下の情報を取得し、メタデータレコードにマッピングデータを組み込む
 
-  - weko_schema_ui.schema.SchemaTree._init_を使用する。
+  - `weko_schema_ui.schema.SchemaTree.__init__` を使用する。
 
   - メタデータレコード
 
@@ -495,7 +496,7 @@ Elasticsearch の利用
 
   - scroll APIを利用している。 ESの index.max_result_window 以上の結果を取得することができる。
     
-      - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-oaiserver/invenio_oaiserver/query.py#L192>
+      - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-oaiserver/invenio_oaiserver/query.py#L248>
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
@@ -506,3 +507,4 @@ Elasticsearch の利用
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：WEKO_SEARCH_FIX_ACCESSRIGHTS 有効時の updated 出力と from/until 絞り込みの記述を実装準拠に補足、Sets の Search Pattern の形式を明記 |

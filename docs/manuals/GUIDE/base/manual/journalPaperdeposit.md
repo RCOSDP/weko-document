@@ -77,6 +77,8 @@ JAIRO Cloudの操作に関しては、[基本マニュアル個別登録編](htt
 
 ## 2 下準備
 
+<a id="21-出版社ポリシー論文の版の確認"></a>
+
 ### 2.1 出版社ポリシー・論文の版の確認
 
 1. 申請のあった論文をリポジトリに登録することに問題がないか確認する
@@ -92,11 +94,13 @@ JAIRO Cloudの操作に関しては、[基本マニュアル個別登録編](htt
 
 （地域ワークショップの資料（著作権ポリシー実習）を追加予定）
 
+<a id="3-oa-assistを利用した場合の操作概要"></a>
+
 ## 3 OA Assistを利用した場合の操作（概要）
 
 OAアシストを利用することで、前述の対象論文の抽出、出版社ポリシーの確認、論文ファイルの提供依頼といった論文登録の下準備を効率化できます。
 
-具体的な操作手順については、[「OAアシストを利用した登録手順」](OAアシストを利用した登録手順.md)を参照して下さい。
+具体的な操作手順については、[「OAアシストを利用した登録手順」](OAAssist.md)を参照して下さい。
 
 ## 4 JAIRO Cloudから登録する操作手順
 
@@ -151,6 +155,8 @@ Item Registration画面は、主に次の項目で構成されています。
 | 6    | ［強制終了］ボタン         | クリックすると、入力した内容を破棄し、作業中のアクティビティを中止します。                                                                                                                          |
 | 7    | ［戻る］ボタン             | クリックすると、入力した内容は保存されず［ワークフロー選択］画面に遷移します。                                                                                                                      |
 
+<a id="432-操作の流れこの画面で行うこと"></a>
+
 #### 4.3.2 操作の流れ（この画面で行うこと）
 
 1. ファイルアップロード
@@ -179,6 +185,8 @@ Item Registration画面は、主に次の項目で構成されています。
 ![alt text](images/image-29.png)
 ファイルがアップロードされるとProgressに[✓]が表示されます。
 ![alt text](images/image-5.png)
+
+<a id="45-メタデータ入力画面での入力選択"></a>
 
 ### 4.5 メタデータ入力画面での入力・選択
 
@@ -221,7 +229,7 @@ DOIや各種外部サービスIDを用いて、Web APIからメタデータを�
 | 1 | 【ファイル情報】  [【本文URL】](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.1)→【オブジェクトタイプ】 | 論文：「fulltext」を選択  <br><span style="color:green">根拠データ：「dataset」を選択</span> |
 | 2 | 【ファイル情報】  [【日付】](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.4) | 個別ファイルに関連する日付はこちらに記入する。記入方法は[【日付】](#date)参照。 |
 | 3 | 【ファイル情報】【表示形式】 | 「詳細表示」を選択する。 |
-| 4 | 【ファイル情報】  **【ライセンス】** | 論文<span style="color:green">（＋データ）</span>本体内の記載や著者の指定に従って、ライセンス情報がある場合は選択（もしくは自由記述）する。※詳しくは補足[「CCライセンスの付与について」](#ccライセンスの付与について)へ  <br>特にライセンスを指定しない場合は選択しないか「自由入力（write your own licence）」を選択して何も記述せずに進める。 <br>※ここに入力するのはあくまでファイルのライセンス情報で、ここに入力しただけではメタデータとして流通しません。必ず 【権利情報】 にも入力します。 |
+| 4 | 【ファイル情報】  **【ライセンス】** | 論文<span style="color:green">（＋データ）</span>本体内の記載や著者の指定に従って、ライセンス情報がある場合は選択（もしくは自由記述）する。※詳しくは補足[「CCライセンスの付与について」](#61-ccライセンスの付与について)へ  <br>特にライセンスを指定しない場合は選択しないか「自由入力（write your own licence）」を選択して何も記述せずに進める。 <br>※ここに入力するのはあくまでファイルのライセンス情報で、ここに入力しただけではメタデータとして流通しません。必ず 【権利情報】 にも入力します。 |
 | 5 | 【ファイル情報】  **【アクセス】** | ファイル個別のアクセス権を選択する。<br>・エンバーゴなし：「オープンアクセス」を選択。  <br>・エンバーゴあり：「オープンアクセス日を指定する」を選択。【日付】部分でも記入したエンバーゴの解禁日を再び入れる。 |
 
   入力例：
@@ -243,7 +251,7 @@ DOIや各種外部サービスIDを用いて、Web APIからメタデータを�
 | --- | --- | --- |
 | 1 | 【作成者】  [作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1) | 「e-Rad研究者番号とORCID」を記入する。<br>※e-Rad研究者番号・ORCIDは[KAKEN](https://nrid.nii.ac.jp/index/)や[researchmap](https://researchmap.jp/researchers)で確認できる。 |
 | 2 | **【作成者】**  [**作成者姓名**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2) | 「姓, 名」の形で入力する。<br>例：公開, 太郎/Koukai, Taro |
-| 3 | 【作成者】  作成者所属.[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1) | 作成者の所属機関識別子（RORが推奨される）を入力する。<br>※RORは[Research Organization Registry (ROR) \| Home](https://ror.org/)の検索窓に英語で大学名を入れて検索するとヒットするURI形式（`https://ror.org/…`）のもの。 |
+| 3 | 【作成者】  作成者所属.[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1) | 作成者の所属機関識別子（RORが推奨される）を入力する。<br>※RORは[Research Organization Registry (ROR) &#124; Home](https://ror.org/)の検索窓に英語で大学名を入れて検索するとヒットするURI形式（`https://ror.org/…`）のもの。 |
 | 4 | 【作成者】  作成者所属.[所属機関名](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.2) | 作成者の所属機関名を入力する。 |
 
 入力例：
@@ -265,7 +273,7 @@ DOIや各種外部サービスIDを用いて、Web APIからメタデータを�
 | 項番 | 項目 | 入力・選択内容 |
 | --- | --- | --- |
 | 1 | [**【アクセス権】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/5) | エンバーゴなし： 「open access」を選択。<br>エンバーゴあり： 「embargoed access」を選択。<br>※「embargoed access」を選択した場合、エンバーゴ期間経過後「open access」に変更する。 |
-| 2 | [**【権利情報】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6) | 権利情報を入力する。<br>（例：©（出版社・学会名）./ This is an Open access Article under CreativeCommons Licence.）<br>※CCライセンスの時は補足[「CCライセンスの付与について」](#ccライセンスの付与について)を参照<br><span style="color:green">根拠データについて、「データの利活用・提供方針」があればこちらに入力する。著者から事前に聞いておくとスムーズ。（例：無償。ただしクレジット表記を条件とする。）  <br>※研究者には[「研究データの公開・利用条件指定ガイドライン」](https://japanlinkcenter.org/rduf/doc/rduf_license_guideline.pdf)等を参考に「データの利活用・提供方針」を定めるよう周知する。</span> |
+| 2 | [**【権利情報】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6) | 権利情報を入力する。<br>（例：©（出版社・学会名）./ This is an Open access Article under CreativeCommons Licence.）<br>※CCライセンスの時は補足[「CCライセンスの付与について」](#61-ccライセンスの付与について)を参照<br><span style="color:green">根拠データについて、「データの利活用・提供方針」があればこちらに入力する。著者から事前に聞いておくとスムーズ。（例：無償。ただしクレジット表記を条件とする。）  <br>※研究者には[「研究データの公開・利用条件指定ガイドライン」](https://japanlinkcenter.org/rduf/doc/rduf_license_guideline.pdf)等を参考に「データの利活用・提供方針」を定めるよう周知する。</span> |
 
 入力例：
 ![alt text](images/image-13.png)
@@ -274,7 +282,7 @@ DOIや各種外部サービスIDを用いて、Web APIからメタデータを�
 
 | 項番 | 項目 | 入力・選択内容 |
 | --- | --- | --- |
-| 1 | [**【内容記述】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/9) | 出版社ポリシーに応じて、引用文（citation）や出版社のstatementを入力する。※詳しくは補足[「出版社ポリシーへの対応」](#出版社ポリシーへの対応)へ  <br><span style="color:green">根拠データがある場合、データの内容に関する説明を入力する。（内容記述タイプはOtherか（技術的な情報の場合）TechnicalInfoを選択し、言語も選択する）  <br>例：〇〇のシミュレーションにおいて〇〇の条件のもとで得られたデータ</span> |
+| 1 | [**【内容記述】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/9) | 出版社ポリシーに応じて、引用文（citation）や出版社のstatementを入力する。※詳しくは補足[「出版社ポリシーへの対応」](#62-出版社ポリシーへの対応)へ  <br><span style="color:green">根拠データがある場合、データの内容に関する説明を入力する。（内容記述タイプはOtherか（技術的な情報の場合）TechnicalInfoを選択し、言語も選択する）  <br>例：〇〇のシミュレーションにおいて〇〇の条件のもとで得られたデータ</span> |
 
 入力例：
 ![alt text](images/image-14.png)
@@ -324,6 +332,8 @@ DOIや各種外部サービスIDを用いて、Web APIからメタデータを�
 
 入力例：
 ![alt text](images/image-25.png)
+
+<a id="46-メタデータ入力画面末尾で次へを選択した後の操作"></a>
 
 ### 4.6 メタデータ入力画面末尾で「次へ」を選択した後の操作
 
@@ -430,6 +440,8 @@ DOIの登録には、DOI登録機関ごとに必須となるメタデータ項�
 ![alt text](images/image-30.png)
 アイテム詳細画面が表示されます。
 
+<a id="49-登録完了様式aの登録見本"></a>
+
 ### 4.9 登録完了（様式（A）の登録見本）
 
 登録されたアイテムの詳細ページを確認します。  
@@ -457,6 +469,8 @@ IRDBによるコンテンツの収集（ハーベスト）が完了すると、�
     - [エラーチェック解説 | 学術機関リポジトリデータベースサポート](https://support.irdb.nii.ac.jp/ja/harvest/jpcoar/validation)
     - [ハーベストエラー解消の手順（第4回学術コミュニケーションセミナー IRDB-カラクリと役割：どこから・どこへ・どのように-）](https://jpcoar.org/system/wp-content/uploads/2025/06/4-3_jpcoar_webinar_rev2.pdf)
 
+<a id="5-gakunin-rdm-jairo-cloud連携を利用した場合の操作概要"></a>
+
 ## 5 GakuNin RDM-JAIRO Cloud連携を利用した場合の操作（概要）
 
 GakuNin RDM–JAIRO Cloud連携を利用することで、論文ファイルおよび根拠データの登録とメタデータ入力をGakuNin RDM上で行い、その内容をJAIRO Cloudへ連携して登録できます。
@@ -465,12 +479,12 @@ GakuNin RDM–JAIRO Cloud連携を利用することで、論文ファイルお�
 
 1. GakuNin RDMで論文ファイル・根拠データを登録する
 2. GakuNin RDMでメタデータを入力し、JAIRO Cloudへエクスポートする
-3. JAIRO Cloudで登録アクティビティを再開し、登録を完了する
+3. JAIRO Cloudで登録内容を確認し、登録を完了する（ワークフロー登録方式の場合は、承認待ちのアクティビティを承認する）
 
-GakuNin RDMでの具体的な操作手順（画面操作や入力項目の詳細）については、[「Gakunin RDM-JAIRO Cloud連携を利用した場合の操作」](Gakunin%20RDM-JAIRO%20Cloud連携を利用した場合の操作.md)を参照してください。
+GakuNin RDMでの具体的な操作手順（画面操作や入力項目の詳細）については、[「Gakunin RDM-JAIRO Cloud連携を利用した場合の操作」](GJIntegration.md)を参照してください。
 
 JAIRO Cloud側の操作については、
-本マニュアル内の[「JAIRO Cloudから登録する操作手順」](#jairo-cloudから登録する操作手順)に従ってください。
+本マニュアル内の[「JAIRO Cloudから登録する操作手順」](#4-jairo-cloudから登録する操作手順)に従ってください。
 
 ## 6 補足
 

@@ -117,6 +117,8 @@ Item Registration画面は、主に次の項目で構成されています。
 | 6    | ［強制終了］ボタン         | クリックすると、入力した内容を破棄し、作業中のアクティビティを中止します。                                                                                                                          |
 | 7    | ［戻る］ボタン             | クリックすると、入力した内容は保存されず［ワークフロー選択］画面に遷移します。                                                                                                                      |
 
+<a id="332-操作の流れこの画面で行うこと"></a>
+
 #### 3.3.2 操作の流れ（この画面で行うこと）
 
 1. ファイルアップロード
@@ -145,6 +147,8 @@ Item Registration画面は、主に次の項目で構成されています。
 ファイルがアップロードされるとProgressに[✓]が表示されます。
 ![alt text](images/image-5.png)
 
+<a id="35-メタデータ入力画面での入力選択"></a>
+
 ### 3.5 メタデータ入力画面での入力・選択
 
 <span style="background:yellow">黄色のハイライト</span>部分は入力必須の項目で、その他の項目も可能な限り入力が推奨されますが、**太字**のものは特に推奨される項目です。※<span style="color:#0969da">青字</span>のものはJPCOARスキーマガイドラインへのリンクがあります。
@@ -157,7 +161,7 @@ Item Registration画面は、主に次の項目で構成されています。
 | --- | --- | --- |
 | 1 | 【ファイル情報】  [【本文URL】](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.1)→【オブジェクトタイプ】 | 原則「dataset」を選択 |
 | 2 | 【ファイル情報】  [【日付】](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.4) | 個別ファイルに関連する日付はこちらに記入する。記入方法は[【日付】](#date)参照。 |
-| 3 | 【ファイル情報】  **【ライセンス】** | 著者の指定に従って、ライセンス情報がある場合は選択（もしくは自由記述）する。※詳しくは補足[「CCライセンスの付与について」](#ccライセンスの付与について)へ<br>※ここに入力するのはあくまでファイルのライセンス情報で、ここに入力しただけではメタデータとして流通しません。必ず 【権利情報】 にも入力します。 |
+| 3 | 【ファイル情報】  **【ライセンス】** | 著者の指定に従って、ライセンス情報がある場合は選択（もしくは自由記述）する。※詳しくは補足[「CCライセンスの付与について」](#51-ccライセンスの付与について)へ<br>※ここに入力するのはあくまでファイルのライセンス情報で、ここに入力しただけではメタデータとして流通しません。必ず 【権利情報】 にも入力します。 |
 | 4 | 【ファイル情報】  **【アクセス】** | ファイル個別のアクセス権を選択する。<br>・エンバーゴなし：「オープンアクセス」を選択。  <br>・エンバーゴあり：「オープンアクセス日を指定する」を選択。【日付】部分でも記入したエンバーゴの解禁日を再び入れる。 |
 
   入力例：
@@ -179,7 +183,7 @@ Item Registration画面は、主に次の項目で構成されています。
 | --- | --- | --- |
 | 1 | 【作成者】  [作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1) | 「データ作成者のe-Rad研究者番号とORCID」を記入する。<br>※e-Rad研究者番号・ORCIDは[KAKEN](https://nrid.nii.ac.jp/index/)や[researchmap](https://researchmap.jp/researchers)で確認できる。 |
 | 2 | **【作成者】**  [**作成者姓名**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2) | 「姓, 名」の形で入力する。<br>例：公開, 太郎/Koukai, Taro |
-| 3 | 【作成者】  作成者所属.[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1) | 作成者の所属機関識別子（RORが推奨される）を入力する。<br>※RORは[Research Organization Registry (ROR) \| Home](https://ror.org/)の検索窓に英語で大学名を入れて検索するとヒットするURI形式（`https://ror.org/…`）のもの。 |
+| 3 | 【作成者】  作成者所属.[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1) | 作成者の所属機関識別子（RORが推奨される）を入力する。<br>※RORは[Research Organization Registry (ROR) &#124; Home](https://ror.org/)の検索窓に英語で大学名を入れて検索するとヒットするURI形式（`https://ror.org/…`）のもの。 |
 | 4 | 【作成者】  作成者所属.[所属機関名](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.2) | 作成者の所属機関名を入力する。 |
 
 入力例：
@@ -222,7 +226,7 @@ Item Registration画面は、主に次の項目で構成されています。
 | 項番 | 項目 | 入力・選択内容 |
 | --- | --- | --- |
 | 1 | [**【アクセス権】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/5) | エンバーゴなし：「open access」を選択。<br>エンバーゴあり：「embargoed access」を選択。<br>※「embargoed access」を選択した場合、エンバーゴ期間経過後「open access」に変更する。 |
-| 2 | [**【権利情報】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6) | 権利情報を入力する。<br>（例：©2025 The Authors./ https://creativecommons.org/licenses/by/4.0/）<br>「データの利活用・提供方針」があればこちらに入力する。これに関しても作成者から事前に聞いておくとスムーズ。（例：無償。ただしクレジット表記を条件とする。）  <br>※CCライセンスの時は補足[「CCライセンスの付与について」](#ccライセンスの付与について)を参照 <br>※研究者には[「研究データの公開・利用条件指定ガイドライン」](https://japanlinkcenter.org/rduf/doc/rduf_license_guideline.pdf)等を参考に「データの利活用・提供方針」を定めるよう周知する。 |
+| 2 | [**【権利情報】**](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6) | 権利情報を入力する。<br>（例：©2025 The Authors./ https://creativecommons.org/licenses/by/4.0/）<br>「データの利活用・提供方針」があればこちらに入力する。これに関しても作成者から事前に聞いておくとスムーズ。（例：無償。ただしクレジット表記を条件とする。）  <br>※CCライセンスの時は補足[「CCライセンスの付与について」](#51-ccライセンスの付与について)を参照 <br>※研究者には[「研究データの公開・利用条件指定ガイドライン」](https://japanlinkcenter.org/rduf/doc/rduf_license_guideline.pdf)等を参考に「データの利活用・提供方針」を定めるよう周知する。 |
 
 入力例：
 ![alt text](images/image-43.png)
@@ -280,6 +284,8 @@ Item Registration画面は、主に次の項目で構成されています。
 
 入力例：
 ![alt text](images/image-17.png)
+
+<a id="36-メタデータ入力画面末尾で次へを選択した後の操作"></a>
 
 ### 3.6 メタデータ入力画面末尾で「次へ」を選択した後の操作
 
@@ -378,6 +384,8 @@ DOIの登録には、DOI登録機関ごとに必須となるメタデータ項�
 ![alt text](images/image-30.png)
 アイテム詳細画面が表示されます。
 
+<a id="39-登録完了登録見本"></a>
+
 ### 3.9 登録完了（登録見本）
 
 登録されたアイテムの詳細ページを確認します。  
@@ -405,6 +413,8 @@ IRDBによるコンテンツの収集（ハーベスト）が完了すると、�
     - [エラーチェック解説 | 学術機関リポジトリデータベースサポート](https://support.irdb.nii.ac.jp/ja/harvest/jpcoar/validation)
     - [ハーベストエラー解消の手順（第4回学術コミュニケーションセミナー IRDB-カラクリと役割：どこから・どこへ・どのように-）](https://jpcoar.org/system/wp-content/uploads/2025/06/4-3_jpcoar_webinar_rev2.pdf)
 
+<a id="4-gakunin-rdm-jairo-cloud連携を利用した場合の操作概要"></a>
+
 ## 4 GakuNin RDM-JAIRO Cloud連携を利用した場合の操作（概要）
 
 GakuNin RDM–JAIRO Cloud連携を利用することで、論文ファイルおよび根拠データの登録とメタデータ入力をGakuNin RDM上で行い、その内容をJAIRO Cloudへ連携して登録できます。
@@ -413,12 +423,12 @@ GakuNin RDM–JAIRO Cloud連携を利用することで、論文ファイルお�
 
 1. GakuNin RDMで論文ファイル・根拠データを登録する
 2. GakuNin RDMでメタデータを入力し、JAIRO Cloudへエクスポートする
-3. JAIRO Cloudで登録アクティビティを再開し、登録を完了する
+3. JAIRO Cloudで登録内容を確認し、登録を完了する（ワークフロー登録方式の場合は、承認待ちのアクティビティを承認する）
 
-GakuNin RDMでの具体的な操作手順（画面操作や入力項目の詳細）については、[「Gakunin RDM-JAIRO Cloud連携を利用した場合の操作」](Gakunin%20RDM-JAIRO%20Cloud連携を利用した場合の操作.md)を参照してください。
+GakuNin RDMでの具体的な操作手順（画面操作や入力項目の詳細）については、[「Gakunin RDM-JAIRO Cloud連携を利用した場合の操作」](GJIntegration.md)を参照してください。
 
 JAIRO Cloud側の操作については、
-本マニュアル内の[「JAIRO Cloudから登録する操作手順」](#jairo-cloudから登録する操作手順)に従ってください。
+本マニュアル内の[「JAIRO Cloudから登録する操作手順」](#3-jairo-cloudから登録する操作手順)に従ってください。
 
 ## 5 補足
 

@@ -159,11 +159,11 @@
         初期値はチェックボックスにチェックを入れていない（ファセット検索を表示しない）状態である。  
         インデックスツリーを表示する設定の場合、ファセット検索はインデックスツリーの下側に表示される。
 
-  - ファセット検索の詳細設定は【Administration>設定（Setting）>ファセット検索】で行うことができる。詳しくは[ADMIN14-12:ファセット検索](\\l)を参考。
+  - ファセット検索の詳細設定は【Administration>設定（Setting）>ファセット検索】で行うことができる。詳しくは[ADMIN14-12:ファセット検索](ADMIN_14_12.md)を参考。
 
   - コミュニティの表示有無を決定する。
     
-      - 「Display」 :チェックボックスにチェックを入れた場合に、ワークフロー(Workflow)タブの横にコミュニティ(Communities)タブを表示する。タブ選択後の設定については[8 コミュニティ管理](\\l)を参照。
+      - 「Display」 :チェックボックスにチェックを入れた場合に、ワークフロー(Workflow)タブの横にコミュニティ(Communities)タブを表示する。タブ選択後の設定については[8 コミュニティ管理](ADMIN_8_1.md)を参照。
 
 (5)初期表示設定(Main Screen Initial Display Setting )
 
@@ -172,7 +172,7 @@
       - 「インデックスの検索結果を表示する(Index search result)」：初期画面中央部にインデックスリストを一つ表示し、その下に表示しているインデックスリスト内のアイテムリストを表示する。  
         > （表示されるインデックスリストは「初期表示インデックス表示方法(Default Index to Display)」を設定することで変更可能。詳しくは後述。）
     
-      - 「ランキングを表示する(Ranking)」：初期画面中央部にランキングを表示する。詳細な表示設定については[ADMIN14-5:ランキング表示](#ランキング表示)を参照。
+      - 「ランキングを表示する(Ranking)」：初期画面中央部にランキングを表示する。詳細な表示設定については[ADMIN14-5:ランキング表示](ADMIN_14_5.md)を参照。
     
       - 「コミュニティ一覧を表示する(Communities)」：初期画面中央部にコミュニティをリスト表示する。リスト最上部に検索用テキストボックスがあり、コミュニティ名の部分一致検索を可能としている。テキストボックスに入力後にエンターキー押下で検索をする。
 
@@ -225,9 +225,17 @@
 - 画面/ハンドラ：`weko_admin.admin.SearchSettingsView.index`。表示件数・ソート・検索条件・表示制御は model `SearchManagement`（テーブル `search_management`、`search_setting_all` JSON 集約列あり）。インデックスツリーの Width/Height は `IndexStyle`。
 - 「Search Author Setting（著者検索設定）」は `AdminSettings`（name=`items_display_settings`、フィールド `items_search_author`）に保存される。既定は config `ITEM_SEARCH_FLG`。
 
+> 実装補足：
+>
+> - 「初期表示インデックス」のツリー取得 API `GET /api/admin/search/init_display_index/<selected_index>`（`weko_admin.views.get_search_init_display_index`）は、本画面と同じく login_required ＋ System/Repository Administrator のみに制限されている（未ログインは 401、他ロールは 403）。
+> - 【v2.2.0以降】設定値のキャッシュ（v2.2.0 以降の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）：`weko_admin.utils.get_search_setting()` の結果は invenio-cache（Redis）に `WEKO_ADMIN_SETTINGS_CACHE_TTL`（既定 300 秒、0 で無期限）の間キャッシュされる。本画面の保存（`SearchManagement.create` / `update`）時に `delete_search_setting_cache()` で即時に破棄されるため、画面からの変更は即時に反映される。DB を直接更新した場合は最大で TTL の間、旧設定が使われる。
+> - 【v2.2.0以降】詳細検索条件（`weko_search_ui.api.get_search_detail_keyword`）も `WEKO_SEARCH_DETAIL_KEYWORD_CACHE_TTL`（既定 300 秒）の間キャッシュされる。キャッシュキーにホスト・言語・ユーザーのロール/グループ・`search_conditions` の署名を含むため検索条件設定の変更は即時に反映されるが、アイテムタイプやインデックスの追加・変更が詳細検索の選択肢に反映されるまで最大で TTL の遅延がある。
+
 ## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2024/07/1 | 7733de131da9ad59ab591b2df1c70ddefcfcad98 | v1.0.7対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：初期表示インデックス取得 API の管理者限定、検索設定・詳細検索条件のキャッシュ（TTL）と反映タイミングを追記 |
+| 2026/10/05 | 508030789 | v2.1.0タグ付けに伴う記述訂正：502 エラー対策のキャッシュは v2.1.0 で導入と訂正 |

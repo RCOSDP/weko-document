@@ -1,4 +1,4 @@
-### サイトマップ
+# サイトマップ
 
 ## 目的・用途
 
@@ -73,7 +73,7 @@
 
   - Sitemap画面のテンプレートURLを設定する
     
-      - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L13
+      - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L13
     
       - 設定キー：WEKO_SITEMAP_ADMIN_TEMPLATE  
         現在の設定値:
@@ -82,7 +82,7 @@
 
   - データベースから取得するアイテムの上限レコード数を設定する
     
-      - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L16 
+      - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L16
     
     
       - 設定キー：WEKO_SITEMAP_TOTAL_MAX_URL_COUNT  
@@ -92,7 +92,7 @@
 
   - キャッシュのタイムアウト時間を設定する
     
-      - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L24 
+      - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L24
     
       - 設定キー：WEKO_SITEMAP_CACHE_TIMEOUT  
         現在の設定値:
@@ -101,7 +101,7 @@
 > 
 > URLのプレフィックスを設定する
 
-  - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L30
+  - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L30
 
   - 設定キー：SITEMAP_BLUEPRINT_URL_PREFIX  
     現在の設定値:
@@ -110,7 +110,7 @@
 
 > 「sitemapindex」URLのエンドポイントを設定する
 
-  - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L32 
+  - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L32
 
   - 設定キー：SITEMAP_ENDPOINT_URL  
     現在の設定値:
@@ -119,16 +119,16 @@
 > 
 > 各ページURLのエンドポイントを設定する
 
-  - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L34 
+  - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L34
 
   - 設定キー：SITEMAP_ENDPOINT_PAGE_URL  
     現在の設定値:
 
-> SITEMAP_ENDPOINT_PAGE_URL = '/sitemap_<int:page>.xml.gz'
+> SITEMAP\_ENDPOINT\_PAGE\_URL = '/sitemap\_&lt;int:page&gt;.xml.gz'
 > 
 > Sitemapの上限URL数を設定する
 
-  - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/config.py#L36
+  - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/config.py#L36
 
   - 設定キー：SITEMAP_MAX_URL_COUNT  
     現在の設定値:
@@ -137,7 +137,7 @@
 > 
 > 自動更新タイミングを設定する
 
-  - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg#L119
+  - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L249
 
   - 設定キー：update_sitemap
 
@@ -160,7 +160,7 @@
     
       - 設定キー：WEKO_SITEMAP_ADMIN_TEMPLATE
     
-      - パス：https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-sitemap/weko_sitemap/templates/weko_sitemap/sitemap.html
+      - パス：https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-sitemap/weko_sitemap/templates/weko_sitemap/sitemap.html
 
   - Sitemapを更新する処理
     
@@ -182,7 +182,7 @@
 
 > {
 > 
-> loc: <invenio_records_ui.recidのURL> + pidstore_pid.pid_value,
+> loc: &lt;invenio_records_ui.recidのURL&gt; + pidstore_pid.pid_value,
 > 
 > lastmod: records_metadata.updated
 > 
@@ -190,7 +190,7 @@
 
   - Sitemapの情報をキャッシュに保存する
     
-      - sitemap_<page>.xml.gz
+      - sitemap_&lt;page&gt;.xml.gz
 
 > 'sitemap_' + page_number: {
 > 
@@ -245,7 +245,7 @@
 > 
 > ]
 
-  - sitemap_<page>.xml.gz  
+  - sitemap_&lt;page&gt;.xml.gz  
     weko_sitemap.ext.pageでURLに入力しているページ番号に応じて、該当「page_number」から取得するデータを出力、weko_sitemap.ext.gzip_responseでデータを「gz」ファイルに圧力する。
 
 ## 実装補足（v2.0.2 実装との突き合わせ）

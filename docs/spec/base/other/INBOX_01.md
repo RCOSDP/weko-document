@@ -272,12 +272,12 @@ LDNには通知のシナリオに応じてタイプがあり、WEKO3では以下
 ```
 
 **利用可能なプレースホルダ**
-- `{{ timestamp }}`: 通知の発行日時（ISO8601形式）
-- `{{ object_name }}`: アイテムのタイトル
-- `{{ object_uri }}`: アイテム詳細画面のURL
-- `{{ context_uri }}`: アクティビティ詳細画面のURL
-- `{{ actor_name }}`: 操作者の表示名
-- `{{ target_name }}`: 受信者の表示名
+- <code>&#123;&#123; timestamp &#125;&#125;</code>: 通知の発行日時（ISO8601形式）
+- <code>&#123;&#123; object_name &#125;&#125;</code>: アイテムのタイトル
+- <code>&#123;&#123; object_uri &#125;&#125;</code>: アイテム詳細画面のURL
+- <code>&#123;&#123; context_uri &#125;&#125;</code>: アクティビティ詳細画面のURL
+- <code>&#123;&#123; actor_name &#125;&#125;</code>: 操作者の表示名
+- <code>&#123;&#123; target_name &#125;&#125;</code>: 受信者の表示名
 
 ### 通知の送信
 
@@ -301,7 +301,7 @@ Webpush APIを使用してユーザーの購読情報に基づき生成された
   Link: <https://example.repo.nii.ac.jp/inbox>; rel="http://www.w3.org/ns/ldp#inbox"
   ```
 
-  参考: [Coar Notify: Discovery](https://coar-notify.net/guide/discovery/)
+  参考: [COAR Notify: Signposting](https://coar-notify.net/guide/signposting/)
 
 ## 開発環境の構築
 weko のプロジェクト直下に index ディレクトリがあり、 INBOX 用の Dockerfile を配置している。  

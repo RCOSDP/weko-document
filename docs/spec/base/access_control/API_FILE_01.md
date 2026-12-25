@@ -4,14 +4,16 @@
 
 ## 目次
 
-- [GET /api/\<version>/ranking/\<pid_value>/files](#get-apiversionrankingpid_valuefiles)
-- [GET /api/\<version>/records/\<pid_value>/files/\<filename>](#get-apiversionrecordspid_valuefilesfilename)
-- [GET /api/\<version>/records/\<pid_value>/files/\<filename>/stats](#get-apiversionrecordspid_valuefilesfilenamestats)
-- [GET /api/\<version>/records/\<pid_value>/files/all](#get-apiversionrecordspid_valuefilesall)
-- [POST /api/\<version>/records/\<pid_value>/files/selected](#post-apiversionrecordspid_valuefilesselected)
-- [GET /api/\<version>/ranking/\<ranking_type>](#get-apiversionrankingranking_type)
+- [GET /api/&lt;version>/ranking/&lt;pid_value>/files](#get-apiversionrankingpid_valuefiles)
+- [GET /api/&lt;version>/records/&lt;pid_value>/files/&lt;filename>](#get-apiversionrecordspid_valuefilesfilename)
+- [GET /api/&lt;version>/records/&lt;pid_value>/files/&lt;filename>/stats](#get-apiversionrecordspid_valuefilesfilenamestats)
+- [GET /api/&lt;version>/records/&lt;pid_value>/files/all](#get-apiversionrecordspid_valuefilesall)
+- [POST /api/&lt;version>/records/&lt;pid_value>/files/selected](#post-apiversionrecordspid_valuefilesselected)
+- [GET /api/&lt;version>/ranking/&lt;ranking_type>](#get-apiversionrankingranking_type)
 
-## GET /api/\<version>/ranking/\<pid_value>/files
+<a id="get-apiversionrankingpid_valuefiles"></a>
+
+## GET `/api/<version>/ranking/<pid_value>/files`
 
 #### APIの使用
 
@@ -31,7 +33,9 @@
 | ファイル閲覧権限：<br>あり | ○                  | ○                    | ○                      | ○            | ○            | ○                        |
 | ファイル閲覧権限：<br>なし | -                  | -                    | ×                      | ×            | ×            | ×                        |
 
-## GET /api/\<version>/records/\<pid_value>/files/\<filename>
+<a id="get-apiversionrecordspid_valuefilesfilename"></a>
+
+## GET `/api/<version>/records/<pid_value>/files/<filename>`
 
 #### APIの使用
 
@@ -51,7 +55,9 @@
 | ファイル閲覧権限：<br>あり | ○                  | ○                    | ○                      | ○            | ○            | ○                        |
 | ファイル閲覧権限：<br>なし | -                  | -                    | ×                      | ×            | ×            | ×                        |
 
-## GET /api/\<version>/records/\<pid_value>/files/\<filename>/stats
+<a id="get-apiversionrecordspid_valuefilesfilenamestats"></a>
+
+## GET `/api/<version>/records/<pid_value>/files/<filename>/stats`
 
 #### APIの使用
 
@@ -71,7 +77,9 @@
 | ファイル閲覧権限：<br>あり | ○                  | ○                    | ○                      | ○            | ○            | ○                        |
 | ファイル閲覧権限：<br>なし | -                  | -                    | ×                      | ×            | ×            | ×                        |
 
-## GET /api/\<version>/records/\<pid_value>/files/all
+<a id="get-apiversionrecordspid_valuefilesall"></a>
+
+## GET `/api/<version>/records/<pid_value>/files/all`
 
 #### APIの使用
 
@@ -91,7 +99,9 @@
 | ファイル閲覧権限：<br>あり | ○                  | ○                    | ○                      | ○            | ○            | ○                        |
 | ファイル閲覧権限：<br>なし | -                  | -                    | ×                      | ×            | ×            | ×                        |
 
-## POST /api/\<version>/records/\<pid_value>/files/selected
+<a id="post-apiversionrecordspid_valuefilesselected"></a>
+
+## POST `/api/<version>/records/<pid_value>/files/selected`
 
 #### APIの使用
 
@@ -111,7 +121,9 @@
 | ファイル閲覧権限：<br>あり | ○                  | ○                    | ○                      | ○            | ○            | ×                        |
 | ファイル閲覧権限：<br>なし | -                  | -                    | ×                      | ×            | ×            | ×                        |
 
-## GET /api/\<version>/ranking/\<ranking_type>
+<a id="get-apiversionrankingranking_type"></a>
+
+## GET `/api/<version>/ranking/<ranking_type>`
 
 #### APIの使用
 
@@ -158,7 +170,9 @@
 
 | ロール | システム<br>管理者 | リポジトリ<br>管理者 | コミュニティ<br>管理者 | 登録ユーザー | 一般ユーザー | ゲスト<br>（未ログイン） |
 | ------ | ------------------ | -------------------- | ---------------------- | ------------ | ------------ | ------------------------ |
-|        | ○                  | ○                    | ○                      | ×            | ×            | ×                        |
+| 【v2.0.6】       | ○                  | ○                    | ○※2                   | ×            | ×            | ×                        |
+
+【v2.0.6】※2 v2.0.6 以降、コミュニティ管理者は、自身が所属するコミュニティのルートインデックス配下（子孫インデックスを含む）にアイテムが所属している場合のみ○です。それ以外のアイテムのファイルは、登録ユーザーと同じ扱い（×）になります（`weko_records_ui.permissions.is_superuser_or_record_comadmin` → `has_comadmin_permission`）。v2.0.x まではコミュニティ管理者ロールを持つだけで全アイテムのファイルが対象でした。
 
 条件1-4 アイテム閲覧権限：有 / ファイル公開設定：ログインユーザーのみ
 
@@ -176,6 +190,8 @@
 | 自分         | ○                  | ○                    | ○                      | ○            | ○            | ×                        |
 | 自分以外     | ○                  | ○                    | ×                      | ×            | ×            | ×                        |
 
+> 【v2.0.6】実装補足（v2.0.6）：ファイル閲覧権限の判定は `weko_records_ui.permissions.file_permission_factory` → `check_file_download_permission` で行う。作成者・所有者・共有者（`WEKO_ITEMS_UI_PROXY_POSTING` が無効の場合は `weko_shared_ids` の最後の1名のみ）、システム管理者・リポジトリ管理者、および管轄コミュニティのコミュニティ管理者（※2）は公開設定に関わらず閲覧可。オープンアクセス日指定のファイルで日付・ロール条件を満たさない場合は、アイテムタイプがサイトライセンス対象（`has_site_license`）であればサイトライセンス（`check_site_license_permission`）またはファイルのグループ設定（`check_user_group_permission`）で許可される。
+
 ## 実装（アクセス制御の担保）
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本APIの認可は OAuth2 を基本とし、`require_api_auth(allow_anonymous=…)`（未認証許可可否）、`require_oauth_scopes(<scope>)`（トークン使用時のみスコープ検証）、`roles_required([...])`（未認証かつ guest_token 無しは 401）の組み合わせで判定される。ゲスト（未ログイン）可否は主に `allow_anonymous` と `roles_required` の有無で決まり、公開範囲は検索系では `weko_search_ui.query.get_permission_filter` で絞り込まれる。各エンドポイントの実ハンドラ・スコープは [API仕様（api カテゴリ）](../api/README.md) を参照。
@@ -185,3 +201,4 @@
 | 日付       | GitHubコミットID                           | 更新内容                                                 |
 | ---------- | ------------------------------------------ | -------------------------------------------------------- |
 | 2025/08/29 |    6ee63da44c8f2e23ac73d6218ee09f23ba5edcb3      | 初版作成                                                 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：ファイル閲覧権限のコミュニティ管理者を管轄コミュニティのアイテムに限定（is_superuser_or_record_comadmin）、判定ロジックの実装補足を追記 |

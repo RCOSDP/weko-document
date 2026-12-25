@@ -1,19 +1,19 @@
-### Identifier Grant
+# Identifier Grant
 
-#### 目的・用途
+## 目的・用途
 
 - DOI未付与、かつDOI取り下げ済みではないアイテムに対してはDOIを付与する事が可能である
 
-- DOIのURL形式：<ルートURL>/<Prefix>/<suffix>
+- DOIのURL形式：<ルートURL>/&lt;Prefix&gt;/&lt;suffix&gt;
 
   - <ルートURL>：コンフィグファイルでの設定
-  - <Prefix>：アドミン画面に指定されている値
-  - <suffix>：コンフィグファイルでの設定値によって異なる
+  - &lt;Prefix&gt;：アドミン画面に指定されている値
+  - &lt;suffix&gt;：コンフィグファイルでの設定値によって異なる
 
-- ハンドルのURL形式：<ハンドルのURL>/<Prefix>/<ハンドルローカル名>
+- ハンドルのURL形式：<ハンドルのURL>/&lt;Prefix&gt;/<ハンドルローカル名>
 
   - <ハンドルのURL>：コンフィグファイルでの設定
-  - <Prefix>：「handle_creds.json 」ファイルに設定値  
+  - &lt;Prefix&gt;：「handle_creds.json 」ファイルに設定値  
     キー："prefix"
   - <ハンドルローカル名>：LHS（Local Handle Server）から返却される値で、ユニークの値
 
@@ -22,7 +22,7 @@
   JaLCに対してDOI付与を申請する事が可能である  
   　WEKO -> IRDB -> JaLC
 
-#### 利用方法
+## 利用方法
 
 ワークフロー一覧にて、ワークフローを選択後、「Identifier Grant」アクションが表示される。
 
@@ -32,7 +32,7 @@
 
 「Identifier Grant」アクションで必要な情報を選択／入力後、[次へ]ボタンを押下することで、次のアクションに進む。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール   | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | :------: | :------------: | :--------------: | :----------------: | :----------: | :----------: | :----------------: |
@@ -40,7 +40,7 @@
 
 ※一般ユーザーは、ロールとして利用可能に設定することはできないが、個別のユーザーをAction Userとして設定することはできる。
 
-#### 機能内容
+## 機能内容
 
 DOI付与の種類
 
@@ -177,7 +177,7 @@ DOI付与の種類
 - DOI付与済みアイテムを新規登録後、編集時に必須項目の値の削除や必須項目のプロパティの削除はできない。  
   削除をした場合、［Identifier Grant］画面から［Item Registration］画面に遷移し、「PID付与の条件を満たしていません。」とエラーメッセージが表示される。
 
-- 編集時の資源タイプ（dc:type）の変更は、同じコンテンツ種類内でのみ許可される。それ以外の資源タイプにを変更した場合、インポートタブのチェック処理で「DOI付与済みアイテムの資源タイプの変更はできません。」とエラーメッセージが表示される。
+- 編集時の資源タイプ（dc:type）の変更は、同じコンテンツ種類内でのみ許可される。それ以外の資源タイプに変更した場合、［Identifier Grant］画面から［Item Registration］画面に遷移し、「DOI付与済みアイテムの資源タイプの変更はできません。」とエラーメッセージが表示される（`check_doi_validation_not_pass` → `item_metadata_validation`）。
 
 2.5. 付与済みDOI及びCNRIハンドルを表示
 
@@ -224,12 +224,12 @@ DOI付与の種類
 
 - アイテムに対してDOIを1つのみ付与できる制御について、CNRIを対象から外す
 
-#### 関連モジュール
+## 関連モジュール
 
 - 「weko_workflow」識別子付与全般を管理する
 - 「weko_handle」：register_handleメソッドでCNRIハンドルを付与する
 
-#### 処理概要
+## 処理概要
 
 1. 使用しているライブラリ
 
@@ -278,12 +278,12 @@ docker-compose exec web invenio collect -v && docker-compose exec web invenio as
 CNRIハンドルのURLをコンフィグファイルに設定
 
 - コンフィグキー：WEKO_SERVER_CNRI_HOST_LINK
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/config.py#L114>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/config.py#L279>
 
 サフィックスの設定方法をコンフィグファイルに設定
 
 - コンフィグキー：IDENTIFIER_GRANT_SUFFIX_METHOD
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/config.py#L56>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/config.py#L62>
 - 設定値：0、1、2  
   　　0：自動連番  
   　　1：半自動入力  
@@ -292,7 +292,7 @@ CNRIハンドルのURLをコンフィグファイルに設定
 各DOI発行機関のルートURLをコンフィグファイルに設定
 
 - コンフィグキー：IDENTIFIER_GRANT_LIST
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/config.py#L48>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/config.py#L54>
 
 invenio.cfg のコンフィグに設定しているものでオーバーライドできるように、current_app.configを以下のように設定する
 
@@ -366,34 +366,34 @@ CNRIハンドルをregister_handleメソッドで付与する
    資源タイプが「software」あるいは「dataset」、かつDOIタイプ：JaLCの場合、「いずれか必須」の項目は「位置情報」の以下の３つ項目となっている  
    位置情報（点）、位置情報（空間）, 位置情報（自由記述）
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/utils.py#L338>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/utils.py#L362>
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/utils.py#L382>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/utils.py#L471>
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/utils.py#L653-L684>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/utils.py#L932-L963>
 
 3. 「いずれか必須」の項目を入力されたかをチェックするために、validattion_item_property_either_required関数を呼び出す
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/utils.py#L641>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/utils.py#L920>
 
    - 「いずれか必須」の項目のいずれかを入力された場合、エラーなしとして結果を返却する
    - 「いずれか必須」の項目のいずれかも入力されない場合、エラーとして、エラーとなっている項目名の一覧を返却する
 
 4. アイテム登録画面に遷移する
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/views.py#L1541-L1550>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/views.py#L1952-L1961>
 
 5. アイテム登録画面にて、check_validation_error_msgのAPIを呼び出し、返却された項目名一覧を取得し、赤文字で画面に表示する
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L2261-L2281>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L2529-L2549>
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-items-ui/weko_items_ui/views.py#L359-L363>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/views.py#L505-L509>
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-items-ui/weko_items_ui/utils.py#L691-L697>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/utils.py#L1755-L1761>
 
 6. アイテム登録画面にて「いずれか必須」の項目を入力されたかチェックする
 
-   <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L3904>
+   <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/static/js/weko_items_ui/app.js#L4415>
 
    入力された場合、次の画面に遷移する
 
@@ -406,24 +406,24 @@ CNRIハンドルをregister_handleメソッドで付与する
 
 対象：`weko-workflow`（`views.py` / `utils.py` / `config.py` / `models.py`）、`weko-handle`、`weko-admin`。Identifier Grant アクション（`action_endpoint == 'identifier_grant'`）の DOI 付与を扱う。
 
-### 1. DOI種別と付与条件
+## 1. DOI種別と付与条件
 
 - DOI種別（`IDENTIFIER_GRANT_LIST`、値/表示名/リンクベースURL）：0 Not Grant ／ 1 JaLC DOI ／ 2 JaLC CrossRef DOI ／ 3 JaLC DataCite DOI ／ 4 NDL JaLC DOI。内部種別は `IDENTIFIER_GRANT_SELECT_DICT`（NotGrant='0'/JaLC='1'/Crossref='2'/DataCite='3'/NDL JaLC='4'）。
 - Prefix はリポジトリ単位で `weko_admin.models.Identifier`（table `doi_identifier`）に保持。`get_identifier_setting(community_id)` が `repository=community_id`（無ければ `Root Index`）で1件取得し、`jalc_doi` / `jalc_crossref_doi` / `jalc_datacite_doi` / `ndl_jalc_doi` を用いる。
 - Suffix 入力方式 `IDENTIFIER_GRANT_SUFFIX_METHOD`（既定0）：0 自動採番 / 1 半自動 / 2 自由入力。
 - 一時保存（`temporary_save==1`）は `ActionIdentifier`（`workflow_action_identifier`）へ入力を保存するのみ。本登録は `saving_doi_pidstore` が PIDStore（`pid_type='doi'`）へ登録し、`IdentifierHandle.update_idt_registration_metadata` でメタデータに値/種別を書く。
 
-### 2. DOI検証の分岐・エラー
+## 2. DOI検証の分岐・エラー
 
-- 検証入口 `check_doi_validation_not_pass(item_id, activity_id, identifier_select[, without_ver_id])` → `item_metadata_validation`。戻り値：文字列＝致命メッセージ（`code:-1`/500）、True＝検証NG（error_list を Redis `updated_json_schema_{activity_id}`（TTL300秒）に保存し `previous_action(req=-1)` で差戻し）、False＝OK。差戻し後は `weko_items_ui.views.check_validation_error_msg` が Redis を読み該当項目を赤枠表示。
+- 検証入口 `check_doi_validation_not_pass(item_id, activity_id, identifier_select[, without_ver_id])` → `item_metadata_validation`。戻り値：文字列＝致命メッセージ（`code:-1`/500）、True＝検証NG（error\_list を Redis `updated_json_schema_{activity_id}`（TTL300秒）に保存し `previous_action(req=-1)` で差戻し）、False＝OK。差戻し後は `weko_items_ui.views.check_validation_error_msg` が Redis を読み該当項目を赤枠表示。
 - `item_metadata_validation` の事前分岐：`identifier_type=='0'` は検証スキップ／資源タイプ取得不可は `error_list['mapping']=['dc:type']`／item_type・resource_type 欠落は `required`／`without_ver_id` 指定で旧版と資源タイプの分類が異なる場合「You cannot change the resource type of items that have been grant a DOI.」／NDL JaLC は資源タイプ `doctoral thesis` 限定。
 - 必須プロパティ（種別×資源タイプ分類）：JaLC=title/type（ジャーナルは pageStart 追加）／Crossref=ジャーナルで title/type/sourceIdentifier/sourceTitle、書籍・学位論文で title/type／DataCite=研究データで title/type／NDL JaLC=title/type。本文URL(`fileURI`)はアイテムタイプ名 DDI ではスキップ、新規で `file_path` があれば追加しない、他は必須追加。必須が空なら「Cannot register selected DOI for current Item Type of this item.」。
 - プロパティ検証は `validation_item_property` → `validattion_item_property_required` ／ `...either_required`。参照定義は種別で切替：Crossref→`DOI_VALIDATION_INFO_CROSSREF`、DataCite→`DOI_VALIDATION_INFO_DATACITE`、他→`DOI_VALIDATION_INFO`（CROSSREF/DATACITE は publisher/creator 等で `xml:lang='en'` を要求）。エラー種別：`required`/`required_key`/`pattern`/`either`/`either_key`/`mapping`/`other`。
 - 取り下げ（`/withdraw`、`withdraw_confirm`）：パスワード欄に固定文字列 `DELETE` 入力が必要（不一致は500）。成功で `action_identifier_select` を `WEKO_WORKFLOW_IDENTIFIER_GRANT_IS_WITHDRAWING`(-2) に更新。差戻し時 -2 を検知すると `..._CAN_WITHDRAW`(-1) に戻す。
-- CNRI/Handle 付与：`action_endpoint` が `item_login`/`item_login_application` かつ `record.pid_cnri is None` かつ `WEKO_HANDLE_ALLOW_REGISTER_CNRI`（既定False）が真のとき `register_hdl` → `weko_handle.api.Handle.register_handle`。handle を `WEKO_SERVER_CNRI_HOST_LINK`（`http://hdl.handle.net/`）で前置し `IdentifierHandle.register_pidstore('hdl', handle)`。
+- CNRI/Handle 付与：`action_endpoint` が `item_login`/`item_login_application` かつ `record.pid_cnri is None` かつ `WEKO_HANDLE_ALLOW_REGISTER_CNRI`（config.py の既定は False。標準の instance.cfg では環境変数 `WEKO_HANDLE_ALLOW_REGISTER_CRNI`（綴りは CRNI）の値になり、docker-compose の既定は False）が真のとき `register_hdl` → `weko_handle.api.Handle.register_handle`。handle を `WEKO_SERVER_CNRI_HOST_LINK`（`http://hdl.handle.net/`）で前置し `IdentifierHandle.register_pidstore('hdl', handle)`。
 - 本登録 `saving_doi_pidstore`：`identifier_val`（完全DOI URL）と `doi_register_val` を切り出し、`register_pidstore('doi', ...)` ＋メタデータ更新、監査ログ `ITEM_ASSIGN_DOI`。値が空なら「Identifier datas are empty!」。
 
-### 3. データモデル
+## 3. データモデル
 
 - `workflow_action_identifier`（`ActionIdentifier`）：`id` / `activity_id` / `action_id`(FK) / `action_identifier_select`(既定0。取り下げ中 -2 / 取り下げ可 -1) / `action_identifier_jalc_doi` / `action_identifier_jalc_cr_doi` / `action_identifier_jalc_dc_doi` / `action_identifier_ndl_jalc_doi` ＋ created/updated。
 - `doi_identifier`（`Identifier`、weko-admin）：`id` / `repository`（既定 Root Index）/ `jalc_flag` / `jalc_crossref_flag` / `jalc_datacite_flag` / `ndl_jalc_flag`（各既定True）/ `jalc_doi` / `jalc_crossref_doi` / `jalc_datacite_doi` / `ndl_jalc_doi`（Prefix）/ `suffix` / 作成・更新者/日時。
@@ -431,7 +431,7 @@ CNRIハンドルをregister_handleメソッドで付与する
 補足：`either_properties`（いずれか必須）は現行コードで全分岐コメントアウトされ実質無効。`DOI_VALIDATION_INFO_JALC` は定義のみで JaLC/NDL は既定 `DOI_VALIDATION_INFO` を参照。DOI付与済みは資源タイプの分類跨ぎ変更が禁止。検証NG状態は Redis（`updated_json_schema_{activity_id}`、TTL300秒）で保持。
 
 
-#### 更新履歴
+## 更新履歴
 
 | 日付       | GitHubコミットID                         | 更新内容   |
 | ---------- | ---------------------------------------- | ---------- |

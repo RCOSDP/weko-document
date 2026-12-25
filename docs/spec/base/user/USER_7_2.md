@@ -1,22 +1,22 @@
-### 言語切替
+# 言語切替
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、ユーザーの操作によって表示言語を切り替えられるようにする機能である。
 
-#### 利用方法
+## 利用方法
 
 画面のヘッダ部分にある表示言語切替のプルダウンを操作する。
 
-または、「[トップページURL]/accounts/settings/lang/<lang_code>」のURLでアクセスする。
+または、「[トップページURL]/accounts/settings/lang/&lt;lang_code&gt;」のURLでアクセスする。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 利用可否 | ○ | ○ | ○ | ○ | ○ | ○ |
 
-#### 機能内容
+## 機能内容
 
 - ユーザー画面のヘッダ部分に表示言語切替のプルダウンを設ける
 
@@ -26,7 +26,7 @@
 
   - 選択している言語に対応がない場合、表示言語は英語とする
 
-  - 詳細は[ADMIN-14-3: 言語表示](\\l)参照。
+  - 詳細は[ADMIN-14-3: 言語表示](../admin/ADMIN_14_3.md)参照。
 
 - URLを用いて本機能を利用する場合、【Administration > 設定（Setting） > 言語表示（Language）画面】に表示されている言語なら「登録言語」に指定されていない言語でも利用可能
 
@@ -34,13 +34,13 @@
 
   - 例：[トップページURL]/accounts/settings/lang/en?next=/workflow/
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko-admin
 
-#### 処理概要
+## 処理概要
 
-weko_admin.views.custom_set_lang（blueprint prefix `/accounts/settings`）にて、<lang_code> で指定された言語コードが登録言語（model AdminLangSettings）に合致した場合、その言語が選択されたことをSessionに保存して言語切替を行ったページにリダイレクトしている。
+weko_admin.views.custom_set_lang（blueprint prefix `/accounts/settings`）にて、&lt;lang_code&gt; で指定された言語コードが登録言語（model AdminLangSettings）に合致した場合、その言語が選択されたことをSessionに保存して言語切替を行ったページにリダイレクトしている。
 
 - 保存先のSessionは、session[current_app.config["I18N_SESSION_KEY"]]である。
 
@@ -52,7 +52,7 @@ weko_admin.views.custom_set_lang（blueprint prefix `/accounts/settings`）に�
 
 - 実装補足：言語切替の実ルートは `/accounts/settings/lang/<lang_code>`（`weko_admin.views.custom_set_lang`、blueprint prefix `/accounts/settings`）。無効な言語コードは GET で 404 / POST で 400。セッション保存は `session[I18N_SESSION_KEY]`、`?next=` でリダイレクト。登録言語は model `AdminLangSettings`（table `admin_lang_settings`）、既定言語は `weko_admin.ext.set_default_language`。
 
-#### 更新履歴
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |

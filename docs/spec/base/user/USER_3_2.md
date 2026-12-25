@@ -23,7 +23,7 @@
 
   - 【アイテム詳細画面】の上端にファイルの情報を表示するアイテム登録時に選択された表示形式に応じてファイルの情報を以下のように表示する
     
-      - 表示形式： **簡易表示（Simple）**
+      - 表示形式： **簡易表示（Simple）**
         
           - 登録されたファイル一覧を表示する。「Name/File (名前 / ファイル)」列にファイル名を表示し、ラベルが登録されている場合はファイル名の代わりにラベルが表示される。  
             コンテンツファイルが登録されていない場合は、「Name/File (名前 / ファイル)」列に本文URLが表示される。ラベルが登録されている場合は本文URLの代わりにラベルが表示される。
@@ -42,7 +42,7 @@
               - 【Information】：該当ファイル詳細画面に移動する。
               - 【Import to GakuNin RDM】:GakuNin RDMへインポートする機能を提供する。
     
-      - 表示形式： **詳細（Detail）**
+      - 表示形式： **詳細（Detail）**
         
           - 登録されたファイル一覧を表示する。「Name/File (名前 / ファイル)」列にファイル名を表示し、ラベルが登録されている場合はファイル名の代わりにラベルが表示される。  
             コンテンツファイルが登録されていない場合は、「Name/File (名前 / ファイル)」列に本文URLが表示される。ラベルが登録されている場合は本文URLの代わりにラベルが表示される。
@@ -50,7 +50,7 @@
               - ファイル名リンク：コンテンツファイルをダウンロードする。  
                 コンテンツファイルが登録されていない場合はリンク先のURLへ遷移する。
             
-              - オープンアクセス指定日より前は「「Download is available from YYYY/MM/DD.」と表示する。日付が一桁の場合、0埋め表示をしない。ログインしているロールが該当登録者、管理者以外の場合は、公開されていないファイルを選択すると、「権限が必要です (Permission required)」と表示する。
+              - オープンアクセス指定日より前は「Download is available from YYYY/MM/DD.」と表示する。日付が一桁の場合、0埋め表示をしない。ログインしているロールが該当登録者、管理者以外の場合は、公開されていないファイルを選択すると、「権限が必要です (Permission required)」と表示する。
         
           - ファイルのライセンス
             
@@ -71,7 +71,7 @@
               - 【Import to GakuNin RDM】:GakuNin RDMへインポートする機能を提供する。
               
     
-      - 表示形式： **プレビュー（Preview）**
+      - 表示形式： **プレビュー（Preview）**
         
           - ファイルのプレビューを表示する（プレビューの仕様について、「3-2.2 登録されたコンテンツファイル及び課金ファイルをプレビューできる」に参考する）
             
@@ -246,7 +246,7 @@
       - 【ダウンロード (Download)】押下：　ログイン要求をする
     
       - DLのURLを入力：　ログイン要求をする  
-        ※入力するURLは登録者(Contributor)以上がボタンを押下したときのURL( } )とする
+        ※入力するURLは登録者(Contributor)以上がボタンを押下したときのURL(} )とする
     
       - ログイン要求でログインしたあと、ロールの種類に応じて画面遷移する
         
@@ -269,7 +269,7 @@
       - 【ダウンロード (Download)】ボタン押下：　"Permission required"を表示する
     
       - DLのURLを入力：　"Permission required"を表示する  
-        ※入力するURLは登録者(Contributor)以上がボタンを押下したときのURL( } )とする
+        ※入力するURLは登録者(Contributor)以上がボタンを押下したときのURL(} )とする
     
       - 【Informaton】押下：　"Permission required"を表示する
     
@@ -395,7 +395,7 @@
   - ファイルをプレビュー表示するため、ファイルからPDF形式に変換し、テンポラリーフォルダーに書き込む処理を行う
 
   - テンポラリーフォルダーの初期値は「/var/tmp」であり、以下のConfigファイルで設定できる  
-    <https://github.com/RCOSDP/weko/blob/develop_v2.0.0/modules/invenio-files-rest/invenio_files_rest/config.py#L132>
+    <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-files-rest/invenio_files_rest/config.py#L132>
     
       - 設定キー：「FILES_REST_DEFAULT_PDF_SAVE_PATH」
     
@@ -754,6 +754,7 @@
 
   - ファイルプレビューのビューアは、ファイルのアクセス権限と同様。  
     ファイルのアクセス権限がないユーザーは、ファイルプレビュー及びファイルの情報を見ることはできない
+  - 【v2.0.6】プレビュー表示（`RECORDS_UI_ENDPOINTS` の `recid_preview`、`/record/<pid_value>/preview/<path:filename>`）のビュー `weko_records_ui.preview.preview` にはデコレータ `weko_records_ui.permissions.file_permission_required` が付く。プレビューアと同じ方法（`current_previewer.record_file_factory`）で対象ファイルを解決し、ダウンロードと同じ `file_permission_factory`（`check_file_download_permission`）で判定する。権限がない場合、未ログインならログイン画面へ誘導し（`weko_accounts.views._redirect_method`）、ログイン済みなら 403 を返す。ファイルが存在しない場合はビュー側で 404 とする。プレビューは iframe 内に表示されるが、未ログイン時はその iframe 内でもログイン画面へ遷移する（[ログイン](./USER_8_2.md) の実装補足を参照）。
 
 #### (4)マルチパートダウンロード処理について
   
@@ -794,6 +795,8 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 権限判定：`weko_records_ui.permissions.check_file_download_permission`（内部ヘルパー `__check_user_permission`）/ `check_open_restricted_permission` / `check_user_group_permission`。ダウンロード処理は `weko_records_ui.fd`（`file_download_ui` / `file_preview_ui` / `_download_file`）。ワンタイム／シークレットURLモデルは `file_onetime_download` / `file_secret_download` / `file_url_download_log`。`WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` は weko-admin、プレビューサイズ上限 `WEKO_ITEMS_UI_FILE_SISE_PREVIEW_LIMIT` は weko-items-ui（形式別 dict）。
+- 【v2.0.5】実装補足（IIIF の権限判定）：IIIF 画像 API（`/api/iiif/v2/<bucket_id>:<version_id>:<key>/...` の画像・info.json。invenio-iiif の `handlers.protect_api`）は、対象ファイルが属するレコードについて `page_permission_factory`（詳細画面と同じ閲覧権限）と `check_file_download_permission`（ファイルのダウンロード権限）の両方を満たす場合のみ応答し、満たさない場合は 403、オブジェクトが無い場合は 404 とする（`invenio_iiif.handlers.can_view_bucket`。レコードに属さないバケットは拒否する）。サムネイル作成の Celery タスク `invenio_iiif.tasks.create_thumbnail` は `IIIFImageAPI().get` を直接呼ぶため、API に掛かるデコレータ `protect_api` は通らない。一方、画像を開く `image_opener` は、`g.obj` が無いとき `protect_api` を呼ぶ。
+- 【v2.0.6】IIIF マニフェスト（`IIIF_MANIFEST_ENDPOINTS` の `recid`、`IIIF_API_PREFIX` 配下の `records/<pid_value>/manifest.json`）は `weko_records_ui.permissions.check_record_visible` によりレコードの閲覧権限を確認し（閲覧できないレコードは存在しないものとして扱う）、マニフェストに含める画像もファイル権限を満たすものに限る。
 - 大容量（マルチパート）ダウンロードの閾値・パートサイズは S3 サーバ側転送用の `WEKO_RECORDS_UI_S3_TRANSFER_MULTIPART_THRESHOLD` / `_CHUNKSIZE` で設定する。
 
 ## 詳細リファレンス（v2.0.2 実装：エラー処理・分岐・データモデル）
@@ -805,18 +808,22 @@
 `check_file_download_permission(record, fjson, is_display_file_info, item_type)` は `fjson['accessrole']` で分岐する。分岐前に以下の「無条件許可」が先に評価される。
 
 - 登録者系：`current_user.id` が `user_id_list`（`record._deposit.created_by` / `record.owner` / `record.weko_shared_ids`。`WEKO_ITEMS_UI_PROXY_POSTING` が True なら全共有者、False なら最後の1件）に含まれれば許可。
-- スーパーユーザー系：`current_user` のロール名が `WEKO_PERMISSION_SUPER_ROLE_USER` + `WEKO_PERMISSION_ROLE_COMMUNITY` に含まれれば許可。
+- 【v2.0.6】スーパーユーザー系：`is_superuser_or_record_comadmin(record)` が真なら許可。`current_user` のロール名が `WEKO_PERMISSION_SUPER_ROLE_USER`（システム管理者・リポジトリ管理者）に含まれれば無条件で許可し、`WEKO_PERMISSION_ROLE_COMMUNITY`（コミュニティ管理者）の場合は `has_comadmin_permission(record)` により自コミュニティ配下のインデックスに属するアイテムに限って許可する（`check_created_id` と同じ管轄判定。v2.0.6 で変更。以前はコミュニティ管理者ロールを持てば全アイテムで許可していた）。所有者・管理者判定 `is_owners_or_superusers` も同じ判定を使う。
 - 上記に該当しない場合のみ accessrole 別判定へ進む。処理中の例外は `abort(500)`。
 
 | accessrole | ダウンロード可否の条件 |
 | --- | --- |
 | `open_access` | ファイル情報表示は常に可。実DLは `fjson.date[0].dateValue` が未来日でなければ可（未設定は可）。 |
 | `open_date` | 情報表示は常に可。実DLは (a) 公開日 `fjson.accessdate`（無ければ `date[0].dateValue`）が未来でない、(b) `record.publish_date` が未来でない、(c) ロール条件（`fjson.roles` 一致、未指定は可）の AND。不可でも `site_license_check`（アイテムタイプ `has_site_license` かつ IP 判定 or `check_user_group_permission`）が真なら可。 |
-| `open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金/グループ条件の AND。`fjson.groupsprice` があれば該当グループ所属、無ければ `fjson.groups` 所属（未設定は可）、不可なら `site_license_check` にフォールバック。 |
+| 【v2.0.6】`open_login` | 情報表示は常に可。実DLは (a) ログイン済み、(b) ロール条件、(c) 課金条件（`fjson.groupsprice` があれば不可、無ければ `fjson.groups` 未設定は可。グループ所属では許可しない）の AND。`fjson.groupsprice` が無く課金条件が偽のときだけ、`site_license_check` が真ならサイトライセンス利用者として可。 |
+| 【v2.2.0以降】`open_login` | 実DLは上の (a)〜(c) の AND が偽でも、`site_license_check` が真ならサイトライセンス利用者として可（`fjson.groupsprice` がある場合も含む）。 |
 | `open_no` | 情報表示は原則可だが未ログイン・非許可・サイトライセンス該当時は非表示。実DLは `current_user.email` が登録者メール一覧に含まれる場合のみ可。 |
-| `open_restricted` | `check_open_restricted_permission` に委譲。承認済み `FilePermission`（`status==1`）が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。 |
+| 【v2.0.0】`open_restricted` | `check_open_restricted_permission` に委譲。承認済みの `FilePermission` が存在し、かつ `WEKO_ADMIN_RESTRICTED_ACCESS_DISPLAY_FLAG` が True の場合のみ `check_permission_period`（有効なワンタイムDLの有無）を評価。DISPLAY_FLAG が False または未承認は不可。 |
+| 【v2.2.0以降】`open_restricted` | 上記に加え、判定が偽でも `site_license_check` が真ならサイトライセンス利用者として可。 |
 
-補足：`fd.py` の実DL時、`open_restricted` で所有者・スーパーユーザーでなければ有効なワンタイムDLを取得（無ければ `abort(403)`）し token を生成して `validate_onetime_token` に委譲する。ファイル未存在は `abort(404)`、未ログインはログイン要求。
+【v2.0.0】補足：`fd.py` の `file_ui` の実DL時、`open_restricted` で所有者・スーパーユーザーでなければ有効なワンタイムDLを取得（無ければ `abort(403)`）し token を生成して `validate_onetime_token` に委譲する。ファイル未存在は `abort(404)`、未ログインはログイン要求。
+
+【v2.2.0以降】**ただしサイトライセンス利用者（`weko_records_ui.ipaddr.check_site_license_permission()` が真）は、この open_restricted のワンタイムDL強制フローをスキップして直接DLする。**
 
 ### 2. ワンタイム／シークレットURL のエラー・分岐
 
@@ -860,3 +867,5 @@
 |2024/07/1|7733de131da9ad59ab591b2df1c70ddefcfcad98|v1.0.7対応|
 |2025/09/15|c387c0a978c9eb318044b3d17d72838872012370|Import to GakuNin RDM機能を追加|
 |2025/10/31|160a811eed2c61492558905db34fa0619da6b18f|設定値による機能制御を記載|
+|2026/07/17||v2.1.0差分反映：サイトライセンス利用者は open_login/open_restricted で実DL可（`check_file_download_permission` のフォールバック）、および open_restricted のワンタイムDL強制フローをスキップ（`fd.py file_ui`）する点を追記|
+|2026/10/05|508030789|release_v2.1.0突合：プレビューでのファイル権限確認（`file_permission_required`）、ファイル権限判定のコミュニティ管理者を自コミュニティ配下のアイテムに限定（`is_superuser_or_record_comadmin`）、IIIF 画像配信・マニフェストの権限判定を反映|

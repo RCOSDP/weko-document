@@ -226,18 +226,36 @@
 
   - 処理対処のアイテムIDを表示する。新規登録の場合は空欄。
 
-⑥表/ステータス
+⑥表/ステータス（Status）
 
-  - 以下の形式でインポート処理の状態を表示する。
-      - 「待機中」：インポート処理がキューに登録され、処理待ちの状態である。
-      - 「進行中」：インポート処理が実行中である。
-      - 「完了」：インポート処理が完了している。
+  - 【v2.0.0】Celeryタスクの状態（task_status）に応じて以下を表示する。
+      - PENDING→「Waiting」
+      - STARTED→「Processing」
+      - SUCCESS→「Done」
+      - FAILURE→「FAILURE」
+  - 【v2.2.0以降】Celeryタスクの結果（task_result）に応じて以下を表示する。
+      - タスク結果が未取得→「Start」
+      - 登録成功（task_result.success が真）→「成功」（Success）
+      - 実行中（task_status が STARTED）→「Started」
+      - 上記以外（登録失敗）→「Error」（太字）
 
-⑦表/インポート結果
+⑦表/インポート結果（Import Result）
 
-  - 以下の形式でインポート結果を表示する。
-      - 登録成功→「成功」
-      - エラー→「エラー：<エラーメッセージ>」
+  - 【v2.0.0】Celeryタスクの結果（task_result）に応じて以下を表示する。
+      - 登録成功→「Success」
+      - 登録失敗→「Error: <翻訳済みメッセージ>」（error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch の場合。それ以外は空欄）
+      - 【v2.0.6】error_id が failed_to_save_doi の場合も、同じ「Error: <翻訳済みメッセージ>」を表示する。
+      - 結果なし→空欄
+  - 【v2.2.0以降】Celeryタスクの状態（task_status）に応じて以下を表示する。
+      - PENDING→「To Do」（日本語訳なし）
+      - STARTED→「Doing」（日本語訳なし）
+      - SUCCESS かつ登録成功→「完了」（Done）
+      - SUCCESS かつ登録失敗→エラーメッセージ。error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch の場合は「Error msg : <翻訳済みメッセージ>」、それ以外は error_id をそのまま表示する
+      - FAILURE→「FAILURE」
+
+> 【v2.2.0以降】実装補足：終了日（④）は `/check_status`（`ItemImportView.get_status`）でタスクの完了（成功／失敗）を検知した時点の **UTC** 日時（`datetime.utcnow()`）であり、開始日（③）は Celery ワーカーの `datetime.now()`（サーバーのローカル時刻）である。
+
+<a id="インポートファイルtsvファイルについて"></a>
 
 ## インポートファイル／TSVファイルについて
 
@@ -287,7 +305,7 @@
 | 1列目 | 「#ItemType」固定                                                                       |
 | ----- | ---------------------------------------------------------------------------------------- |
 | 2列目 | アイテムタイプ名                                                                         |
-| 3列目 | アイテムタイプのjsonschemaのURI。形式は「https://FQDN/items/jsonschema/<ItemType ID>」 |
+| 3列目 | アイテムタイプのjsonschemaのURI。形式は「`https://FQDN/items/jsonschema/<ItemType ID>`」 |
 
 ##### 2行目：各項目のJSONパス。各種処理に使用される項目。
 
@@ -320,6 +338,7 @@
 | .publish_status   | .PUBLISH_STATUS      | アイテムの公開／非公開を指定する。public/privateのいずれかを設定する。必須項目。                                                          |
 | .feedback_mail[0] | .FEEDBACK_MAIL[0]    | フィードバックメールの送信先メールアドレスを指定する。複数指定可。                                                                        |
 | .request_mail[0]  | .REQUEST_MAIL[0]     | リクエストメールの送信先メールアドレスを指定する。複数指定可。                                                                            |
+| .researchmap_linkage  | .RESEAECHMAP_LINKAGE | researchmapへの業績連携フラグ。値が空でない場合（文字列の真偽判定のため「false」等も含む）、インポート完了後に `cris_researchmap_linkage_request` シグナルで当該アイテムの連携を要求する。エクスポート時は常に空欄。見出しラベルの綴り（RESEAECHMAP）は実装どおり。 |
 | .item_application.workflow | .ITEM_APPLICATION<br>.WORKFLOW | コンテンツファイルがない場合の利用申請のワークフローIDを指定する。                                                     |
 | .item_application.terms | .ITEM_APPLICATION.TERMS |コンテンツファイルがない場合の利用規約IDを指定する。この列のデータ行にterm_freeが入力された場合、利用規約を自由入力として.item_application.terms_descriptionが表示される。 |
 | .item_application<br>.terms_description | .ITEM_APPLICATION<br>.TERMS_DESCRIPTION | コンテンツファイルがない場合の利用規約（自由入力）を指定する。                                   |
@@ -327,6 +346,7 @@
 | .doi_ra           | .DOI_RA              | DOIの種類を指定する。JaLC/Crossref/DataCite(※4)/NDL JaLC (※5)のいずれかを設定する。                                                     |
 | .doi              | .DOI                 | DOIを「prefix/suffix」の形式で設定する。通常モードの時は自動採番(※3)される。識別子変更モードの時は手入力で変更可能。                     |
 | .edit_mode        | Keep/Upgrade Version | 対象のアイテムのバージョン更新可否を指定する。新規登録の場合は空、更新の場合は必須でKeep/Upgradeのいずれかを指定する。<br>※インポートファイル（zip）に既存アイテムの元ファイルが同名、ファイルパスも同一で含まれていた場合（元ファイルを変更しない） <br>・Keep: 重複登録されない <br>・Upgrade: 重複登録する。ファイル名だけでは、同名同ファイルなのか同名異ファイルなのかが判断できない |
+| 【v2.2.0以降】.bulk_doi         | .BULK_DOI            | メタデータ補完に用いるDOIを「prefix/suffix」の形式で指定する。インポート（Import）画面のDOI入力欄（内部キー `bulk_doi`）に保持され、`handle_metadata_by_doi` による補完対象DOIとして使用される。設定キー `WEKO_EXPORT_TEMPLATE_BASIC_ID`（`.bulk_doi`）/ `WEKO_EXPORT_TEMPLATE_BASIC_NAME`（`.BULK_DOI`）。 |
 
 #### ※2) CNRIハンドルサーバの使用について  
 CNRIハンドルの使用状態は「WEKO_HANDLE_ALLOW_REGISTER_CRNI」(modules/weko-handle/weko_handle/config.py)の設定値で判断している
@@ -388,7 +408,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | **JSONパス** | **初期設定ラベル** | **System(自動設定)** | **説明** |
 | ---- | ---- | ---- | ---- |
 | .file_path[0] | .ファイルパス[0] | | |
-| .upload_id[0] | . ファイルアップロードID[0] | | |
+| .upload_id[0] | . ファイルアップロードID[0] | | 未リリース（大容量ファイルアップロード機能のリリース見送りにより未実装） |
 | .metadata.item_files[0].accessrole | ファイル情報[0].アクセス | 空欄で「オープンアクセス」を自動設定／手入力 | |
 | .metadata.item_files[0].date[0].dateType | ファイル情報[0].公開日[0].タイプ | | |
 | .metadata.item_files[0].date[0].dateValue | ファイル情報[0].公開日[0].公開日 | 「アクセス」＝オープンアクセス日を指定 の際に手入力可／それ以外は空白 | |
@@ -427,7 +447,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 
 ### 3.3 自動設定の項目
 
-  - **出版タイプ** （JPCOARスキーマ「出版タイプ」：<https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/16> の統制語彙に基づく）  
+  - **出版タイプ** （JPCOARスキーマ「出版タイプ」：<https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/16> の統制語彙に基づく）  
     プロパティID：  
     項目：
 
@@ -436,7 +456,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | .metadata.item_1531978917933.subitem_1522305645492 | 出版タイプ.出版タイプ         | versiontype               |                  |        |
 | .metadata.item_1531978917933.subitem_1600292170262 | 出版タイプ.出版タイプResource | versiontype.@rdf:resource | 〇                |        |
 
-  - **アクセス権** （JPCOARスキーマ「アクセス権」：<https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/5> の統制語彙に基づく）  
+  - **アクセス権** （JPCOARスキーマ「アクセス権」：<https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/5> の統制語彙に基づく）  
     プロパティID：  
     項目：
 
@@ -445,7 +465,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | .metadata.item_1531978848664.subitem_1522299639480 | Access Right.アクセス権    | accessRights               |                  |        |
 | .metadata.item_1531978848664.subitem_1600958577026 | Access Right.アクセス権URI | accessRights.@rdf:resource | 〇                |        |
 
-  - **資源タイプ** （JPCOARスキーマ「資源タイプ」：https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/14 の統制語彙に基づく）  
+  - **資源タイプ** （JPCOARスキーマ「資源タイプ」：https://schema.irdb.nii.ac.jp/ja/schema/1.0.2/14 の統制語彙に基づく）  
     プロパティID：  
     項目：
 
@@ -549,7 +569,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | 4 | 識別子変更モードで新規／更新時にCNRIを設定しない | エラー | {}を設定してください。 | Please specify {}. | {}に「CNRI」が入る |
 | 5 | 形式チェック（管理画面で登録されているPrefixと一致しない) | エラー | 指定された{}のPrefixが誤っています。 | Specified Prefix of {} is incorrect. | {}に「CNRI」が入る |
 | 6 | 形式チェック（Suffixに半角英数字、半角記号「_-.;()/」以外を使用） | エラー | CNRIのSuffixは半角英数字、半角記号「_-.;()/」以外使用できません。 | Suffix of CNRI can only be used with half-width alphanumeric characters and half-width symbols “_-.; () /”. | エラーチェックが存在しない |
-| 7 | 形式チェック（最大長超え） | エラー | 指定された{}が最大長を超えています。 | The specified {} exceeds the maximum length. | {}に「CNRI」が入る<br>pidstoreの上限が255のため、http://～とprefix/を含めて255が上限となるようにチェックする |
+| 7 | 形式チェック（最大長超え） | エラー | 指定された{}が最大長を超えています。 | The specified {} exceeds the maximum length. | {}に「CNRI」が入る<br>pidstoreの上限が255のため、`http://～`とprefix/を含めて255が上限となるようにチェックする |
 
   - .doi_ra（.DOI_RA）と.doi（.DOI）
 
@@ -573,7 +593,7 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | ------ | ----------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 1      | 形式チェック（管理画面で登録されているPrefixと一致しない）        | エラー     | 指定されたDOIのPrefixが誤っています。                                            | Specified Prefix of DOI is incorrect.                                                                      |                                                                                        |
 | 2      | 形式チェック（Suffixに半角英数字、半角記号「_-.;()/」以外を使用）| エラー     | DOIのSuffixは半角英数字、半角記号「_-.;()/」以外使用できません。                | Suffix of {} can only be used with half-width alphanumeric characters and half-width symbols "_-.; () /". | エラーチェックがなく、このメッセージは表示されない                                     |
-| 3      | 形式チェック（最大長超え）                                        | エラー     | 指定されたDOIが最大長を超えています                                              | The specified DOI exceeds the maximum length.                                                              | pidstoreの上限が255のため、http://～とprefix/を含めて255が上限となるようにチェックする |
+| 3      | 形式チェック（最大長超え）                                        | エラー     | 指定されたDOIが最大長を超えています                                              | The specified DOI exceeds the maximum length.                                                              | pidstoreの上限が255のため、`http://～`とprefix/を含めて255が上限となるようにチェックする |
 | 4      | 指定された内容が不正（通常モードで更新時に登録内容から変更）      | ワーニング |                                                                                  | The specified DOI is wrong and fixed with the registered DOI.                                              | 多言語対応ができていない                                                               |
 | 5      | 識別子変更モードでDOIが指定されていない                           | エラー     |                                                                                  | Please specify DOI prefix/suffix.                                                                          | 多言語対応ができていない                                                               |
 | 6      | 識別子変更モードでDOIに「/」が含まれていない                      | エラー     |                                                                                  | Please specify DOI suffix.                                                                                 | 多言語対応ができていない                                                               |
@@ -607,6 +627,8 @@ CNRIハンドルの未設定・設定ユーザーのDOI付与状況は以下の�
 | 1      | 画像ファイル以外を指定 | エラー    | サムネイルは画像ファイル（gif, jpg, jpe, jpeg, png, bmp, tiff, tif）を指定してください。 | Please specify the image file(gif, jpg, jpe, jpeg, png, bmp, tiff, tif) for the thumbnail. |        |
 
   - .upload_id[#]（.ファイルアップロードID[#]）
+
+    > 未リリース：大容量ファイルアップロード機能（[USER-7-1](../user/USER_7_1.md)）のリリース見送りにより、release_v2.1.0 時点で以下のチェックは実装されていない（`weko_search_ui` に `upload_id` の処理は存在しない）。
 
 | **#** | **条件** | **処理** | **メッセージ(日本語)** | **メッセージ(英語)** | **備考** |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -688,7 +710,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
 ◆出力イメージ
 
-> #ItemType 紀要論文（出版者版、オープンアクセス、JaLC_DOI_登録あり）(16) https://FQDN/items/jsonschema/16
+> #ItemType 紀要論文（出版者版、オープンアクセス、JaLC\_DOI\_登録あり）(16) https://FQDN/items/jsonschema/16
 > 
 > #.id .uri .metadata.path[0] .pos_index[0] .publish_status .feedback_mail[0] .request_mail[0] .item_application.workflow .item_application.terms .item_application.terms_description .cnri .doi_ra .doi .edit_mode .metadata.pubdate　 …
 > 
@@ -719,7 +741,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
  ◆出力イメージ
 
->#No. Start Date End Date Item Id Action WorkFlow Status
+>#No. Start Date End Date Item ID Status Import Result
 
 
 #### 4.4. 「インポート」（Import）タブで一括登録のアイテムを確認・登録する
@@ -770,7 +792,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
           - メタデータの必須項目が入力されていること
           - メタデータの入力内容が、入力制約に合致していること
               - DOI付与：DOI_RA の設定に従い、資源タイプ、必須、いずれか必須のチェックを行うこと  
-                <https://redmine.devops.rcos.nii.ac.jp/attachments/download/6107/JPCOAR_JaLC_Guideline_appendix_v1.pdf>
+                <https://redmine.devops.rcos.nii.ac.jp/attachments/download/6107/JPCOAR_JaLC_Guideline_appendix_v1.pdf>（関係者のみ閲覧可）
               - dc:titleのxml:langは必須としない。
               - 日付項目：ISO-8601で規定する3 形式（YYYY-MM-DD、YYYY-MM、YYYY）のチェックを行うこと
           - 存在するインデックスツリーであること
@@ -1004,7 +1026,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 ### 3. 設定
 
   - 一括登録画面のテンプレートを設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L87>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L86>
       - 設定キー：WEKO_ITEM_ADMIN_IMPORT_TEMPLATE
       - 現在の設定値：
         ```
@@ -1012,28 +1034,28 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - 「インポート」（Import）タブ にてダウンロードファイルに表示する項目を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L512>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L524>
       - 設定キー：WEKO_IMPORT_CHECK_LIST_NAME
       - 現在の設定値：
         ```
         WEKO_IMPORT_CHECK_LIST_NAME = ["No", "Item Type", "Item Id", "Title", "Check result"]
         ```
   - 「結果」（Result）タブにてダウンロードファイルに表示する項目を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L514>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L526-L533>
       - 設定キー：WEKO_IMPORT_LIST_NAME
       - 現在の設定値：
         ```
         WEKO_IMPORT_LIST_NAME = [
-            "No",
-            "Start Date",
-            "End Date",
-            "Item Id",
-            "Action",
-            "Work Flow ",
+            _("No."),
+            _("Start Date"),
+            _("End Date"),
+            _("Item ID"),
+            _("Status"),
+            _("Import Result"),
         ]
         ```
   - メール形式（フィードバックメール）を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L524>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L536>
       - 設定キー：WEKO_IMPORT_EMAIL_PATTERN
       - 現在の設定値：
         ```
@@ -1041,7 +1063,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - tsvファイルに正当となる公開ステータスを設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L525>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L537>
       - 設定キー：WEKO_IMPORT_PUBLISH_STATUS
       - 現在の設定値：
         ```
@@ -1049,7 +1071,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - tsvファイルに正当となるDOI_RAの値を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L526>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L538>
       - 設定キー：WEKO_IMPORT_DOI_TYPE
       - 現在の設定値：
         ```
@@ -1058,7 +1080,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
   - 日付(ISO-8601)プロパティのサブアイテムキーを設定する  
     日付形式のバリデーションチェックに使用する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L528>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L540>
       - 設定キー：WEKO_IMPORT_SUBITEM_DATE_ISO
       - 現在の設定値：
         ```
@@ -1066,7 +1088,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - 免責事項表示の対応言語を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L532>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L544>
       - 設定キー：WEKO_ADMIN_IMPORT_CHANGE_IDENTIFIER_MODE_FILE_LANGUAGES
       - 現在の設定値：
         ```
@@ -1074,7 +1096,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - 免責事項ファイルの配置先を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L534>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L546-L548>
       - 設定キー：WEKO_ADMIN_IMPORT_CHANGE_IDENTIFIER_MODE_FILE_LOCATION
       - 現在の設定値：
         ```
@@ -1082,7 +1104,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - 免責事項ファイルのプレフィックスを設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L538>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L550>
       - 設定キー：WEKO_ADMIN_IMPORT_CHANGE_IDENTIFIER_MODE_FIRST_FILE_NAME
       - 現在の設定値：
         ```
@@ -1090,7 +1112,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
         ```
 
   - 免責事項ファイルの拡張子を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-search-ui/weko_search_ui/config.py#L540>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-search-ui/weko_search_ui/config.py#L552>
       - 設定キー：WEKO_ADMIN_IMPORT_CHANGE_IDENTIFIER_MODE_FILE_EXTENSION
       - 現在の設定値：
         ```
@@ -1123,7 +1145,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
 - /weko-search-ui/weko_search_ui/admin.py
 
-  -   ItemImportView:check(/admin/items/import/check method=[post])\
+  -   ItemImportView:check(/admin/items/import/check method=[post])<br>
       インポートアイテムのバリデーションを行う。
 
       -   ログインユーザーの権限チェックを行う。
@@ -1171,22 +1193,22 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
     -   handle_check_restricted_access_property
 
         -   インポートファイルから読み込んだアイテムリスト内で、
-            check_terms_in_systemを呼び出し、falseが返却された場合、以下のエラーメッセージを返却する。\
+            check_terms_in_systemを呼び出し、falseが返却された場合、以下のエラーメッセージを返却する。<br>
             英語：「ERROR:The specified terms does not exist in the
-            system」\
+            system」<br>
             日本語：「エラー：指定する利用規約はシステムに存在しません。」
 
         -   インポートファイルから読み込んだアイテムリスト内で、
-            check_terms_in_systemを呼び出し、falseが返却された場合、以下のエラーメッセージを返却する。\
+            check_terms_in_systemを呼び出し、falseが返却された場合、以下のエラーメッセージを返却する。<br>
             英語：「ERROR:The specified provinding method does not exist
-            in the system」\
+            in the system」<br>
             日本語：「エラー：指定する提供方法はシステムに存在しません。」
 
     -   check_provide_in_system
 
         -   提供方法(provide)のロール(role)とワークフロー(workflow)を取得する。
 
-        -   roleが取得できた場合、invenio_accounts.modelのUserクラスからaccounts_roleテーブルのrole一覧を取得する。上記で取得したロールが一覧に存在しない場合、
+        -   roleが取得できた場合、weko_records_ui.utils.get_rolesでロール一覧（accounts_roleテーブルの全ロールに、未ログインユーザを表す「Guest」（id：none_loggin）を加えたもの）を取得する。上記で取得したロールが一覧に存在しない場合、
             falseを返却する。
 
         -   workflowが取得できた場合、weko_workflow.apiのweko_workflow/weko_workflow/api.pyのget_workflow_listを呼び、取得した一覧にworkflowが存在しない場合、falseを返却する。
@@ -1199,7 +1221,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
 -   /weko-records-ui/weko_records_ui/permittions.py
 
-    -   check_file_download_permission\
+    -   check_file_download_permission<br>
         コンテンツファイルがダウンロードできるかチェックする。
 
         -   accessroleがopen_access(オープンアクセス)の場合、コンテンツの公開日はアイテム公開日に設定し、現在日時と比較して公開日を過ぎていた場合はダウンロード可能とする。
@@ -1251,7 +1273,7 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
   - 「System」としている項目（"資源タイプResource", "出版タイプResource", "アクセス権Resource"）を一括登録時に自動で設定する機能に関して、  
     自動設定の前提として、対象のアイテムタイプについて各項目がAdmin>ItemTypes>MappingでJPCOARスキーマのマッピングが設定されている必要があります
 
-  - インポート更新時にに資源タイプ（dc:type）の変更は同じコンテンツ種類内でのみ許可される。それ以外の資源タイプにを変更した場合、インポートタブのチェック処理で以下のようにエラーメッセージが表示される。
+  - インポート更新時に資源タイプ（dc:type）の変更は同じコンテンツ種類内でのみ許可される。それ以外の資源タイプに変更した場合、インポートタブのチェック処理で以下のようにエラーメッセージが表示される。
     
       - 「DOI 付与済みアイテムの資源タイプの変更はできません。」
 
@@ -1266,13 +1288,36 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 - 「リクエスト送信先」の情報を保存するため、request_mail_listテーブルを追加する。  
   カラムは以下の表のものとする。
 
-  | カラム名  | 説明                                                                  |
-  | --------- | --------------------------------------------------------------------- |
-  | created   | 作られた日時秒                                                        |
-  | updated   | 更新された日時秒                                                      |
-  | id        | 一意なID。主キー                                                      |
-  | item_id   | アイテムのID。Item_metadataテーブルのidカラムの外部キー。uuidとする。 |
-  | mail_list | emailとauthor_idを対応させた辞書をリスト型でもつ。                    |
+  <table>
+  <thead>
+  <tr>
+  <th>カラム名</th>
+  <th>説明</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>created</td>
+  <td>作られた日時秒</td>
+  </tr>
+  <tr>
+  <td>updated</td>
+  <td>更新された日時秒</td>
+  </tr>
+  <tr>
+  <td>id</td>
+  <td>一意なID。主キー</td>
+  </tr>
+  <tr>
+  <td>item_id</td>
+  <td>アイテムのID。Item_metadataテーブルのidカラムの外部キー。uuidとする。</td>
+  </tr>
+  <tr>
+  <td>mail_list</td>
+  <td>emailとauthor_idを対応させた辞書をリスト型でもつ。</td>
+  </tr>
+  </tbody>
+  </table>
 
   - 「リクエスト送信先」の情報がインポートされたとき、その情報をrequest_mail_listテーブルに追加、編集、削除をする。
 
@@ -1285,11 +1330,28 @@ DOIを指定したアイテムについて、指定された項目が各DOI付�
 
   - 「利用申請」の情報がインポートされたとき、その情報をapplication_itemテーブルに追加、編集、削除をする。なお、tsvファイルのapplication_item.*の情報は以下の表のように対応させ、json形式でitem_applicationカラムに保存するものとする。
 
-    | キー               | 値                                  |
-    | ------------------ | ----------------------------------- |
-    | “workflow”         | .item_application.workflow_id       |
-    | “terms”            | .item_application.terms             |
-    | “termsDescription” | .item_application.terms_description |
+    <table>
+    <thead>
+    <tr>
+    <th>キー</th>
+    <th>値</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>“workflow”</td>
+    <td>.item_application.workflow_id</td>
+    </tr>
+    <tr>
+    <td>“terms”</td>
+    <td>.item_application.terms</td>
+    </tr>
+    <tr>
+    <td>“termsDescription”</td>
+    <td>.item_application.terms_description</td>
+    </tr>
+    </tbody>
+    </table>
 
   - インポート画面にてダウンロードされるテンプレートtsvファイルに    ".item_application.workflow",".item_application.terms",".item_application.terms_description"の３つの列を追加する。
 
@@ -1377,3 +1439,6 @@ TSV/CSV/ZIP インポートは「チェック（check）」と「登録（import
 | 2024/07/01 |7733de131da9ad59ab591b2df1c70ddefcfcad98|v1.0.7対応         |
 | 2025/01/23 |-                                       |サブリポジトリ対応 |
 | 2025/06/05 |218410fd51f7dce1ca7df00cdbe851033e936f2d|メタデータ補完機能 |
+| 2026/07/17 |                                        |v2.1.0差分反映：テンプレート列 `.bulk_doi`/`.BULK_DOI`（DOI補完用）を追記 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：結果画面の列（ステータス／インポート結果、#61684）と表示値・終了日UTC、結果ファイル見出し、`.researchmap_linkage` の挙動、WEKO_SEARCH_FIX_ACCESSRIGHTS の適用箇所（取得時・索引時の読み替え）を実装準拠に修正 |
+| 2026/10/05 | 508030789 | `.upload_id`（ファイルアップロードID）を未リリース機能として注記 |

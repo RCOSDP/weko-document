@@ -1,20 +1,20 @@
-### ユーザープロファイル設定
+# ユーザープロファイル設定
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、ユーザーとして、ユーザープロファイルを閲覧・編集できる機能である。
 
-#### 利用方法
+## 利用方法
 
 画面ヘッダで、ログインユーザのメールアドレスが表示されている部分またはその右側の［▼］ボタンをクリックすると、【プロフィール（Profile）画面】に遷移する。画面上で操作を行う。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 利用可否 | ○ | ○ | ○ | ○ | ○ |  |
 
-#### 機能内容
+## 機能内容
 
 1. ユーザープロファイルを閲覧・編集する
 
@@ -55,28 +55,117 @@
 
     ※以下、管理者画面のプロフィール設定編集画面の操作により表示される項目
 
-    | 項目名 | 初期ラベル名 | 初期表示設定 |
-    | -------------- | ------------------- | ------------ |
-    | fullname       | 氏名                | True         |
-    | university     | 大学・機関         | True         |
-    | department     | 所属部局・部署      | True         |
-    | position       | 役職                | True         |
-    | item1          | 役職（その他）      | True         |
-    | item2          | 電話番号            | True         |
-    | item3          | 所属学会名          | True         |
-    | item4          | 所属学会役職        | True         |
-    | item5          | 所属学会名          | True         |
-    | item6          | 所属学会役職        | True         |
-    | item7          | 所属学会名          | True         |
-    | item8          | 所属学会役職        | True         |
-    | item9          | 所属学会名          | True         |
-    | item10         | 所属学会役職        | True         |
-    | item11         | 所属学会名          | True         |
-    | item12         | 所属学会役職        | True         |
-    | item13         | item13              | False        |
-    | item14         | item14              | False        |
-    | item15         | item15              | False        |
-    | item16         | item16              | False        |
+    <table>
+    <thead>
+    <tr>
+    <th>項目名</th>
+    <th>初期ラベル名</th>
+    <th>初期表示設定</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>fullname</td>
+    <td>氏名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>university</td>
+    <td>大学・機関</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>department</td>
+    <td>所属部局・部署</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>position</td>
+    <td>役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item1</td>
+    <td>役職（その他）</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item2</td>
+    <td>電話番号</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item3</td>
+    <td>所属学会名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item4</td>
+    <td>所属学会役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item5</td>
+    <td>所属学会名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item6</td>
+    <td>所属学会役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item7</td>
+    <td>所属学会名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item8</td>
+    <td>所属学会役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item9</td>
+    <td>所属学会名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item10</td>
+    <td>所属学会役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item11</td>
+    <td>所属学会名</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item12</td>
+    <td>所属学会役職</td>
+    <td>True</td>
+    </tr>
+    <tr>
+    <td>item13</td>
+    <td>item13</td>
+    <td>False</td>
+    </tr>
+    <tr>
+    <td>item14</td>
+    <td>item14</td>
+    <td>False</td>
+    </tr>
+    <tr>
+    <td>item15</td>
+    <td>item15</td>
+    <td>False</td>
+    </tr>
+    <tr>
+    <td>item16</td>
+    <td>item16</td>
+    <td>False</td>
+    </tr>
+    </tbody>
+    </table>
 
   - ［Update Profile］ボタンを押すと、設定内容をチェックし、エラーがない場合、設定内容を保存する
 
@@ -122,16 +211,16 @@
 
   - この画面では「ユーザー名」（Username）は入力必須だが、データベース上は必須ではない。空にする場合は、管理者機能で設定する。（[ADMIN-13-12: ユーザープロファイル](../admin/ADMIN_13_12.md)を参照）
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko-user-profiles
 
-#### 処理概要
+## 処理概要
 
 プロフィール入力フォームとその入力内容チェックは、以下で定義している。
 
 - パス：  
-  <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-user-profiles/weko_user_profiles/forms.py>
+  <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-user-profiles/weko_user_profiles/forms.py>
 
 - ProfileFormクラスの内容を、テンプレートprofile.htmlに設定している。
 
@@ -201,7 +290,7 @@
 
 - 画面/ハンドラ：`weko_user_profiles.forms.ProfileForm` ＋ `weko_user_profiles.views.profile`（route `/account/settings/profile/`）。保存処理は `weko_user_profiles.utils.handle_profile_form` / `handle_verification_form`（views ではなく utils）。table `userprofiles_userprofile`（「Username」列は `displayname`）。表示項目・ラベルの既定は `WEKO_USERPROFILES_DEFAULT_FIELDS_SETTINGS`（DB `AdminSettings 'profiles_items_settings'` で上書き、`WEKO_USERPROFILES_CUSTOMIZE_ENABLED` 時のみ有効）。S3系4項目は `WEKO_RECORDS_UI_USER_STORAGE_MODIFICATION_ENABLED` 時のみ表示。username のフォーマット検証（`validators.validate_username`）は import のみで未強制。
 
-#### 更新履歴
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |

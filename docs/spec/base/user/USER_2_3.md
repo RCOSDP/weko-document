@@ -1,10 +1,10 @@
-### 雑誌情報
+# 雑誌情報
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、インデックスの雑誌情報を管理（追加・編集・削除）、エクスポート時の出力を設定する機能である
 
-#### 利用方法
+## 利用方法
 
 1.【Administration > インデックスツリー管理(Index Tree) > ツリー編集(Edit Tree)】で編集するインデックスツリーを選ぶ。
 
@@ -16,13 +16,13 @@
 
 5. インデックス検索を行う。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 |ロール|システム管理者|リポジトリ管理者|サブリポジトリ管理者|登録ユーザー|一般ユーザー|ゲスト(未ログイン)|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |利用可否|○|○|○|○|○|○|
 
-#### 機能内容
+## 機能内容
 
 1 インデックスの雑誌情報を追加する
 
@@ -72,16 +72,16 @@
       - 「Do not output」を選択する場合、すでに登録済みの情報があればデータはそのまま保持して画面表示のみ非表示とする。
       - 必須項目を入力後、最下部の「保存」ボタンを押下することで雑誌情報の初期登録は完了となる。
       - 必須項目は「タイトル(Title)」、「最古オンライン巻号の出版年月日(Date of first issue available online)」、「カバー範囲(Coverage depth)」、「資料種別(Publication type)」、「アクセスモデル(Access type)」、「言語(langueage)」である。
-      - 項目の詳細については[ADMIN-3-2 雑誌情報](#雑誌情報-1)を参照すること。
+      - 項目の詳細については[ADMIN-3-2 雑誌情報](../admin/ADMIN_3_2.md)を参照すること。
 
 2 インデックスの雑誌情報をKBART形式で出力できる
 
 - 本機能は、RabbitMQ/Celeryを用いて非同期バッチ処理とする。
 - 登録された雑誌情報は、  
   ERDB（Electronic Resources Database = 電子リソース管理データベース）が  
-  取り込めるKBART2拡張形式で出力可能とする　【参考情報】 [ERDB-JP連携マニュアル.pdf](https://redmine.devops.rcos.nii.ac.jp/attachments/download/4308/ERDB-JP%E9%80%A3%E6%90%BA%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB.pdf)
+  取り込めるKBART2拡張形式で出力可能とする　【参考情報】 [ERDB-JP連携マニュアル.pdf](https://redmine.devops.rcos.nii.ac.jp/attachments/download/4308/ERDB-JP%E9%80%A3%E6%90%BA%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB.pdf)（関係者のみ閲覧可）
   - 出力対象は、登録されている全ての雑誌情報（Journal）とする。なお、雑誌出力設定（is_output）はKBART出力の対象をフィルタせず、画面表示の有無にのみ作用する
-  - 出力項目は、「 [WEKO_KBART出力項目一覧_v1.17.xlsx](https://redmine.devops.rcos.nii.ac.jp/attachments/download/4677/WEKO_KBART%E5%87%BA%E5%8A%9B%E9%A0%85%E7%9B%AE%E4%B8%80%E8%A6%A7_v1.17.xlsx) 」に記載される下記 34項目 とする
+  - 出力項目は、「 [WEKO_KBART出力項目一覧_v1.17.xlsx](https://redmine.devops.rcos.nii.ac.jp/attachments/download/4677/WEKO_KBART%E5%87%BA%E5%8A%9B%E9%A0%85%E7%9B%AE%E4%B8%80%E8%A6%A7_v1.17.xlsx)（関係者のみ閲覧可） 」に記載される下記 34項目 とする
   - 出力形式は、tsv形式とする。
   - 出力は自動で行われる。デフォルトでは1日おきに出力される。間隔の変更、手動での出力方法については処理概要を参照すること
   - 出力されたファイルのweb上での確認方法について  
@@ -140,12 +140,12 @@
 | 4 | ERROR | 100 | データ取得エラー(DBエラー) |
 | 5 | ERROR | 101 | 設定ファイル不正エラー |
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko_search_ui
 - weko-indextree-journal
 
-#### 処理概要
+## 処理概要
 
 雑誌情報の表示
 
@@ -153,11 +153,11 @@
   - 雑誌情報の設定が「出力する」になっていて、かつ、雑誌情報が設定されている状態でインデックスツリー検索、またはインデックスリンク検索を行う。その時、weko_search_ui.views.searchメソッドにてget_journal_infoを使ってそのインデックスに所属する雑誌情報を取得し、表示する。  
     なお、「出力する」の設定はjournalテーブルの列「is_output」を参照する。
   - 初期表示は雑誌情報をキー名"publication_title"、"publisher_name"、"language”、"online_identifier"、"openSearchUrl"の順に値を表示していく。詳細表示のキー名についてはweko_search_ui.indexlist.htmlを参照すること
-- 雑誌情報設定画面の処理については[ADMIN-3-2 雑誌情報](#雑誌情報-1)を参照すること。
+- 雑誌情報設定画面の処理については[ADMIN-3-2 雑誌情報](../admin/ADMIN_3_2.md)を参照すること。
 - 雑誌情報出力処理について。
   - 雑誌情報出力処理はweko_indextree_journal.tasks.export_journal_taskメソッドで行われ、kbart2拡張形式のtxtファイルで出力される。同ディレクトリにfilelist.txtとして出力されたファイル名を記載したtxtファイルも出力する。
   - デフォルトの実行スケジュールは以下のセロリタスクで設定される。  
-    パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg>
+    パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg>
   - タスク名：「indextree-journal-export-journal」
   - スケジュールを変更したい場合は、キー’schedule’の値を変更すること
 
@@ -191,7 +191,7 @@ ls
 - ログの出力先
   - /work/weko_devXX/celery.log
   - ログはファイル出力であり、APIは実装していない。登録された雑誌情報をログファイルで出力している。
-  - 雑誌情報を含むcelery.logのサンプルは [こちら](https://redmine.devops.rcos.nii.ac.jp/attachments/26367/celery.log)
+  - 雑誌情報を含むcelery.logのサンプルは [こちら](https://redmine.devops.rcos.nii.ac.jp/attachments/26367/celery.log)（関係者のみ閲覧可）
 - 手動での雑誌情報出力方法について  
   以下のコードをターミナルに入力する。
 
@@ -204,8 +204,11 @@ docker-compose exec -u root web celery -A invenio_app.celery call weko_indextree
 - 表示は `weko_search_ui.views.search` が `weko_search_ui.utils.get_journal_info`（`is_output` が False なら None を返し非表示）を呼ぶ。KBART出力は Celery `weko_indextree_journal.tasks.export_journal_task`（出力先 `weko/kbart`、beat は instance.cfg）。table `journal`（`Journal`）。
 - KBARTファイル名のプレフィックスは `OAISERVER_REPOSITORY_NAME` 由来。`is_output` は KBART 出力をフィルタせず画面表示のみに作用する（出力は全 Journal）。
 
-#### 更新履歴
+- 【v2.0.5】実装補足（雑誌情報取得 API の権限）：雑誌情報の JSON 取得 `GET /journal_info/<index_id>`（`weko_search_ui.views.journal_detail`）は、処理の中で `weko_index_tree.utils.check_index_permissions` によりインデックスの閲覧可否を確かめ、閲覧可能と判定されない場合は 200 で空の JSON（`{}`）を返し、閲覧可能なインデックスの雑誌情報のみ返す。
+
+## 更新履歴
 
 |日付|GitHubコミットID|更新内容|
 |:---:|:---:|:---:|
 |2023/08/31|353ba1deb094af5056a58bb40f07596b8e95a562|初版作成|
+| 2026/10/05 | 508030789 | release_v2.1.0突合：雑誌情報取得 API（`journal_info`）のインデックス閲覧権限判定を追記 |

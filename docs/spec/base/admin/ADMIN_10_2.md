@@ -1,4 +1,4 @@
-### Change List
+# Change List
 
 ## 目的・用途
 
@@ -27,7 +27,7 @@
     - アクション（編集・削除を表すアイコン）
     - Repository
       - そのChange Listが対象とするインデックス
-      - フォーマット：「{インデックスの英語名} <ID:インデックスID>」
+      - フォーマット：「{インデックスの英語名} &lt;ID:インデックスID&gt;」
     - Change List Url
       - 「Change List」のURLを表示する
     - Change Dump Url
@@ -121,7 +121,7 @@
       - 属される「Change List一覧」のURL
       - Capabilityのタイプ：changelist
       - アイテムに登録されているファイルのURL
-      - <lastmod>：アイテムの更新日付
+      - &lt;lastmod&gt;：アイテムの更新日付
       - 「change」タイプ：created、updated、deleted
     - 「Change List」のサンプル
 
@@ -182,7 +182,7 @@
       - 属される「Change Dump一覧」のURL
       - Capabilityのタイプ：changedump
       - アイテムに登録されているファイルのZipパッケージのURL
-      - <lastmod>：アイテムの更新日付
+      - &lt;lastmod&gt;：アイテムの更新日付
     - 「Change Dump」のサンプル
 
       ```xml
@@ -203,7 +203,7 @@
       </urlset>
       ```
 
-  - 「Status：Private」の場合、、または対象インデックスが「公開しない」と設定する場合、「Change List」及び「Change Dump」を出力すると、以下のようなエラーメッセージを表示する  
+  - 「Status：Private」の場合、または対象インデックスが「公開しない」と設定する場合、「Change List」及び「Change Dump」を出力すると、以下のようなエラーメッセージを表示する  
     エラーメッセージ：  
     　JP：「ページが見つかりません。」  
     　EN：「Page not found」
@@ -226,14 +226,14 @@
 
 - 本画面では、changelist_indexesテーブルの情報を閲覧、作成、編集、削除する
   - 画面表示時に、invenio_resourcesyncserver.admin.AdminChangeListView.indexメソッドによってテンプレートを指定する
-    - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-resourcesyncserver/invenio_resourcesyncserver/config.py#L25>
+    - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-resourcesyncserver/invenio_resourcesyncserver/config.py#L25-L26>
     - 設定キー：INVENIO_RESOURCESYNC_CHANGE_LIST_ADMIN
   - 「List」タブの表示時に、同クラスのget_listメソッドによってテーブルの情報を全件取得する
     - 画面の「Change List Url」と「Change Dump Url」の表示内容は、内容の表示時にchange_list.js中でそれぞれ「url_path」フィールドの値に「/changelist.xml」「/changedump.xml」を結合して作成している
     - 「status」フィールドは真偽値であるが、内容の表示時にchange_list.js中でフィールドの値によって「Publish」か「Private」を表示するようにしている
   - 「Create」タブで［Create］ボタンを押したとき、同クラスのcreateメソッドによって、テーブルに対象インデックスについてのレコードがない場合に、新たにレコードを作成する
     - 対象インデックスについてのレコードがすでにあった場合には、作成せずに以下のコンフィグで指定されたメッセージを返す
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-resourcesyncserver/invenio_resourcesyncserver/config.py#L44-L45>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-resourcesyncserver/invenio_resourcesyncserver/config.py#L44-L45>
       - 設定キー：VALIDATE_MESSAGE
   - 「Edit」タブで［Save］ボタンを押したとき、同クラスのupdateメソッドによってレコードを更新する
   - 「List」タブでごみ箱アイコンを押したとき、同クラスのdeleteメソッドによってレコードを物理削除する
@@ -256,3 +256,4 @@
 |:---:|:---:|:---:|
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2025/01/23 | - | サブリポジトリ対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：WEKO_SEARCH_FIX_ACCESSRIGHTS 有効時の対象日判定（range_query・ファイル公開日）を具体化 |

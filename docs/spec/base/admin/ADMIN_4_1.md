@@ -1,4 +1,4 @@
-### ウィジェット
+# ウィジェット
 
 ## 目的・用途
 
@@ -171,9 +171,9 @@
 
 | **テーマ** | **イメージ** | **メモ** |
 | ---- | ---- | ---- |
-| Default | ![](media/media/image3.png) | 現在のデフォルト(メインのデザイン)<br>角丸。枠線あり。影あり。 |
-| Side Line | ![](media/media/image3.png) | 四角。左枠線のみ。影なし。 |
-| Simple | ![](media/media/image3.png) | 四角。枠線なし。影なし。 |
+| Default | ![](../media/media/image3.png) | 現在のデフォルト(メインのデザイン)<br>角丸。枠線あり。影あり。 |
+| Side Line | ![](../media/media/image3.png) | 四角。左枠線のみ。影なし。 |
+| Simple | ![](../media/media/image3.png) | 四角。枠線なし。影なし。 |
 
 - 各種ウィジェットでの入力項目
   - **Free description**
@@ -207,7 +207,7 @@
 
 | **設定** | **表示** |
 | --------------------------- | --------------------------- |
-| ![](media/media/image4.png) | ![](media/media/image5.png) |
+| ![](../media/media/image4.png) | ![](../media/media/image5.png) |
 
   - **Notice**
     - 概要  
@@ -280,7 +280,7 @@
 
 表示言語設定に対応するウィジェットラベルを設定しない場合、ウィジェットラベルのデフォルトを設定する
 
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L28>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L28>
 - 設定キー： 「WEKO_GRIDLAYOUT_DEFAULT_WIDGET_LABEL」
 - 現在の設定値：
 
@@ -290,7 +290,7 @@ WEKO_GRIDLAYOUT_DEFAULT_WIDGET_LABEL = "No Title"
 
 表示言語設定に対応するウィジェットがない場合、ウィジェット言語のデフォルトを設定する
 
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L31>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L31>
 - 設定キー： 「WEKO_GRIDLAYOUT_DEFAULT_LANGUAGE_CODE」
 - 現在の設定値：
 
@@ -300,7 +300,7 @@ WEKO_GRIDLAYOUT_DEFAULT_LANGUAGE_CODE = "en"
 
 「New Arrivals」ウィジェット種類での「Display Results」のデフォルト値を設定する
 
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L34>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L34>
 - 設定キー： 「WEKO_GRIDLAYOUT_DEFAULT_DISPLAY_RESULT」
 - 現在の設定値：
 
@@ -310,7 +310,7 @@ WEKO_GRIDLAYOUT_DEFAULT_DISPLAY_RESULT = "5"
 
 「New Arrivals」ウィジェット種類での「New date」のデフォルト値を設定する
 
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L37>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L37>
 - 設定キー： 「WEKO_GRIDLAYOUT_DEFAULT_NEW_DATE」
 - 現在の設定値：
 
@@ -321,8 +321,8 @@ WEKO_GRIDLAYOUT_DEFAULT_NEW_DATE = "5"
 開発に使用しているウィジェット名を設定する
 
 - パス：
-  - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L40-L49>
-  - <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L80>
+  - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L40-L49>
+  - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L80>
 - 設定キー：
   - 「WEKO_GRIDLAYOUT_ACCESS_COUNTER_TYPE」
   - 「WEKO_GRIDLAYOUT_NEW_ARRIVALS_TYPE」
@@ -340,7 +340,7 @@ WEKO_GRIDLAYOUT_MENU_WIDGET_TYPE = 'Menu'
 ```
 
 - ウィジェットの高さの自動計算・不自動計算を設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L89>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L89>
   - 設定キー： 「WEKO_GRIDLAYOUT_AUTO_ADJUST_THE_HEIGHT」
   - 現在の設定値：
 
@@ -349,7 +349,7 @@ WEKO_GRIDLAYOUT_AUTO_ADJUST_THE_HEIGHT = True
 ```
 
 - サーバから返却するウィジェットのデータを圧縮するかどうかを設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L95>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L95>
   - 設定キー：「WEKO_GRIDLAYOUT_IS_COMPRESS_WIDGET」
   - 現在の設定値：
 
@@ -358,7 +358,7 @@ WEKO_GRIDLAYOUT_IS_COMPRESS_WIDGET = True
 ```
 
 - サーバから返却するウィジェットのデータの圧縮レベルを設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L92>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L92>
   - 設定キー：「WEKO_GRIDLAYOUT_COMPRESS_LEVEL」
   - 現在の設定値：
 
@@ -367,7 +367,7 @@ WEKO_GRIDLAYOUT_COMPRESS_LEVEL = 6
 ```
 
 - サーバから返却するウィジェットデータのキャッシュ名を設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L98-L102>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L98-L102>
   - 設定キー：
     - 「WEKO_GRIDLAYOUT_WIDGET_CACHE_KEY」
     - 「WEKO_GRIDLAYOUT_WIDGET_PAGE_CACHE_KEY」
@@ -379,7 +379,7 @@ WEKO_GRIDLAYOUT_WIDGET_PAGE_CACHE_KEY = "widget_page_cache"
 ```
 
 - ウィジェットに関するファイルアップロードのBucketIDを設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L104>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L104>
   - 設定キー：「WEKO_GRIDLAYOUT_BUCKET_UUID」
   - 現在の設定値：
 
@@ -388,7 +388,7 @@ WEKO_GRIDLAYOUT_BUCKET_UUID = "517f7d98-ab2c-4736-91ea-54ba34e7905d"
 ```
 
 - 静的なウィジェットファイルサイズの上限を設定する
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L107>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L107>
   - 設定キー：「WEKO_GRIDLAYOUT_FILE_MAX_SIZE」
   - 現在の設定値：
 
@@ -472,6 +472,14 @@ session[lock_key] = locked_value
 - 画面/ハンドラ：`weko_gridlayout.admin.WidgetSettingView`（endpoint `widgetitem`）。一覧/詳細/編集/作成（`index_view`/`details_view`/`edit_view`/`create_view`）。編集保存の DB 書込は `WidgetItemServices.update_by_id`。削除は論理削除（`is_deleted`）で `is_used_in_widget_design` をチェック。編集ロックは `WidgetItemServices.get_locked_widget_info`（セッションキー `locked_widget_key_{}`、`WEKO_ADMIN_DEFAULT_LIFETIME` 分で失効）。一覧はリポジトリ権限でスコープ（`get_query`、super-role のみ全件）。
 - 実装補足：ウィジェット種別は DB 駆動（テーブル `widget_type`、`WidgetType.get_all_widget_types`、CLI `insert_widget_type_to_db`）でコード定数ではない。関連モジュール（追記）：invenio-communities / weko-admin / weko-index-tree / weko-items-ui / weko-theme。config：`WEKO_GRIDLAYOUT_WIDGET_DEFAULT_COLOR`（`#4169E1`）ほか。
 
+> 【v2.0.6】実装補足（v2.0.6）：ウィジェット関連 API の権限確認（issue62783：リポジトリスコープ検証、issue62770：No.290/303/304 のロール制限）
+>
+> - リポジトリスコープ検証：`POST /api/admin/save_widget_item` と `POST /api/admin/delete_widget_item` は `weko_admin.permissions.repository_scope_required` で保護される。System/Repository Administrator は無条件に許可、Community Administrator は `Community.get_repositories_by_user` で得た担当コミュニティに対してのみ許可し、それ以外（ロールなし等）は 403、未ログインは 401。
+>   - 保存：既存ウィジェット（リクエストの `data_id`＝`widget_items.widget_id` から取得した現在の `repository_id`＝移動元）とリクエストの `data.repository`（移動先）の両方が担当範囲内であることを要求する。これにより担当外コミュニティでの作成・担当外ウィジェットの上書き・担当外への移動が拒否される。`data_id` が存在しないウィジェットを指す場合は 404。リポジトリを特定できない要求はコミュニティ管理者には許可されない（「Root Index」はコミュニティではないため、コミュニティ管理者は Root Index のウィジェットを作成・更新できない）。
+>   - 削除：`data_id` で特定したウィジェットの `repository_id` が担当範囲内であることを要求する（一覧タブのごみ箱アイコンからの削除は flask-admin の `WidgetSettingView` 経由で、本デコレータの対象外）。
+> - ロール制限：`GET /api/admin/load_widget_type`（ウィジェット種別一覧）は login_required ＋ System/Repository/Community Administrator のみ。エディタでアップロードしたファイルの取得 `GET /widget/uploaded/<filename>[/<community_id>]` は公開ページから読み込まれるため認証なしで取得できる（release_v2.1.0 時点のコードでは管理者ロール必須になっていたが、PR #1937 で認証なしに戻す）、アップロード `POST /widget/uploads/<community_id>` は login_required。
+> - 詳細は [管理画面（Webデザイン）のアクセス制御](../access_control/ADMIN_WEB_DESIGN_01.md) を参照。
+
 ## 更新履歴
 
 |日付|GitHubコミットID|更新内容|
@@ -479,3 +487,5 @@ session[lock_key] = locked_value
 |2023/08/31|353ba1deb094af5056a58bb40f07596b8e95a562|初版作成|
 |2023/11/11|V0.9.27| |
 |2025/01/23|-|サブリポジトリ対応|
+| 2026/10/05 | 508030789 | release_v2.1.0突合：ウィジェット保存/削除 API のリポジトリスコープ検証、load_widget_type・アップロードファイル取得のロール制限（issue62783・62770）を追記 |
+| 2026/10/05 | 508030789 | v2.1.0タグ付けに伴う記述訂正：`/widget/uploaded` の認可を PR #1937 に合わせて訂正 |

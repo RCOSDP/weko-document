@@ -1,4 +1,4 @@
-### アクセス_ロール
+# アクセス_ロール
 
 ## 目的・用途
 
@@ -108,11 +108,11 @@
     - アクセスコントロールをデータベースに保存する
       - テーブル名：「access_actionsroles」
       - フィールド名：
-        ・「id」
-        ・「action」
-        ・「exclude」
-        ・「argument」
-        ・「role_id」
+        - 「id」
+        - 「action」
+        - 「exclude」
+        - 「argument」
+        - 「role_id」
 
   - ［保存してもう一つ追加（Save and Add Another）］ボタンを押すと、設定されたアクセスコントロール内容をロール一覧に追加させ、他のアクセスコントロールを追加設定可能とする
     メッセージを画面上部に表示させる
@@ -128,8 +128,8 @@
 
   - ［キャンセル（Cancel）］ボタンを押すと、設定されたアクセスコントロール内容をアクセスコントロール一覧に追加せず、「一覧」（List）タブに戻る
 
-- v0.9.22でのデフォルトアクセスコントロールは以下の通りである
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/populate-instance.sh#L241-L338>
+- v2.1.0でのデフォルトアクセスコントロールは以下の通りである
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/populate-instance.sh#L210-L315>
 
 ## 関連モジュール
 

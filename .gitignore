@@ -112,3 +112,10 @@ docs/manuals/USER/pdf/
 docs/manuals/USER/html/
 
 node_modules/
+
+# Temporary outputs of the documentation/implementation audit (kept locally, not tracked)
+/findings*.md
+/task_plan.md
+/progress.md
+/docs/superpowers/
+/manual_changes*.md

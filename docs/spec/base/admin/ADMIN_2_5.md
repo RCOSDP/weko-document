@@ -8,9 +8,9 @@
 
 ## 利用可能なロール
 
-|  ロール  | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
+| ロール   | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | -------- | :------------: | :--------------: | :----------------: | :----------: | :----------: | :----------------: |
-| 利用可否 |       〇       |        〇        |         〇※       |      ×      |      ×      |        ×          |
+| 利用可否 |       〇       |        〇        |        〇※         |      ×       |      ×       |         ×          |
 
 ※サブリポジトリ管理者は、自身の管理下にあるサブリポジトリに関連付けられたインデックスへのインポートのみ可能
 
@@ -104,14 +104,14 @@ RO-Crate+BagItファイルは、以下の構成である必要がある。
  └── tagmanifest-sha256.txt
 ```
 
-| ファイル or ディレクトリ | 必須 | 詳細                                                                          |
-| :----------------------- | :--: | :---------------------------------------------------------------------------- |
-| bagit.txt                |  ※  | BagItファイルの宣言                                                           |
-| bag-info.txt             |      | Bagに関するメタデータを含むファイル                                           |
-| data/                    |  ※  | ペイロードディレクトリ。 配下のファイルはマニフェストの妥当性により担保される |
-| ro-crate-metadata.json   |  ◯  | アイテムのメタデータがJSON-LD形式で記述されたファイル                         |
-| manifst-sha256.txt       |  ※  | data/内の各ファイルのSHA-256チェックサムをまとめたマニフェストファイル        |
-| tagmanifst-sha256.txt    |      | data/外の各ファイルのSHA-256チェックサムをまとめたタグマニフェストファイル    |
+| ファイル or ディレクトリ | 必須  | 詳細                                                                          |
+| :----------------------- | :---: | :---------------------------------------------------------------------------- |
+| bagit.txt                |   ※   | BagItファイルの宣言                                                           |
+| bag-info.txt             |       | Bagに関するメタデータを含むファイル                                           |
+| data/                    |   ※   | ペイロードディレクトリ。 配下のファイルはマニフェストの妥当性により担保される |
+| ro-crate-metadata.json   |   ◯   | アイテムのメタデータがJSON-LD形式で記述されたファイル                         |
+| manifst-sha256.txt       |   ※   | data/内の各ファイルのSHA-256チェックサムをまとめたマニフェストファイル        |
+| tagmanifst-sha256.txt    |       | data/外の各ファイルのSHA-256チェックサムをまとめたタグマニフェストファイル    |
 
 ただし、この機能からのインポート時には、`data/` ディレクトリ以外は無視する。  
 ※印のファイルは、SWORD APIを利用してアイテムを登録する際にはファイルの検証のため必須になる。
@@ -199,28 +199,32 @@ RO-Crateには、アイテムのメタデータを記述するための語彙が
 [TSV形式のメタデータ項目]()とシステム向け語彙について、定義したカスタム語彙を以下に示す。  
 カスタム語彙はプレフィックスとして、`wk:`が付与されている。  
 新規登録としてインポートする際に必須である項目は、インデックスIDと公開ステータスである。  
-更新登録としてインポートする際に追加で必須になる項目は、アイテムIDとURIである。  
+更新登録としてインポートする際に追加で必要になる項目は、アイテムIDとURIである。
+【v2.2.0以降】アイテムIDとURIがファイル内で指定されていない場合は、リクエストURLのパスパラメータで指定されたアイテムID（recid）を用いて、アイテムIDとURIの値を自動的に補完する（`weko_search_ui.utils.handle_check_exist_record` が `request.view_args["recid"]` を参照するため、パスに recid を含む SWORD API の `PUT /sword/deposit/<recid>` 経由のみ）。  
+なお、アイテムIDが指定されURIが省略された場合は、経路によらず `<ホストURL>records/<アイテムID>` がURIとして補完される。
 一部の語彙は、RO-Crateインポート機能では使用できず、SWORD APIを利用してアイテムを登録・更新する際に使用される。
 
-| 使用語彙                                   | 対応するTSV項目名    | バリュータイプ     | デフォルト値 | 新規 | 更新 | 説明                                     |
-| ------------------------------------------ | -------------------- | ------------------ | ------------ | :--: | :--: | ---------------------------------------- |
-| identifier                                 | ID                   | 文字列             | -            | ×   | 〇   | アイテムID                               |
-| uri                                        | URI                  | URL                | -            | ×   | 〇   | アイテムのURI                            |
-| wk:index                                   | .IndexID             | 配列               | -            | 〇   | 〇   | インデックスID                           |
-| wk:publishStatus                           | .PUBLISH_STATUS      | 文字列             | -            | 〇   | 〇   | 公開ステータス                           |
-| wk:feedbackMail                            | .FEEDBACK_MAIL       | 文字列             | -            |      |      | フィードバックメール                     |
-| wk:requestMail                             | .REQUEST_MAIL        | 文字列             | -            |      |      | リクエストメール                         |
-| wk:grant.@id                               | .CNRI                | URL                | -            |      |      | CNRI                                     |
-| wk:grant.@id                               | .DOI                 | URL                | -            |      |      | DOI                                      |
-| wk:grant<br>.jpcoar:identifierRegistration | .DOI_RA              | URL                | -            |      |      | DOI_RA                                   |
-| wk:editMode                                | Keep/Upgrade Version | 文字列             | -            |      | 〇   | Keep/Upgrade Version                     |
-| wk:itemLinks.identifier                    | -                    | 整数値 or 文字列   | -            |      |      | アイテムリンク先識別子                   |
-| wk:itemLinks.value                         | -                    | 文字列             | -            |      |      | アイテムリンクタイプ                     |
-| wk:textExtraction                          | -                    | 真偽値             | true         |      |      | 全文検索用本文抽出フラグ                 |
-| wk:saveAsIs                                | -                    | 真偽値             | false        |      |      | 登録用ファイル保存フラグ                 |
-| wk:isSplited                               | -                    | 真偽値             | false        |      |      | アイテム分割フラグ （SWORD経由のみ）     |
-| wk:metadataAutoFill                        | -                    | 真偽値             | false        |      |      | メタデータ自動補完フラグ                 |
-| wk:metadataReplace                         | -                    | 真偽値             | false        |      |      | メタデータのみ置換フラグ（SWORD経由のみ）|
+| 使用語彙                                   | 対応するTSV項目名    | バリュータイプ   | デフォルト値 | 新規  | 更新  | 説明                                      |
+| ------------------------------------------ | -------------------- | ---------------- | ------------ | :---: | :---: | ----------------------------------------- |
+| identifier                                 | ID                   | 文字列           | -            |   ×   |  〇   | アイテムID                                |
+| uri                                        | URI                  | URL              | -            |   ×   |  〇   | アイテムのURI                             |
+| wk:index                                   | .IndexID             | 配列             | -            |  〇   |  〇   | インデックスID                            |
+| wk:publishStatus                           | .PUBLISH_STATUS      | 文字列           | -            |  〇   |  〇   | 公開ステータス                            |
+| wk:feedbackMail                            | .FEEDBACK_MAIL       | 文字列           | -            |       |       | フィードバックメール                      |
+| wk:requestMail                             | .REQUEST_MAIL        | 文字列           | -            |       |       | リクエストメール                          |
+| wk:grant.@id                               | .CNRI                | URL              | -            |       |       | CNRI                                      |
+| wk:grant.@id                               | .DOI                 | URL              | -            |       |       | DOI                                       |
+| wk:grant<br>.jpcoar:identifierRegistration | .DOI_RA              | URL              | -            |       |       | DOI_RA                                    |
+| wk:editMode                                | Keep/Upgrade Version | 文字列           | -            |       |  〇   | Keep/Upgrade Version                      |
+| 【v2.2.0以降】wk:researchmapLinkage                      | .RESEAECHMAP_LINKAGE | 真偽値           | false        |       |       | researchmap連携フラグ                     |
+| wk:itemLinks.identifier                    | -                    | 整数値 or 文字列 | -            |       |       | アイテムリンク先識別子                    |
+| wk:itemLinks.value                         | -                    | 文字列           | -            |       |       | アイテムリンクタイプ                      |
+| wk:textExtraction                          | -                    | 真偽値           | true         |       |       | 全文検索用本文抽出フラグ                  |
+| wk:saveAsIs                                | -                    | 真偽値           | false        |       |       | 登録用ファイル保存フラグ                  |
+| wk:isSplited                               | -                    | 真偽値           | false        |       |       | アイテム分割フラグ （SWORD経由のみ）      |
+| wk:metadataAutoFill                        | -                    | 真偽値           | false        |       |       | メタデータ自動補完フラグ                  |
+| wk:metadataReplace                         | -                    | 真偽値           | false        |       |       | メタデータのみ置換フラグ（SWORD経由のみ） |
+| 【v2.2.0以降】wk:extendedMetadata                        | -                    | 真偽値           | -            |       |       | 拡張メタデータファイルフラグ（`hasPart` のファイルエンティティに記述）。[拡張メタデータ対応](../ams/AMS_EXTENDED_METADATA.md)参照 |
 
 ※ 登録用ファイル保存フラグとアイテム分割フラグが両方`true`の場合、アイテム分割フラグが優先され、ファイルは展開されて保存される。
 
@@ -349,6 +353,8 @@ DOI発行機関を指定する場合は、`jpcoar:identifierRegistration`で指�
 },
 ```
 
+<a id="wktextextraction全文検索用本文抽出フラグ"></a>
+
 ### wk:textExtraction：全文検索用本文抽出フラグ
 
 WEKO3では、アイテム登録時に本文ファイルのテキストを抽出し、アイテムの全文検索に利用している。  
@@ -369,6 +375,8 @@ WEKO3では、アイテム登録時に本文ファイルのテキストを抽出
 }
 ```
 
+<a id="wksaveasis登録用ファイル保存フラグ"></a>
+
 ### wk:saveAsIs：登録用ファイル保存フラグ<span id="saveAsIs">
 
 RO-Crate+BagItファイルをインポート時するとき、デフォルトではZIPファイルを展開し、dataディレクトリ内のファイルを登録する。  
@@ -381,6 +389,8 @@ RO-Crate+BagItファイルをインポート時するとき、デフォルトで
   "wk:saveAsIs": true
 }
 ```
+
+<a id="wkissplitedアイテム分割フラグ"></a>
 
 ### wk:isSplited：アイテム分割フラグ<span id="isSplited">
 
@@ -429,6 +439,8 @@ RO-Crate+BagItファイルをインポート時するとき、デフォルトで
 }
 ```
 
+<a id="wkmetadataautofillメタデータ自動補完フラグ"></a>
+
 ### wk:metadataAutoFill：メタデータ自動補完フラグ
 
 アイテムのメタデータを自動補完するかどうかを指定する。ルートデータセット直下に記述する。  
@@ -457,6 +469,8 @@ RO-Crate+BagItファイルをインポート時するとき、デフォルトで
 }
 ```
 
+<a id="wkmetadatareplaceメタデータのみ置換フラグ"></a>
+
 ### wk:metadataReplace：メタデータのみ置換フラグ
 
 SWORD APIを利用してアイテムを更新する際に、メタデータのみを置換するかどうかを指定する。ルートデータセット直下に記述する。  
@@ -466,6 +480,21 @@ SWORD APIを利用してアイテムを更新する際に、メタデータの�
 {
   "@id": "./",
   "wk:metadataReplace": true
+}
+```
+
+### wk:researchmapLinkage：researchmap連携フラグ
+
+【v2.2.0以降】researchmapへの業績連携を行うかどうかを指定する。ルートデータセット直下に記述する。デフォルト値は`false`である。  
+`JsonLdMapper`が`wk:researchmapLinkage`を解析して`system_info["researchmap_linkage"]`に格納し、登録経路に応じて以下のとおり連携される。
+
+- ワークフロー経由（SWORD API の登録種別 Workflow）：SWORD側（`weko_swordserver`）で`metadata["researchmap"]`に反映し、`weko_workflow` の `HeadlessActivity` が `cris_linkage.researchmap` としてアクティビティ登録データに設定する。
+- 直接登録（RO-Crateインポート、SWORD API の登録種別 Direct）：`weko_search_ui.utils.import_items_to_system` が登録完了後、値が真であれば `cris_researchmap_linkage_request` シグナルで当該アイテムの連携を要求する。
+
+```json
+{
+  "@id": "./",
+  "wk:researchmapLinkage": true
 }
 ```
 
@@ -510,6 +539,10 @@ WEKO3では、アイテムの全文検索に使用するのために本文ファ
 この機能は、RO-Crate+BagItファイルのインポート時、あるいはSWORD APIを利用してアイテムを登録する際に使用できる。  
 現時点では、個別登録機能を用いて手動でアイテムを登録・更新するときには抽出是非の設定ができないため、対象外とするファイルを指定することはできない。
 
+## 文字列置換機能
+
+【v2.2.0以降】文字列置換機能を使用することができる。文字列置換機能については[JSONLDインポート文字列置換](../other/JSONLD_IMPORT_REPLACE.md) を参照。  
+release_v2.1.0 の `weko_search_ui/config.py` の既定値では、置換ルール `WEKO_SEARCH_UI_IMPORT_REPLACE_RULES` に `pipe_full_width`（半角「|」→全角「｜」）が定義され、`WEKO_SEARCH_UI_IMPORT_REPLACE_RULE_MAP` で JSON-LD マッピング ID `32001` に割り当てられている（#63281 で `scripts/instance.cfg` から config.py の既定値へ移動）。ただし既定の `target_path` は空リストであり、`JsonLdMapper.apply_import_replace_rules` は `target_path` に列挙した項目のみを置換するため、既定のままでは置換は行われない。
 
 ## 関連モジュール
 
@@ -539,3 +572,5 @@ WEKO3では、アイテムの全文検索に使用するのために本文ファ
 | 日付       | GitHubコミットID                           | 更新内容                                        |
 | ---------- | ------------------------------------------ | ----------------------------------------------- |
 | 2024/03/07 | 111d579dc68943b810918b2ccd46939f0208f4ba   | 初版作成                                        |
+| 2026/07/17 |                                            | v2.1.0差分反映：カスタム語彙 `wk:researchmapLinkage`（researchmap連携フラグ）を追記 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：recid によるID/URI補完の条件、`wk:researchmapLinkage` の直接登録時の連携（シグナル送信）、`wk:extendedMetadata` 語彙を追記・修正、語彙表の書式修正 |

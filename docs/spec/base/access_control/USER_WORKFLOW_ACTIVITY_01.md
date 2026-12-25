@@ -188,12 +188,6 @@
 
 エンドポイント：/workflow/activity/new
 
-| ロール           | システム<br>管理者 | リポジトリ<br>管理者 | コミュニティ<br>管理者 | 登録ユーザー | 一般ユーザー | ゲスト<br>（未ログイン） |
-| ---------------- | ------------------ | -------------------- | ---------------------- | ------------ | ------------ | ------------------------ |
-| ページの閲覧可否 | ○                  | ○                    | ○                      | ○            | ○※1          | ×                        |
-
-※1 URL入力で直接アクセスすることで閲覧可能
-
 **管理画面 ワークフロー管理 ＞ ワークフローの表示/非表示欄でユーザーの持つロールが「表示」に登録されている**
 
 | ロール           | システム<br>管理者 | リポジトリ<br>管理者 | コミュニティ<br>管理者 | 登録ユーザー | 一般ユーザー | ゲスト<br>（未ログイン） |
@@ -334,7 +328,7 @@
 
 ### インデックス投稿権限
 
-インデックスへの投稿権限を利用するには、以下条件の2つを満たす必要があります。
+インデックスへの投稿権限を得るには、以下2つの条件を満たす必要があります。
 
 一つでも×があれば投稿不可、すべて○であれば投稿が可能です。
 
@@ -345,7 +339,7 @@
 | 可          | ○                  | ○                    | ○                      | ○            | ○            | ○                        |
 | 不可        | ○                  | ○                    | ○                      | ×            | ×            | ×                        |
 
-#### 条件2 ユーザーの持つグループの1個以上が「権限あり」に設定されている、またはユーザーの持つグループの1個以上が「権限あり」に設定されているか ※1
+#### 条件2 ユーザーの持つロールの1個以上が「権限あり」に設定されている、かつユーザーの持つグループの1個以上が「権限あり」に設定されている ※1
 
 | 条件/ロール      | システム<br>管理者 | リポジトリ<br>管理者 | コミュニティ<br>管理者 | 登録ユーザー | 一般ユーザー | ゲスト<br>（未ログイン） |
 | ---------------- | ------------------ | -------------------- | ---------------------- | ------------ | ------------ | ------------------------ |
@@ -354,12 +348,25 @@
 
 ※1 「権限あり」とは、管理画面のインデックスツリー管理 ＞ ツリー編集 でインデックスごとに設定出来る「投稿権限」の値です。
 
+> 【v2.0.6】実装補足：条件2は閲覧権限と同じ `weko_index_tree.utils.check_roles` を投稿ロールに対して適用する（`reduce_index_by_role(..., browsing_role=False)`）。ユーザーのロールのいずれかが投稿ロールに含まれれば可で、グループ条件との AND は無く、mAPグループもロールとして扱う。ログインユーザーには「Authenticated User」(-98) が自動付与される。詳細は [インデックス閲覧権限](USER_ITEM_SEARCH_01.md#インデックス閲覧権限) の実装補足を参照。
+
 ## 実装（アクセス制御の担保）
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本画面／操作のアクセス可否は、対応するビューの権限ファクトリ・`@login_required`・所有者/ロール判定で担保される。閲覧系は `weko_records_ui.permissions.page_permission_factory` / `check_file_download_permission`、検索系は `weko_search_ui.query.get_permission_filter`、所有者判定は `check_created_id`（`created_by`/`owner`/`weko_shared_ids` のいずれか一致。ロール非依存のため「作成者:自分＝一般ユーザー×」はコード強制でなく実務上の前提）を用いる。
+
+### 実装上の変更（release_v2.1.0：認可の強化）
+
+- 【v2.0.6】**アクティビティの削除確認**（`/workflow/verify_deletion/<activity_id>`）：`@login_required_customize` と `@check_activity_visible` で判定する。見えないアクティビティは 404（`Not Found`）、それ以外で許可されない場合は 403（`Forbidden`）。
+- 【v2.0.6】**フィードバックメール／リクエストメール送信先の取得**（`/workflow/get_feedback_maillist/<activity_id>`・`/workflow/get_request_maillist/<activity_id>`）：`@login_required` と `@check_activity_visible` で判定する。見えないアクティビティは 404、それ以外で許可されない場合は 403 の JSON を返す。
+- 【v2.0.6】**ゲストトークンでのファイル操作**：ゲスト（`session["guest_token"]`）による `files-rest-object-read` / `files-rest-bucket-update` / `files-rest-object-delete` / `files-rest-object-delete-version` は、そのトークンのアクティビティに登録されたアイテム（およびその元バージョン）のバケットに対してのみ許可される（`invenio_files_rest.views.is_guest_login_can_access_file`・`invenio_files_rest.permissions.get_guest_activity_bucket_ids`）。以前は任意のバケットに対して許可されていた。
+- 【v2.0.4】**アイテム登録の保存**（`PUT`/`POST /deposits/redirect/<pid_value>`、`weko_deposit.rest.ItemResource`。`PUT /deposits/publish/<pid_value>`（`publish`）も `@login_required`＋同じ編集権限判定）：`require_item_edit_permission` により未認証は 401、`weko_items_ui.permissions.edit_permission_factory`（＝`check_created_id`：作成者・所有者・共有者・System/Repository Administrator・当該アイテムのコミュニティの Community Administrator）を満たさない場合 403。バージョン付き pid は親 recid で判定する。【v2.0.6】`DEPOSIT_REST_ENDPOINTS` の `update_permission_factory_imp` も `edit_permission_factory`、既定の `RECORDS_REST_DEFAULT_UPDATE_PERMISSION_FACTORY` は `deny_all`。
+- **ユーザー情報の検証 API**（`/items/validate_email_and_index`・`validate_user_info`・`validate_users_info`・`get_userinfo_by_emails`。代理投稿者・リクエストメール送信先などの入力検証に使用）：`@login_required` と `item_permission`（`item-access`）を要求。
 
 ## 更新履歴
 
 | 日付       | GitHubコミットID                           | 更新内容                                                 |
 | ---------- | ------------------------------------------ | -------------------------------------------------------- |
 | 2025/08/29 |    6ee63da44c8f2e23ac73d6218ee09f23ba5edcb3      | 初版作成                                                 |
+| 2025/11/14|213e1edb08782bee732b86d55c34240bc9758867|インデックス権限判定の修正|
+| 2026/10/05 | 508030789 | release_v2.1.0突合：新規アクティビティの一般ユーザー可否を×に修正、ワークフロータブ表示条件・activity/new/list の item-access 要求・削除確認/メール送信先取得の当事者検証・ゲスト作成のレート制限・ゲストトークンのバケット限定・depid 更新の編集権限・インデックス投稿権限の判定補足を追記 |
+| 2026/10/26 |  | 用語集（ロールとグループ）に合わせて mAPグループ関連の表記を統一 |

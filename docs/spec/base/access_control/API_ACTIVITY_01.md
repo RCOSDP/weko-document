@@ -5,8 +5,8 @@
 ## 目次
 
 - [POST /api/depositactivity](#post-apidepositactivity)
-- [GET /api/depositactivity/\<activity_id>](#get-apidepositactivityactivity_id)
-- [DELETE /api/depositactivity/\<activity_id>](#delete-apidepositactivityactivity_id)
+- [GET /api/depositactivity/&lt;activity_id>](#get-apidepositactivityactivity_id)
+- [DELETE /api/depositactivity/&lt;activity_id>](#delete-apidepositactivityactivity_id)
 
 ## POST /api/depositactivity
 
@@ -17,7 +17,9 @@
 | トークンのスコープに<br>user:activity<br>がある | ○                  | ○                    | ○                      | ○            | ○            | ×                       |
 | 上記以外                                     | ×                  | ×                    | ×                      | ×            | ×            | ×                        |
 
-## GET /api/depositactivity/\<activity_id>
+<a id="get-apidepositactivityactivity_id"></a>
+
+## GET `/api/depositactivity/<activity_id>`
 
 表内のいずれかの○に合致すれば、指定したアクティビティIDのアクティビティの状態を取得することが出来ます。
 
@@ -26,7 +28,9 @@
 | トークンのスコープに<br>user:activity<br>がある | ○                  | ○                    | ○                      | ○            | ○            | ×                       |
 | 上記以外                                     | ×                  | ×                    | ×                      | ×            | ×            | ×                        |
 
-## DELETE /api/depositactivity/\<activity_id>
+<a id="delete-apidepositactivityactivity_id"></a>
+
+## DELETE `/api/depositactivity/<activity_id>`
 
 表内のいずれかの○に合致すれば、指定したアクティビティIDのアクティビティを中断することが出来ます。
 

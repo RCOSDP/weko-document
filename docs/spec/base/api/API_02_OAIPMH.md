@@ -5,7 +5,7 @@
 OAI-PMH(Open Archives Initiative Protocol for Metadata Harvesting)2.0とは、メタデータ交換のための通信プロトコルである。
 
 プロトコルの仕様（日本語訳）：
-[https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/](https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/)
+[http://web.archive.org/web/20201204210635/https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/OpenArchivesProtocol.htm](http://web.archive.org/web/20201204210635/https://www.nii.ac.jp/irp/archive/translation/oai-pmh2.0/OpenArchivesProtocol.htm)（Internet Archive に保存された版）
 
 
 WEKO3はメタデータをリポジトリから取り込むハーベスタ機能とリポジトリからハーベスタに対してメタデータを提供するプロバイダ機能の両方に対応する。
@@ -65,6 +65,7 @@ https://[host]/oai?verb=GetRecord&metadataPrefix=jpcoar_2.0&identifier=https://d
 </GetRecord>
 </OAI-PMH>
 ```
+- `records_metadata` テーブルの `updated` が出力される。
 
 idDoesNotExist　の例。
 
@@ -277,6 +278,7 @@ identifier：アイテムに利用可能なメタデータフォーマットが�
 </ListRecords>
 </OAI-PMH>
 ```
+- `records_metadata` テーブルの `updated` が出力される。
 
 #### 処理概要
 
@@ -379,3 +381,5 @@ resumptionToken：リポジトリが応答する際に不完全リストとセ�
 | ---- | ---- | ---- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2026/07/14 |  | 実装(v2.0.2)と突き合わせ。関連モジュール・エンドポイント・metadataFormatの動的生成・ESインデックス・resumptionToken・configキー・noSetHierarchy未発行を追記 |
+| 2026/07/17 |  | v2.1.0差分反映：from/until のエンバーゴ考慮（`range_query`）・datestamp繰り上げ（`Record.updated`）を追記（`WEKO_SEARCH_FIX_ACCESSRIGHTS`、既定False） |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：GetRecord/ListRecords の datestamp 記述の config 名を実装準拠（`WEKO_SEARCH_ACCESSRIGHT` → `WEKO_SEARCH_FIX_ACCESSRIGHTS`、既定False）に修正 |

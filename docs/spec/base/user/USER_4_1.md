@@ -4,7 +4,7 @@
 
 アクティビティとは、ワークフローを用いてアイテムに対する活動を管理するインスタンスである。
 
-![image1](../media/media/image1.png)
+![](../media/media/image1.png)
 
 アクティビティ一覧はアイテムが登録中／編集中／終了のいずれであるかを一覧化して管理している機能である。
 
@@ -85,7 +85,7 @@ WEKO3へログイン後、[WorkFlow]タブを押下することで、アクテ�
 
   - ゲストユーザーがアクティビティ一覧のURLを直接入力してアクセスしようとした際はログイン画面に移動する
 
-  - ![](media/media/image2.png)  
+  - ![](../media/media/image2.png)  
     承認アクションが複数ある場合の挙動は以下の通り
 
 ### 2. アクティビティ一覧にフィルタリングとページングできる
@@ -217,15 +217,15 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
 アクセスには、以下の5つがあり、ラジオボタンで１つのみ選択できる。
 
-1.  オープンアクセス\
+1.  オープンアクセス<br>
     コンテンツファイルに誰でもアクセスできる。
 
-2.  オープンアクセス日を指定する\
-    指定された公開日以降かつ指定されたロールのユーザーのみ、コンテンツファイルにアクセスできる。\
+2.  オープンアクセス日を指定する<br>
+    指定された公開日以降かつ指定されたロールのユーザーのみ、コンテンツファイルにアクセスできる。<br>
     以下が表示される。
 
-    1.  ロール\
-        コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。(複数指定可能)\
+    1.  ロール<br>
+        コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。(複数指定可能)<br>
         accounts_roleテーブルにロールの一覧が定義されている。
 
         1.  Newボタン押下：ロールを1セット追加する。
@@ -234,12 +234,12 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
         3.  同一ロールは選択できない。
 
-3.  ログインユーザーのみ\
-    指定されたロールのユーザーのみ、コンテンツファイルにアクセスできる。\
+3.  ログインユーザーのみ<br>
+    指定されたロールのユーザーのみ、コンテンツファイルにアクセスできる。<br>
     以下が表示される。
 
-    1.  ロール\
-        コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。(複数指定可能)\
+    1.  ロール<br>
+        コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。(複数指定可能)<br>
         accounts_roleテーブルにロールの一覧が定義されている。
 
         1.  Newボタン押下：ロールを1セット追加する。
@@ -248,20 +248,20 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
         3.  同一ロールは選択できない。
 
-4.  公開しない\
+4.  公開しない<br>
     システム管理者、アイテム登録者以外にはコンテンツファイルを公開しない。
 
-5.  制限公開\
+5.  制限公開<br>
     以下が表示される。※データタイプは削除する。
 
     1.  提供方法
 
-        1.  ワークフロー\
-            コンテンツファイルを提供するワークフローをプルダウンから指定する。\
+        1.  ワークフロー<br>
+            コンテンツファイルを提供するワークフローをプルダウンから指定する。<br>
             workflow_workflowテーブルのopen_restrictedがONのワークフローの一覧が定義されている。
 
-        2.  ロール\
-            コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。\
+        2.  ロール<br>
+            コンテンツファイルにアクセスできるユーザーのロールをプルダウンから指定する。<br>
             accounts_roleテーブルにロールの一覧が定義されている。
 
         3.  Newボタン押下：①②を1セット追加する。
@@ -272,8 +272,8 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
         4.  ×ボタン押下：①②を1セット削除する。
 
-    2.  利用規約\
-        自由入力または登録済みの利用規約からプルダウンで選択する。\
+    2.  利用規約<br>
+        自由入力または登録済みの利用規約からプルダウンで選択する。<br>
         自由入力を選択した場合、利用規約入力欄が表示され、任意の利用規約を入力できる。
 
   - 関連モジュール
@@ -286,7 +286,7 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
 - アクティビティの各タブを定義する（開発に使用している）
 
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/config.py#L278-L182>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/config.py#L458-L462>
 
   - 設定キー及び設定値：
 
@@ -331,7 +331,7 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
   - 取得されたデータをUIに以下のテンプレートで表示する
 
-- テンプレート： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-workflow/weko_workflow/templates/weko_workflow/activity_list.html>
+- テンプレート： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-workflow/weko_workflow/templates/weko_workflow/activity_list.html>
 
 - デフォルトの表示数：20  
 - ページ：1
@@ -410,6 +410,9 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
 - `weko_workflow.api.WorkActivity.get_activity_list` / `filter_conditions`。ログのダウンロード/削除は `weko_workflow.views.download_activitylog` / `clear_activitylog`（`DELETE_ACTIVITY_LOG_ENABLE`、instance.cfg 既定 True）。サーバ日時は `/api/admin/get_server_date`。config `WEKO_WORKFLOW_TODO_TAB`/`WAIT_TAB`/`ALL_TAB`, `WEKO_WORKFLOW_ACTIVITYLOG_BULK_MAX`。
 
+- 【v2.0.6】実装補足（アクティビティ削除前の確認）：`verify_deletion/<activity_id>`（`weko_workflow.views.verify_deletion`）は `login_required_customize` と `check_activity_visible` で判定する。見えないアクティビティは 404（`{"code": 404, "msg": "Not Found"}`）、それ以外で許可されない場合は 403（`{"code": 403, "msg": "Forbidden"}`）。
+- 【v2.0.6】実装補足（メール送信先取得の権限）：`get_feedback_maillist/<activity_id>`・`get_request_maillist/<activity_id>` は `check_activity_visible` で判定する。見えないアクティビティは 404、それ以外で許可されない場合は 403（`{"code": 403, "msg": "Forbidden"}`）を返す。
+
 ## 更新履歴
 
 | 日付       | GitHubコミットID                         | 更新内容   |
@@ -417,3 +420,4 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成   |
 | 2024/07/1  | 7733de131da9ad59ab591b2df1c70ddefcfcad98 | v1.0.7対応 |
 | 2025/02/28 |                                           | v1.1.0対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：一覧・WorkFlow タブの利用ロール制限（`item_permission`）、`verify_deletion` の当事者確認、メール送信先取得 API の権限を追記 |

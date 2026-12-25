@@ -1,4 +1,4 @@
-### ハーベスト
+# ハーベスト
 
 ## 目的・用途
 
@@ -30,7 +30,7 @@
      - Set Spec：アイテムをハーベストする条件を指定。テキストを入力。
      - Metadata Prefix：メタデータスキーマを指定。必須項目。  
        oai_dc、jpcoar（またはjpcoar_1.0）、jpcoar_2.0、ddi（またはoai_ddi25）のいずれかを入力する必要がある。前述以外でも登録は可能であるが、実行はできない。
-     - Target Index：ハーベストされたアイテムに対して登録先インデックスを指定。必須項目。インデックスツリー一覧からプルダウン形式で選択。サブリポジトリ管理者の場合は管理対象のサブリポジトリに属するインデックスのみ表示。
+     - 【v2.0.6】Target Index：ハーベストされたアイテムに対して登録先インデックスを指定。必須項目。インデックスツリー一覧からプルダウン形式で選択。サブリポジトリ管理者の場合は管理対象のサブリポジトリに属するインデックスのみ表示。いずれの場合も削除済み（`is_deleted`）のインデックスは選択肢に表示しない（`invenio_oaiharvester.admin.index_query`、#61565）。
      - Update Style：更新方法。Bulk/Differenceからプルダウン形式で選択。初期値はBulk。
        - Bulkを選択すると、ハーベストで取得したアイテムすべてをハーベスト対象とする。
        - Differenceを選択すると、ハーベストで取得したアイテムのうちdatestampが未来日のものだけをハーベスト対象とする。
@@ -53,7 +53,7 @@
      - ハーベスト処理
        - 「identifier」をキーとして以下の判定をおこなう。  
          「identifier」値はoaiserverで出力された値である。  
-         フォーマット：「oai:invenio:recid/<id>」
+         フォーマット：「oai:invenio:recid/&lt;id&gt;」
          - WEKOリポジトリに存在しないものは新規登録をする。
          - 「identifier」が同じものはアイテムのメタデータ、アイテムのバージョン及び所属インデックスを更新する。
          - アイテムが削除されている(OAI-PMHの削除フラグがセットされている)ものはハーベストし、ハーベストされた場合、削除されてないアイテムとして登録する。
@@ -160,18 +160,44 @@ OAI-PMHハーベスト実行履歴の表示件数を設定
     - 存在しない場合、新規登録をする
       - Metadata Prefix の設定によって、アイテムタイプを決まる （v2.0.0）
 
-        | Metadata Prefix の値 | 使用しているハーベスト用アイテムタイプ |
-        |:--|:--|
-        | oai_dc | Multiple |
-        | jpcoar | Multiple |
-        | jpcoar_1.0 | Multiple |
-        | jpcoar_2.0 | Multiple |
-        | oai_ddi25 | Harvesting DDI |
-        | ddi | Harvesting DDI |
+        <table>
+        <thead>
+        <tr>
+        <th>Metadata Prefix の値</th>
+        <th>使用しているハーベスト用アイテムタイプ</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>oai_dc</td>
+        <td>Multiple</td>
+        </tr>
+        <tr>
+        <td>jpcoar</td>
+        <td>Multiple</td>
+        </tr>
+        <tr>
+        <td>jpcoar_1.0</td>
+        <td>Multiple</td>
+        </tr>
+        <tr>
+        <td>jpcoar_2.0</td>
+        <td>Multiple</td>
+        </tr>
+        <tr>
+        <td>oai_ddi25</td>
+        <td>Harvesting DDI</td>
+        </tr>
+        <tr>
+        <td>ddi</td>
+        <td>Harvesting DDI</td>
+        </tr>
+        </tbody>
+        </table>
 
 - 新規アイテムの「pid_id」、「pid_value」の値を設定する。
   - 「pid_id」= hvstid
-  - 「pid_value」= identifier値（oai:invenio:recid/<id>）
+  - 「pid_value」= identifier値（oai:invenio:recid/&lt;id&gt;）
 
 - 存在している場合、アイテムのメタデータおよび所属インデックスを更新する。
 - 削除されている(OAI-PMHの削除フラグがセットされている)アイテムは、WEKOリポジトリに登録されているアイテムを削除する
@@ -237,3 +263,4 @@ OAI-PMHハーベスト実行履歴の表示件数を設定
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2025/01/23 | - | サブリポジトリ対応 |
 | 2025/12/22 | 3746dcec79f1b508e40d8ba078c3165cd8acca3a | v2.0.0 対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：Target Index の選択肢から削除済みインデックスを除外（#61565）を追記 |

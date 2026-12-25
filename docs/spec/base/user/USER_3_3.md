@@ -1,21 +1,21 @@
-### アイテムバージョン管理
+# アイテムバージョン管理
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、アイテムを更新したバージョンの情報を表示し、アイテムバージョンを管理する機能である。
 
-#### 利用方法
+## 利用方法
 
 アイテムバージョンは、アイテム詳細画面の右端にあるバージョンの一覧を押下することで表示される。  
 アイテムバージョンの管理は、アイテム詳細画面の【編集 (Edit)】からバージョンの変更/維持を選択し、管理する。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 利用可否 | ○ | ○ | ○ | ○ | ○ | ○ |
 
-#### 機能内容
+## 機能内容
 
 1. アイテムバージョン一覧を表示する
 
@@ -84,7 +84,49 @@
 
       - 最新バージョン削除時は旧バージョンもすべて論理削除されること
 
-3. アイテムバージョンの表示/非表示を設定できる
+      - 以下はバージョン削除（`weko_records_ui.utils.delete_version`）の流れ：
+
+      1. 該当のバージョンを論理削除する
+
+         1. records_metadata にある当該バージョンの publish_status を -1（削除）に設定する
+
+         2. ES にある当該バージョンの publish_status 情報を更新する
+
+         3. 当該バージョンのフィードバックメール情報を削除する
+
+         4. 当該バージョンの object_uuid に紐づく PID の状態を DELETED に変更する
+
+         5. 当該バージョンのファイルのうち他のバージョンから参照されていないファイル実体を削除し、当該バージョンのバケットを削除済み（deleted）にする
+
+      2. （1）でバージョンを論理削除した後、現時点の最新バージョンを取得する
+
+      3. 削除されたバージョンが最新バージョンであった場合、（2）で取得したバージョンのデータをもとに、
+
+         1. 親PIDのmetadata情報を更新する（インデックス情報は更新しない）
+
+         2. 親PIDのフィードバックメール情報を更新する
+
+         3. 親PIDの公開状態を（2）で取得したバージョンの公開状態（publish_status）に揃える（DBとES）
+
+         4. 親PIDのアイテムリンクを更新し、外部システム連携（`call_external_system`）を呼び出す
+
+         5. 【v2.2.0以降】（2）で取得したバージョンのインデックス情報を、親PIDのインデックス情報で更新する
+
+      4. 編集用PIDが存在し、ワークフローのアクティビティで編集中でない場合（`is_workflow_activity_work` が偽）、（2）で取得したバージョンのデータをもとに、
+
+         1. 編集用PIDのmetadata情報を更新する（インデックス情報は更新しない）
+
+         2. 編集用PIDのフィードバックメール情報を更新する
+
+         3. 編集用PIDの公開状態を（2）で取得したバージョンの公開状態に揃える（DBとES）
+
+         4. 編集用PIDのアイテムリンクを更新する
+
+      5. 削除されたバージョンを参照元とするアイテムリンク（item_reference）を削除する
+
+         - 親PID：バージョンが付いていないPID、編集用PID：「.0」が付いているPID
+
+3\. アイテムバージョンの表示/非表示を設定できる
 
 【Administration > アイテムタイプ管理 (Item Types) >メタデータ (Meta)画面】から、アイテムタイプのバージョンの表示／非表示を設定できる
 
@@ -94,11 +136,11 @@
 
 ログイン有無またユーザのロールによる区別は行わない
 
-#### 関連モジュール
+## 関連モジュール
 
   - weko-records-ui
 
-#### 処理概要
+## 処理概要
 
   - アイテムのバージョン一覧を表示する処理
 
@@ -106,7 +148,7 @@
 
       - アイテムが下書きの状態の場合、アイテムバージョン一覧には表示しない。  
         ['_deposit']['status'] == 'draft' の場合は取得したactive_versionsを削除する。  
-        <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/views.py#L423>
+        <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/views.py#L478>
 
       - デフォルトとし、4つの最新バージョンをアイテム詳細画面に表示する
 
@@ -118,7 +160,7 @@
 
       - アイテムバージョン一覧からバージョンをクリックすると、PIDの値を取得し、該当メタデータを取得し、表示する  
         weko_records_ui.templates.weko_records_ui.box.versionsにおいてinvenio_records_ui.recidを使用する。  
-        <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/box/versions.html>
+        <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/box/versions.html>
 
       - OAI-PMH出力及びJSON、BIBTEX出力を実行する時、表示しているバージョンのPID値を取得し、実行する  
         invenio_oaiserver.response.pyを使用する。
@@ -142,8 +184,9 @@
 
 - バージョン一覧は `weko_records_ui.views.default_view_method` が `PIDVersioning`（`active_versions`/`all_versions`）から構築し、`_deposit.status == 'draft'` のバージョンを `active_versions` から除外。テンプレート `box/versions.html`。
 
-#### 更新履歴
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：バージョン削除の流れを `weko_records_ui.utils.delete_version` 準拠に訂正（公開状態は残存最新バージョンの publish_status を引き継ぐ、編集用PIDの更新条件、ファイル実体・バケットの扱い、アイテムリンク削除） |

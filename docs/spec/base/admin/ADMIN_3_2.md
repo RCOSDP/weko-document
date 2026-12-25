@@ -1,4 +1,4 @@
-### 雑誌情報
+# 雑誌情報
 
 ## 目的・用途
 
@@ -67,10 +67,10 @@
 - 入力項目の確定は、「保存」（Save）ボタンを押すことで行う。
 - 「保存」（Save）ボタン押下時に、バリデーションチェックを行い、  
   チェックエラーがあった場合は、エラーメッセージを該当項目の直下に赤文字で表示して登録処理を中断する。
-- 追加されたインデックスの雑誌情報の表示について、 [USER-2-1 一覧形式表示](#一覧形式表示)を参照してください
+- 追加されたインデックスの雑誌情報の表示について、 [USER-2-1 一覧形式表示](../user/USER_2_1.md)を参照してください
 
 入力項目のエラーチェックについては以下を参照すること  
-<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-indextree-journal/weko_indextree_journal/schemas/jsonschema.json>
+<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-indextree-journal/weko_indextree_journal/schemas/jsonschema.json>
 
 ## 関連モジュール
 

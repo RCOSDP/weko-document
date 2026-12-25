@@ -1,4 +1,4 @@
-### ページレイアウト
+# ページレイアウト
 
 ## 目的・用途
 
@@ -114,8 +114,8 @@
 
 画面表示時は、weko_gridlayout.admin.WidgetDesign.indexメソッドにより、以下のコンフィグで定められたテンプレートを用いる。
 
-- パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L20>
-- 設定キー：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/config.py#L20>
+- パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L20>
+- 設定キー：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/config.py#L20>
 
 「Repository」プルダウンの選択を変更したとき、以下のメソッドが呼び出される。
 
@@ -161,7 +161,7 @@ if (!/\/[a-z0-9?&/=]*/.test(this.state.url)) {
 ページ本体で［Save］ボタンを押すと、widget.design.jsのsaveWidgetDesignSettingメソッドでエラーチェックを行う。
 
 - 以下のパスの部分でウィジェット配置情報を取得して、空だった場合はエラーメッセージ「Please add Widget to Preview panel.」を表示する。
-  - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-gridlayout/weko_gridlayout/static/js/weko_gridlayout/widget.design.js#L1027-L1054>
+  - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-gridlayout/weko_gridlayout/static/js/weko_gridlayout/widget.design.js#L1133-L1160>
 - エラーがなければ、weko_gridlayout.views.save_widget_layout_settingメソッドがajaxで呼び出される。
   - このメソッド中でweko_gridlayout.services.WidgetDesignServices.update_widget_design_settingメソッドを呼び出し、その中で以下のテーブルのレコードを作成または更新する。
     - widget_design_page（デフォルトページ以外。更新のみ）
@@ -175,9 +175,12 @@ if (!/\/[a-z0-9?&/=]*/.test(this.state.url)) {
 - 画面/ハンドラ：`weko_gridlayout.admin.WidgetDesign.index`（endpoint `widgetdesign`）。ページ保存は `views.save_widget_design_page` → `WidgetDesignPageServices.add_or_update_page` → `WidgetDesignPage.create_or_update`。
 - レイアウト保存：`views.save_widget_layout_setting` → **`WidgetDesignServices.update_widget_design_setting`**。モデル：`WidgetDesignSetting` / `WidgetDesignPage` / `WidgetDesignPageMultiLangData`（後者は物理削除 `delete_by_page_id`）。
 
+> 【v2.0.6】実装補足（v2.0.6）：ページレイアウト関連 API は `weko_admin.permissions.repository_scope_required` によりリポジトリスコープを検証する（System/Repository Administrator は無条件、Community Administrator は担当コミュニティのみ、その他は 403、未ログインは 401）。対象は `load_widget_list_design_setting`（`repository_id`）、`save_widget_layout_setting`・`save_widget_design_page`（`page_id` で特定した既存ページの `repository_id` とリクエストの `repository_id` の両方）、`delete_widget_design_page`（`page_id` のページの `repository_id`）。`page_id` が存在しないページを指す場合は 404。詳細は [管理画面（Webデザイン）のアクセス制御](../access_control/ADMIN_WEB_DESIGN_01.md) を参照。
+
 ## 更新履歴
 
 |日付|GitHubコミットID|更新内容|
 |:---:|:---:|:---:|
 |2023/08/31|353ba1deb094af5056a58bb40f07596b8e95a562|初版作成|
 |2025/01/23|-|サブリポジトリ対応|
+| 2026/10/05 | 508030789 | release_v2.1.0突合：ページレイアウト関連 API のリポジトリスコープ検証（issue62783）を追記 |

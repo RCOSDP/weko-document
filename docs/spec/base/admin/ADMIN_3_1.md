@@ -94,11 +94,11 @@
       - 「Enable」チェックボックスを設ける  
         チェックを入れた場合、インデックスリンク検索が有効になっている時インデックスリンク検索の際にプルダウンに表示される。
         
-          - インデックスリンク検索を有効にするには[ADMIN-14-2 インデックスリンク表示](\\l)を参照すること
+          - インデックスリンク検索を有効にするには[ADMIN-14-2 インデックスリンク表示](ADMIN_14_2.md)を参照すること
     
       - インデックスリンクの表示を決めるテキストボックスを「日本語」と「英語」の二つとして設ける。
     
-      - なお、「英語」は必須項目となっていて、初期値は「New Index」とする。インデックスリンクの仕様については[USER-1-3インデックス検索](\\l)を参照すること。
+      - なお、「英語」は必須項目となっていて、初期値は「New Index」とする。インデックスリンクの仕様については[USER-1-3インデックス検索](../user/USER_1_3.md)を参照すること。
     
       - 「表示範囲」（More Function）  
         「公開する」（Limit the number of child indexes to show.）チェックボックスを設ける。チェックを入れた場合、初回表示個数を設定できる。デフォルト値が「5」とする。
@@ -110,11 +110,11 @@
     
       - チェックを入れた場合、インデックスリストにRSSアイコンが表示される。
     
-      - RSSの機能詳細は[USER-1-6 RSS](\\l)を参照すること。
+      - RSSの機能詳細は[USER-1-5 RSS](../user/USER_1_5.md)を参照すること。
 
   - 「PDF Cover Page (JA)」（PDF Cover Page）  
     「Enable」チェックボックスを設ける。  
-    このチェックボックスは【Administration>設定(Setting)>PDFカバーページ表示】画面にて「PDF Cover Page」エリアで「Enable」を選んでいると編集が可能になる。設定の詳細は[ADMIN-14-4 PDFカバーページ表示](\\l)を参照すること。
+    このチェックボックスは【Administration>設定(Setting)>PDFカバーページ表示】画面にて「PDF Cover Page」エリアで「Enable」を選んでいると編集が可能になる。設定の詳細は[ADMIN-14-4 PDFカバーページ表示](ADMIN_14_4.md)を参照すること。
     
       - チェックを入れる場合、PDFカバーページが作成される。
     
@@ -153,36 +153,40 @@
             
               - Contributor
             
-              - Authenticated User
+              - Authenticated User : -98
             
-              - Guest
+              - Guest : -99
         
           - 「子インデックスのロール権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属するすべての子インデックスと子孫インデックスにロール権限の設定が再帰的に設定される。
     
       - グループ権限の設定には、  
         「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）エリアを設ける。
-        
-          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、登録されているグループが表示される。
-        
+
+          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、以下の権限が表示される。
+
+            - 登録されている全てのグループ
+
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
-      - 学認mAP連携機能が有効な場合、閲覧権限の設定に学認mAPのグループ情報を利用できる。
+      - 学認mAP連携機能が有効な場合、閲覧権限の設定に mAPユーザー定義グループを利用できる。
 
-         - グループIDのフォーマットが「jc_<institution_fqdn>_roles_<role_keyword>」に従っている学認グループは、ロール権限として表示され閲覧権限を変更できる。
+         - 【v2.0.6】学認mAP連携として扱われるのは、設定値 WEKO\_ACCOUNTS\_GAKUNIN\_GROUP\_PATTERN\_DICT と WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID（既定は空）の両方が設定されている場合のみである。未設定の場合は「jc\_」で始まるロールも通常のロールとして扱われる。
 
-              - <institution_fqdn>には機関のFQDNから".","-"を"_"に置換した値が設定される。
+         - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは非表示となる。閲覧権限の判定では、mAPロールグループもほかのロールと同じくロールとして扱われる（画面で保存しても、インデックスに設定済みの mAPロールグループは残る）。
+
+              - 【v2.0.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
-              - 例外的に「jc_roles_sysadm」もロール権限として表示され閲覧権限を変更できる。
+              - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も非表示となる。閲覧権限の判定ではロールとして扱われる。
 
-              - ロール権限に設定できるグループIDのフォーマット（プレフィックス、システム管理者用グループID）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで、フォーマットを変更できる。
+              - 【v2.0.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、【v2.2.0以降】group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
-         - 上記以外のグループIDの場合はグループ権限として表示され、閲覧権限を変更できる。
+         - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループIDはグループ権限として表示され、閲覧権限を変更できる。
 
-              - ただし、学認mAPのグループ情報は内部的には全てロールとして扱われる。
+              - 【v2.0.6】mAPユーザー定義グループは `accounts_role` に登録され、画面ではグループ権限として表示されるが、権限判定ではロールとして扱われる。
 
-         - 学認mAP連携機能でGakuNin mAPのグループ情報がWEKO3に追加された際、設定するmAPグループの閲覧権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSIONの真偽値から権限有無を決定する。
+         - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する閲覧権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSIONの真偽値から権限有無を決定する。
 
   - 「投稿権限」（Deposit Privilege）
     
@@ -204,31 +208,35 @@
               - Guest : -99
         
           - 「子インデックスのロール権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属するすべての子インデックスと子孫インデックスにロール権限の設定が再帰的に設定される。
-    
+
       - グループ権限の設定には、  
         「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）エリアを設ける。
         
-          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、登録されているグループが表示される。
-        
+          - 「グループ権限あり」（Group Authorized）は、デフォルトとして、以下の権限が表示される。
+
+            - 登録されている全てのグループ
+
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
-      - 学認mAP連携機能が有効な場合、投稿権限の設定に学認mAPのグループ情報を利用できる。
+      - 学認mAP連携機能が有効な場合、投稿権限の設定に mAPユーザー定義グループを利用できる。
 
-         - グループIDのフォーマットが「jc_<institution_fqdn>_roles_<role_keyword>」に従っている学認グループは、ロール権限として表示され投稿権限を変更できる。
+         - 【v2.0.6】学認mAP連携として扱われる条件（WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT と WEKO_ACCOUNTS_IDP_ENTITY_ID の両方が設定済み）は閲覧権限と同じである。
 
-              - <institution_fqdn>には機関のFQDNから".","-"を"_"に置換した値が設定される。
+         - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは非表示となる。投稿権限の判定では、mAPロールグループもほかのロールと同じくロールとして扱われる（画面で保存しても、インデックスに設定済みの mAPロールグループは残る）。
+
+              - 【v2.0.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
-              - 例外的に「jc_roles_sysadm」もロール権限として表示され投稿権限を変更できる。
+              - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も非表示となる。投稿権限の判定ではロールとして扱われる。
 
-              - ロール権限に設定できるグループIDのフォーマット（プレフィックス、システム管理者グループID）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで、フォーマットを変更できる。
+              - 【v2.0.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、【v2.2.0以降】group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
-         - ロール権限として利用できない学認グループは、すべてグループ権限として表示され、投稿権限を変更できる。
+         - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループIDはグループ権限として表示され、投稿権限を変更できる。
 
-              - ただし、学認mAPのグループ情報は内部的には全てロールとして扱われる。
+              - 【v2.0.6】mAPユーザー定義グループは `accounts_role` に登録され、画面ではグループ権限として表示されるが、権限判定ではロールとして扱われる。
 
-         - 学認mAP連携機能でGakuNin mAPのグループ情報がWEKO3に追加された際、設定するmAPグループの投稿権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSIONの真偽値から権限有無を決定する。
+         - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する投稿権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSIONの真偽値から権限有無を決定する。
 
   - 「表示形式(検索結果)」（Display Format(Search Results)）  
     検索結果の表示形式を選択する。
@@ -295,6 +303,8 @@
 
   - アイテムインポート中はインデックスを削除できない。
 
+  - 【v2.0.6】削除対象のインデックスが既に存在しない（他の操作で削除済み等で `Indexes.get_self_path` が取得できない）場合、`perform_delete_index` はロールバックしてエラー「Index with ID {インデックスID} does not exist.」をエラー一覧に格納して返す（#61297。従来は例外として扱われていた）。また `Indexes.get_self_path` は対象が見つからない場合に例外とせず空を返す。
+
 4\. インデックスツリーを移動する。
 
   - インデックスの順序の変更と所属する親インデックスの変更はドラッグ&ドロップにより可能である。  
@@ -323,8 +333,8 @@
 
 |No.|キャッシュ名|有効期限|備考|
 |:---|:---|:---|:---|
-|1|index_tree_view_" + os.environ.get('INVENIO_WEB_HOST_NAME') + "_" + lang|無期限|ユーザ権限に基づく加工前のルートインデックスのツリー情報。<br/>　・キャッシュ名の［ホスト名(INVENIO_WEB_HOST_NAME)］、［言語(current_i18n.language)］は設定に応じて変わる<br/>　　例）index_tree_view_weko3.example.org_ja<br/>ユーザ＝認証あり:当該redisキャッシュを使用する。<br/>ユーザ＝認証なし:No2のredisキャッシュが存在しない場合、No2のredisキャッシュ生成のために当該redisキャッシュを使用する。|
-|2|index_reset_tree_view_" + os.environ.get('INVENIO_WEB_HOST_NAME') + "_" + lang|有効期限(秒) = 有効期限日時 - キャッシュ登録日時|非ログインユーザ向けに加工したMore表示が有効のルートインデックスのツリー情報<br/>ツリー情報取得処理、詳細検索条件用の情報取得処理の改善用<br/>・キャッシュ名の［ホスト名(INVENIO_WEB_HOST_NAME)］、［言語(current_i18n.language)］は設定に応じて変わる<br/>例）index_reset_tree_view_weko3.example.org_ja<br/>・有効期限の［有効期限日時］は、キャッシュ登録日の翌00時00分00秒とする<br/>例）[キャッシュ登録日時］2025-04-01 23:59:00　［有効期限日時］2025-04-02 00:00:00　［有効期限］60秒<br/>※公開日が未来日に設定されたインデックス情報は削除された状態でredisキャッシュに保存される。<br/>そのため公開日を迎えたインデックスが表示されるように、日付が変わるタイミングで毎日キャッシュを削除する必要がある。<br/>・ユーザ認証なしの権限に基づいた加工後のルートインデックスのツリー情報を保存する<br/>ユーザ認証なしの場合に、当該redisキャッシュを使用する|
+|1|index\_tree\_view\_" + os.environ.get('INVENIO\_WEB\_HOST\_NAME') + "\_" + lang|無期限|ユーザ権限に基づく加工前のルートインデックスのツリー情報。<br/>　・キャッシュ名の［ホスト名(INVENIO\_WEB\_HOST\_NAME)］、［言語(current\_i18n.language)］は設定に応じて変わる<br/>　　例）index\_tree\_view\_weko3.example.org\_ja<br/>ユーザ＝認証あり:当該redisキャッシュを使用する。<br/>ユーザ＝認証なし:No2のredisキャッシュが存在しない場合、No2のredisキャッシュ生成のために当該redisキャッシュを使用する。|
+|2|index\_reset\_tree\_view\_" + os.environ.get('INVENIO\_WEB\_HOST\_NAME') + "\_" + lang|有効期限(秒) = 有効期限日時 - キャッシュ登録日時|非ログインユーザ向けに加工したMore表示が有効のルートインデックスのツリー情報<br/>ツリー情報取得処理、詳細検索条件用の情報取得処理の改善用<br/>・キャッシュ名の［ホスト名(INVENIO\_WEB\_HOST\_NAME)］、［言語(current\_i18n.language)］は設定に応じて変わる<br/>例）index\_reset\_tree\_view\_weko3.example.org\_ja<br/>・有効期限の［有効期限日時］は、キャッシュ登録日の翌00時00分00秒とする<br/>例）[キャッシュ登録日時］2025-04-01 23:59:00　［有効期限日時］2025-04-02 00:00:00　［有効期限］60秒<br/>※公開日が未来日に設定されたインデックス情報は削除された状態でredisキャッシュに保存される。<br/>そのため公開日を迎えたインデックスが表示されるように、日付が変わるタイミングで毎日キャッシュを削除する必要がある。<br/>・ユーザ認証なしの権限に基づいた加工後のルートインデックスのツリー情報を保存する<br/>ユーザ認証なしの場合に、当該redisキャッシュを使用する|
 
 
 
@@ -332,7 +342,7 @@
 
   - GakuNin mAPから連携されたグループ情報の閲覧権限初期値を設定する。（Trueの場合、閲覧権限ありとして初期値を設定する。）
 
-      - パス：<https://github.com/RCOSDP/weko/blob/v1.1.0/modules/weko-index-tree/weko_index_tree/config.py#L96>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-accounts/weko_accounts/config.py#L261>
 
       - 設定キー：WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSION
 
@@ -342,7 +352,7 @@
 
   - GakuNin mAPから連携されたグループ情報の投稿権限初期値を設定する。（Trueの場合、投稿権限ありとして初期値を設定する。）
 
-      - パス：<https://github.com/RCOSDP/weko/blob/v1.1.0/modules/weko-index-tree/weko_index_tree/config.py#L99>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-accounts/weko_accounts/config.py#L264>
 
       - 設定キー：WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSION
 
@@ -383,7 +393,7 @@
 |27| |recursive_contribute_role|false| |
 |28| |contribute_group|(現在存在するすべてのグループを許可)| |
 |29| |recursive_contribute_group|false| |
-|30|表示形式|display_format|1(一覧形式を表す)|1:一覧形式, 2:目次形式| |
+|30|表示形式|display_format|1(一覧形式を表す)|1:一覧形式, 2:目次形式|
 |31|サムネイル|image_name|None|値に入るのはサムネイル画像のパスを表す文字列|
 
   - インデックス編集について
@@ -405,6 +415,7 @@
 - 画面/ハンドラ：`weko_index_tree.admin.IndexEditSettingView.index`（画面）＋ REST。追加/編集/削除は `weko_index_tree.rest.IndexActionResource.post/put/delete`（→ `Indexes.create/update`、`utils.perform_delete_index` は論理削除 `is_deleted`）、移動は `IndexTreeActionResource.put`（→ `Indexes.move`、`parent`/`position` 更新）。キャッシュ更新は `save_index_trees_to_redis`。
 - 再帰フラグ：再帰対象は #10 `recursive_public_state` / #18 `recursive_coverpage_check` / #21 `biblio_flag` / #23 `recursive_browsing_role` / #25 `recursive_browsing_group` / #27 `recursive_contribute_role` / #29 `recursive_contribute_group`（#8 public_state・#16 rss_status には再帰なし）。カラム名は `recursive_coverpage_check`。テーブルには `is_deleted` / `owner_user_id` / `cnri` / `index_url` / `harvest_spec` 等の列もある。
 - config：`WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING/CONTRIBUTE_PERMISSION` は **weko-accounts/config.py** に定義。関連モジュール（追記）：weko-accounts / weko-handle / weko-workflow / weko-logging。
+- 【v2.0.6】アクセス可否判定：閲覧・投稿いずれのアクセス可否も、ロール権限の一致（`weko_index_tree.utils.check_roles`。認証済みユーザーに `-98`、ゲストに `-99` を自動付与し、いずれか1つでも一致すれば許可＝ANY 一致）で判定する。管理者ロールは常に許可。mAPロールグループ・mAPユーザー定義グループも、ほかのロールと同じくロールとして判定に数える。画面側の振り分けは `Indexes.filter_roles`（`is_map_managed_name`／`is_map_role`）と `get_index_with_role`。呼び出しは `filter_index_list_by_role` / `reduce_index_by_role` / `check_index_permissions`。
 
 ## 更新履歴
 
@@ -417,5 +428,7 @@
 | 2025/01/30|3530eae9075af6afc57b777d8c3137f038523610|学認mAP連携対応|
 | 2025/10/10|3581747ebfbda5f623e7b8da759293d2090c4112|インデックス公開ロック機能追加|
 | 2025/11/12|5254da1cf9caafb27a27f361ae36099da4f2c042|キャッシュ機能の改善|
-
-
+| 2025/11/14|213e1edb08782bee732b86d55c34240bc9758867|インデックス権限判定の修正|
+| 2026/07/17|-|v2.1.0差分反映：No Group(-89)既定・閲覧/投稿の「ロールAND グループ」判定・mAPロール除外を追記|
+| 2026/10/05 | 508030789 | release\_v2.1.0突合：学認mAPロール/グループの判定条件（map conditions #1891：`<prefix>_<FQDN>_<role_keyword>_`／`<group_keyword>_`、WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID 必須）を実装準拠に修正、削除済みインデックス削除時のエラー（#61297）を追記 |
+| 2026/10/26 |  | 用語集（ロールとグループ）に合わせて mAPグループ関連の表記を統一 |

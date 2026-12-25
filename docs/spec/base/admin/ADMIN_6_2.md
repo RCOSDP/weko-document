@@ -1,4 +1,4 @@
-### フィードバックメール
+# フィードバックメール
 
 ## 目的・用途
 
@@ -65,11 +65,11 @@
     - 設定キー：「send-feedback-mail-schedules」
     - 設定値：月の日、時間、分
     - メールテンプレート：
-      - EN： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-admin/weko_admin/templates/weko_admin/email_templates/statistic_mail_template_en.tpl>
-      - JP： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-admin/weko_admin/templates/weko_admin/email_templates/statistic_mail_template_ja.tpl>
+      - EN： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/templates/weko_admin/email_templates/statistic_mail_template_en.tpl>
+      - JP： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/templates/weko_admin/email_templates/statistic_mail_template_ja.tpl>
 - メールの件名には、【Administration > 設定（setting） > サイト情報（site info）画面】 の「サイト名」を使用する  
   　日本語メールには日本語サイト名を、英語メールには英語サイト名をセットする
-- アイテム登録時（[USER-4-8: Item Registration：フィードバックメール機能](#_Item_Registration：フィードバックメール機能)を参照）にフィードバックメールを受信する設定にしている方を対象とする
+- アイテム登録時（[USER-4-8: Item Registration：フィードバックメール機能](../user/USER_4_8.md)を参照）にフィードバックメールを受信する設定にしている方を対象とする
 - ユーザ情報にメールアドレスが登録されていない場合は対象者にならず、メールは送信されない
 - 対象者が複数のアイテムで受信する設定となっている場合、メールは1通のみ(まとめて)送信されるようにする
 - 閲覧回数、ファイル再生回数、ファイルダウンロード回数等がすべてゼロであるアイテムでもメールに記載する
@@ -127,7 +127,7 @@
 
 フィードバックメール送信タイミングを設定
 
-- パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg#L98>
+- パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L223>
 - 設定キー：「send-feedback-mail-schedules」
 - 設定値: day_of_month、hour、minute  
   現在の設定値：day_of_month='1', hour=0, minute=0
@@ -200,6 +200,8 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_admin.admin.FeedbackMailView`（endpoint `feedbackmail`、画面描画）＋ API（`weko_admin.views`：`update_feedback_mail` / `get_feedback_mail` / `get_send_mail_history` / `get_failed_mail` / `resend_failed_mail`）。送信は Celery `weko_admin.tasks.send_feedback_mail`（crontab：毎月1日 0:00、スケジュールキー `send-feedback-mail-schedules`）。
+
+> 【v2.0.5】実装補足（v2.0.5）：送信履歴取得 `GET /api/admin/get_send_mail_history` は `weko_admin.permissions.repository_scope_required(repository_id_param='repo_id')` で保護される。未ログインは 401、System/Repository Administrator は無条件に許可、Community Administrator はクエリの `repo_id` が担当コミュニティの場合のみ許可、それ以外は 403。なお画面（`feedback_mail.js`）の一部の取得処理は `repo_id` を付けずに `?page=1` で呼び出すため、Community Administrator の場合はその呼び出しが 403 となる。`get_failed_mail` / `resend_failed_mail` は System/Repository Administrator のみ。
 - config：最大送信件数 `WEKO_SEARCH_MAX_FEEDBACK_MAIL` は 10000。テーブル `feedback_email_setting`（`account_author`（NOT NULL）・`root_url` 列を含む）/ `feedback_mail_history` / `feedback_mail_failed` / `feedback_mail_list`（weko-records）。
 
 ## 更新履歴
@@ -209,3 +211,4 @@
 |2023/08/31|353ba1deb094af5056a58bb40f07596b8e95a562|初版作成|
 |2024/08/27|f49b016c92ef98e0656947bf651ca1a2f3dbc286|v1.0.8|
 |2025/01/23|-|サブリポジトリ対応|
+| 2026/10/05 | 508030789 | release_v2.1.0突合：送信履歴取得 API のリポジトリスコープ検証を追記 |

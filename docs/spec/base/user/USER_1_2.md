@@ -1,22 +1,22 @@
-### [詳細検索](https://redmine.devops.rcos.nii.ac.jp/projects/weko-dev-doc/wiki/%E8%A9%B3%E7%B4%B0%E6%A4%9C%E7%B4%A2)
+# [詳細検索](https://redmine.devops.rcos.nii.ac.jp/projects/weko-dev-doc/wiki/%E8%A9%B3%E7%B4%B0%E6%A4%9C%E7%B4%A2)
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、ユーザーがアイテムを検索する際に用いる機能である。  
 タイトルや著者名等の項目を指定し、複数の項目を掛け合わせて検索を行うことで、目的のアイテムを見つけることができる。
 
-#### 利用方法
+## 利用方法
 
 トップページ画面の[Top]タブにあるキーワード検索テキストボックスの右側にある[詳細検索（Advanced）]ボタンを押下する。  
 詳細検索条件入力エリアが表示されるので、条件を入力し、詳細検索エリアの最下部にある[検索(Search)]ボタンを押下することで、検索結果が表示される。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 利用可否 | ○ | ○ | ○ | ○ | ○ | ○ |
 
-#### 機能内容
+## 機能内容
 
 - トップページ画面［トップ（Top）］タブの上部に設けたアイテム検索エリア内に、詳細検索条件を入力できるボタン（[詳細検索(Advanced)]ボタン）を設ける。
 - [検索（Sesrch）]ボタンの右にある[詳細検索(Advanced)]ボタンを押下すると、詳細検索エリアを展開表示する。
@@ -35,7 +35,7 @@
   エスケープできない文字(「<」「>」)で検索を行った場合は、「’<’,’>’は検索に使用できません。」とエラーメッセージを表示する。
 - 日付入力において、妥当ではない日付が入力された場合は「Field does not validate」とエラーメッセージを表示する。
 
-検索項目は【Administration > 設定（Setting） > 検索設定（Search）画面】の詳細検索条件設定エリアの通りに表示される。設定については[ADMIN-14-11: 検索設定](#検索設定)を参照。
+検索項目は【Administration > 設定（Setting） > 検索設定（Search）画面】の詳細検索条件設定エリアの通りに表示される。設定については[ADMIN-14-11: 検索設定](../admin/ADMIN_14_11.md)を参照。
 
 - 詳細検索条件設定エリアの［初期選択（Initial Condition）］カラムにチェックが入っている項目は、初期状態で詳細検索エリアに表示される。
 - 各詳細検索条件の項目は、詳細検索条件設定エリアで表示されている順番で表示される。
@@ -52,7 +52,7 @@
 - 日付範囲入力（範囲入力＋カレンダー入力）
 - geo_distance
 
-表 1-2‑1　初期登録を行った環境で詳細検索エリアに初期表示される項目
+表 1-2-1　初期登録を行った環境で詳細検索エリアに初期表示される項目
 
 | **No.** | **検索項目** | **入力エリア** |
 | --- | --- | --- |
@@ -105,10 +105,10 @@
 - JPCOARスキーマのマッピングでアイテム検索する。
 - 検索方式：AND
 - テキストボックス内にカーソルキーがある状態でエンターキーを押下することでも検索できる。
-- 検索結果は【Administration > 設定（Setting） > 検索設定（Search）画面】での設定の通りに表示される。詳細については、[USER-2-1一覧形式表示](#一覧形式表示)を参照。
+- 検索結果は【Administration > 設定（Setting） > 検索設定（Search）画面】での設定の通りに表示される。詳細については、[USER-2-1一覧形式表示](USER_2_1.md)を参照。
 - 検索結果エリア
   - ［エクスポート（Export）］ボタンを表示する。  
-    ボタンを押下すると、一括出力画面に遷移して、アイテムの情報をエクスポートできる。アイテムの一括出力については[USER-2-4: アイテム一括出力](#アイテム一括出力)を参照。
+    ボタンを押下すると、一括出力画面に遷移して、アイテムの情報をエクスポートできる。アイテムの一括出力については[USER-2-4: アイテム一括出力](USER_2_4.md)を参照。
   - アイテム表示の設定エリア  
     デフォルト値について、設定されている【Administration > 設定（Setting） > 検索設定（Search）画面】の検索結果表示設定エリアから取得する。
     - ［表示順］（Display Order）プルダウンリスト：検索結果の表示順を選択する。  
@@ -128,14 +128,14 @@
   - ページング機能を設ける。
     - ページングナビゲーションを操作することで、表示内容が切り替わる。
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko_search_ui：検索結果をUIに表示する
 - weko_schema_ui
 - weko_items_ui
 - weko_theme
 
-#### 処理概要
+## 処理概要
 
 「メインコンテンツ」ウィジェットの［トップ（Top）］タブ上部にアイテム検索エリアを表示する。
 
@@ -158,11 +158,11 @@
 
 - ［検索］ボタンを押下せず、テキストボックス内にカーソルキーがある状態でエンターキーを押下することでも検索処理を実行する。
 - 検索項目の選択肢は、weko_search_ui.config.py WEKO_SEARCH_KEYWORDS_DICTで設定している。
-- 検索項目と対応するキーを表 1-2‑2に示す。
+- 検索項目と対応するキーを表 1-2-2に示す。
   - weko_schema_ui.mappings.v6.weko.item-v1.0.0.jsonにてElasticsearchでの文字解析方法を設定している。
   - FullText: 全文検索
 
-表 1-2‑2　検索項目と対応するキー
+表 1-2-2　検索項目と対応するキー
 
 | **No.** | **検索項目** | **検索方式** | **検索用のキー** | **備考** |
 | --- | --- | --- | --- | --- |
@@ -171,11 +171,11 @@
 | 3 | 件名 (Subject) | Keyword | subject.subjectScheme | |
 | 4 | 地域 (Region) | Keyword | geoLocation.geoLocationPlace | |
 | 5 | 内容記述 (Description) | FullText | search_des, search_des.ja | |
-| 6 | 出版者 (Publisher) | FullText | search_publisher. search_publisher.ja | |
+| 6 | 出版者 (Publisher) | FullText | search_publisher, search_publisher.ja | |
 | 7 | 寄与者 (Contributor) | FullText | search_contributor, search_contributor.ja | |
 | 8 | コンテンツ作成日 (Contents Created Date) | Keyword | date.dateType, file.date.dateType | date.dateTypeが'file.date.dateType'キーで検索される |
 | 9 | フォーマット (Format) | Keyword | file.mimeType | |
-| 10 | ID | FullText | | ※表 1-2‑3参照 追加検索用のキーはKeyword方式 |
+| 10 | ID | FullText | | ※表 1-2-3参照。追加検索用のキーはKeyword方式 |
 | 11 | 雑誌名 (Journal Title) | FullText | sourceTitle, sourceTitle.ja | |
 | 12 | 資源タイプ (ResourceType) | | type.raw | |
 | 13 | アイテムタイプ (ItemType) | FullText | itemtype | |
@@ -185,15 +185,15 @@
 | 17 | 著者版フラグ (Author Version Flag) | FullText | versionType | |
 | 18 | 学位番号 (Academic Degree Number) | FullText | dissertationNumber | |
 | 19 | 学位名 (Degree Name) | FullText | degreeName, degreeName.ja | |
-| 20 | 学位授与機関 (Institution For Academic Degree) | FullText | degreeGrantor. degreeGrantorName, dgName, dgName.ja | degreeGrantorNameが' dgName, dgName.ja 'キーで検索される degreeGrantorNameはキーワード方式 |
+| 20 | 学位授与機関 (Institution For Academic Degree) | FullText | degreeGrantor.degreeGrantorName, dgName, dgName.ja | degreeGrantorNameが'dgName, dgName.ja'キーで検索される。degreeGrantorNameはキーワード方式 |
 | 21 | 著者ID (Author ID) | Keyword | creator.nameIdentifier | |
-| 22 | Index | FullText | path.tree | 入力したIndex IDに所属するアイテムを検索 ※入力したIndex ID下にある子インデックスに所属するアイテムの検索まではしない |
-| 23 | License | | content.licensetype.raw | ファイル情報プロパティのライセンス情報を検索 ※権利情報プロパティ(dc:rights)の検索は実施しない |
+| 22 | Index | FullText | path.tree | 入力したIndex IDに所属するアイテムを検索。※入力したIndex ID下にある子インデックスに所属するアイテムの検索まではしない |
+| 23 | License | | content.licensetype.raw | ファイル情報プロパティのライセンス情報を検索。※権利情報プロパティ(dc:rights)の検索は実施しない |
 | 24 | テキスト1 (text1) | Keyword | Text1 | |
-| 24 | float_JA_1 | float_range | float_range1 | |
-| 25 | geopoint_JA_1 | geo_point | geo_point1 | |
+| 25 | float_JA_1 | float_range | float_range1 | |
+| 26 | geopoint_JA_1 | geo_point | geo_point1 | |
 
-表 1-2‑3　 IDの選択肢と対応するキー
+表 1-2-3　 IDの選択肢と対応するキー
 
 | **No.** | **選択肢** | **検索用のキー** | **追加検索用のキー** |
 | --- | --- | --- | --- |
@@ -221,19 +221,21 @@
 - ［検索結果］エリアにはエクスポートボタン、アイテムの表示順、表示数の現在の設定、検索結果のアイテム一覧、ページングナビゲーションを表示する。
 - 最初に検索した際は、アイテム表示に関する設定のデフォルト値として、【Administration > 設定（Setting） > 検索設定（Search）画面】での検索結果表示設定エリアで設定された値を取得し、取得した値に従って表示する。
 
-［エクスポート（Export）］ボタンを押下すると一括出力画面に遷移し、アイテムの情報をエクスポートできる。アイテムの一括出力については[USER-2-4: アイテム一括出力](#アイテム一括出力)を参照。
+［エクスポート（Export）］ボタンを押下すると一括出力画面に遷移し、アイテムの情報をエクスポートできる。アイテムの一括出力については[USER-2-4: アイテム一括出力](USER_2_4.md)を参照。
 
 アイテムタイトルのリンクをクリックすると、該当アイテムの詳細画面に遷移する。
 
 アイテムの表示順、表示数のプルダウンを選択すると、検索結果エリアでのアイテムの表示を選択した表示順、表示数に変更する処理を行う。
 
+
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 詳細検索は `weko_search_ui.query.default_search_factory._get_detail_keywords_query`。検索キーと内部フィールドの対応は config `WEKO_SEARCH_KEYWORDS_DICT`。`exact_title_match`（タイトル完全一致）の分岐あり。
 
-#### 更新履歴
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2022/04/28 | 57247ecce9b5e0879a2538687e446e0ea310129c | 初版作成 |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | v0.9.22対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：重複していた検索項目とキーの表を表 1-2-2 に統合（No. 振り直し、アクセス権の検索キー `accessRights`）、アクセス権検索と WEKO_SEARCH_FIX_ACCESSRIGHTS を実装補足に追記 |

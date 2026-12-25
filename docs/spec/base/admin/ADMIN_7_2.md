@@ -1,4 +1,4 @@
-### ワークフロー
+# ワークフロー
 
 ## 目的・用途
 
@@ -99,8 +99,9 @@
   - GakuNinRDM Flag：チェックなし
   - 登録先インデックスの指定（Registration Destination Index Designation）：db内のindexテーブルのindex_nameカラムから情報を取り出し、プルダウン形式で表示する。初期状態ではどの情報も選択せず、「指定なし（Undesignated）」とする。
   - ストレージロケーション（Storage Location）：db内のfiles_locationテーブルのnameカラムから情報を取り出し、プルダウン形式で表示する。初期状態ではどの情報も選択せず、「指定なし（Undesignated）」とする。
-  - 表示/非表示（Display/Hide）：db内のacounts_roleのnameカラムから情報を取り出し表示（Display）ボックス内に表示する。初期状態では、すべてのroleが表示側に表示される。
-- 既存のワークフローの編集の場合、入力欄の値は指定したworkflow_idを用いてweko_workflow.api.Workflow.get_workflow_detailを使用して情報をdb内のworkflow_workflowテーブルから取り出して表示する。
+  - 【v2.0.0】表示/非表示（Display/Hide）：db内のacounts_roleのnameカラムから情報を取り出し表示（Display）ボックス内に表示する。初期状態では、すべてのroleが表示側に表示される。
+  - 【v2.2.0以降】なお mAPロールグループ（`weko_accounts.api.map_role_condition` に一致するもの）は選択肢から除外される（`WorkFlowSettingView.index` / `workflow_detail`、`WorkFlow.get_workflows_by_roles` の表示判定も同条件。#1891 で判定を map conditions に統一）。
+- 既存のワークフローの編集の場合、入力欄の値は指定したworkflow_idを用いてweko_workflow.api.WorkFlow.get_workflow_detailを使用して情報をdb内のworkflow_workflowテーブルから取り出して表示する。
 
 情報の入力後に[保存（Save）]ボタン押下で、weko_workflow.admin.WorkFlowSettingView.update_workflowが呼び出される。  
 ただし、[保存（Save）]ボタンは、ワークフロー名が空欄の時は非活性となる。
@@ -114,7 +115,7 @@
 設定値
 
 - WEKO_ADMIN_DISPLAY_RESTRICTED_SETTINGS
-  - パス：<https://github.com/RCOSDP/weko/blob/develop_v2.0.0/modules/weko-admin/weko_admin/config.py#L1380>
+  - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L1405>
   - 初期値：True
   - 利用申請フラグの表示非表示を切り替える。
   - scripts/instance.cfg で定義されている場合は、そちらの設定を優先する。
@@ -131,3 +132,5 @@
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2025/01/23 | - | サブリポジトリ対応 |
 | 2025/10/31 | 160a811eed2c61492558905db34fa0619da6b18f | 要素の表示条件・アクセス権限を記載 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：表示/非表示ロールの選択肢から学認mAPロールを除外する条件（map conditions #1891）を追記 |
+| 2026/10/26 |  | 用語集（ロールとグループ）に合わせて mAPグループ関連の表記を統一 |

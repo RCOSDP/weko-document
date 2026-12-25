@@ -1,8 +1,9 @@
-### アイテム詳細(制限公開)
+# アイテム詳細(制限公開)
 
 - コンテンツのアクセスを「制限公開」とした場合のアイテム詳細画面、ファイル詳細画面の処理
-  - アクセスしているユーザーが管理者権限があるかどうかは、「__check_user_permission」のメソッド（`weko-records-ui/weko_records_ui/permissions.py` の `check_file_download_permission` 内）でチェックする。管理者権限ありとして扱われるロールは、`WEKO_PERMISSION_SUPER_ROLE_USER`（`['System Administrator', 'Repository Administrator']`）と `WEKO_PERMISSION_ROLE_COMMUNITY`（`['Community Administrator']`）の合算である（システム管理者・リポジトリ管理者・コミュニティ管理者）。加えてアイテム登録者本人（`created_by` / `owner` / `weko_shared_ids`）も権限ありとして扱われる。
+  - 【v2.0.6】アクセスしているユーザーが管理者権限があるかどうかは、「__check_user_permission」のメソッド（`weko-records-ui/weko_records_ui/permissions.py` の `check_file_download_permission` 内）でチェックする。管理者権限ありとして扱われるのは、`WEKO_PERMISSION_SUPER_ROLE_USER`（`['System Administrator', 'Repository Administrator']`）のロールを持つユーザー（全アイテム）と、`WEKO_PERMISSION_ROLE_COMMUNITY`（`['Community Administrator']`）のロールを持ち、かつ当該アイテムが自身の管理するコミュニティ配下のインデックスに所属するユーザーである（`is_superuser_or_record_comadmin` → `has_comadmin_permission`。v2.0.6 で変更。v2.0.x まではコミュニティ管理者は所属コミュニティに関わらず全アイテムで管理者扱いだった）。加えてアイテム登録者本人（`created_by` / `owner` / `weko_shared_ids`）も権限ありとして扱われる。
 - 管理者権限をもつユーザに対して、アイテム詳細画面、ファイル詳細画面に、ファイルの情報を取得し、ダウンロードできる
+- 【v2.2.0以降】管理者権限・登録者権限が無く、ワンタイムURL発行済みの利用申請（`check_open_restricted_permission`）でも許可されない場合でも、当該アイテムのアイテムタイプでサイトライセンスが有効（`ItemTypeName.has_site_license`）で、アクセス元 IP アドレスがサイトライセンス機関の IP 範囲に含まれる場合（`weko_records_ui.ipaddr.check_site_license_permission`）はダウンロードを許可する（`check_file_download_permission` 内の `site_license_check`）
 - 権限がないユーザに対して、アイテム詳細画面に「アクセス制限」（英「Restricted Access」）と表示する。ファイル情報のリンクは不活性とし、ファイル詳細画面の「Action」にダウンロードボタンのかわりに「申請」ボタンを表示し、コンテンツ登録時に設定した「提供方法：ロール」のロールに一致するユーザーは「申請」ボタンをクリックことで以下の利用申請を実施することができる
   - 「提供方法：ロール」を「非ログインユーザ」とした場合、ログインしていないユーザは「申請」ボタンをクリックことで以下の利用申請を実施することができる
 - 制限公開用のコンテンツファイルでの提供方法に一致しないユーザが「申請」ボタンを押下した場合はモーダルで警告メッセージを表示する
@@ -70,14 +71,14 @@
   - 利用申請が承認された制限公開コンテンツファイルを最初にダウンロードした際(=各ワンタイムURLの初回利用時)に、利用申請を行ったユーザーに向けて「利用報告の登録のお願い」メールを送信する。メールには利用報告ワークフローアクティビティの登録URLリンクが掲載されており、URLリンクから遷移する登録画面から利用報告を登録できる。
     - ゲストユーザーの利用報告WFに対して、リンクの有効期限は【Administration > Setting > Restricted Access画面】での「利用報告ワークフローへのアクセス」(Usage Report Workflow Access)エリアで設定できる
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko-records-ui（アクセス判定 `permissions.py`、ファイルダウンロード処理 `fd.py`、モデル `models.py`、共通処理 `utils.py`、ルート定義 `config.py`）
 - weko-workflow（利用申請ワークフロー・ゲストアクティビティ `GuestActivity`、利用報告ワークフロー自動生成、`DISPLAY_FLAG` 連動）
 - weko-admin（Restricted Access 設定、警告文言／`DISPLAY_FLAG` の既定値、AdminSettings `restricted_access`）
 - 補助：invenio-files-rest（`ObjectVersion`）、weko-deposit（`WekoRecord`）、invenio-mail
 
-#### 処理概要
+## 処理概要
 
 - 表示／ダウンロード権限判定
   - `page_permission_factory` → `file_permission_factory` → `check_file_download_permission` →（内部）`__check_user_permission` / `check_open_restricted_permission` → `check_permission_period`
@@ -85,6 +86,10 @@
   - Permission required 画面テンプレート：`WEKO_PERMISSION_REQUIRED_TEMPLATE = 'weko_workflow/permission_required.html'`
 - ワンタイムURLによるダウンロード（GET：検証）
   - route `recid_guest_onetime_validation` → `fd` のトークン検証 → `validate_onetime_token`（`DISPLAY_FLAG` チェック → `validate_url_download` → ゲストなら `validate_onetime_guest`）→ `process_onetime_file_download` → `check_and_send_usage_report` / ダウンロードログ保存 / `DownloadMixin.increment_download_count`
+- ゲスト（非ログインユーザ）の利用申請開始（`POST /workflow/activity/init-guest`、`weko_workflow.views.init_activity_guest`）
+- ゲストアクティビティでのファイル操作
+  - 【v2.0.6】メールのリンクから利用申請ワークフローに入ったゲストは、セッションの `guest_token` によりファイル操作（`files-rest-object-read` / `files-rest-bucket-update` / `files-rest-object-delete` / `files-rest-object-delete-version`）が許可されるが、v2.0.6 から対象は当該ゲストアクティビティのバケットに限定された（`invenio_files_rest.views.is_guest_login_can_access_file` → `invenio_files_rest.permissions.get_guest_activity_bucket_ids`：`GuestActivity.token` からアクティビティを引き、その `item_id` のレコードと、そのアイテムの親（バージョン無し recid）レコードに紐づくバケットのみ）。他のバケットへの操作は権限エラーとなる
+  - 【v2.0.6】アクティビティ削除確認（`GET /workflow/verify_deletion/<activity_id>`）は、`login_required_customize` と `check_activity_visible` により、当該アクティビティを閲覧できる利用者のみ許可し、存在しない・閲覧できないアクティビティは 404（`{"code": 404, "msg": "Not Found"}`）または 403（`{"code": 403, "msg": "Forbidden"}`）を返す
 - ゲストの確定ダウンロード（POST）
   - route `recid_guest_file_download` → メール／パスワード照合 → `process_onetime_file_download`
 - ダウンロード可否の検証（`validate_url_download`、`weko-records-ui/weko_records_ui/utils.py`）
@@ -94,7 +99,7 @@
   - 上記の他、公開設定変更・ファイル／アイテム削除・`DISPLAY_FLAG` が False の場合も不許可
   - ※旧実装 `validate_onetime_download_token` が併存するが、現行のワンタイムDL経路は `validate_url_download` 側
 
-#### モデル / テーブルスキーマ
+## モデル / テーブルスキーマ
 
 - `FileOnetimeDownload`（テーブル `file_onetime_download`、`weko-records-ui/weko_records_ui/models.py`）
   - `id` / `approver_id`（FK accounts_user＝承認者） / `record_id` / `file_name`（ファイル） / `expiration_date` / `download_limit` / `download_count` / `user_mail`（利用申請者メールアドレス） / `is_guest` / `is_deleted`（論理削除） / `extra_info`（JSON。`send_usage_report` 等） / `created` / `updated`
@@ -103,7 +108,7 @@
   - ※本テーブルはシークレットURLと共用のため、仕様本文に未記載の `url_type` / `secret_url_id` / `ip_address` 列を持つ
   - ダウンロード回数加算・論理削除・有効URL取得の共通処理は `DownloadMixin` に集約
 
-#### 主要設定値（config / AdminSettings）
+## 主要設定値（config / AdminSettings）
 
 | キー | 既定値 | 用途 |
 | --- | --- | --- |
@@ -114,17 +119,18 @@
 | `WEKO_PERMISSION_REQUIRED_TEMPLATE` | `'weko_workflow/permission_required.html'` | Permission required 画面 |
 | AdminSettings `restricted_access.usage_report_workflow_access.expiration_date_access` | 500 | ゲスト利用報告ワークフローリンクの有効期限（日） |
 
-#### 主要ルート（RECORDS_UI_ENDPOINTS）
+## 主要ルート（RECORDS_UI_ENDPOINTS）
 
 - `recid_files` `/record/<pid_value>/files/<path:filename>`（通常DL・権限判定）
 - `recid_file_details` `/records/<pid_value>/file_details/<path:filename>`
 - `recid_guest_onetime_validation`（GET）/ `recid_guest_file_download`（POST）`/record/<pid_value>/file/onetime/<filename>`
 - `recid_copy_onetime_url` / `delete_onetime_url` `/records/<pid_value>/onetime/<filename>/<onetime_url_id>`
 
-#### 更新履歴
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2025/10/31 | 160a811eed2c61492558905db34fa0619da6b18f | コンフィグ値による条件を記載 |
 | 2026/07/13 |  | 実装(v2.0.2)と突き合わせ、関連モジュール・処理概要（実メソッドフロー）・モデル/テーブルスキーマ・設定値・ルートを追記。管理者ロール定数・警告文言の編集可能性・EN既定文言を明記 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：コミュニティ管理者の管理者扱いを担当コミュニティのアイテムに限定、サイトライセンスによる許可、ゲスト利用申請のレート制限・メール形式検証、ゲストトークンのファイル操作を当該アクティビティのバケットに限定、verify_deletion の当事者検証を追記 |

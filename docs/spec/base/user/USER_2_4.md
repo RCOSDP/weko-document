@@ -85,7 +85,7 @@
 
     - アイテム一括出力画面を表示したタイミングで、各アイテムのコンテンツの権限を確認し、コンテンツファイルのダウンロード権限が無い場合、該当アイテム行での"Message"列にメッセージを表示する。  
       メッセージ：「Contains restricted content」
-    - コンテンツのダウンロード権限は、アイテム登録時に設定するコンテンツの公開情報を参照する。[USER-3-2 コンテンツファイル管理](#コンテンツファイル管理)の章を参照すること。
+    - コンテンツのダウンロード権限は、アイテム登録時に設定するコンテンツの公開情報を参照する。[USER-3-2 コンテンツファイル管理](USER_3_2.md)の章を参照すること。
 
 - エクスポートされるディレクトリ構造
 
@@ -126,7 +126,7 @@
 
 - エクスポート（TSV出力）時のテキスト処理は以下の通り
 
-    - 改行コード（\\n）→<br/> に変換する（`escape_newline`）（ [~~\#23229\#note-6~~](https://redmine.devops.rcos.nii.ac.jp/issues/23229#note-6) ）
+    - 改行コード（\\n）→<br/> に変換する（`escape_newline`）（[~~\#23229\#note-6~~](https://redmine.devops.rcos.nii.ac.jp/issues/23229#note-6)（関係者のみ閲覧可））
 
 
 ## 関連モジュール
@@ -148,7 +148,7 @@
 
 ### コンテンツファイルを含める場合はBagit形式でアイテムを一括出力する
 
-- 仕様書： 別紙「WEKO3_BagIt.pptx」を参照すること。
+- 仕様書： 別紙「WEKO3_BagIt.pptx」を参照すること。
 - weko_items_ui.utils.export_itemsメソッドにてbagit.make_bagを実行することでbagitファイルを生成する。
 - コンテンツファイルを含める場合、エクスポート時には登録ファイルが1つのzipファイルに圧縮されてダウンロードされる
 - zipファイルは階層構成（Bagit形式）で出力できる
@@ -260,12 +260,12 @@ tsvの形式についてはweko_items_ui.utils.make_stats_fileメソッドを参
 RO-Crateの形式については[ADMIN_2.5 RO-Crateインポート](../admin/ADMIN_2_5.md)を参照すること。
 
 - 「Item to Export」エリアの「Export Format」項目でRO-Crateを選び、エクスポートボタンを押す。  
-  この操作によって、weko_items_ui.utils.export_itemsメソッドにてwrite_rocrateメソッドが呼び出され、RO-Crateファイルが出力される。
-- tsvの形式の場合と同様にweko_items_ui.utils.make_stats_fileから出力可能なメタデータを取得し、
-  weko_search_ui.mapper.JsonLdMapper.to_rocrate_metadataメソッドでRO-Crateのメタデータを作成する。  
+  この操作によって、weko\_items\_ui.utils.export\_itemsメソッドにてwrite\_rocrateメソッドが呼び出され、RO-Crateファイルが出力される。
+- tsvの形式の場合と同様にweko\_items\_ui.utils.make\_stats\_fileから出力可能なメタデータを取得し、
+  weko\_search\_ui.mapper.JsonLdMapper.to\_rocrate\_metadataメソッドでRO-Crateのメタデータを作成する。  
 - RO-CrateのメタデータはJsonldMappingより取得したマッピング定義をもとに、アイテムタイプから変換される。
 - 作成したRO-Crateのメタデータはro-crate-metadata.jsonとして出力される。
-- 出力するアイテムが複数ある場合は、record_idごとにzipファイルを作成する。  
+- 出力するアイテムが複数ある場合は、record\_idごとにzipファイルを作成する。  
   zipファイル名は「recid_[record_idの値].zip」とする。
 
 
@@ -282,13 +282,16 @@ RO-Crateの形式については[ADMIN_2.5 RO-Crateインポート](../admin/ADM
    - /home/invenio/.virtualenvs/invenio/var/instance/data/tmp/weko_export_xxxxxxxx
 
 - weko_items_ui.utils.export_items  
- <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-items-ui/weko_items_ui/utils.py#L1423-L1507>
+ <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-items-ui/weko_items_ui/utils.py#L2569-L2691>
 
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_items_ui.views.export`（route `/items/export`）。出力は `weko_items_ui.utils.export_items`（`bagit.make_bag` / `write_files`(TSV) / `write_bibtex_files` / `write_rocrate` / `make_stats_file`）。RO-Crate 変換は `weko_search_ui.mapper.JsonLdMapper.to_rocrate_metadata`、マッピングは `weko_records.api.JsonldMapping`（table `jsonld_mappings`）。管理設定は AdminSettings `item_export_settings`（`allow_item_exporting` / `enable_contents_exporting`）。上限 `WEKO_ITEMS_UI_DEFAULT_MAX_EXPORT_NUM`（100、ロール別 `_PER_ROLE`）。
 - 出力ファイル名は `recid_{record_id}.zip`（外側は `export.zip`）。`WEKO_ITEMS_UI_EXPORT_MAX_FILE_SIZE` および JS `getExportItemsMetadata` は実装されていない。TSV 出力で有効なテキスト処理は `escape_newline`（`\n`→`<br/>`）のみ（NFKD 正規化・MarkupSafe エスケープ・`&EMPTY&` 置換はコメントアウトで無効）。bibtex 検証は `/items/validate_bibtext_export`。
+
+- 【v2.0.5】実装補足（出力対象の権限）：`export_items` は、詳細画面の権限判定（`page_permission_factory`）で閲覧できないアイテムを出力に含めない。
+- 【v2.0.6】実装補足（BibTeX の事前検証）：`POST /items/validate_bibtext_export`（`weko_items_ui.views.validate_bibtex_export`）は本文 `record_ids` がリストでない・要素が整数／文字列でない等の不正な入力に 400 を返す。存在しないレコードおよび詳細画面の権限判定（`page_permission_factory`）で閲覧できないレコードは、「出力できないレコード」として返さず、`weko_items_ui.utils.validate_bibtex` の検証の対象から除く。
 
 ## 更新履歴
 
@@ -298,3 +301,4 @@ RO-Crateの形式については[ADMIN_2.5 RO-Crateインポート](../admin/ADM
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562   | 初版作成                                        |
 | 2023/11/11 |                                            | V0.9.27                                         |
 | 2025/06/27 |                                            | RO-Crate形式のエクスポートを追加                |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：出力対象から閲覧権限のない非公開アイテムを除外、BibTeX 事前検証の入力検証・閲覧不可レコードの扱いを追記 |

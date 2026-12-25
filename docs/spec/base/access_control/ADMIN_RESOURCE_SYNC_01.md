@@ -74,8 +74,20 @@ Resource Syncのアクセスコントロールについて記述します。
 - Resource List / Change List の実体は **invenio-resourcesyncserver**（`AdminResourceListView` / `AdminChangeListView`、endpoint `resource_list` / `change_list`）、Resync の実体は **invenio-resourcesyncclient**（`AdminResyncClient`、endpoint `resync`）にある。
 - `resource_list` / `change_list` / `resync` はいずれもコミュニティ・リポジトリ両リストに含まれ、上位アクセスは System ○ / Repository ○ / Community ○。サブ表（対象インデックスが自身の管理コミュニティに属するか）は `WEKO_PERMISSION_SUPER_ROLE_USER`＋`Community.get_repositories_by_user` による絞り込みで担保される。
 
+### 実装上の変更（公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定）
+
+【v2.0.6】管理画面で作成した Resource List / Change List は、未ログインでもアクセスできる公開エンドポイント（`/resync/<index_id>/...`、`invenio_resourcesyncserver/views.py`）から配信される。配信対象は次のとおり絞り込まれる。
+
+| 対象 | 判定 | 判定不可時の応答 |
+| --- | --- | --- |
+| Resource List・Change List・各 manifest に載せるレコード、およびレコード単位のエンドポイント（`/resync/<index_id>/<record_id>/file_content.zip`、`resourcedump_manifest.xml`、`changedump_manifest.xml`、`change_dump_content.zip`） | `api.is_record_shown`：`weko_records_ui.permissions.check_publish_status`（公開）を満たし、かつ `check_item_index_permissions` で利用者が見られるインデックスに属すること。`<recid>.<version>` 形式の場合は、その版のアイテムも同じ条件を満たすこと | — |
+| ResourceDump の manifest に列挙するファイル（`ResourceListHandler`）、ChangeDump に列挙するファイル（`ChangeListHandler`。現行版・前版とも） | `permissions.can_download_file` → `weko_records_ui.permissions.check_file_download_permission`（アクセス元ユーザーの権限で判定。通常はゲスト）で真となるファイルのみ | 列挙から除外 |
+| Change List 生成時の検索（`query.item_changes_search_factory`） | `publish_status` が公開（0）のアイテムを対象にする | — |
+
 ## 更新履歴
 
 | 日付       | GitHubコミットID                           | 更新内容                                                 |
 | ---------- | ------------------------------------------ | -------------------------------------------------------- |
 | 2025/08/29 |    6ee63da44c8f2e23ac73d6218ee09f23ba5edcb3    | 初版作成                                                 |
+| 2026/07/17 |                                            | v2.1.0差分反映：エンバーゴ考慮のaccessRights             |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定（PR #1926） |

@@ -12,9 +12,9 @@
 
 ## ログ取得機能マスタ定義
 
-  - パス: <https://github.com/RCOSDP/weko/blob/v1.1.0/modules/weko-logging/weko_logging/config.py#L96-L324>
+  - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-logging/weko_logging/config.py#L96-L324>
 
-  - 設定キー：WEKO_LOGGING_USER_ACTIVITY_DB_SETTING
+  - 設定キー：WEKO_LOGGING_OPERATION_MASTER
 
   - どのような操作が行われた場合に、基本監査ログを出力するか定義したマスタ。
 
@@ -22,11 +22,11 @@
 
   - 出力したログの操作分類毎に機能IDが設定される。
 
-      - 現状設定されている機能IDについては、[機能ID](#機能ID) 参照
+      - 現状設定されている機能IDについては、[機能ID](#機能id) 参照
 
   - 機能に対する具体的な操作を処理IDとして設定する。
 
-      - 現状設定されている処理IDについては、[処理ID](#処理ID) 参照
+      - 現状設定されている処理IDについては、[処理ID](#処理id) 参照
 
       - 具体的なイメージについては[マスタイメージ](#マスタイメージ) を参照
 
@@ -166,7 +166,7 @@ WEKO_LOGGING_OPERATION_MASTER = {
 
   - DBへ出力するログレベル、およびDBのレコードの有効期限の設定
 
-      - パス: <https://github.com/RCOSDP/weko/blob/v1.1.0/modules/weko-logging/weko_logging/config.py#L82-L88>
+      - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-logging/weko_logging/config.py#L82-L88>
 
       - 設定キー：WEKO_LOGGING_USER_ACTIVITY_DB_SETTING
 
@@ -188,10 +188,10 @@ WEKO_LOGGING_OPERATION_MASTER = {
 
   - 標準出力するログの設定
 
-      - パス: <https://github.com/RCOSDP/weko/blob/v1.1.0/modules/weko-logging/weko_logging/config.py#L91-L93>
+      - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-logging/weko_logging/config.py#L91-L93>
 
 
-      - 設定キー：WEKO_LOGGING_USER_ACTIVITY_DB_SETTING
+      - 設定キー：WEKO_LOGGING_USER_ACTIVITY_STREAM_SETTING
 
       - 現在の設定値：
 
@@ -205,17 +205,17 @@ WEKO_LOGGING_OPERATION_MASTER = {
 
   - テーブル名：user_activity_logs
 
-      - json、remarks以外の項目はjsonの中に同じ項目を入れる
+      - log、remarks以外の項目はlog（json）の中に同じ項目を入れる
 
 | 項目名         | カラム名        | データ型                       | Not Null | デフォルト | 説明                                        |
 | -------------- | --------------- | ------------------------------ | -------- | ---------- | ------------------------------------------- |
 | 識別子         | id              | integer                        | Yes(PK)  | -          | 連番。                                      |
-| 日時           | date            | timestamp(6) without time zone | Yes      | -          | ログを出力する日時                          |
+| 日時           | date            | timestamp(6) without time zone | Yes(PK)  | -          | ログを出力する日時                          |
 | ユーザーID     | user_id         | integer                        |          | null       | 操作を行ったユーザーのID                    |
-| コミュニティID | community_id | text                           | Yes      | -          | コミュニティ（サブリポジトリ）のID |
+| コミュニティID | community_id | character varying(100)         |          | null       | コミュニティ（サブリポジトリ）のID |
 | ロググループID     | log_group_id       | integer                        |          | null       | リクエスト毎に付けられる一連の処理のID   |
-| ログ           | json            | jsonb                          |          | -          | ログ。中身はjson項目定義参照                |
-| 備考           | remarks         |                                |      | null       |
+| ログ           | log             | jsonb                          | Yes      | -          | ログ。中身はjson項目定義参照                |
+| 備考           | remarks         | text                           |          | null       | 備考                                        |
 
 ### json項目定義
 
@@ -243,20 +243,20 @@ WEKO_LOGGING_OPERATION_MASTER = {
 サンプル
 ```json
 {
-    "id": 5,
-    "log_level": "ERROR",
-    "date":"2025/02/21 7:38:19.201",
-    "user_id": 1,
-    "eppn": null,
-    "ip_address":"192.168.56.1",
-    "client_id":"Z6DWfNWrrGwEYvh5Dcf81SSkrH6BiqIja17Cu2Hs",
-    "community_id": "ccp",
-    "source": "/sword/service-document",
-    "log_group_id": 2,
-    "operation_type_id": 10,
-    "operation_id": 2,
-    "target":"item",
-    "target_key":"2000001"
+    "id": 5,
+    "log_level": "ERROR",
+    "date":"2025/02/21 7:38:19.201",
+    "user_id": 1,
+    "eppn": null,
+    "ip_address":"192.168.56.1",
+    "client_id":"Z6DWfNWrrGwEYvh5Dcf81SSkrH6BiqIja17Cu2Hs",
+    "community_id": "ccp",
+    "source": "/sword/service-document",
+    "log_group_id": 2,
+    "operation_type_id": 10,
+    "operation_id": 2,
+    "target":"item",
+    "target_key":"2000001"
 }
 ```
 

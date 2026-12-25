@@ -1,10 +1,10 @@
-### Elasticsearchインデックス
+# Elasticsearchインデックス
 
-#### 目的・用途
+## 目的・用途
 
 Elasticsearchのマッピング変更や検索設定の変更を反映するために、管理画面からWEKOに登録されたアイテムの再インデックスを可能にする機能を提供する画面。
 
-#### 利用方法
+## 利用方法
 
 管理画面の「メンテナンス機能」にある「Elasticsearchインデックス」メニューから、「アイテムインデックスの再作成」「アイテムの再インデックス」を実行できる。
 本機能の利用は、メンテナンス期間中に限られる。また、本機能にて万が一障害が発生した場合は、下記の方法での対応を想定している。
@@ -23,14 +23,15 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 - 実行制御の解除
   - エラーが発生した際に、画面からの処理実行ができないように制御がされているので、これを下記の方法で解除します。
     - データベースのadmin_settingsテーブルのelastic_reindex_settingsという名のレコードのsettingsが{"has_errored": true}となっているため、これを{"has_errored": false}に変更します。
+    - 【v2.2.0以降】v2.2.0 以降、`AdminSettings.get()` の結果は invenio-cache（Redis）にキー `admin_settings_<name>` で `WEKO_ADMIN_SETTINGS_CACHE_TTL`（既定 300 秒）の間キャッシュされる。DB を直接更新した場合、キャッシュ（`admin_settings_elastic_reindex_settings`）を削除しない限り、最大で TTL の間は実行制御が解除されない。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 利用可否 | ○ | | | | | |
 
-#### 機能内容
+## 機能内容
 
 - 「アイテムインデックスの再作成」の実行機能
   - マッピング・セッティング定義を初期状態にリセットして、現在のElasticSearchのアイテムインデックスをもとに再度ElasticSearchのアイテム・インデックスツリーの情報を作成しなおす機能。
@@ -43,11 +44,11 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 - 実行前に、処理に時間がかかる旨を確認する機能
   - 「アイテムインデックスの再作成」「アイテムの再インデックス」どちらの場合も確認を行う。
 
-#### 関連モジュール
+## 関連モジュール
 
 - weko_admin
 
-#### 処理概要
+## 処理概要
 
 対応しているViewクラス：admin.py:: ReindexElasticSearchView
 
@@ -64,7 +65,7 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 {"has_errored": false}
 ```
 
-#### 実装補足（v2.0.2 実装との突き合わせ）
+## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：`weko_admin.admin.ReindexElasticSearchView`（endpoint `reindex_es`、`@superuser_access.require` によりシステム管理者専用）。`index` / `reindex`（`POST /reindex`、`is_db_to_es` パラメータで「DBから再インデックス」/「ESから再作成」を切替）/ `check_reindex_is_running`（`/is_reindex_running`）。実処理は Celery タスク `reindex`（`weko_admin.tasks`）→ `weko_admin.utils.elasticsearch_reindex`。実行状態は `AdminSettings`（name=`elastic_reindex_settings`、`has_errored`）。
 
@@ -73,3 +74,4 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：AdminSettings のキャッシュ導入に伴う、DB直接更新時の実行制御解除の反映遅延を追記 |

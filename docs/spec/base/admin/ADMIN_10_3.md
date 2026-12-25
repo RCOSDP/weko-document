@@ -1,4 +1,4 @@
-### Resync
+# Resync
 
 ## 目的・用途
 
@@ -39,7 +39,7 @@ resyncを利用して外部機関からデータを収集する
       - そのResyncの名前
     - Target Index
       - そのResyncが対象とするインデックス
-      - フォーマット：「{インデックスの英語名} <ID:インデックスID>」
+      - フォーマット：「{インデックスの英語名} &lt;ID:インデックスID&gt;」
     - Base Url
       - データ取得先のURL
     - Status
@@ -132,12 +132,12 @@ resyncを利用して外部機関からデータを収集する
 
 - 本画面では、resync_indexesテーブルの情報を閲覧、作成、編集、削除して、その情報をもとにデータ収集を行う
   - 画面表示時に、invenio_resourcesyncclient.admin.AdminResyncClient.indexメソッドによってテンプレートを指定する
-    - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-resourcesyncclient/invenio_resourcesyncclient/config.py#L22>
+    - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-resourcesyncclient/invenio_resourcesyncclient/config.py#L22-L23>
     - 設定キー：INVENIO_RESOURCESYNCCLIENT_ADMIN_TEMPLATE
   - 「List」タブの表示時に、同クラスのget_listメソッドによってテーブルの情報をid昇順で取得する
   - 「Create」タブで［Create］ボタンを押したとき、同クラスのcreate_resyncメソッドによって、重複チェックを行わずに新たにレコードを作成する
     - 「resync_save_dir」フィールドの値は、以下のコンフィグで指定する文字列にレコードのidを加えた文字列を設定する
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/invenio-resourcesyncclient/invenio_resourcesyncclient/config.py#L51>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/invenio-resourcesyncclient/invenio_resourcesyncclient/config.py#L53>
       - 設定キー：INVENIO_RESYNC_SAVE_PATH
   - 「Edit」タブで［Edit］ボタンを押したとき、同クラスのupdate_resyncメソッドによってレコードを更新する
   - 「List」タブでごみ箱アイコンを押したとき、同クラスのdelete_resyncメソッドによって該当レコードを物理削除する
@@ -183,7 +183,7 @@ resyncを利用して外部機関からデータを収集する
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 画面/ハンドラ：Resync の実体は **invenio-resourcesyncclient** の `AdminResyncClient`（endpoint `resync`）。`create_resync`（`/create`、重複チェック無しで作成）/ `update_resync` / `delete_resync` / `get_list` / `get_logs`。Sync=`run_sync`、Import=`run_import`、実行ON/OFF=`toggle_auto`、リポジトリ取得=`get_repository`。同期は Celery `resync_sync`（`run_sync_import`/`run_sync_auto`）。
-- 実装補足：テーブル `resync_indexes` / `resync_logs`。config：`INVENIO_RESYNC_SAVE_PATH`（既定 `/tmp/resync/`）/ `INVENIO_RESYNC_LOGS_STATUS` / `INVENIO_RESYNC_MODE` ほか。
+- 実装補足：テーブル `resync_indexes` / `resync_logs`。config：`INVENIO_RESYNC_SAVE_PATH`（config.py の既定は `/tmp/resync/` だが、標準の `scripts/instance.cfg` で環境変数 `TMPDIR` の下の `resync` に上書きされ、docker-compose の `TMPDIR=/var/tmp` では `/var/tmp/resync`）/ `INVENIO_RESYNC_LOGS_STATUS` / `INVENIO_RESYNC_MODE` ほか。
 
 ## 更新履歴
 

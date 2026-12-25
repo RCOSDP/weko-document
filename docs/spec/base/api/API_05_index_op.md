@@ -90,11 +90,11 @@ APIの認証にはOAuth2を利用する。
 
 | 項番 | HTTP Method | エンドポイント                        | Description                          |
 | :--: | ----------- | ------------------------------------- | ------------------------------------ |
-|  1   | GET         | /api/<version>/tree                   | 全インデックスの情報を取得する       |
-|  2   | GET         | /api/<version>/tree/<index_id>        | 指定したインデックスの情報を取得する |
-|  3   | POST        | /api/<version>/tree/index             | インデックスを新規作成する           |
-|  4   | PUT         | /api/<version>/tree/index/<index_id>  | 指定したインデックスを更新する       |
-|  5   | DELETE      | /api/<version>/tree/index/<index_id>  | 指定したインデックスを削除する       |
+|  1   | GET         | /api/&lt;version&gt;/tree                   | 全インデックスの情報を取得する       |
+|  2   | GET         | /api/&lt;version&gt;/tree/&lt;index_id&gt;        | 指定したインデックスの情報を取得する |
+|  3   | POST        | /api/&lt;version&gt;/tree/index             | インデックスを新規作成する           |
+|  4   | PUT         | /api/&lt;version&gt;/tree/index/&lt;index_id&gt;  | 指定したインデックスを更新する       |
+|  5   | DELETE      | /api/&lt;version&gt;/tree/index/&lt;index_id&gt;  | 指定したインデックスを削除する       |
 
 ### Scope
 インデックス情報を取得するためには、アクセストークンに以下のスコープを要求する。
@@ -178,8 +178,8 @@ $ curl -k "https://192.168.56.200/api/v1/tree/1623632832836" -H "Authorization:B
 全インデックスあるいは指定したインデックスの情報を取得する。
 
 #### エンドポイント
-GET /api/<version>/tree：全インデックス  
-GET /api/<version>/tree/<index_id>：指定したインデックス
+GET /api/&lt;version>/tree：全インデックス  
+GET /api/&lt;version>/tree/&lt;index_id&gt;：指定したインデックス
 
 #### リクエストヘッダー
 
@@ -253,7 +253,7 @@ GET /api/<version>/tree/<index_id>：指定したインデックス
 インデックスを新規作成する。
 
 #### エンドポイント
-POST /api/<version>/tree/index
+POST /api/&lt;version>/tree/index
 
 #### リクエストヘッダー
 
@@ -320,7 +320,7 @@ POST /api/<version>/tree/index
 指定したインデックスの情報を更新する。
 
 #### エンドポイント
-PUT /api/<version>/tree/index/<index_id>
+PUT /api/&lt;version>/tree/index/&lt;index_id&gt;
 
 #### リクエストヘッダー
 
@@ -330,12 +330,14 @@ PUT /api/<version>/tree/index/<index_id>
 
 
 #### パスパラメータ
+
 | キー        | 必須 | 説明                    | 例                   |
 | ----------- | ---- | ----------------------- | -------------------- |
 | version     |  〇  | APIのバージョン         | v1                   |
 | index_id    |  〇  | 更新するインデックスID  | 1623632832836        |
 
 #### リクエストボディ
+
 | キー                | 必須 | 型      | 説明                                                                                     |
 | ------------------- | ---- | ------- | ---------------------------------------------------------------------------------------- |
 | index               |  〇  | object  | 更新するインデックスの情報を含むオブジェクト。新規作成時に加え、以下の項目を含む。       |
@@ -358,6 +360,7 @@ PUT /api/<version>/tree/index/<index_id>
 リクエストボディのindexオブジェクトと同様の形式で、更新されたインデックスの情報を含む。
 
 **異常終了**
+
 | 項目名      | 説明                     |
 | ----------- | ------------------------ |
 | code        | HTTPステータスコード     |
@@ -367,7 +370,7 @@ PUT /api/<version>/tree/index/<index_id>
 指定したインデックスを削除する。
 
 #### エンドポイント
-DELETE /api/<version>/tree/index/<index_id>
+DELETE /api/&lt;version>/tree/index/&lt;index_id&gt;
 
 #### リクエストヘッダー
 
@@ -376,12 +379,14 @@ DELETE /api/<version>/tree/index/<index_id>
 | Authorization |  ○  | 操作するWEKOユーザーのOAuth認証情報。アクセストークンを用いる。<br/>"Bearer" + " (半角スペース)" + "トークン"の形式。 | "Bearer fVzaeTNY5PCHsNS3rZOARrYR7kPBl4" |
 
 #### パスパラメータ
+
 | キー        | 必須 | 説明                    | 例                   |
 | ----------- | ---- | ----------------------- | -------------------- |
 | version     |  〇  | APIのバージョン         | v1                   |
 | index_id    |  〇  | 削除するインデックスID  | 1623632832836        |
 
 #### レスポンスコード
+
 | コード | 説明                                                                   |
 | ------ | ---------------------------------------------------------------------- |
 | 204    | 正常終了。インデックスが削除された                                     |
@@ -396,6 +401,7 @@ DELETE /api/<version>/tree/index/<index_id>
 レスポンスボディには `{"status": 204}` を返す。
 
 **異常終了**
+
 | 項目名      | 説明                     |
 | ----------- | ------------------------ |
 | code        | HTTPステータスコード     |

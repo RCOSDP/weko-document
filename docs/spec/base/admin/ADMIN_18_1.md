@@ -156,8 +156,8 @@
 プロフィール入力フォームとその入力内容チェックは、以下で定義している。
 
 - パス：
-  - <https://github.com/RCOSDP/weko/blob/main/modules/weko-admin/weko_admin/views.py>
-  - <https://github.com/RCOSDP/weko/tree/main/modules/weko-admin/weko_admin/static/js/weko_admin/user-profile-settings.js>
+  - <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/views.py>
+  - <https://github.com/RCOSDP/weko/tree/release_v2.1.0/modules/weko-admin/weko_admin/static/js/weko_admin/user-profile-settings.js>
 - このJavaScriptファイルは、Reactを使用してプロフィール入力フォームを管理し、ユーザーが入力した内容をサーバーに送信するためのもの。
 
 SAVEボタンがクリックされたときにエラーチェックを行い、AJAXリクエストを使用してURL「/api/admin/profile_settings/save」にデータを送信する。
@@ -170,7 +170,7 @@ SAVEボタンがクリックされたときにエラーチェックを行い、A
 
 - 画面/ハンドラ：表示 `weko_admin.admin.ProfileSettingView`（カテゴリ Advanced、メニュー名 "Profile Settings"）、保存 `weko_admin.views.send_profile_settings_save`（`POST /api/admin/profile_settings/save`、`@roles_required([System, Repository])`）。設定は `AdminSettings`（name=`profiles_items_settings`）。入力方式は `USERPROFILES_FORMAT_OPTION_LIST`（`text` / `select` / `identifier` / `phonenumber` / `position(other)`）、既定値は `WEKO_USERPROFILES_DEFAULT_FIELDS_SETTINGS`（各項目に `order` キーあり）。
 - 初期入力方式は item1=`position(other)`、item2=`phonenumber`。position の初期オプションは `WEKO_USERPROFILES_POSITION_LIST[1:]`。item13〜item16 の初期表示フラグは `False`。university の初期ラベルは「大学・機関名」。
-- メニュー自体は `WEKO_USERPROFILES_CUSTOMIZE_ENABLED`（既定 **False**、`ext.py`）で表示制御される。関連モジュール：weko-admin（画面）/ weko-user-profiles（config・消費側）。本機能は [制限公開 RESTRICTED_ACCESS_05](../access_control/RESTRICTED_ACCESS_05.md) と重複する。
+- メニュー自体は `WEKO_USERPROFILES_CUSTOMIZE_ENABLED`（既定 **False**、`ext.py`）で表示制御される。関連モジュール：weko-admin（画面）/ weko-user-profiles（config・消費側）。本機能は [制限公開 RESTRICTED_ACCESS_05](../restricted_access/RESTRICTED_ACCESS_05.md) と重複する。
 
 ## 更新履歴
 

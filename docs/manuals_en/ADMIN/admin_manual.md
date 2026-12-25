@@ -2,6 +2,12 @@ System Administration Manual
 
 (For Community Administrator, Repository Administrator, and System Administrator)
 
+v2.1.0
+
+| Version | Changes |
+| ------- | ------- |
+| v2.1.0  | Reviewed against the release_v2.1.0 implementation and reflected the corrections made to the Japanese version (roles and functions, index view/deposit permissions, GakuNin mAP roles and groups, permissions for locations, file instances and user management, Shibboleth and SWORD API settings, targets of ResourceSync, OAI-PMH and the sitemap, mail templates, Elasticsearch indexes, institutional storage, KBART output). Added the sections that were only in the Japanese version: JSON-LD mapping, SWORD API, Workspace settings, institutional storage, mail templates, CRIS linkage, log management, maintenance, advanced menu, item type mapping (fixed values), item type export/import, ID Prefix of organizations, advanced search customization, and secret URLs. Marked the changes in v2.1.0 with [v2.1.0]. Replaced screenshots with the release_v2.1.0 English screens. Removed the Word field codes left in the text and fixed broken links and table/figure numbers |
+
 Introduction
 
 This manual provides information on operating the WEKO3 system (referred to as the "System" in this document). The information in this manual will help users at academic institutions or public agencies carry out data registration, data referencing and other administrative tasks.
@@ -58,25 +64,41 @@ Chapter 11: Resource Sync
 
 Describes step-by-step instructions on managing resource sync.
 
-Chapter 12: Records
+Chapter 12: SWORD API
+
+Describes step-by-step instructions on setting up registration through the SWORD API.
+
+Chapter 13: Records
 
 Describes step-by-step instructions on managing records.
 
-Chapter 13: Files
+Chapter 14: Files
 
 Describes step-by-step instructions on how to manage files.
 
-Chapter 14: User Management
+Chapter 15: User Management
 
 Describes step-by-step instructions on managing users.
 
-Chapter 15: Setting
+Chapter 16: Setting
 
 Describes step-by-step instructions on how to manage the system settings.
 
-Chapter 16: User Account
+Chapter 17: Log Management
+
+Describes step-by-step instructions on exporting logs.
+
+Chapter 18: Maintenance
+
+Describes step-by-step instructions on maintaining the search index.
+
+Chapter 19: User Account
 
 Describes step-by-step instructions on how to manage a user account.
+
+Chapter 20: Advanced Menu
+
+Describes step-by-step instructions on editing the user profile settings.
 
   - Conventions
 
@@ -102,516 +124,609 @@ The format conventions used in this document are as follows:
 
 # Table of Contents
 
-[1. Chapter 1: System Overview 11](#chapter-1-system-overview)
+[1. Chapter 1: System Overview](#chapter-1-system-overview)
 
-[1.1 About the System 12](#linkidwhatis参照先about-the-system)
+[1.1 About the System](#about-the-system)
 
-[1.2 Glossary 14](#linkidterminology参照先glossary)
+[1.2 Glossary](#glossary)
 
-[1.3 System features 17](#linkidfeaturesandusers参照先system-features)
+[1.3 System features](#system-features)
 
-[1.4 Access the Administration screen 20](#linkidadminwindow参照先indexword-pronounceかんりかめん-indexitem管理画面access-the-administration-screenindexword)
+[1.4 Access the Administration screen](#access-the-administration-screen)
 
-[2. Item Types 22](#item-types)
+[2. Item Types](#item-types)
 
-[2.1 Set up properties 23](#linkidsetpropertyitemtype参照先set-up-properties)
+[2.1 Set up properties](#set-up-properties)
 
-[2.1.1 Add properties 23](#linkidaddpropertyitemtype参照先add-properties)
+[2.1.1 Add properties](#add-properties)
 
-[2.1.2 Edit properties 28](#linkidmetadataattritemtype参照先edit-properties)
+[2.1.2 Edit properties](#edit-properties)
 
-[2.2 Manage item types 32](#linkidaddordeleteitemtype参照先manage-item-types)
+[2.2 Manage item types](#manage-item-types)
 
-[2.2.1 Operations enabled for each item type 32](#operations-enabled-for-each-item-type)
+[2.2.1 Operations enabled for each item type](#operations-enabled-for-each-item-type)
 
-[2.2.2 Default item types 33](#default-item-types)
+[2.2.2 Default item types](#default-item-types)
 
-[2.2.3 Add item types 30](#add-item-types)
+[2.2.3 Add item types](#add-item-types)
 
-[2.2.4 Copy item types 32](#copy-item-types)
+[2.2.4 Copy item types](#copy-item-types)
 
-[2.2.5 Edit item types 34](#edit-item-types)
+[2.2.5 Edit item types](#edit-item-types)
 
-[2.2.6 Rename item types 43](#rename-item-types)
+[2.2.6 Rename item types](#rename-item-types)
 
-[2.2.7 Delete item types 44](#delete-item-types)
+[2.2.7 Delete item types](#delete-item-types)
 
-[2.2.8 Restore item types 46](#restore-item-types)
+[2.2.8 Restore item types](#restore-item-types)
 
-[2.3 Set up OAI schemas 48](#linkidsetoaischema参照先set-up-oai-schemas)
+[2.2.9 Export item types](#export-item-types)
 
-[2.3.1 About schemas that support mapping 48](#about-schemas-that-support-mapping)
+[2.2.10 Import item types](#import-item-types)
 
-[2.3.2 Add schemas 48](#add-schemas)
+[2.2.11 Troubleshooting item types](#troubleshooting-item-types)
 
-[2.3.3 Delete schemas 50](#delete-schemas)
+[2.3 Set up OAI schemas](#set-up-oai-schemas)
 
-[2.4 Map item types to schemas 51](#linkidmapitemtypetoschema参照先map-item-types-to-schemas)
+[2.3.1 About schemas that support mapping](#about-schemas-that-support-mapping)
 
-[2.4.1 Map item types 51](#indexword-pronounceあいてむたいふをまつひんく-indexitemアイテムタイプをマッピングindexwordmap-item-types)
+[2.3.2 Add schemas](#add-schemas)
 
-[2.4.2 Map an item type added by the System 53](#map-an-item-type-added-by-the-system)
+[2.3.3 Delete schemas](#delete-schemas)
 
-[3. Items 57](#items)
+[2.4 Map item types to schemas](#map-item-types-to-schemas)
 
-[3.1 Bulk update with a license or an embargo 58](#bulk-update-with-a-license-or-an-embargo)
+[2.4.1 Map item types](#map-item-types)
 
-[3.2 Bulk delete items 62](#linkidcustomsorting参照先linkidimportitems参照先bulk-delete-items)
+[2.4.2 Map an item type added by the System](#map-an-item-type-added-by-the-system)
 
-[3.3 Export items 64](#export-items)
+[2.5 Set up the JSON-LD mapping](#set-up-the-json-ld-mapping)
 
-[3.4 Import items 67](#import-items)
+[2.5.1 Create a JSON-LD mapping](#create-a-json-ld-mapping)
 
-[4. ‏Index Tree 88](#index-tree)
+[2.5.2 Edit or delete a JSON-LD mapping](#edit-or-delete-a-json-ld-mapping)
 
-[4.1 ‏Manage the index tree 89](#manage-the-index-tree)
+[2.5.3 About WEKO-specific properties (wk:)](#about-weko-specific-properties-wk)
 
-[4.1.1 ‏Set up the index display 89](#set-up-the-index-display)
+[2.5.4 Troubleshooting the JSON-LD mapping](#troubleshooting-the-json-ld-mapping)
 
-[4.1.2 Add an index 89](#add-an-index)
+[2.6 Set up the RO-Crate mapping](#set-up-the-ro-crate-mapping)
 
-[4.1.3 Modify an index 93](#linkidchangeindexitem参照先modify-an-index)
+[2.6.1 Elements in the RO-Crate Mapping screen](#elements-in-the-ro-crate-mapping-screen)
 
-[4.1.4 Delete an index 94](#linkiddeleteindexitem参照先delete-an-index)
+[2.6.2 Create or edit an RO-Crate mapping](#create-or-edit-an-ro-crate-mapping)
 
-[4.2 Manage journal information 97](#manage-journal-information)
+[3. Items](#items)
 
-[4.2.1 Edit journal information 97](#edit-journal-information)
+[3.1 Bulk update with a license or an embargo](#bulk-update-with-a-license-or-an-embargo)
 
-[4.2.2 Output journal information in the KBART format 101](#output-journal-information-in-the-kbart-format)
+[3.2 Bulk delete items](#bulk-delete-items)
 
-[4.3 Change a sort order 103](#change-a-sort-order)
+[3.3 Export items](#export-items)
 
-[5. Web Design 105](#web-design)
+[3.4 Import items](#import-items)
 
-[5.1 Managing widgets 106](#linkidmanagecommunity参照先managing-widgets)
+[3.5 Import items in the RO-Crate format](#import-items-in-the-ro-crate-format)
 
-[5.1.1 Display a list of widgets 106](#linkiddetailwidgets参照先display-a-list-of-widgets)
+[3.5.1 WEKO-specific properties (wk:)](#weko-specific-properties-wk)
 
-[5.1.2 Create a widget 107](#linkidcreatewidgets参照先create-a-widget)
+[3.5.2 Replace metadata strings on import](#replace-metadata-strings-on-import)
 
-[5.1.3 Edit a widget 126](#linkideditwidgets参照先edit-a-widget)
+[3.6 Use the bulk import API](#use-the-bulk-import-api)
 
-[5.1.4 Delete a widget 127](#linkiddeletewidgets参照先delete-a-widget)
+[4. Index Tree](#index-tree)
 
-[5.2 Manage the page layout 131](#linkidwidgetdesignsetting参照先manage-the-page-layout)
+[4.1 Manage the index tree](#manage-the-index-tree)
 
-[5.2.1 Add or remove widgets from a page 131](#add-or-remove-widgets-from-a-page)
+[4.1.1 Set up the index display](#set-up-the-index-display)
 
-[5.2.2 Add a page 135](#add-a-page)
+[4.1.2 Add an index](#add-an-index)
 
-[5.2.3 Modify a page 137](#modify-a-page)
+[4.1.3 Modify an index](#modify-an-index)
 
-[5.2.4 Delete a page 138](#delete-a-page)
+[4.1.4 Delete an index](#delete-an-index)
 
-[5.2.5 Edit a widget on the page 140](#edit-a-widget-on-the-page)
+[4.2 Manage journal information](#manage-journal-information)
 
-[6. Author Management 141](#author-management)
+[4.2.1 Edit journal information](#edit-journal-information)
 
-[6.1 Manage author information 142](#linkidmanagecommunity参照先manage-author-information)
+[4.2.2 Output journal information in the KBART format](#output-journal-information-in-the-kbart-format)
 
-[6.1.1 Manage author name sources 142](#manage-author-name-sources)
+[4.3 Change a sort order](#change-a-sort-order)
 
-[6.1.2 Manage external author ID Prefixes 151](#manage-external-author-id-prefixes)
+[5. Web Design](#web-design)
 
-[6.2 Export author information 156](#export-author-information)
+[5.1 Managing widgets](#managing-widgets)
 
-[6.3 Import author information 159](#import-author-information)
+[5.1.1 Display a list of widgets](#display-a-list-of-widgets)
 
-[7. Statistics 167](#statistics)
+[5.1.2 Create a widget](#create-a-widget)
 
-[7.1 Set up reports 168](#linkidfeedbackmailsetting参照先linkidreportsetting参照先set-up-reports)
+[5.1.3 Edit a widget](#edit-a-widget)
 
-[7.1.1 Check the number of registered items 168](#linkidnumofitems参照先check-the-number-of-registered-items)
+[5.1.4 Delete a widget](#delete-a-widget)
 
-[7.1.2 Download fixed form reports 169](#linkidgetreports参照先download-fixed-form-reports)
+[5.2 Manage the page layout](#manage-the-page-layout)
 
-[7.1.3 Types of fixed form reports 170](#linkidreportstype参照先types-of-fixed-form-reports)
+[5.2.1 Add or remove widgets from a page](#add-or-remove-widgets-from-a-page)
 
-[7.1.4 Send a fixed form report by email 176](#linkidmailreports参照先send-a-fixed-form-report-by-email)
+[5.2.2 Add a page](#add-a-page)
 
-[7.1.5 Sett up a custom report 181](#linkidcustomreports参照先sett-up-a-custom-report)
+[5.2.3 Modify a page](#modify-a-page)
 
-[7.2 Set up feedback mails 183](#linkidsitelicensestatisticssetting参照先-set-up-feedback-mails)
+[5.2.4 Delete a page](#delete-a-page)
 
-[7.3 Set up the site license 185](#set-up-the-site-license)
+[5.2.5 Edit a widget on the page](#edit-a-widget-on-the-page)
 
-[7.3.1 Send site license statistics automatically 185](#linkidsitelicensestatisticsinfosetting参照先send-site-license-statistics-automatically)
+[6. Author Management](#author-management)
 
-[7.3.2 Send site license statistics manually 185](#linkidmanuallysendsitelicense参照先send-site-license-statistics-manually)
+[6.1 Manage author information](#manage-author-information)
 
-[7.3.3 Site license statistics 186](#linkidsitelicenseusage参照先site-license-statistics)
+[6.1.1 Manage author name sources](#manage-author-name-sources)
 
-[8. WorkFlow 188](#workflow)
+[6.1.2 Manage external author ID Prefixes](#manage-external-author-id-prefixes)
 
-[8.1 Set up flows 189](#linkidsetflow参照先set-up-flows)
+[6.1.3 Manage affiliation ID Prefixes](#manage-affiliation-id-prefixes)
 
-[8.1.1 Add a flow 189](#linkidaddflow参照先add-a-flow)
+[6.2 Export author information](#export-author-information)
 
-[8.1.2 Edit flow actions 191](#linkideditflow参照先edit-flow-actions)
+[6.3 Import author information](#import-author-information)
 
-[8.1.3 Delete a flow 195](#linkiddelflow参照先delete-a-flow)
+[7. Statistics](#statistics)
 
-[8.2 Set up workflows 197](#linkidsetworkflow参照先set-up-workflows)
+[7.1 Set up reports](#set-up-reports)
 
-[8.2.1 Add a workflow 197](#linkidaddworkflow参照先add-a-workflow)
+[7.1.1 Check the number of registered items](#check-the-number-of-registered-items)
 
-[8.2.2 Edit a workflow 198](#linkideditworkflow参照先edit-a-workflow)
+[7.1.2 Download fixed form reports](#download-fixed-form-reports)
 
-[8.2.3 Delete a workflow 199](#linkiddeleteworkflow参照先delete-a-workflow)
+[7.1.3 Types of fixed form reports](#types-of-fixed-form-reports)
 
-[9. Communities 202](#communities)
+[7.1.4 Send a fixed form report by email](#send-a-fixed-form-report-by-email)
 
-[9.1 Manage communities 203](#linkidmanagecommunity参照先manage-communities)
+[7.1.5 Sett up a custom report](#sett-up-a-custom-report)
 
-[9.1.1 View communities 203](#linkidviewcommunity参照先view-communities)
+[7.2 Set up feedback mails](#set-up-feedback-mails)
 
-[9.1.2 Create a community 203](#linkidcreatecommunity参照先create-a-community)
+[7.3 Set up the site license](#set-up-the-site-license)
 
-[9.1.3 Edit a community 204](#linkideditcommunity参照先edit-a-community)
+[7.3.1 Send site license statistics automatically](#send-site-license-statistics-automatically)
 
-[9.2 Manage favorite communities 206](#linkidfeaturedcommunity参照先manage-favorite-communities)
+[7.3.2 Send site license statistics manually](#send-site-license-statistics-manually)
 
-[9.2.1 View favorite communities 206](#linkidviewfeaturedcommunity参照先view-favorite-communities)
+[7.3.3 Site license statistics](#site-license-statistics)
 
-[9.2.2 Create a favorite community 206](#linkidcreatefeaturedcommunity参照先create-a-favorite-community)
+[8. WorkFlow](#workflow)
 
-[9.2.3 Edit a favorite community 207](#linkideditfeaturedcommunity参照先edit-a-favorite-community)
+[8.1 Set up flows](#set-up-flows)
 
-[9.2.4 Delete favorite communities 208](#linkiddeletefeaturedcommunity参照先delete-favorite-communities)
+[8.1.1 Add a flow](#add-a-flow)
 
-[9.3 Manage inclusion requests 210](#linkidinclusionrequest参照先indexword-pronounceこみゆにていさんかようきゆう-indexitemコミュニティ参加要求manage-inclusion-requestsindexword)
+[8.1.2 Edit flow actions](#edit-flow-actions)
 
-[9.3.1 View inclusion requests 210](#linkidviewinclusionrequest参照先view-inclusion-requests)
+[8.1.3 Delete a flow](#delete-a-flow)
 
-[9.3.2 Delete inclusion requests 210](#linkiddeleteinclusionrequest参照先delete-inclusion-requests)
+[8.2 Set up workflows](#set-up-workflows)
 
-[10. OAI-PMH 212](#oai-pmh)
+[8.2.1 Add a workflow](#add-a-workflow)
 
-[10.1 Set up harvesting 213](#linkidsetharvesting参照先set-up-harvesting)
+[8.2.2 Edit a workflow](#edit-a-workflow)
 
-[10.1.1 Run a harvesting plan 213](#linkidviewplanforharvesting参照先run-a-harvesting-plan)
+[8.2.3 Delete a workflow](#delete-a-workflow)
 
-[10.1.2 Create a harvesting plan 217](#linkidcreateplanforharvesting参照先create-a-harvesting-plan)
+[8.3 Set up the workspace](#set-up-the-workspace)
 
-[10.1.3 Edit a harvesting plan 218](#linkideditplanforharvesting参照先edit-a-harvesting-plan)
+[8.3.1 Set the registration method to Direct Registration](#set-the-registration-method-to-direct-registration)
 
-[10.1.4 Delete harvesting plans 220](#linkiddeleteplanforharvesting参照先delete-harvesting-plans)
+[8.3.2 Set the registration method to WorkFlow Registration](#set-the-registration-method-to-workflow-registration)
 
-[10.2 Identify 222](#linkididentify参照先identify)
+[9. Communities](#communities)
 
-[10.2.1 View output sets 222](#linkidviewoutputset参照先view-output-sets)
+[9.1 Manage communities](#manage-communities)
 
-[10.2.2 Create an output set 222](#linkidcreateoutputset参照先create-an-output-set)
+[9.1.1 View communities](#view-communities)
 
-[10.2.3 Edit an output set 223](#linkideditoutputset参照先edit-an-output-set)
+[9.1.2 Create a community](#create-a-community)
 
-[10.3 Sets 224](#linkidset参照先sets)
+[9.1.3 Edit a community](#edit-a-community)
 
-[10.3.1 View Sets 224](#linkidviewset参照先view-sets)
+[9.2 Manage favorite communities](#manage-favorite-communities)
 
-[10.3.2 Create a Set 224](#linkidcreateset参照先create-a-set)
+[9.2.1 View favorite communities](#view-favorite-communities)
 
-[10.3.3 Edit a Set 225](#linkideditset参照先edit-a-set)
+[9.2.2 Create a favorite community](#create-a-favorite-community)
 
-[11. Resource Sync 228](#resource-sync)
+[9.2.3 Edit a favorite community](#edit-a-favorite-community)
 
-[11.1 Manage Resource Lists 229](#manage-resource-lists)
+[9.2.4 Delete favorite communities](#delete-favorite-communities)
 
-[11.1.1 Output Resource Lists 229](#output-resource-lists)
+[9.3 Manage inclusion requests](#manage-inclusion-requests)
 
-[11.1.2 Create a Resource List 231](#create-a-resource-list)
+[9.3.1 View inclusion requests](#view-inclusion-requests)
 
-[11.1.3 Edit a Resource List 232](#edit-a-resource-list)
+[9.3.2 Delete inclusion requests](#delete-inclusion-requests)
 
-[11.1.4 Delete a Resource List 232](#delete-a-resource-list)
+[10. OAI-PMH](#oai-pmh)
 
-[11.2 Manage Change Lists 234](#manage-change-lists)
+[10.1 Set up harvesting](#set-up-harvesting)
 
-[11.2.1 View Change Lists 234](#view-change-lists)
+[10.1.1 Run a harvesting plan](#run-a-harvesting-plan)
 
-[11.2.2 Create a Change List 236](#create-a-change-list)
+[10.1.2 Create a harvesting plan](#create-a-harvesting-plan)
 
-[11.2.3 Edit a Change List 238](#edit-a-change-list)
+[10.1.3 Edit a harvesting plan](#edit-a-harvesting-plan)
 
-[11.2.4 Delete a Change List 239](#delete-a-change-list)
+[10.1.4 Delete harvesting plans](#delete-harvesting-plans)
 
-[11.3 Manage Resyncs 240](#manage-resyncs)
+[10.2 Identify](#identify)
 
-[11.3.1 Collect data 240](#collect-data)
+[10.2.1 View output sets](#view-output-sets)
 
-[11.3.2 Create a Resync 242](#create-a-resync)
+[10.2.2 Create an output set](#create-an-output-set)
 
-[11.3.3 Edit a Resync 244](#edit-a-resync)
+[10.2.3 Edit an output set](#edit-an-output-set)
 
-[11.3.4 Delete a Resync 244](#delete-a-resync)
+[10.3 Sets](#sets)
 
-[12. Records 246](#records)
+[10.3.1 View Sets](#view-sets)
 
-[12.1 View Persistent Identifiers 247](#linkidviewpersistentidentifier参照先view-persistent-identifiers)
+[10.3.2 Create a Set](#create-a-set)
 
-[12.2 Manage Record Metadata 248](#linkidmanagerecordmetadata参照先manage-record-metadata)
+[10.3.3 Edit a Set](#edit-a-set)
 
-[12.2.1 View Record Metadata 248](#linkidviewrecordmetadata参照先view-record-metadata)
+[11. Resource Sync](#resource-sync)
 
-[12.2.2 Delete Record Metadata 248](#linkiddeleterecordmetadata参照先delete-record-metadata)
+[11.1 Manage Resource Lists](#manage-resource-lists)
 
-[13. Files 250](#files)
+[11.1.1 Output Resource Lists](#output-resource-lists)
 
-[13.1 Manage Buckets 251](#linkidlocationmanagement参照先-manage-buckets)
+[11.1.2 Create a Resource List](#create-a-resource-list)
 
-[13.1.1 View Buckets 251](#linkidviewbucket参照先view-buckets)
+[11.1.3 Edit a Resource List](#edit-a-resource-list)
 
-[13.1.2 Create a Bucket 251](#linkidcreatebucket参照先create-a-bucket)
+[11.1.4 Delete a Resource List](#delete-a-resource-list)
 
-[13.1.3 Edit a Bucket 252](#linkideditbucket参照先edit-a-bucket)
+[11.2 Manage Change Lists](#manage-change-lists)
 
-[13.2 Manage File Instances 254](#manage-file-instances)
+[11.2.1 View Change Lists](#view-change-lists)
 
-[13.2.1 View File Instances 254](#linkidviewfileinstance参照先view-file-instances)
+[11.2.2 Create a Change List](#create-a-change-list)
 
-[13.2.2 Run a fixity check 254](#linkidcheckfixity参照先run-a-fixity-check)
+[11.2.3 Edit a Change List](#edit-a-change-list)
 
-[13.3 Manage Locations 256](#manage-locations)
+[11.2.4 Delete a Change List](#delete-a-change-list)
 
-[13.3.1 View Locations 256](#linkidviewlocation参照先view-locations)
+[11.3 Manage Resyncs](#manage-resyncs)
 
-[13.3.2 Create a Location 256](#linkidcreatelocation参照先create-a-location)
+[11.3.1 Collect data](#collect-data)
 
-[13.3.3 Edit a Location 257](#linkideditlocation参照先edit-a-location)
+[11.3.2 Create a Resync](#create-a-resync)
 
-[13.3.4 Delete Locations 258](#linkiddeletelocation参照先delete-locations)
+[11.3.3 Edit a Resync](#edit-a-resync)
 
-[13.4 Manage Multipart Objects 260](#linkidmanagebucket参照先linkidmanageobjectversion参照先manage-multipart-objects)
+[11.3.4 Delete a Resync](#delete-a-resync)
 
-[13.4.1 View Multipart Objects 260](#linkidviewmultipartobject参照先view-multipart-objects)
+[12. SWORD API](#sword-api)
 
-[13.5 Manage Object Versions 261](#manage-object-versions)
+[12.1 Set up TSV/CSV](#set-up-tsvcsv)
 
-[13.5.1 View Object Versions 261](#linkidviewobjectversion参照先view-object-versions)
+[12.2 Set up XML](#set-up-xml)
 
-[14. User Management 262](#linkidmanagemultipartobject参照先linkidmanagefileinstance参照先user-management)
+[12.3 Create a JSON-LD setting](#create-a-json-ld-setting)
 
-[14.1 Access: Roles 263](#linkidaccessrolesetting参照先access-roles)
+[12.4 Edit a JSON-LD setting](#edit-a-json-ld-setting)
 
-[14.1.1 View role-based actions 263](#linkidviewaccessrole参照先view-role-based-actions)
+[12.5 Delete a JSON-LD setting](#delete-a-json-ld-setting)
 
-[14.1.2 Add an action to a role 263](#linkidaddaccessrole参照先add-an-action-to-a-role)
+[13. Records](#records)
 
-[14.1.3 Modify a role-based action 264](#linkidchangeaccessrole参照先modify-a-role-based-action)
+[13.1 View Persistent Identifiers](#view-persistent-identifiers)
 
-[14.1.4 Delete actions from a role 265](#linkiddeleteaccessrole参照先delete-actions-from-a-role)
+[13.2 Manage Record Metadata](#manage-record-metadata)
 
-[14.2 Access: System Roles 267](#linkidaccesssystemrolesetting参照先access-system-roles)
+[13.2.1 View Record Metadata](#view-record-metadata)
 
-[14.2.1 View system role-based actions 267](#linkidviewsystemrole参照先view-system-role-based-actions)
+[13.2.2 Delete Record Metadata](#delete-record-metadata)
 
-[14.2.2 Add an action to a system role 267](#linkidaddsystemrole参照先add-an-action-to-a-system-role)
+[14. Files](#files)
 
-[14.2.3 Modify a system role-based action 268](#linkidchangesystemrole参照先modify-a-system-role-based-action)
+[14.1 Manage Buckets](#manage-buckets)
 
-[14.2.4 Delete actions from a system role 269](#linkiddeletesystemrole参照先delete-actions-from-a-system-role)
+[14.1.1 View Buckets](#view-buckets)
 
-[14.3 Access: Users 271](#linkidaccessusers参照先access-users)
+[14.1.2 Create a Bucket](#create-a-bucket)
 
-[14.3.1 View user actions 271](#linkidviewusers参照先view-user-actions)
+[14.1.3 Edit a Bucket](#edit-a-bucket)
 
-[14.3.2 Add an action to a user 271](#linkidaddusers参照先add-an-action-to-a-user)
+[14.2 Manage File Instances](#manage-file-instances)
 
-[14.3.3 Modify a user action 272](#linkidchangeusers参照先modify-a-user-action)
+[14.2.1 View File Instances](#view-file-instances)
 
-[14.3.4 Delete user actions 273](#linkiddeleteusers参照先delete-user-actions)
+[14.2.2 Run a fixity check](#run-a-fixity-check)
 
-[14.4 Manage Linked account identities 275](#linkidmanagelinkedaccountidentities参照先manage-linked-account-identities)
+[14.2.3 Delete File Instances](#delete-file-instances)
 
-[14.4.1 View Linked account identities 275](#linkidviewlinkedaccountidentities参照先view-linked-account-identities)
+[14.3 Manage Locations](#manage-locations)
 
-[14.4.2 Delete Linked account identities 275](#linkiddeletelinkedaccountidentities参照先delete-linked-account-identities)
+[14.3.1 View Locations](#view-locations)
 
-[14.5 Manage Linked account tokens 277](#linkidmanagelinkedaccounttokens参照先manage-linked-account-tokens)
+[14.3.2 Create a Location](#create-a-location)
 
-[14.5.1 View Linked account tokens 277](#linkidviewlinkedaccounttokens参照先view-linked-account-tokens)
+[14.3.3 Edit a Location](#edit-a-location)
 
-[14.5.2 Create a Linked account token 277](#linkidcreatelinkedaccounttokens参照先create-a-linked-account-token)
+[14.3.4 Delete Locations](#delete-locations)
 
-[14.5.3 Edit a Linked account token 278](#linkideditlinkedaccounttokens参照先edit-a-linked-account-token)
+[14.4 Manage Multipart Objects](#manage-multipart-objects)
 
-[14.5.4 Delete Linked account tokens 279](#linkiddeletelinkedaccounttokens参照先delete-linked-account-tokens)
+[14.4.1 View Multipart Objects](#view-multipart-objects)
 
-[14.6 Manage Linked accounts 280](#linkidmanagelinkedaccounts参照先manage-linked-accounts)
+[14.5 Manage Object Versions](#manage-object-versions)
 
-[14.6.1 View Linked accounts 280](#linkidviewlinkedaccounts参照先view-linked-accounts)
+[14.5.1 View Object Versions](#view-object-versions)
 
-[14.6.2 Create a Linked account 280](#linkidcreatelinkedaccounts参照先create-a-linked-account)
+[14.6 Use the institutional storage feature](#use-the-institutional-storage-feature)
 
-[14.6.3 Edit a Linked account 281](#linkideditlinkedaccounts参照先edit-a-linked-account)
+[14.6.1 Add an institutional storage](#add-an-institutional-storage)
 
-[14.6.4 Delete Linked accounts 282](#linkiddeletelinkedaccounts参照先delete-linked-accounts)
+[14.6.2 Change the storage location of a workflow](#change-the-storage-location-of-a-workflow)
 
-[14.7 Manage OAuth Application Tokens 284](#linkidmanageoauthapplitokens参照先manage-oauth-application-tokens)
+[14.6.3 Notes on the institutional storage feature](#notes-on-the-institutional-storage-feature)
 
-[14.7.1 View OAuth Application Tokens 284](#linkidviewoauthapplitokens参照先view-oauth-application-tokens)
+[15. User Management](#user-management)
 
-[14.7.2 Delete OAuth Application Tokens 285](#linkiddeleteoauthapplitokens参照先delete-oauth-application-tokens)
+[15.1 Access: Roles](#access-roles)
 
-[14.8 Manage OAuth Applications 286](#linkidmanageoauthappli参照先manage-oauth-applications)
+[15.1.1 View role-based actions](#view-role-based-actions)
 
-[14.8.1 View OAuth Applications 286](#linkidviewoauthappli参照先view-oauth-applications)
+[15.1.2 Add an action to a role](#add-an-action-to-a-role)
 
-[14.8.2 Delete OAuth Applications 286](#linkiddeleteoauthappli参照先delete-oauth-applications)
+[15.1.3 Modify a role-based action](#modify-a-role-based-action)
 
-[14.9 Manage roles 288](#linkidmanageroles参照先manage-roles)
+[15.1.4 Delete actions from a role](#delete-actions-from-a-role)
 
-[14.9.1 View roles 288](#linkidviewroles参照先view-roles)
+[15.2 Access: System Roles](#access-system-roles)
 
-[14.9.2 Create a role 289](#linkidcreateroles参照先create-a-role)
+[15.2.1 View system role-based actions](#view-system-role-based-actions)
 
-[14.9.3 Edit a role 289](#linkideditroles参照先edit-a-role)
+[15.2.2 Add an action to a system role](#add-an-action-to-a-system-role)
 
-[14.9.4 Delete roles 290](#linkiddeleteroles参照先delete-roles)
+[15.2.3 Modify a system role-based action](#modify-a-system-role-based-action)
 
-[14.10 Manage Session Activities 292](#linkidmanagesessionact参照先manage-session-activities)
+[15.2.4 Delete actions from a system role](#delete-actions-from-a-system-role)
 
-[14.10.1 View Session Activities 292](#linkidviewsessionact参照先view-session-activities)
+[15.3 Access: Users](#access-users)
 
-[14.10.2 Delete Session Activities 292](#linkiddeletesessionact参照先delete-session-activities)
+[15.3.1 View user actions](#view-user-actions)
 
-[14.11 Manage users 293](#linkidmanageuser参照先manage-users)
+[15.3.2 Add an action to a user](#add-an-action-to-a-user)
 
-[14.11.1 View users 293](#linkidviewuser参照先view-users)
+[15.3.3 Modify a user action](#modify-a-user-action)
 
-[14.11.2 Add a user 293](#linkidcreateuser参照先add-a-user)
+[15.3.4 Delete user actions](#delete-user-actions)
 
-[14.11.3 Edit a user 294](#linkidedituser参照先edit-a-user)
+[15.4 Manage Linked account identities](#manage-linked-account-identities)
 
-[14.11.4 Disable or enable users 295](#linkidinacivateuser参照先disable-or-enable-users)
+[15.4.1 View Linked account identities](#view-linked-account-identities)
 
-[14.12 Manage User Profiles 297](#linkidmanageuserprofile参照先manage-user-profiles)
+[15.4.2 Delete Linked account identities](#delete-linked-account-identities)
 
-[14.12.1 View User Profiles 297](#linkidviewuserprofile参照先view-user-profiles)
+[15.5 Manage Linked account tokens](#manage-linked-account-tokens)
 
-[14.12.2 Delete User Profiles 297](#linkiddeleteuserprofile参照先delete-user-profiles)
+[15.5.1 View Linked account tokens](#view-linked-account-tokens)
 
-[15. Setting 298](#setting)
+[15.5.2 Create a Linked account token](#create-a-linked-account-token)
 
-[15.1 Configure the author display setting 299](#linkidauthormanagement参照先configure-the-author-display-setting)
+[15.5.3 Edit a Linked account token](#edit-a-linked-account-token)
 
-[15.2 Display the Index Link 300](#display-the-index-link)
+[15.5.4 Delete Linked account tokens](#delete-linked-account-tokens)
 
-[15.3 Set up languages 301](#set-up-languages)
+[15.6 Manage Linked accounts](#manage-linked-accounts)
 
-[15.4 Display the PDF cover page 302](#display-the-pdf-cover-page)
+[15.6.1 View Linked accounts](#view-linked-accounts)
 
-[15.5 Configure the ranking display 305](#configure-the-ranking-display)
+[15.6.2 Create a Linked account](#create-a-linked-account)
 
-[15.6 Modify the statistics setting 307](#modify-the-statistics-setting)
+[15.6.3 Edit a Linked account](#edit-a-linked-account)
 
-[15.7 Configure the Web page style 308](#configure-the-web-page-style)
+[15.6.4 Delete Linked accounts](#delete-linked-accounts)
 
-[15.8 Set up Identifiers 312](#set-up-identifiers)
+[15.7 Manage OAuth Application Tokens](#manage-oauth-application-tokens)
 
-[15.8.1 View Identifiers 312](#linkidviewidentifier参照先view-identifiers)
+[15.7.1 View OAuth Application Tokens](#view-oauth-application-tokens)
 
-[15.8.2 Create an Identifier 312](#linkidcreateidentifier参照先create-an-identifier)
+[15.7.2 Delete OAuth Application Tokens](#delete-oauth-application-tokens)
 
-[15.8.3 Edit an Identifier 315](#linkideditidentifier参照先edit-an-identifier)
+[15.8 Manage OAuth Applications](#manage-oauth-applications)
 
-[15.9 Modify the export settings 316](#modify-the-export-settings)
+[15.8.1 View OAuth Applications](#view-oauth-applications)
 
-[15.10 Configure the log analysis settings 317](#configure-the-log-analysis-settings)
+[15.8.2 Delete OAuth Applications](#delete-oauth-applications)
 
-[15.11 Configure the search conditions, the number of results displayed, and the initial display 318](#configure-the-search-conditions-the-number-of-results-displayed-and-the-initial-display)
+[15.9 Manage roles](#manage-roles)
 
-[15.11.1 Configure the author search setting 318](#configure-the-author-search-setting)
+[15.9.1 View roles](#view-roles)
 
-[15.11.2 Configure the search results settings 318](#configure-the-search-results-settings)
+[15.9.2 Create a role](#create-a-role)
 
-[15.11.3 Configure detail search results settings 319](#configure-detail-search-results-settings)
+[15.9.3 Edit a role](#edit-a-role)
 
-[15.11.4 Configure the index tree/facet display 321](#configure-the-index-treefacet-display)
+[15.9.4 Delete roles](#delete-roles)
 
-[15.11.5 Configure the initial display 323](#configure-the-initial-display)
+[15.10 Manage Session Activities](#manage-session-activities)
 
-[15.12 Manage faceted searches 325](#manage-faceted-searches)
+[15.10.1 View Session Activities](#view-session-activities)
 
-[15.12.1 Configure faceted searches 325](#_Toc99036165)
+[15.10.2 Delete Session Activities](#delete-session-activities)
 
-[15.13 Configure the site information 329](#configure-the-site-information)
+[15.11 Manage users](#manage-users)
 
-[15.14 Configure IP addresses permitted by the site license 331](#configure-ip-addresses-permitted-by-the-site-license)
+[15.11.1 View users](#view-users)
 
-[15.15 Create a sitemap 334](#linkidsitemapcreating参照先create-a-sitemap)
+[15.11.2 Add a user](#add-a-user)
 
-[15.16 Set up emails 335](#set-up-emails)
+[15.11.3 Edit a user](#edit-a-user)
 
-[15.17 Set up a WebAPI Account 337](#set-up-a-webapi-account)
+[15.11.4 Disable or enable users](#disable-or-enable-users)
 
-[15.18 Configure the file preview settings 339](#configure-the-file-preview-settings)
+[15.12 Manage User Profiles](#manage-user-profiles)
 
-[15.19 Allow Shibboleth users 340](#allow-shibboleth-users)
+[15.12.1 View User Profiles](#view-user-profiles)
 
-[15.20 Manage restricted access 341](#linkideditindextree参照先linkidfilepreviewsetting参照先linkididentifiersetting参照先linkidsiteinfosetting参照先linkidwidgetsetting参照先manage-restricted-access)
+[15.12.2 Delete User Profiles](#delete-user-profiles)
 
-[15.20.1 Configure restricted access 341](#configure-restricted-access)
+[16. Setting](#setting)
 
-[15.20.2 Email notifications on the result of the application for the restricted access 345](#email-notifications-on-the-result-of-the-application-for-the-restricted-access)
+[16.1 Configure the author display setting](#configure-the-author-display-setting)
 
-[15.20.3 Other email notifications for the restricted access 352](#other-email-notifications-for-the-restricted-access)
+[16.2 Display the Index Link](#display-the-index-link)
 
-[15.21 Set up an institution name 367](#set-up-an-institution-name)
+[16.3 Configure the activity list display](#configure-the-activity-list-display)
 
-[16. User Account 368](#user-account)
+[16.4 Set up languages](#set-up-languages)
 
-[16.1 Update a profile 369](#linkidupdateprofile参照先update-a-profile)
+[16.5 Display the PDF cover page](#display-the-pdf-cover-page)
 
-[16.2 Change a password 370](#linkidchangepassword参照先change-a-password)
+[16.6 Configure the ranking display](#configure-the-ranking-display)
 
-[16.3 Determine which device is used to log in to an account 371](#linkidchecklogindevice参照先determine-which-device-is-used-to-log-in-to-an-account)
+[16.7 Modify the statistics setting](#modify-the-statistics-setting)
 
-[16.4 Manage applications 372](#linkidmanageapplication参照先manage-applications)
+[16.8 Configure the Web page style](#configure-the-web-page-style)
 
-[16.5 Manage groups 373](#linkidmanagegroup参照先manage-groups)
+[16.9 Set up Identifiers](#set-up-identifiers)
 
-[16.5.1 Accept a request or invitation to join a group 373](#linkidinclusiverequest参照先accept-a-request-or-invitation-to-join-a-group)
+[16.9.1 View Identifiers](#view-identifiers)
 
-[16.5.2 Create a group 374](#linkidcreategroup参照先create-a-group)
+[16.9.2 Create an Identifier](#create-an-identifier)
 
-[16.5.3 Invite members to a group 375](#linkidaddusertogroup参照先invite-members-to-a-group)
+[16.9.3 Edit an Identifier](#edit-an-identifier)
 
-[16.5.4 Edit a group 377](#linkideditgroup参照先edit-a-group)
+[16.10 Modify the export settings](#modify-the-export-settings)
 
-[16.5.5 Delete a group 378](#linkiddeletegroup参照先delete-a-group)
+[16.11 Configure the log analysis settings](#configure-the-log-analysis-settings)
 
-[16.6 Modify the session validity time 380](#linkidchangetimeout参照先modify-the-session-validity-time)
+[16.12 Configure the search conditions, the number of results displayed, and the initial display](#configure-the-search-conditions-the-number-of-results-displayed-and-the-initial-display)
 
-[16.7 Access the Administration screen 381](#linkidopenadmin参照先access-the-administration-screen)
+[16.12.1 Configure the author search setting](#configure-the-author-search-setting)
 
-#   
-Chapter 1: System Overview
+[16.12.2 Configure the search results settings](#configure-the-search-results-settings)
+
+[16.12.3 Configure detail search results settings](#configure-detail-search-results-settings)
+
+[16.12.4 Change the labels of detail search items](#change-the-labels-of-detail-search-items)
+
+[16.12.5 Customize the detail search](#customize-the-detail-search)
+
+[16.12.6 Configure the index tree/facet display](#configure-the-index-treefacet-display)
+
+[16.12.7 Configure generic detail search items](#configure-generic-detail-search-items)
+
+[16.12.8 Configure the initial display](#configure-the-initial-display)
+
+[16.13 Manage faceted searches](#manage-faceted-searches)
+
+[16.13.1 Configure faceted searches](#configure-faceted-searches)
+
+[16.14 Configure the site information](#configure-the-site-information)
+
+[16.15 Configure IP addresses permitted by the site license](#configure-ip-addresses-permitted-by-the-site-license)
+
+[16.16 Create a sitemap](#create-a-sitemap)
+
+[16.17 Set up emails](#set-up-emails)
+
+[16.18 Edit mail templates](#edit-mail-templates)
+
+[16.18.1 Extended mail template features](#extended-mail-template-features)
+
+[16.18.2 Default mail templates](#default-mail-templates)
+
+[16.19 Set up a WebAPI Account](#set-up-a-webapi-account)
+
+[16.20 Configure the file preview settings](#configure-the-file-preview-settings)
+
+[16.21 Allow Shibboleth users](#allow-shibboleth-users)
+
+[16.22 Manage restricted access](#manage-restricted-access)
+
+[16.22.1 Configure restricted access](#configure-restricted-access)
+
+[16.22.2 Secret URL feature](#secret-url-feature)
+
+[16.22.3 Email notifications on the result of the application for the restricted access](#email-notifications-on-the-result-of-the-application-for-the-restricted-access)
+
+[16.22.4 Other email notifications for the restricted access](#other-email-notifications-for-the-restricted-access)
+
+[16.23 Set up an institution name](#set-up-an-institution-name)
+
+[16.24 Manage the CRIS linkage](#manage-the-cris-linkage)
+
+[16.24.1 Set up API keys](#set-up-api-keys)
+
+[16.24.2 Set up the merge mode](#set-up-the-merge-mode)
+
+[17. Log Management](#log-management)
+
+[17.1 Export the basic audit logs](#export-the-basic-audit-logs)
+
+[18. Maintenance](#maintenance)
+
+[18.1 Set up the ElasticSearch index](#set-up-the-elasticsearch-index)
+
+[19. User Account](#user-account)
+
+[19.1 Update a profile](#update-a-profile)
+
+[19.2 Change a password](#change-a-password)
+
+[19.3 Determine which device is used to log in to an account](#determine-which-device-is-used-to-log-in-to-an-account)
+
+[19.4 Manage applications](#manage-applications)
+
+[19.5 Manage groups](#manage-groups)
+
+[19.5.1 Accept a request or invitation to join a group](#accept-a-request-or-invitation-to-join-a-group)
+
+[19.5.2 Create a group](#create-a-group)
+
+[19.5.3 Invite members to a group](#invite-members-to-a-group)
+
+[19.5.4 Edit a group](#edit-a-group)
+
+[19.5.5 Delete a group](#delete-a-group)
+
+[19.6 Modify the session validity time](#modify-the-session-validity-time)
+
+[19.7 Access the Administration screen](#access-the-administration-screen-1)
+
+[20. Advanced Menu](#advanced-menu)
+
+[20.1 The "Profile Settings" screen](#the-profile-settings-screen)
+
+[20.2 Edit the user profile settings](#edit-the-user-profile-settings)
+
+# Chapter 1: System Overview
 
 This chapter provides a high-level overview of the System.
 
-## LINKID=whatis【参照先】About the System
+## About the System
 
-\<INDEXWORD PRONOUNCE="しすてむ" INDEXITEM="システム"\>The System\</INDEXWORD\> allows you to store and publish academic research results. The System's repository can store \<INDEXWORD PRONOUNCE="こんてんつ" INDEXITEM="コンテンツ"\>content\</INDEXWORD\> in a variety of formats, including PDF files, videos, and images. You can efficiently manage research results by categorizing and arranging them in a tree structure. You can also reference data by keyword search or full-text search. The data in the \<INDEXWORD PRONOUNCE="りほしとり" INDEXITEM="リポジトリ"\>repository\</INDEXWORD\> can also be synchronized with other repositories. For information on the terminology used in this document, such as "item" or "index", see Secton ANCHORID=terminology【参照元】1.2. "Glossary"【E】.
+The System allows you to store and publish academic research results. The System's repository can store content in a variety of formats, including PDF files, videos, and images. You can efficiently manage research results by categorizing and arranging them in a tree structure. You can also reference data by keyword search or full-text search. The data in the repository can also be synchronized with other repositories. For information on the terminology used in this document, such as "item" or "index", see Secton 1.2. "Glossary".
 
-Figure 1‑1. Data management in the System
+Figure 1-1. Data management in the System
 
-zu0101010.tif![](media/media/image1.png)
+![](media/media/image1.png)
 
-To register an \<INDEXWORD PRONOUNCE="あいてむ" INDEXITEM="アイテム"\>item\</INDEXWORD\>, you must first create a \<INDEXWORD PRONOUNCE="わあくふろお" INDEXITEM="ワークフロー"\>workflow\</INDEXWORD\> and register the item. You then need to get approval from reviewers/approvers before publishing the item.
+To register an item, you must first create a workflow and register the item. You then need to get approval from reviewers/approvers before publishing the item.
 
-Figure 1‑2. Registering data
+Figure 1-2. Registering data
 
-zu0101020.tif![](media/media/image2.png)
+![](media/media/image2.png)
 
-## LINKID=terminology【参照先】Glossary
+## Glossary
 
 This section explains the terminology used in the System.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-LINKID=terminologylist【参照先】Table 1‑1. Terms used in the System
+Table 1-1. Terms used in the System
 
 <table>
 <thead>
@@ -627,7 +742,7 @@ LINKID=terminologylist【参照先】Table 1‑1. Terms used in the System
 <p>In the WEKO3 module, you can use DDI as a metadata schema for OAI-PMH.</p></td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="dublincore" INDEXITEM="DublinCore"&gt;DublinCore&lt;/INDEXWORD&gt;</td>
+<td>DublinCore</td>
 <td>A metadata schema standardized by the International Organization for Standardization (ISO 15836) (http://dublincore.org/). In the WEKO3 module, you can use DublinCore as a metadata schema for OAI-PMH.</td>
 </tr>
 <tr class="odd">
@@ -636,118 +751,123 @@ LINKID=terminologylist【参照先】Table 1‑1. Terms used in the System
 <p>In the WEKO3 module, you can use JPCOAR as a metadata schema for OAI-PMH.</p></td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="junii2" INDEXITEM="junii2"&gt;junii2&lt;/INDEXWORD&gt;</td>
-<td><p>A metadata schema published by the National Institute of Informatics (NII) (http://www.nii.ac.jp/irp/archive/system/junii2.html).</p>
+<td>junii2</td>
+<td><p>A metadata schema published by the National Institute of Informatics (NII) (https://support.irdb.nii.ac.jp/sites/default/files/2018-07/junii2guide_ver3.1.pdf).</p>
 <p>In the WEKO3 module, you cannot use junii2 as a metadata schema for OAI-PMH.</p></td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="oai－pmh" INDEXITEM="OAI-PMH"&gt;OAI-PMH&lt;/INDEXWORD&gt;</td>
+<td>OAI-PMH</td>
 <td>OAI-PMH (The Open Archives Initiative Protocol for Metadata Harvesting) is a protocol developed by the Open Archives Initiative to exchange metadata between repositories (http://www.openarchives.org/OAI/openarchivesprotocol.html). External systems, including repositories, can use OAI-PMH to collect metadata of the items registered in the WEKO3 module.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="ui" INDEXITEM="UI"&gt;UI&lt;/INDEXWORD&gt;</td>
+<td>UI</td>
 <td>Stands for "User Interface". It is an interface for exchanging information between the System and the user.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="weko3りほしとり" INDEXITEM="WEKO3リポジトリ"&gt;WEKO3 repository&lt;/INDEXWORD&gt;</td>
+<td>WEKO3 repository</td>
 <td>A repository created with the WEKO3 module and related software.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="あいてむ" INDEXITEM="アイテム"&gt;Item&lt;/INDEXWORD&gt;</td>
+<td>Item</td>
 <td><p>A unit of information stored in the repository. An item is made up of content files and metadata. Metadata contains information that conforms to the description elements and description formats specified in a metadata schema.</p>
 <p>Each item is assigned an item ID that is unique within the WEKO3 repository. An item is tied to a single item type and cannot be linked to multiple item types.</p>
 <p>You can associate different metadata with a single item by creating additional item types.</p></td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="あいてむたいふ" INDEXITEM="アイテムタイプ"&gt;Item type&lt;/INDEXWORD&gt;</td>
+<td>Item type</td>
 <td><p>Defines the data type of metadata registered for an item. An item type consists of elements specified in a metadata schema such as JPCOAR.</p>
 <p>The repository administrator needs to consider the metadata required for a particular item and create an item type to suit the needs.</p>
 <p>Example:</p>
 <p>When storing journal papers and research data in the repository, the metadata elements for journal papers are differentiated from those for research data. In such a case, you can create an item type for journal papers and an item type for research data, respectively.</p></td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="いんてつくす" INDEXITEM="インデックス"&gt;Index&lt;/INDEXWORD&gt;</td>
+<td>Index</td>
 <td>A unit (category) used to group items registered in the WEKO3 repository. Items registered in the WEKO3 repository will always have one or more indexes. An index can have multiple child indexes and items.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="いんてつくすつりい" INDEXITEM="インデックスツリー"&gt;Index tree&lt;/INDEXWORD&gt;</td>
+<td>Index tree</td>
 <td>A tree structure of nested indexes. A WEKO3 repository has a single repository tree.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="こみゆにてい" INDEXITEM="コミュニティ"&gt;Community&lt;/INDEXWORD&gt;</td>
+<td>Community</td>
 <td>A group of users who can access the repository. You can make items available only to the users of the community.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="こみゆにていかんりしや" INDEXITEM="コミュニティ管理者"&gt;Community administrator&lt;/INDEXWORD&gt;</td>
+<td>Community administrator</td>
 <td>A user with the role to manage the community.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="こんてんつ" INDEXITEM="コンテンツ"&gt;Content&lt;/INDEXWORD&gt;</td>
+<td>Content</td>
 <td>Research data registered in the repository, such as research papers and materials. The word "content" is used interchangeably with "item" in this manual.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="こんてんつふあいる" INDEXITEM="コンテンツファイル"&gt;Content file&lt;/INDEXWORD&gt;</td>
+<td>Content file</td>
 <td>Refers to the papers and other files that make up an item.</td>
 </tr>
+<tr class="odd">
+<td>[v2.1.0] Group</td>
+<td><p>A unit for grouping users. The browsing and contribution permissions of an index are set by combining roles and groups. Users other than system administrators and repository administrators can browse an index or contribute items to it only when they satisfy both the role condition and the group condition.</p>
+<p>Logged-in users who do not belong to any group, and users who are not logged in (guests), are treated as members of the group "No Group".</p></td>
+</tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="しすてむ" INDEXITEM="システム"&gt;System&lt;/INDEXWORD&gt;</td>
+<td>System</td>
 <td>Refers to the WEKO3 system.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="しすてむかんりしや" INDEXITEM="システム管理者"&gt;System administrator&lt;/INDEXWORD&gt;</td>
+<td>System administrator</td>
 <td>A user with the role to administer the System.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="すきいま" INDEXITEM="スキーマ"&gt;Schema&lt;/INDEXWORD&gt;</td>
+<td>Schema</td>
 <td>A definition of the database structure for a repository. It defines the relationship between objects that make up a database, such as tables and lists.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="たいあろく" INDEXITEM="ダイアログ"&gt;Dialog&lt;/INDEXWORD&gt;</td>
+<td>Dialog</td>
 <td>A UI mainly used to display messages and alerts. The user can still interact with UI's on the screen while a dialog is displayed.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="とうろくゆうさあ" INDEXITEM="登録ユーザー"&gt;Registered user&lt;/INDEXWORD&gt;</td>
+<td>Registered user</td>
 <td>User who can access stored academic research results and register data from academic research results in the repository.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="はあへすていんく" INDEXITEM="ハーベスティング"&gt;Harvesting&lt;/INDEXWORD&gt;</td>
+<td>Harvesting</td>
 <td>Scheduled activity for collecting repository data by external systems. It uses a dedicated protocol. Metadata needs to be mapped to the protocol.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="ふろお" INDEXITEM="フロー"&gt;Flow&lt;/INDEXWORD&gt;</td>
+<td>Flow</td>
 <td>A series of actions used to save items to the System. It defines a sequence of actions such as adding data to the repository, entering metadata, and peer review/approval.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="めたてえた" INDEXITEM="メタデータ"&gt;Metadata&lt;/INDEXWORD&gt;</td>
+<td>Metadata</td>
 <td>Information related to an item. Examples include information for a title, author, and file size. Metadata consists of content metadata and administrative metadata. Content metadata is a summary of the item. Administrative metadata is information such as the creator of the content metadata or access count for the item.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="りほしとり" INDEXITEM="リポジトリ"&gt;Repository&lt;/INDEXWORD&gt;</td>
+<td>Repository</td>
 <td><p>A set of services a university provides to its community members to manage and distribute digital materials created by the university and its members. In principle, a single entity (e.g. a university or academic institution) can operate one repository.</p>
 <p>The term refers to, in this manual, a space where research data (i.e. items) and their metadata are stored.</p></td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="りほしとりかんりしや" INDEXITEM="リポジトリ管理者"&gt;Repository administrator&lt;/INDEXWORD&gt;</td>
+<td>Repository administrator</td>
 <td>A user with the role to administer a repository. The repository administrator can configure the WEKO3 module, the index tree, and item types.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="ろくいん" INDEXITEM="ログイン"&gt;Log in&lt;/INDEXWORD&gt;</td>
+<td>Log in</td>
 <td>The action to authenticate with a computer or various services on the Internet using pre-registered account information to access data.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="ろくあうと" INDEXITEM="ログアウト"&gt;Log out&lt;/INDEXWORD&gt;</td>
+<td>Log out</td>
 <td>The action to close one's access to data granted through authentication upon logging in.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="ろおる" INDEXITEM="ロール"&gt;Role&lt;/INDEXWORD&gt;</td>
+<td>Role</td>
 <td>Defines the permissions granted to a user when operating the System, repository, and other elements. Permissions include adding, changing, and deleting data.</td>
 </tr>
 <tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="わあくふろお" INDEXITEM="ワークフロー"&gt;Workflow&lt;/INDEXWORD&gt;</td>
+<td>Workflow</td>
 <td>Defines a series of tasks for business operations. It also refers to the sequence of those operations. A workflow for the WEKO3 repository defines a sequence of actions starting with registering items through publishing, including adding data to the repository, entering metadata, or peer review/approval.</td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="いたいし" INDEXITEM="異体字"&gt;Variant character&lt;/INDEXWORD&gt;</td>
+<td>Variant character</td>
 <td><p>The traditional alternative of kanji or a different form of character with the same pronunciation and meaning but written differently.</p>
 <p>Example:</p>
 <p>"會" instead of "会", or "壱" instead of "一".</p></td>
@@ -755,25 +875,21 @@ LINKID=terminologylist【参照先】Table 1‑1. Terms used in the System
 </tbody>
 </table>
 
-## LINKID=featuresandusers【参照先】System features
+## System features
 
 The following table shows the administrator roles for the System.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 1‑2. Administrator roles for the System
+Table 1-2. Administrator roles for the System
 
 | Administrator role                                                                               | Description                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| \<INDEXWORD PRONOUNCE="しすてむかんりしや" INDEXITEM="システム管理者"\>System administrator\</INDEXWORD\>        | Responsible for such tasks as managing user accounts, managing workflows and integrating OAI-PMH. Some operations, including managing communities and managing user accounts, can only be performed by system administrators.                                  |
-| \<INDEXWORD PRONOUNCE="りほしとりかんりしや" INDEXITEM="リポジトリ管理者"\>Repository administrator\</INDEXWORD\>  | Responsible for such tasks as registering schemas in the repository, creating item types and mapping metadata.                                                                                                                                                 |
-| \<INDEXWORD PRONOUNCE="こみゆにていかんりしや" INDEXITEM="コミュニティ管理者"\>Community administrator\</INDEXWORD\> | Each research category, such as a faculty or department, represents a single index within the index tree. This administrative role is responsible for a particular index and performs harvesting, editing the index tree, registering widgets and other tasks. |
+| System administrator        | Responsible for such tasks as managing user accounts, managing workflows and integrating OAI-PMH. Some operations, including editing users and roles, configuring properties and OAI schemas, managing records, managing files, and maintenance, can only be performed by system administrators.                                  |
+| Repository administrator  | Responsible for such tasks as registering schemas in the repository, creating item types and mapping metadata.                                                                                                                                                 |
+| Community administrator | Each research category, such as a faculty or department, represents a single index within the index tree. This administrative role is responsible for a particular index and performs harvesting, editing the index tree, registering widgets and other tasks. |
 
 The following table shows the administrative features of the System and the administrator roles that can perform each operation.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 1‑3. System features and administrator roles
+Table 1-3. System features and administrator roles
 
 Legend: 〇: Feature available, ×: Feature not available
 
@@ -798,7 +914,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 </tr>
 <tr class="even">
-<td>アイテムタイプ管理Item Types</td>
+<td>Item Types</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
@@ -807,13 +923,21 @@ Legend: 〇: Feature available, ×: Feature not available
 </tr>
 <tr class="odd">
 <td></td>
-<td>Mapping</td>
+<td>Metadata</td>
 <td>〇</td>
 <td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
 <tr class="even">
+<td></td>
+<td>Mapping</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td></td>
 <td>OAI Schema</td>
 <td>〇</td>
@@ -821,7 +945,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Properties</td>
 <td>〇</td>
@@ -829,28 +953,52 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
+<tr class="odd">
+<td></td>
+<td>RO-Crate Mapping</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="あいてむそうさ" INDEXITEM="アイテム操作"&gt;Items&lt;/INDEXWORD&gt;</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>ANCHORID=itemmanagement【参照元】3. Items【E】</td>
+<td></td>
+<td>JSON-LD Mapping</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
 <td></td>
 </tr>
 <tr class="odd">
+<td>Items</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3. Items</td>
+<td></td>
+</tr>
+<tr class="even">
 <td></td>
 <td>Bulk Update</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Bulk Delete</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Bulk Export</td>
+<td>〇</td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -858,10 +1006,18 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>Import</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
+<td></td>
+<td>RO-Crate Import</td>
+<td>〇</td>
+<td>〇</td>
+<td>〇 (*2)</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td>Index Tree</td>
 <td>-</td>
 <td>-</td>
@@ -869,34 +1025,31 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>4. Index Tree</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Edit Tree</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Journal Information</td>
-<td>〇</td>
-<td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td></td>
-<td>Custom Sort</td>
+<td>Journal Information</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
+<td></td>
+<td>Custom Sort</td>
+<td>〇</td>
+<td>〇</td>
+<td>〇 (*2)</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td>Web Design</td>
 <td>-</td>
 <td>-</td>
@@ -904,25 +1057,23 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>5. Web Design</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Widget</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Page Layout</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Author Management</td>
 <td>-</td>
 <td>-</td>
@@ -930,105 +1081,103 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>6. Author Management</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Edit</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Export</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Import</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="りようとうけい" INDEXITEM="利用統計"&gt;Statistics&lt;/INDEXWORD&gt;</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>7. Statistics【E】ANCHORID=statisticsmanagement【参照元】</td>
+<td>〇</td>
 <td></td>
 </tr>
 <tr class="even">
+<td>Statistics</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>7. Statistics</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td></td>
 <td>Statistics Report</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Feedback Mail</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Site License</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>WorkFlowワーク風呂＾管理&lt;/INDEXWORD&gt;</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>ANCHORID=workflowmanagement【参照元】8. WorkFlow【E】</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
+<td>WorkFlow</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>8. WorkFlow</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td></td>
 <td>Flow</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Workflow</td>
 <td>〇</td>
 <td>〇</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Communities</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>ANCHORID=communitymanagement【参照元】9. Communities【E】</td>
+<td>9. Communities</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Community</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Featured Community</td>
 <td>〇</td>
@@ -1036,7 +1185,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Inclusion Request</td>
 <td>〇</td>
@@ -1044,24 +1193,23 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="oai－pmh" INDEXITEM="OAI-PMH"&gt;OAI-PMH&lt;/INDEXWORD&gt;</td>
+<tr class="odd">
+<td>OAI-PMH</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>ANCHORID=oaipmhsetting【参照元】10. OAI-PMH【E】</td>
+<td>10. OAI-PMH</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Harvesting</td>
 <td>〇</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Identify</td>
 <td>〇</td>
@@ -1069,55 +1217,55 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Sets</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
+<td>〇</td>
+<td>〇</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Resource Sync</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>11. Resource Sync【E】</td>
+<td>11. Resource Sync</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Resource List</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Change List</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Resync</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="れこおとかんり" INDEXITEM="レコード管理"&gt;Records&lt;/INDEXWORD&gt;</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>ANCHORID=recordmanagement【参照元】12. Records</td>
+<td></td>
+<td>Resync</td>
+<td>〇</td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="odd">
+<td>Records</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>12. Records</td>
+<td></td>
+</tr>
+<tr class="even">
 <td></td>
 <td>Persistent Identifier</td>
 <td>〇</td>
@@ -1125,7 +1273,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Record Metadata</td>
 <td>〇</td>
@@ -1133,15 +1281,15 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="ふあいるかんり" INDEXITEM="ファイル管理"&gt;Files&lt;/INDEXWORD&gt;</td>
+<tr class="even">
+<td>Files</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>ANCHORID=filemanagement【参照元】13. Files【E】</td>
+<td>13. Files</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Bucket</td>
 <td>〇</td>
@@ -1149,7 +1297,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>File Instance</td>
 <td>〇</td>
@@ -1157,16 +1305,15 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Location</td>
 <td>〇</td>
-<td><p>〇</p>
-<p>(*1)</p></td>
-<td></td>
+<td>〇 (*1)</td>
+<td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Multipart Object</td>
 <td>〇</td>
@@ -1174,7 +1321,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Object Version</td>
 <td>〇</td>
@@ -1182,15 +1329,15 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
-<td>&lt;INDEXWORD PRONOUNCE="ゆうさあかんり" INDEXITEM="ユーザー管理"&gt;User Management&lt;/INDEXWORD&gt;</td>
+<tr class="even">
+<td>User Management</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>ANCHORID=usermanagement【参照元】14. User Management【E】</td>
+<td>14. User Management</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Access: Roles</td>
 <td>〇</td>
@@ -1198,7 +1345,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Access: System Roles</td>
 <td>〇</td>
@@ -1206,7 +1353,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Access: Users</td>
 <td>〇</td>
@@ -1214,7 +1361,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Linked account identities</td>
 <td>〇</td>
@@ -1222,7 +1369,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Linked account tokens</td>
 <td>〇</td>
@@ -1230,7 +1377,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Linked accounts</td>
 <td>〇</td>
@@ -1238,7 +1385,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>OAuth Application Tokens</td>
 <td>〇</td>
@@ -1246,7 +1393,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>OAuth Applications</td>
 <td>〇</td>
@@ -1254,7 +1401,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Role</td>
 <td>〇</td>
@@ -1262,43 +1409,51 @@ Legend: 〇: Feature available, ×: Feature not available
 <td>×</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Session Activity</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>User</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>User Profile</td>
-<td>〇</td>
-<td>×</td>
-<td>×</td>
+<td>〇 (*1)</td>
+<td>〇 (*1)(*2)</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>&lt;INDEXWORD PRONOUNCE="しすてむせつてい" INDEXITEM="システム設定"&gt;Setting&lt;/INDEXWORD&gt;</td>
+<td></td>
+<td>User Profile</td>
+<td>〇</td>
+<td>〇 (*1)</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Setting</td>
 <td>-</td>
 <td>-</td>
 <td>-</td>
-<td>ANCHORID=systemsetting【参照元】15. Setting【E】</td>
+<td>15. Setting</td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Items</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td></td>
-<td>Items</td>
+<td>Activity List</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1306,7 +1461,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Index Link</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1314,7 +1469,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Index Tree</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1322,7 +1477,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Language</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1330,7 +1485,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>PDF Cover Page</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1338,7 +1493,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Ranking</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1346,7 +1501,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Stats</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1354,7 +1509,7 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Style</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1362,25 +1517,23 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Identifier</td>
 <td>〇</td>
-<td>×</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>Item Export</td>
 <td>〇</td>
-<td>×</td>
-<td><p>〇</p>
-<p>(*2)</p></td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>Log Analysis</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1388,39 +1541,55 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Setting Search</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
 <tr class="odd">
+<td></td>
+<td>Faceted Search</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="even">
 <td></td>
 <td>Site Info</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Site License</td>
 <td>〇</td>
-<td>×</td>
 <td>×</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td></td>
-<td>Sitemap</td>
+<td>Site License</td>
 <td>〇</td>
-<td>×</td>
-<td>×</td>
+<td>〇</td>
+<td>〇 (*2)</td>
 <td></td>
 </tr>
 <tr class="even">
+<td></td>
+<td>Sitemap</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="odd">
 <td></td>
 <td>Send Mail</td>
 <td>〇</td>
 <td>×</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Mail Templates</td>
+<td>〇 (*3)</td>
+<td>〇 (*3)</td>
 <td>×</td>
 <td></td>
 </tr>
@@ -1444,24 +1613,40 @@ Legend: 〇: Feature available, ×: Feature not available
 <td></td>
 <td>Shibboleth</td>
 <td>〇</td>
-<td>×</td>
+<td>〇</td>
 <td>×</td>
 <td></td>
 </tr>
 <tr class="even">
 <td></td>
-<td>Others</td>
-<td>〇</td>
-<td>×</td>
+<td>Restricted Access</td>
+<td>〇 (*3)</td>
+<td>〇 (*3)</td>
 <td>×</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>Managing &lt;INDEXWORD PRONOUNCE="ゆうさああかうんと" INDEXITEM="ユーザーアカウント"&gt;User Accounts&lt;/INDEXWORD&gt;</td>
+<td></td>
+<td>Others</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>CRIS Linkage</td>
+<td>〇</td>
+<td>〇</td>
+<td>×</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Managing User Accounts</td>
 <td>〇</td>
 <td>〇</td>
 <td>〇</td>
-<td>ANCHORID=useraccount【参照元】16. Managing User Accounts【E】</td>
+<td>16. Managing User Accounts</td>
 <td></td>
 </tr>
 </tbody>
@@ -1469,9 +1654,15 @@ Legend: 〇: Feature available, ×: Feature not available
 
 \*1: Read access only.
 
-\*2: This feature is planned to be enabled only for the index to which the administrator is assigned.
+\*2: Available only for the targets (communities and their indexes) managed by the administrator.
 
-## LINKID=adminwindow【参照先】\<INDEXWORD PRONOUNCE="かんりかめん" INDEXITEM="管理画面"\>Access the Administration screen\</INDEXWORD\>
+\*3: The menu appears only when the feature is enabled by a setting. "Mail Templates" appears when editing mail templates is enabled in the restricted access settings. "Restricted Access" appears when WEKO\_ADMIN\_DISPLAY\_RESTRICTED\_SETTINGS in the configuration file (instance.cfg) is True (default).
+
+  - The menu on the left side of the "Administration" screen shows only the menus available to the roles of the logged-in user. A user with multiple roles can use all the menus available to any of those roles.
+
+  - [v2.1.0] If integration with GakuNin mAP groups at academic federation (Shibboleth) login is enabled (WEKO\_ACCOUNTS\_SHIB\_BIND\_GAKUNIN\_MAP\_GROUPS in the configuration file; default: False), users who belong to a GakuNin mAP role group are given the corresponding WEKO role (System Administrator, Repository Administrator, Community Administrator, or Contributor) when they log in. The menus available on the Administration screen follow the given role. The GakuNin mAP role groups (roles whose names are jc\_roles\_sysadm or start with jc\_*FQDN*\_ro\_) are not shown in the role choices of User Management, WorkFlow, and Communities. GakuNin mAP groups (names starting with jc\_*FQDN*\_gr\_) are treated as groups, not as roles. *FQDN* is the host name of the entity ID set in WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID, with "." and "-" replaced by "\_".
+
+## Access the Administration screen
 
 This section explains how to access the "Administration" screen. The system management operations described in this manual are performed in the "Administration" screen. To display the setting screen for each menu, follow the steps below.
 
@@ -1483,15 +1674,13 @@ For information on logging in, refer to the Data Registration Guide.
     
     ![](media/media/image3.png)
 
-zu0104010.tifThe "Administration" screen appears.
+The "Administration" screen appears.
 
 3.  Click to expand a menu on the left side of the screen and select an element.
 
 The setting screen appears.
 
 ![](media/media/image4.png)
-
-zu0104020.tif
 
 See Table 1-3 for a list of the menus on the Administration screen and the roles that can operate each menu.
 
@@ -1501,19 +1690,17 @@ This chapter provides information on how to manage item types.
 
 You can create item types by combining properties. An item type created is used as a format (i.e. a template) for registering items.
 
-## LINKID=setpropertyitemtype【参照先】Set up properties
+## Set up properties
 
-To access the \<INDEXWORD PRONOUNCE="properties" INDEXITEM="Properties"\>Properties\</INDEXWORD\> screen, click "Item Types" and then click "Properties". This screen allows you to register new properties and update saved properties.
+To access the Properties screen, click "Item Types" and then click "Properties". This screen allows you to register new properties and update saved properties.
 
-### LINKID=addpropertyitemtype【**参照先**】Add properties
+### Add properties
 
 This section explains how to add a new property.
 
 1.  Enter a property name.
     
     ![](media/media/image5.png)
-
-zu0404010.tif
 
 2.  Click "+Add".
 
@@ -1525,11 +1712,11 @@ An attribute is added.
 
 Check "Required" if you want to make the attribute required. To delete the entry, click "X".
 
-For information on the input formats, see "ANCHORID=metadataattritemtype【参照元】Table 2-1. Input formats for metadata attributes【E】".
+For information on the input formats, see "Table 2-1. Input formats for metadata attributes".
 
-zu0404030.tif![](media/media/image7.png)\<TBLATT POSITION=”1” SCALE=”151”\>
+![](media/media/image7.png)
 
-Table 2‑1. Input formats for metadata attributes
+Table 2-1. Input formats for metadata attributes
 
 <table>
 <thead>
@@ -1542,32 +1729,32 @@ Table 2‑1. Input formats for metadata attributes
 <tbody>
 <tr class="odd">
 <td>Text</td>
-<td>zu0404050.tif<img src="media/media/image8.png" style="width:1.6875in;height:0.43056in" alt="zu0404050" /></td>
+<td><img src="media/media/image8.png" style="width:1.6875in;height:0.43056in" alt="" /></td>
 <td>Accepts a single line of text as input.</td>
 </tr>
 <tr class="even">
 <td>Text Area</td>
-<td>zu0404060.tif<img src="media/media/image9.png" style="width:2.04167in;height:0.45833in" alt="zu0404060" /></td>
+<td><img src="media/media/image9.png" style="width:2.04167in;height:0.45833in" alt="" /></td>
 <td>Accepts multiple lines of text as input.</td>
 </tr>
 <tr class="odd">
 <td>Check Box<sup>*</sup></td>
-<td>zu0404070.tif<img src="media/media/image10.png" style="width:0.66667in;height:0.96875in" alt="zu0404070" /></td>
+<td><img src="media/media/image10.png" style="width:0.66667in;height:0.96875in" alt="" /></td>
 <td>Accepts the values of one or more selected check boxes as input.</td>
 </tr>
 <tr class="even">
 <td>Selective (radio)<sup>*</sup></td>
-<td>zu0404080.tif<img src="media/media/image11.png" style="width:1.16667in;height:0.61111in" alt="zu0404080" /></td>
+<td><img src="media/media/image11.png" style="width:1.16667in;height:0.61111in" alt="" /></td>
 <td>Accepts the value of a selected radio button as input.</td>
 </tr>
 <tr class="odd">
 <td>Selective (pull-down)<sup>*</sup></td>
-<td>zu0404090.tif<img src="media/media/image12.png" style="width:1.64583in;height:0.45139in" alt="zu0404090" /></td>
+<td><img src="media/media/image12.png" style="width:1.64583in;height:0.45139in" alt="" /></td>
 <td>Accepts the value of a selected pull-down menu as input.</td>
 </tr>
 <tr class="even">
 <td>Date</td>
-<td>zu0404100.tif<img src="media/media/image13.png" style="width:1.66667in;height:1.35417in" alt="zu0404100" /></td>
+<td><img src="media/media/image13.png" style="width:1.66667in;height:1.35417in" alt="" /></td>
 <td><p>Accepts a value specified in either of the following ways as input.</p>
 <ul>
 <li><p>Enter a date with the <em>yyyy-mm-dd, yyyy-mm, or yyyy</em> format.</p></li>
@@ -1576,12 +1763,12 @@ Table 2‑1. Input formats for metadata attributes
 </tr>
 <tr class="odd">
 <td>Object</td>
-<td>zu0404110.tif<img src="media/media/image14.png" style="width:2.20118in;height:1.7378in" /></td>
+<td><img src="media/media/image14.png" style="width:2.20118in;height:1.7378in" /></td>
 <td>Accepts multiple elements as input. These elements are grouped as a set. Examples include the Creator Affiliation for the Creator properties.</td>
 </tr>
 <tr class="even">
 <td>List</td>
-<td>zu0404120.tif<img src="media/media/image15.png" style="width:1.59375in;height:1.01454in" /></td>
+<td><img src="media/media/image15.png" style="width:1.59375in;height:1.01454in" /></td>
 <td>Accepts repetitive entries of the same element as input. These elements are grouped as a set. Examples include the Rights Holder Identifier for the Rights Holder Information properties.</td>
 </tr>
 </tbody>
@@ -1602,7 +1789,7 @@ Table 2‑1. Input formats for metadata attributes
 
 The property information you specified appears in the JSON format underneath, in the text area, as well as in the "Form(Singular)" and "Form(Multiple)" areas.
 
-zu0404040.tif![](media/media/image16.png)
+![](media/media/image16.png)
 
 Notes:
 
@@ -1638,13 +1825,13 @@ The property information will not reflect the "enum" setting you have added.
 
 The property is added.
 
-### LINKID=metadataattritemtype【参照先】Edit properties
+### Edit properties
 
 This section explains how to edit existing properties.
 
 1.  Select "Properties".
 
-zu0404130.tif![](media/media/image20.png)
+![](media/media/image20.png)
 
 Notes:
 
@@ -1676,27 +1863,27 @@ The following is a list of system properties.
 
 2.  Edit metadata elements.
     
-    Enter an element name in the text area and select an input format from the drop-down list. For information on the input formats, see "ANCHORID=metadataattritemtype【参照元】Table 2-1. Input formats for metadata attributes【E】".
+    Enter an element name in the text area and select an input format from the drop-down list. For information on the input formats, see "Table 2-1. Input formats for metadata attributes".
     
     Check "Required" if you want to make the attribute required. To delete the entry, click "X".
     
     To add an attribute, click "+Add".
 
-zu0404140.tif![](media/media/image21.png)
+![](media/media/image21.png)
 
 3.  Click "JSON Schema".
 
 The property information you specified appears in the JSON format underneath, in the text area, as well as in the "Form(Singular)" and "Form(Multiple)" areas.
 
-zu0404150.tif![](media/media/image22.png)
+![](media/media/image22.png)
 
 4.  Click "Save".
 
 The property is added.
 
-## LINKID=addordeleteitemtype【参照先】Manage item types
+## Manage item types
 
-You can \<INDEXWORD PRONOUNCE="あいてむたいふをさくせい" INDEXITEM="アイテムタイプを作成"\>create item types\</INDEXWORD\> used for item registration. You can also edit them.
+You can create item types used for item registration. You can also edit them.
 
 To access the screen where you can manage item types, click "Item Types" and then click "Metadata".
 
@@ -1704,19 +1891,17 @@ To access the screen where you can manage item types, click "Item Types" and the
 
 In the screen for editing metadata, you can switch between item types.
 
-zu0402010.tif![](media/media/image23.png)
+![](media/media/image23.png)
 
-Select "\<INDEXWORD PRONOUNCE="ひようしゆんあいてむたいふ" INDEXITEM="標準アイテムタイプ"\>Standard Item Type\</INDEXWORD\>" to display the item types available for item registration.
+Select "Standard Item Type" to display the item types available for item registration.
 
-Select "\<INDEXWORD PRONOUNCE="はあへすとようあいてむたいふ" INDEXITEM="ハーベスト用アイテムタイプ"\>Item Type for Harvesting\</INDEXWORD\>" to display the item types available for harvesting only. This item type is not available for item registration and can only be used for harvesting.
+Select "Item Type for Harvesting" to display the item types available for harvesting only. This item type is not available for item registration and can only be used for harvesting.
 
-Select "\<INDEXWORD PRONOUNCE="さくしよすみあいてむたいふ" INDEXITEM="削除済みアイテムタイプ"\>Deleted Item Type\</INDEXWORD\>" to display the deleted item types.
+Select "Deleted Item Type" to display the deleted item types. "Deleted Item Type" appears only when you are logged in as a system administrator.
 
 The following table shows the operations that are enabled for each item type.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 2‑2. The operations that are enabled for each item type
+Table 2-2. The operations that are enabled for each item type
 
 Legend: 〇: Available, ×: Not available
 
@@ -1729,6 +1914,10 @@ Legend: 〇: Available, ×: Not available
 | Copy          | 〇                  | 〇                        | ×                 |
 | Delete        | 〇                  | ×                        | ×                 |
 | Restore       | ×                  | ×                        | 〇                 |
+| Export        | 〇                  | ×                        | ×                 |
+| Import        | 〇                  | ×                        | ×                 |
+
+> Even if you add or copy an item type while "Item Type for Harvesting" is selected, the new item type is registered as a standard item type.
 
 ### Default item types
 
@@ -6088,7 +6277,7 @@ For "Creator Identifier Scheme", "Contributor Identifier Scheme", and "Rights Ho
 <p>(EN: Applicant Affiliated Institution)</p></td>
 <td>⭘</td>
 <td><p>Institution Name</p>
-<p>(JP: 所属学会名</p>
+<p>(JP: 所属学会名)</p>
 <p>(EN: Institution Name)</p></td>
 <td>Text</td>
 <td></td>
@@ -6850,21 +7039,21 @@ This section explains how to add an item type.
 
 1.  Check the "Standard Item Type" or "Item Type for Harvesting" radio button.
 
-zu0402020.tif![](media/media/image24.png)
+![](media/media/image24.png)
 
 2.  Check the "New Registration" radio button.
 
-zu0402030.tif![](media/media/image25.png)
+![](media/media/image25.png)
 
 3.  Enter an item type name in the area next to "Item Type".
 
-zu0402040.tif![](media/media/image26.png)
+![](media/media/image26.png)
 
 4.  To add a metadata attribute, click "Add Metadata".
 
 An empty metadata attribute is added.
 
-zu0402050.tif![](media/media/image27.png)
+![](media/media/image27.png)
 
 5.  Click "Save".
 
@@ -6888,7 +7077,7 @@ This section explains how to copy a specified item type.
 
 2.  > Check the "New Registration" radio button.
 
-> ![](media/media/image30.png)
+![](media/media/image30.png)
 
 3.  > Enter an item type name.
     
@@ -6897,6 +7086,8 @@ This section explains how to copy a specified item type.
 4.  > Click "Save".
 
 > The item type is copied.
+> 
+> If you click "Save" without changing the item type name from that of the source item type, the error message "Error: Failed to register Item type. Item type name is already in use." appears.
 
 1.  ### Edit item types
     
@@ -6910,7 +7101,7 @@ The metadata elements of the item type appear.
 
 \* You cannot modify the properties set for the item types (i.e. they appear inactive).
 
-zu0402060.tif![](media/media/image32.png)
+![](media/media/image32.png)
 
 2.  In the "Element Name" column for this metadata element, click "Localization Settings".
     
@@ -6926,7 +7117,7 @@ zu0402060.tif![](media/media/image32.png)
     
     ![](media/media/image34.png)
 
-4.  Click "Localization Setting" in the "Attribute" column for this metadata element.
+4.  Click "Localization Settings" in the "Attribute" column for this metadata element.
     
     The input area for multilingual child element names appears.
     
@@ -6954,13 +7145,13 @@ This section explains how to add an attribute and rearrange the display order of
 
 The metadata elements of the item type appear.
 
-zu0402060.tif![](media/media/image37.png)
+![](media/media/image37.png)
 
 2.  > Below the metadata elements at the bottom of the screen, click "+Add Metadata".
 
 An element is added.
 
-zu0402070.tif![](media/media/image38.png)
+![](media/media/image38.png)
 
 3.  > Click "X".
     
@@ -6992,15 +7183,13 @@ zu0402070.tif![](media/media/image38.png)
     
     The options also appear directly under the child element. You can check one or more of the "Required", "Show List", "Specify Newline", or "Hide" checkboxes.
 
-> \<TBLATT POSITION="1" SCALE="151"\>
-
-Table 2‑3. Elements available in "Option"
+Table 2-3. Elements available in "Option"
 
 | Option          | Description                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------- |
 | Required        | Displays "![](media/media/image42.png)" during item registration and makes it a required metadata entry. |
 | Allow Multiple  | Displays "+New" during item registration and allows multiple metadata entries.                           |
-| Show List       | Displays metadata elements in the item list screen in a comma-separated form.                            |
+| Show List       | Displays metadata elements in the item list screen in a comma-separated form. As exceptions, author identifiers are displayed as icons, and files are displayed as separate links for each file type. |
 | Specify Newline | Displays metadata elements in the item list screen in multiple lines with line breaks.                   |
 | Hide            | You can hide metadata details in the index, keyword search results, and item details.                    |
 
@@ -7032,9 +7221,15 @@ The information you edited is saved to the item type.
 
 > Additional Information:
 > 
-> You can control whether the item type version needs to be upgraded or kept in the configuration file.
+> You can control whether the item type version needs to be upgraded or kept with WEKO\_ITEMTYPES\_UI\_UPGRADE\_VERSION\_ENABLED in the configuration file (instance.cfg) (True: the version is upgraded; False: the version is kept). The standard configuration file (instance.cfg) sets it to False (the version is kept).
 > 
 > If the item type version is configured to be kept, your changes will be saved without upgrading the version.
+> 
+> When a new version is created because the version is configured to be upgraded, workflows that used the old version of the item type are automatically updated to use the new version.
+> 
+> [v2.1.0] The mapping of an item type is managed as one record per item type (version). When the mapping is saved together with the item type (when a new version is created, or when the version is configured to be kept), the existing mapping is overwritten.
+> 
+> You cannot save an item type while items are being imported with the import feature or while an import task is reserved. If you click "Save", the error message "Item type cannot be updated becase import is in progress." appears.
 > 
 > Even if the item type version is configured to be upgraded, the operations below will not be affected, and the version will be kept.
 
@@ -7068,11 +7263,11 @@ This section explains how to rename an item type.
 
 The name appears in the area next to "Item Type". Make sure that "Version Upgrade" is checked.
 
-zu0402060.tif![](media/media/image45.png)
+![](media/media/image45.png)
 
 2.  Rename the item type name.
 
-zu0402090.tif![](media/media/image46.png)
+![](media/media/image46.png)
 
 3.  Click "Save".
 
@@ -7090,7 +7285,7 @@ You cannot create a new item using a deleted item type.
 
 The name appears in the area next to "Item Type".
 
-zu0402060.tif![](media/media/image47.png)
+![](media/media/image47.png)
 
 2.  Click "Delete".
     
@@ -7098,7 +7293,7 @@ zu0402060.tif![](media/media/image47.png)
 
 > Notes:
 > 
-> You cannot delete item types for harvesting. If you click "Delete" for these item types, "Cannot delete item type for harvesting" appears.
+> You cannot delete item types for harvesting. If you click "Delete" for these item types, the confirmation dialog does not appear, and "Cannot delete item type for harvesting." appears on the screen.
 
 3.  Click "Continue".
 
@@ -7110,19 +7305,46 @@ The item type is deleted.
 > 
 > ![](media/media/image49.png)
 
+If an import is in progress with the bulk import feature or a reserved task exists, message No. 1 appears.
+
+If the item type to be deleted is an item type for harvesting, message No. 2 appears. (The confirmation dialog does not appear, and "Cannot delete item type for harvesting." appears on the screen. On the Japanese screen, the same text as No. 2 appears.)
+
+If items registered with the item type to be deleted already exist, message No. 3 appears.
+
+If the item type to be deleted is set in a workflow, message No. 4 appears.
+
+If the item type to be deleted is used in the JSON-LD import feature of the SWORD API settings, message No. 5 appears.
+
+If an unexpected situation occurs, such as the item type not being found, the process is aborted and message No. 6 or 7 appears.
+
+If all of the above checks are passed, the item type is deleted and message No. 8 appears.
+
+Table 2-5. Messages displayed on deletion
+
+| No. | Type    | Message |
+| --- | ------- | ------- |
+| 1   | ERROR   | Cannot delete item type. Import is in progress. |
+| 2   | ERROR   | Cannot delete item type. It is used for harvesting. |
+| 3   | ERROR   | Cannot delete item type. Item of this type already exists. |
+| 4   | ERROR   | Cannot delete item type. It is used in some workflows. |
+| 5   | ERROR   | Cannot delete item type. It is used in SWORD API JSON-LD import settings. |
+| 6   | ERROR   | Item type not found. |
+| 7   | ERROR   | Unexpected error. Failed to delete item type. |
+| 8   | SUCCESS | Deleted Item type successfully. |
+
 ### Restore item types
 
 This section explains how to restore a deleted item type. This operation can be performed only by the system administrator.
 
 1.  Select "Deleted Item Type".
 
-zu0402130.tif![](media/media/image50.png)
+![](media/media/image50.png)
 
 2.  Select an item type.
 
 The metadata elements of the item type appear. Note that the elements and buttons appear inactive.
 
-zu0402140.tif![](media/media/image51.png)
+![](media/media/image51.png)
 
 3.  Click "Restore".
 
@@ -7130,9 +7352,65 @@ The item type is restored.
 
 The restored item type is added to the "Standard Item Type" list.
 
-## LINKID=setoaischema【参照先】Set up OAI schemas
+### Export item types
 
-To access the \<INDEXWORD PRONOUNCE="oaischema" INDEXITEM="OAI Schema"\>OAI Schema\</INDEXWORD\> screen, click "Item Types" and then click "OAI Schema". This screen lists the schemas used for mapping, and you can add or remove any of the schemas.
+You can export an item type as a ZIP file. An exported item type can be imported back.
+
+1.  Select "Standard Item Type".
+
+2.  Click "Export".
+
+3.  A ZIP file containing the definition of the item type is downloaded.
+
+### Import item types
+
+You can import an exported item type as an item type.
+
+1.  Select "Standard Item Type".
+
+2.  Click "Import".
+
+3.  In "Zipfile", click the file selection button and select the ZIP file of the exported item type.
+
+4.  In "Item Type", enter the name of the item type to be imported.
+
+5.  Click "Execute Import". The item type is imported with the name you entered.
+
+The imported item type is registered as a new standard item type. The mapping contained in the ZIP file is also registered as the mapping of that item type.
+
+If the name you entered duplicates an existing item type, the import fails.
+
+\[Notes\]
+
+  - By default, only item types consisting solely of properties registered in the WEKO system can be imported.
+
+  - If the import file contains unregistered properties, an error message appears and the import is aborted.
+
+#### About the forced import feature
+
+  - This is an experimental feature. It is not provided in the JAIRO Cloud environment.
+
+An administrator can enable the "forced import" feature, which executes the import even if unregistered properties are included, by manually setting WEKO\_ITEMTYPES\_UI\_FORCED\_IMPORT\_ENABLED = True in the configuration file (instance.cfg) (the default is False).
+
+When this feature is used, unregistered properties are also registered in WEKO when the item type is imported.
+
+\[Notes\]
+
+  - Even if the forced import feature is enabled, properties whose IDs duplicate existing properties are not imported. In that case, the item type is imported with those properties replaced by the existing properties that have the same IDs. If there are properties whose IDs are duplicated and whose contents (update dates) differ, the IDs and names of those properties are displayed in a message when the import is completed.
+
+  - If the import file contains properties whose names duplicate existing properties, an error message appears and the import is aborted.
+
+### Troubleshooting item types
+
+#### A green message area appears at the top of the item type edit screen after an update
+
+After an update, a green message area may appear at the top of the item type edit screen. The message content varies depending on the item type and the environment.
+
+This message appears when there is a data inconsistency that does not affect the operation. Saving the item type resolves the data inconsistency, and the message no longer appears.
+
+## Set up OAI schemas
+
+To access the OAI Schema screen, click "Item Types" and then click "OAI Schema". This screen lists the schemas used for mapping, and you can add or remove any of the schemas.
 
 ### About schemas that support mapping
 
@@ -7144,27 +7422,31 @@ Set the following schema associations and languages for each metadata attribute 
 
   - JPCOAR
 
+  - JPCOAR v1
+
+  - JPCOAR v2
+
   - Dublin Core
 
   - DDI
-    
-    \<INDEXWORD PRONOUNCE="jpcoar" INDEXITEM="JPCOAR"\>
+
+  - lom
     
     The metadata serving capabilities generate metadata output based on the mapping information for the item type. For detailed terminology, refer to the respective official Websites of these schemas.
     
     1.  ### Add schemas
 
-The WEKO3 system supports adding and configuring JPCOAR, Dublin Core, and DDI schemas.
+The WEKO3 system supports adding and configuring JPCOAR, JPCOAR v1, JPCOAR v2, Dublin Core, DDI, and lom schemas.
 
 1.  Click "+Add Schema".
 
 The setting screen appears.
 
-zu0403010.tif![](media/media/image52.png)
+![](media/media/image52.png)
 
 2.  Add a schema mapping file and specify information in the required fields.
 
-zu0403020.tif![](media/media/image53.png)
+![](media/media/image53.png)
 
 Notes:
 
@@ -7196,13 +7478,13 @@ The schemas are added.
 
 The schema is deleted.
 
-zu0403030.tif![](media/media/image54.png)
+![](media/media/image54.png)
 
-1.  ## LINKID=mapitemtypetoschema【参照先】Map item types to schemas
+## Map item types to schemas
     
-    1.  ### \<INDEXWORD PRONOUNCE="あいてむたいふをまつひんく" INDEXITEM="アイテムタイプをマッピング"\>\</INDEXWORD\>Map item types
+### Map item types
 
-This section explains how to map an item type to a schema. You first need to add the schema before starting this operation. For information on adding schemas, see "ANCHORID=setoaischema【参照元】Section 2.3. Set up OAI schemas【E】".
+This section explains how to map an item type to a schema. You first need to add the schema before starting this operation. For information on adding schemas, see "Section 2.3. Set up OAI schemas".
 
 To access the screen where you can edit mapping, click "Item Types" and then click "Mapping".
 
@@ -7212,23 +7494,23 @@ The mapping information set in this screen is referenced when generating OAI-PMH
 
 The values appear in "Element (Parent)" and "Schema (Parent)".
 
-zu0401010.tif![](media/media/image55.png)
+![](media/media/image55.png)
 
 2.  > Select an attribute for "Schema (Parent)" from the pull-down list to be mapped to "Element (Parent)", or check the radio button on the left in "Schema (Parent)".
 
 > The child attributes appear.
 
-zu0401020.tif![](media/media/image56.png)
+![](media/media/image56.png)
 
 3.  > Select an attribute for "Schema (Child)" from the pull-down list.
 
-zu0401030.tif![](media/media/image57.png)
+![](media/media/image57.png)
 
 4.  > To add an attribute, click "+Add".
 
 An element is added.
 
-zu0401040.tif![](media/media/image58.png)
+![](media/media/image58.png)
 
 5.  > Click "Save".
 
@@ -7238,7 +7520,16 @@ The information you specified is saved.
 
 You can map multiple child properties to a single child element by inserting a comma (,) in the input field.
 
-> ![](media/media/image59.png)
+![](media/media/image59.png)
+
+
+7.  > To output a fixed value to a child element, click "+Add static value".
+
+An input field ("Input static value") is added. The value you enter is output to the child element.
+
+Notes:
+
+If an error occurs because of the mapping, restore the original mapping settings. If the problem is not solved, contact your system administrator.
 
 ### Map an item type added by the System
 
@@ -7246,7 +7537,7 @@ You can map multiple child properties to a single child element by inserting a c
 
 The values appear in "Element (Parent)" and "Schema (Parent)".
 
-> zu0401010.tif![](media/media/image60.png)
+![](media/media/image60.png)
 
 2.  > Click "Element defined by System (Parent)".
     
@@ -7274,13 +7565,858 @@ Notes:
 
 If you want to map the same schema to different properties, you need to set up the same mappings for all those properties, including the Schema (child). If the same mappings are not used, the message "Duplicate mapping as below" will be displayed, and you cannot save the mapping information.
 
+
+\* Mapping an item type added by the System can be performed only by system administrators.
+
+
+## Set up the JSON-LD mapping
+
+This section explains how to map metadata provided from external systems (in the JSON-LD format) to the schema of an item type. The item type to be mapped needs to be defined beforehand.
+
+To access the mapping screen, click "Item Types" and then click "JSON-LD Mapping".
+
+The mappings set up in this screen are used in the "JSON-LD" settings registered with the SWORD API function, and as the mappings selected on the "Items" \> "RO-Crate Import" screen (see "[Import items in the RO-Crate format](#import-items-in-the-ro-crate-format)").
+
+### Create a JSON-LD mapping
+
+1.  Click the "Create" tab.
+
+2.  Enter any name in "Name", and select the target item type in "Item Type".
+
+    Then enter the mapping text in "Mapping". Since no editor is currently provided for the mapping, paste a mapping definition text that you have prepared yourself directly into the text area.
+
+3.  Click "Save".
+
+    The information you specified is saved.
+
+    "Name", "Item Type", and "Mapping" are all required. If any of them is not entered, "The following items is required. Please recheck and input." appears, followed by the name of the missing item (Name, Item Type, or Mapping). If the mapping is not valid JSON, "Invalid JSON" appears.
+
+    When you save, the content of the mapping is checked. If there is a problem, the error messages appear in a dialog box, "Failed to validate mapping" appears, and the mapping is not saved. For the error messages, see "[Troubleshooting the JSON-LD mapping](#troubleshooting-the-json-ld-mapping)".
+
+#### Mapping example
+
+The following is an example for the default item type (full). The keys on the left side are the property names of the item type and are used as they are defined in the item type (this is why some of them are in Japanese).
+
+```
+{
+    "APC": "rioxxterms:apc",
+    "APC.APC": "rioxxterms:apc.value",
+    "ID登録": "jpcoar:identifierRegistration",
+    "ID登録.ID登録": "jpcoar:identifierRegistration.value",
+    "ID登録.ID登録タイプ": "jpcoar:identifierRegistration.identifierType",
+    "公開日": "datePublished",
+    "その他のタイトル": "dcterms:alternative",
+    "その他のタイトル.その他のタイトル": "dcterms:alternative.value",
+    "その他のタイトル.言語": "dcterms:alternative.language",
+    "アクセス権": "dcterms:accessRights",
+    "アクセス権.アクセス権": "dcterms:accessRights.value",
+    "アクセス権.アクセス権URI": "dcterms:accessRights.rdf:resource",
+    "カタログ": "jpcoar:catalog",
+    "カタログ.Access Rights": "jpcoar:catalog.dcterms:accessRights",
+    "カタログ.Access Rights.アクセス権": "jpcoar:catalog.dcterms:accessRights.value",
+    "カタログ.Access Rights.アクセス権URI": "jpcoar:catalog.dcterms:accessRights.rdf:resource",
+    "カタログ.Descriptions": "jpcoar:catalog.datacite:description",
+    "カタログ.Descriptions.Description Type": "jpcoar:catalog.datacite:description.descriptionType",
+    "カタログ.Descriptions.Description": "jpcoar:catalog.datacite:description.value",
+    "カタログ.Descriptions.Language": "jpcoar:catalog.datacite:description.language",
+    "カタログ.Hosting Institution": "jpcoar:catalog.jpcoar:contributor",
+    "カタログ.Hosting Institution.Hosting Institution Name": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName",
+    "カタログ.Hosting Institution.Hosting Institution Name.Hosting Institution Name": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName.value",
+    "カタログ.Hosting Institution.Hosting Institution Name.Language": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName.language",
+    "カタログ.Hosting Institution.Hosting Institution Type": "jpcoar:catalog.jpcoar:contributor.contributorType",
+    "カタログ.Identifier": "jpcoar:catalog.jpcoar:identifier",
+    "カタログ.Identifier.Identifier Type": "jpcoar:catalog.jpcoar:identifier.identifierType",
+    "カタログ.Identifier.Identifier": "jpcoar:catalog.jpcoar:identifier.value",
+    "カタログ.License": "jpcoar:catalog.jpcoar:license",
+    "カタログ.License.Language": "jpcoar:catalog.jpcoar:license.language",
+    "カタログ.License.License Type": "jpcoar:catalog.jpcoar:license.licenseType",
+    "カタログ.License.License": "jpcoar:catalog.jpcoar:license.value",
+    "カタログ.License.RDF Resource": "jpcoar:catalog.jpcoar:license.rdf:resource",
+    "カタログ.Rights": "jpcoar:catalog.dc:rights",
+    "カタログ.Rights.Language": "jpcoar:catalog.dc:rights.language",
+    "カタログ.Rights.RDF Resource": "jpcoar:catalog.dc:rights.rdf:resource",
+    "カタログ.Rights.Rights": "jpcoar:catalog.dc:rights.value",
+    "カタログ.Subject": "jpcoar:catalog.jpcoar:subject",
+    "カタログ.Subject.Language": "jpcoar:catalog.jpcoar:subject.language",
+    "カタログ.Subject.Subject Scheme": "jpcoar:catalog.jpcoar:subject.subjectScheme",
+    "カタログ.Subject.Subject URI": "jpcoar:catalog.jpcoar:subject.subjectURI",
+    "カタログ.Subject.Subject": "jpcoar:catalog.jpcoar:subject.value",
+    "カタログ.Thumbnail": "jpcoar:catalog.jpcoar:file",
+    "カタログ.Thumbnail.Thumbnail URI": "jpcoar:catalog.jpcoar:file.jpcoar:URI",
+    "カタログ.Thumbnail.Thumbnail URI.Object Type": "jpcoar:catalog.jpcoar:file.jpcoar:URI.objectType",
+    "カタログ.Thumbnail.Thumbnail URI.Thumbnail URI": "jpcoar:catalog.jpcoar:file.jpcoar:URI.value",
+    "カタログ.Title": "jpcoar:catalog.dc:title",
+    "カタログ.Title.Language": "jpcoar:catalog.dc:title.language",
+    "カタログ.Title.Title": "jpcoar:catalog.dc:title.value",
+    "タイトル": "dc:title",
+    "タイトル.タイトル": "dc:title.value",
+    "タイトル.言語": "dc:title.language",
+    "データセットシリーズ": "jpcoar:datasetSeries",
+    "データセットシリーズ.Dataset Series": "jpcoar:datasetSeries.value",
+    "バージョン情報": "datacite:version",
+    "バージョン情報.バージョン情報": "datacite:version.value",
+    "ファイル情報": "hasPart",
+    "ファイル情報.アクセス": "hasPart.dcterms:accessRights",
+    "ファイル情報.グループ": "hasPart.department",
+    "ファイル情報.サイズ": "hasPart.jpcoar:extent",
+    "ファイル情報.サイズ.サイズ": "hasPart.jpcoar:extent.value",
+    "ファイル情報.バージョン情報": "hasPart.datacite:version",
+    "ファイル情報.ファイル名": "hasPart.name",
+    "ファイル情報.フォーマット": "hasPart.jpcoar:mimeType",
+    "ファイル情報.ライセンス": "hasPart.license",
+    "ファイル情報.公開日.タイプ": "$Available",
+    "ファイル情報.公開日.公開日": "hasPart.datePublished",
+    "ファイル情報.日付": "hasPart.datacite:date",
+    "ファイル情報.日付.日付": "hasPart.datacite:date.value",
+    "ファイル情報.日付.日付タイプ": "hasPart.datacite:date.dateType",
+    "ファイル情報.本文URL": "hasPart.jpcoar:URI",
+    "ファイル情報.本文URL.オブジェクトタイプ": "hasPart.jpcoar:URI.objectType",
+    "ファイル情報.本文URL.ラベル": "hasPart.@id",
+    "ファイル情報.本文URL.本文URL": "hasPart.jpcoar:URI.value",
+    "ファイル情報.表示形式": "hasPart.jpcoar:format",
+    "ページ数": "jpcoar:numPages",
+    "ページ数.ページ数": "jpcoar:numPages.value",
+    "主題": "jpcoar:subject",
+    "主題.主題": "jpcoar:subject.value",
+    "主題.主題Scheme": "jpcoar:subject.subjectScheme",
+    "主題.主題URI": "jpcoar:subject.subjectURI",
+    "主題.言語": "jpcoar:subject.language",
+    "会議記述": "jpcoar:conference",
+    "会議記述.主催機関": "jpcoar:conference.jpcoar:conferenceSponsor",
+    "会議記述.主催機関.主催機関": "jpcoar:conference.jpcoar:conferenceSponsor.value",
+    "会議記述.主催機関.言語": "jpcoar:conference.jpcoar:conferenceSponsor.language",
+    "会議記述.会議名": "jpcoar:conference.jpcoar:conferenceName",
+    "会議記述.会議名.会議名": "jpcoar:conference.jpcoar:conferenceName.value",
+    "会議記述.会議名.言語": "jpcoar:conference.jpcoar:conferenceName.language",
+    "会議記述.回次": "jpcoar:conference.jpcoar:conferenceSequence",
+    "会議記述.開催会場": "jpcoar:conference.jpcoar:conferenceVenue",
+    "会議記述.開催会場.言語": "jpcoar:conference.jpcoar:conferenceVenue.language",
+    "会議記述.開催会場.開催会場": "jpcoar:conference.jpcoar:conferenceVenue.value",
+    "会議記述.開催国": "jpcoar:conference.jpcoar:conferenceCountry",
+    "会議記述.開催地": "jpcoar:conference.jpcoar:conferencePlace",
+    "会議記述.開催地.言語": "jpcoar:conference.jpcoar:conferencePlace.language",
+    "会議記述.開催地.開催地": "jpcoar:conference.jpcoar:conferencePlace.value",
+    "会議記述.開催期間": "jpcoar:conference.jpcoar:conferenceDate.language",
+    "会議記述.開催期間.終了年": "jpcoar:conference.jpcoar:conferenceDate.endYear",
+    "会議記述.開催期間.終了日": "jpcoar:conference.jpcoar:conferenceDate.endDay",
+    "会議記述.開催期間.終了月": "jpcoar:conference.jpcoar:conferenceDate.endMonth",
+    "会議記述.開催期間.言語": "jpcoar:conference.jpcoar:conferenceDate",
+    "会議記述.開催期間.開催期間": "jpcoar:conference.jpcoar:conferenceDate.value",
+    "会議記述.開催期間.開始年": "jpcoar:conference.jpcoar:conferenceDate.startYear",
+    "会議記述.開催期間.開始日": "jpcoar:conference.jpcoar:conferenceDate.startDay",
+    "会議記述.開催期間.開始月": "jpcoar:conference.jpcoar:conferenceDate.startMonth",
+    "位置情報": "datacite:geoLocation",
+    "位置情報.位置情報（点）": "datacite:geoLocation.datacite:geoLocationPoint",
+    "位置情報.位置情報（点）.経度": "datacite:geoLocation.datacite:geoLocationPoint.datacite:pointLongitude",
+    "位置情報.位置情報（点）.緯度": "datacite:geoLocation.datacite:geoLocationPoint.datacite:pointLatitude",
+    "位置情報.位置情報（空間）": "datacite:geoLocation.datacite:geoLocationBox",
+    "位置情報.位置情報（空間）.北部緯度": "datacite:geoLocation.datacite:geoLocationBox.datacite:northBoundLatitude",
+    "位置情報.位置情報（空間）.南部緯度": "datacite:geoLocation.datacite:geoLocationBox.datacite:southBoundLatitude",
+    "位置情報.位置情報（空間）.東部経度": "datacite:geoLocation.datacite:geoLocationBox.datacite:eastBoundLongitude",
+    "位置情報.位置情報（空間）.西部経度": "datacite:geoLocation.datacite:geoLocationBox.datacite:westBoundLongitude",
+    "位置情報.位置情報（自由記述）": "datacite:geoLocation.datacite:geoLocationPlace",
+    "位置情報.位置情報（自由記述）.位置情報（自由記述）": "datacite:geoLocation.datacite:geoLocationPlace.value",
+    "作成者": "jpcoar:creator",
+    "作成者.作成者タイプ": "jpcoar:creator.creatorType",
+    "作成者.作成者メールアドレス": "jpcoar:creator.email",
+    "作成者.作成者メールアドレス.メールアドレス": "jpcoar:creator.email.value",
+    "作成者.作成者別名": "jpcoar:creator.jpcoar:creatorAlternative",
+    "作成者.作成者別名.別名": "jpcoar:creator.jpcoar:creatorAlternative.value",
+    "作成者.作成者別名.言語": "jpcoar:creator.jpcoar:creatorAlternative.language",
+    "作成者.作成者名": "jpcoar:creator.jpcoar:givenName",
+    "作成者.作成者名.名": "jpcoar:creator.jpcoar:givenName.value",
+    "作成者.作成者名.言語": "jpcoar:creator.jpcoar:givenName.language",
+    "作成者.作成者姓": "jpcoar:creator.jpcoar:familyName",
+    "作成者.作成者姓.姓": "jpcoar:creator.jpcoar:familyName.value",
+    "作成者.作成者姓.言語": "jpcoar:creator.jpcoar:familyName.language",
+    "作成者.作成者姓名": "jpcoar:creator.jpcoar:creatorName",
+    "作成者.作成者姓名.名前タイプ": "jpcoar:creator.jpcoar:creatorName.nameType",
+    "作成者.作成者姓名.姓名": "jpcoar:creator.jpcoar:creatorName.value",
+    "作成者.作成者姓名.言語": "jpcoar:creator.jpcoar:creatorName.language",
+    "作成者.作成者所属": "jpcoar:creator.jpcoar:affiliation",
+    "作成者.作成者所属.所属機関名": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName",
+    "作成者.作成者所属.所属機関名.所属機関名": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName.value",
+    "作成者.作成者所属.所属機関名.言語": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName.language",
+    "作成者.作成者所属.所属機関識別子": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier",
+    "作成者.作成者所属.所属機関識別子.所属機関識別子": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.value",
+    "作成者.作成者所属.所属機関識別子.所属機関識別子Scheme": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "作成者.作成者所属.所属機関識別子.所属機関識別子URI": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierURI",
+    "作成者.作成者識別子": "jpcoar:creator.jpcoar:nameIdentifier",
+    "作成者.作成者識別子.作成者識別子": "jpcoar:creator.jpcoar:nameIdentifier.value",
+    "作成者.作成者識別子.作成者識別子Scheme": "jpcoar:creator.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "作成者.作成者識別子.作成者識別子URI": "jpcoar:creator.jpcoar:nameIdentifier.nameIdentifierURI",
+    "内容記述": "datacite:description",
+    "内容記述.内容記述": "datacite:description.value",
+    "内容記述.内容記述タイプ": "datacite:description.descriptionType",
+    "内容記述.言語": "datacite:description.language",
+    "出版タイプ": "oaire:version",
+    "出版タイプ.出版タイプ": "oaire:version.value",
+    "出版タイプ.出版タイプResource": "oaire:version.rdf:resource",
+    "出版タイプ.査読の有無": "oaire:version.itemReviewed",
+    "出版者": "jpcoar:publisher",
+    "出版者.出版者": "dc:publisher.value",
+    "出版者.言語": "dc:publisher.language",
+    "出版者情報.出版地": "jpcoar:publisher.dcndl:location",
+    "出版者情報.出版地.出版地": "jpcoar:publisher.dcndl:location.value",
+    "出版者情報.出版地.言語": "jpcoar:publisher.dcndl:location.language",
+    "出版者情報.出版地（国名コード）": "jpcoar:publisher.dcndl:publicationPlace",
+    "出版者情報.出版地（国名コード）.出版地（国名コード）": "jpcoar:publisher.dcndl:publicationPlace.value",
+    "出版者情報.出版地（国名コード）.言語": "jpcoar:publisher.dcndl:publicationPlace.language",
+    "出版者情報.出版者名": "jpcoar:publisher.jpcoar:publisherName",
+    "出版者情報.出版者名.出版者名": "jpcoar:publisher.jpcoar:publisherName.value",
+    "出版者情報.出版者名.言語": "jpcoar:publisher.jpcoar:publisherName.language",
+    "出版者情報.出版者注記": "jpcoar:publisher.jpcoar:publisherDescription",
+    "出版者情報.出版者注記.出版者注記": "jpcoar:publisher.jpcoar:publisherDescription.value",
+    "出版者情報.出版者注記.言語": "jpcoar:publisher.jpcoar:publisherDescription.language",
+    "助成情報": "jpcoar:fundingReference",
+    "助成情報.プログラム情報": "jpcoar:fundingReference.jpcoar:fundingStream",
+    "助成情報.プログラム情報.プログラム情報": "jpcoar:fundingReference.jpcoar:fundingStream.value",
+    "助成情報.プログラム情報.言語": "jpcoar:fundingReference.jpcoar:fundingStream.language",
+    "助成情報.プログラム情報識別子": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier",
+    "助成情報.プログラム情報識別子.プログラム情報識別子": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.value",
+    "助成情報.プログラム情報識別子.プログラム情報識別子タイプ": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.fundingStreamIdentifierType",
+    "助成情報.プログラム情報識別子.プログラム情報識別子タイプURI": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.fundingStreamIdentifierTypeURI",
+    "助成情報.助成機関名": "jpcoar:fundingReference.jpcoar:funderName",
+    "助成情報.助成機関名.助成機関名": "jpcoar:fundingReference.jpcoar:funderName.value",
+    "助成情報.助成機関名.言語": "jpcoar:fundingReference.jpcoar:funderName.language",
+    "助成情報.助成機関識別子": "jpcoar:fundingReference.jpcoar:funderIdentifier",
+    "助成情報.助成機関識別子.助成機関識別子": "jpcoar:fundingReference.jpcoar:funderIdentifier.value",
+    "助成情報.助成機関識別子.助成機関識別子URI": "jpcoar:fundingReference.jpcoar:funderIdentifier.funderIdentifierTypeURI",
+    "助成情報.助成機関識別子.助成機関識別子タイプ": "jpcoar:fundingReference.jpcoar:funderIdentifier.funderIdentifierType",
+    "助成情報.研究課題名": "jpcoar:fundingReference.jpcoar:awardTitle",
+    "助成情報.研究課題名.研究課題名": "jpcoar:fundingReference.jpcoar:awardTitle.value",
+    "助成情報.研究課題名.言語": "jpcoar:fundingReference.jpcoar:awardTitle.language",
+    "助成情報.研究課題番号": "jpcoar:fundingReference.jpcoar:awardNumber",
+    "助成情報.研究課題番号.研究課題番号": "jpcoar:fundingReference.jpcoar:awardNumber.value",
+    "助成情報.研究課題番号.研究課題番号URI": "jpcoar:fundingReference.jpcoar:awardNumber.awardURI",
+    "助成情報.研究課題番号.研究課題番号タイプ": "jpcoar:fundingReference.jpcoar:awardNumber.awardNumberType",
+    "原文の言語": "dcndl:originalLanguage",
+    "原文の言語.Original Language": "dcndl:originalLanguage.value",
+    "収録物名": "jpcoar:sourceTitle",
+    "収録物名.収録物名": "jpcoar:sourceTitle.value",
+    "収録物名.言語": "jpcoar:sourceTitle.language",
+    "収録物識別子": "jpcoar:sourceIdentifier",
+    "収録物識別子.収録物識別子": "jpcoar:sourceIdentifier.value",
+    "収録物識別子.収録物識別子タイプ": "jpcoar:sourceIdentifier.identifierType",
+    "号": "jpcoar:issue",
+    "号.号": "jpcoar:issue.value",
+    "大きさ": "dcterms:extent",
+    "大きさ.Extent": "dcterms:extent.value",
+    "大きさ.Language": "dcterms:extent.language",
+    "学位名": "dcndl:degreeName",
+    "学位名.学位名": "dcndl:degreeName.value",
+    "学位名.言語": "dcndl:degreeName.language",
+    "学位授与年月日": "dcndl:dateGranted",
+    "学位授与年月日.学位授与年月日": "dcndl:dateGranted.value",
+    "学位授与機関": "jpcoar:degreeGrantor",
+    "学位授与機関.学位授与機関名": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName",
+    "学位授与機関.学位授与機関名.学位授与機関名": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName.value",
+    "学位授与機関.学位授与機関名.言語": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName.language",
+    "学位授与機関.学位授与機関識別子": "jpcoar:degreeGrantor.jpcoar:nameIdentifier",
+    "学位授与機関.学位授与機関識別子.学位授与機関識別子": "jpcoar:degreeGrantor.jpcoar:nameIdentifier.value",
+    "学位授与機関.学位授与機関識別子.学位授与機関識別子Scheme": "jpcoar:degreeGrantor.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "学位授与番号": "dcndl:dissertationNumber",
+    "学位授与番号.学位授与番号": "dcndl:dissertationNumber.value",
+    "寄与者": "jpcoar:contributor",
+    "寄与者.寄与者タイプ": "jpcoar:contributor.contributorType",
+    "寄与者.寄与者メールアドレス": "jpcoar:contributor.email",
+    "寄与者.寄与者メールアドレス.メールアドレス": "jpcoar:contributor.email.value",
+    "寄与者.寄与者別名": "jpcoar:contributor.jpcoar:contributorAlternative",
+    "寄与者.寄与者別名.別名": "jpcoar:contributor.jpcoar:contributorAlternative.value",
+    "寄与者.寄与者別名.言語": "jpcoar:contributor.jpcoar:contributorAlternative.language",
+    "寄与者.寄与者名": "jpcoar:contributor.jpcoar:givenName",
+    "寄与者.寄与者名.名": "jpcoar:contributor.jpcoar:givenName.value",
+    "寄与者.寄与者名.言語": "jpcoar:contributor.jpcoar:givenName.language",
+    "寄与者.寄与者姓": "jpcoar:contributor.jpcoar:familyName",
+    "寄与者.寄与者姓.姓": "jpcoar:contributor.jpcoar:familyName.value",
+    "寄与者.寄与者姓.言語": "jpcoar:contributor.jpcoar:familyName.language",
+    "寄与者.寄与者姓名": "jpcoar:contributor.jpcoar:contributorName",
+    "寄与者.寄与者姓名.名前タイプ": "jpcoar:contributor.jpcoar:contributorName.nameType",
+    "寄与者.寄与者姓名.姓名": "jpcoar:contributor.jpcoar:contributorName.value",
+    "寄与者.寄与者姓名.言語": "jpcoar:contributor.jpcoar:contributorName.language",
+    "寄与者.寄与者所属": "jpcoar:contributor.jpcoar:affiliation",
+    "寄与者.寄与者所属.所属機関名": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName",
+    "寄与者.寄与者所属.所属機関名.所属機関名": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName.value",
+    "寄与者.寄与者所属.所属機関名.言語": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName.language",
+    "寄与者.寄与者所属.所属機関識別子": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier",
+    "寄与者.寄与者所属.所属機関識別子.所属機関識別子": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.value",
+    "寄与者.寄与者所属.所属機関識別子.所属機関識別子Scheme": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "寄与者.寄与者所属.所属機関識別子.所属機関識別子URI": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierURI",
+    "寄与者.寄与者識別子": "jpcoar:contributor.jpcoar:nameIdentifier",
+    "寄与者.寄与者識別子.寄与者識別子": "jpcoar:contributor.jpcoar:nameIdentifier.value",
+    "寄与者.寄与者識別子.寄与者識別子Scheme": "jpcoar:contributor.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "寄与者.寄与者識別子.寄与者識別子URI": "jpcoar:contributor.jpcoar:nameIdentifier.nameIdentifierURI",
+    "巻": "jpcoar:volume",
+    "巻.巻": "jpcoar:volume.value",
+    "所蔵機関": "jpcoar:holdingAgent",
+    "所蔵機関.所蔵機関名": "jpcoar:holdingAgent.jpcoar:holdingAgentName",
+    "所蔵機関.所蔵機関名.Language": "jpcoar:holdingAgent.jpcoar:holdingAgentName.language",
+    "所蔵機関.所蔵機関名.所蔵機関名": "jpcoar:holdingAgent.jpcoar:holdingAgentName.value",
+    "所蔵機関.所蔵機関識別子": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.value",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子URI": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.nameIdentifierURI",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子スキーマ": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.nameIdentifierScheme",
+    "日付": "datacite:date",
+    "日付.日付": "datacite:date.value",
+    "日付.日付タイプ": "datacite:date.dateType",
+    "日付（リテラル）": "dcterms:date",
+    "日付（リテラル）.日付（リテラル）": "dcterms:date.value",
+    "日付（リテラル）.言語": "dcterms:date.language",
+    "時間的範囲": "dcterms:temporal",
+    "時間的範囲.時間的範囲": "dcterms:temporal.value",
+    "時間的範囲.言語": "dcterms:temporal.language",
+    "書誌情報": "dcterms:medium",
+    "書誌情報.ページ数": "dcterms:medium.numberOfPages",
+    "書誌情報.号": "dcterms:medium.issueNumber",
+    "書誌情報.巻": "dcterms:medium.volumeNumber",
+    "書誌情報.発行日": "dcterms:medium.datePublished",
+    "書誌情報.発行日.日付": "dcterms:medium.datePublished.value",
+    "書誌情報.発行日.日付タイプ": "dcterms:medium.datePublished.dateType",
+    "書誌情報.終了ページ": "dcterms:medium.pageEnd",
+    "書誌情報.開始ページ": "dcterms:medium.pageStart",
+    "書誌情報.雑誌名": "dcterms:medium.name",
+    "書誌情報.雑誌名.タイトル": "dcterms:medium.name.value",
+    "書誌情報.雑誌名.言語": "dcterms:medium.name.language",
+    "権利情報": "dc:rights",
+    "権利情報.権利情報": "dc:rights.value",
+    "権利情報.権利情報Resource": "dc:rights.rdf:resource",
+    "権利情報.言語": "dc:rights.language",
+    "権利者情報": "jpcoar:rightsHolder",
+    "権利者情報.権利者名": "jpcoar:rightsHolder.jpcoar:rightsHolderName",
+    "権利者情報.権利者名.権利者名": "jpcoar:rightsHolder.jpcoar:rightsHolderName.language",
+    "権利者情報.権利者名.言語": "jpcoar:rightsHolder.jpcoar:rightsHolderName.value",
+    "権利者情報.権利者識別子": "jpcoar:rightsHolder.jpcoar:nameIdentifier",
+    "権利者情報.権利者識別子.権利者識別子": "jpcoar:rightsHolder.jpcoar:nameIdentifier.value",
+    "権利者情報.権利者識別子.権利者識別子Scheme": "jpcoar:rightsHolder.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "権利者情報.権利者識別子.権利者識別子URI": "jpcoar:rightsHolder.jpcoar:nameIdentifier.nameIdentifierURI",
+    "版": "dcndl:edition",
+    "版.版": "dcndl:edition.value",
+    "版.言語": "dcndl:edition.language",
+    "物理的形態": "jpcoar:format",
+    "物理的形態.Language": "jpcoar:format.language",
+    "物理的形態.物理的形態": "jpcoar:format.value",
+    "終了ページ": "jpcoar:pageEnd",
+    "終了ページ.終了ページ": "jpcoar:pageEnd.value",
+    "見出し": "headline",
+    "見出し.大見出し": "headline.value",
+    "見出し.小見出し": "headline.alternativeHeadline",
+    "見出し.言語": "headline.language",
+    "言語": "dc:language",
+    "言語.言語": "dc:language.value",
+    "識別子": "jpcoar:identifier",
+    "識別子.識別子": "jpcoar:identifier.value",
+    "識別子.識別子タイプ": "jpcoar:identifier.identifierType",
+    "資源タイプ": "dc:type",
+    "資源タイプ.資源タイプ": "dc:type.value",
+    "資源タイプ.資源タイプ識別子": "dc:type.rdf:resource",
+    "部編名": "dcndl:volumeTitle",
+    "部編名.Language": "dcndl:volumeTitle.language",
+    "部編名.部編名": "dcndl:volumeTitle.value",
+    "開始ページ": "jpcoar:pageStart",
+    "開始ページ.開始ページ": "jpcoar:pageStart.value",
+    "関連情報": "jpcoar:relation",
+    "関連情報.関連タイプ": "jpcoar:relation.relationType",
+    "関連情報.関連名称": "jpcoar:relation.jpcoar:relatedTitle",
+    "関連情報.関連名称.言語": "jpcoar:relation.jpcoar:relatedTitle.language",
+    "関連情報.関連名称.関連名称": "jpcoar:relation.jpcoar:relatedTitle.value",
+    "関連情報.関連識別子": "jpcoar:relation.jpcoar:relatedIdentifier",
+    "関連情報.関連識別子.識別子タイプ": "jpcoar:relation.jpcoar:relatedIdentifier.identifierType",
+    "関連情報.関連識別子.関連識別子": "jpcoar:relation.jpcoar:relatedIdentifier.value"
+}
+```
+
+### Edit or delete a JSON-LD mapping
+
+1.  In the "List" tab, click the edit button of the mapping definition that you want to edit or delete.
+
+2.  The registered content appears. Edit the content as necessary.
+
+    To save the edited content, click "Save". To delete the mapping, click "Delete". When you click "Delete", the confirmation dialog box "Are you sure you want to delete it?" appears. Click "Delete" to delete the mapping.
+
+Notes:
+
+  - If there are activities awaiting approval in the workflow of a SWORD API "JSON-LD" setting that uses this mapping, you cannot edit or delete the mapping. When you open the edit screen, the message "There are unapproved items in the workflow using this application. Until all are approved, no changes can be made to the configuration." appears, and "Save" and "Delete" are disabled. Process (approve or reject) all the activities awaiting approval before you perform the operation.
+
+  - If this mapping is used in a SWORD API "JSON-LD" setting, you cannot change "Item Type". When you open the edit screen, the message "This mapping is currently used by the SWORD API, so you cannot change the item type selection." appears, and you cannot select "Item Type" (you can still edit the name and the mapping).
+
+### About WEKO-specific properties (wk:)
+
+In metadata in the JSON-LD format (JSON-LD registration through the SWORD API, and ro-crate-metadata.json imported with RO-Crate import), you can describe WEKO-specific properties (prefix "wk:") that specify how to register items, in addition to the metadata of the item type. These properties do not need to be defined in the JSON-LD mapping. For the list of the properties, see "[WEKO-specific properties (wk:)](#weko-specific-properties-wk)".
+
+[v2.1.0] When metadata in the JSON-LD format is taken in, you can replace specified strings in the metadata before registration for each JSON-LD mapping used. For details, see "[Replace metadata strings on import](#replace-metadata-strings-on-import)".
+
+### Troubleshooting the JSON-LD mapping
+
+#### "公開日" is required. / "PubDate" is not in itemtype.
+
+In some environments, when you try to save the JSON-LD mapping of the default item type (full), an error dialog box containing the messages '"公開日" is required.' and '"PubDate" is not in itemtype.' appears.
+
+In that case, the JSON-LD mapping contains the following line.
+
+```
+"PubDate": "datePublished",
+```
+
+Rewrite it as follows, and save the change.
+
+```
+"公開日": "datePublished",
+```
+
+The error no longer appears.
+
+#### A large number of error messages such as '"Title" is required.' appear
+
+When you try to save the JSON-LD mapping of the default item type (full), a large number of error messages such as '"Title" is required.' may appear.
+
+In that case, copying and saving the following JSON-LD mapping may reduce the error messages.
+
+```
+{
+    "APC": "rioxxterms:apc",
+    "版": "dcndl:edition",
+    "Date": "datacite:date",
+    "File": "hasPart",
+    "Title": "dc:title",
+    "Rights": "dc:rights",
+    "APC.APC": "rioxxterms:apc.value",
+    "Creator": "jpcoar:creator",
+    "Heading": "headline",
+    "PubDate": "datePublished",
+    "Subject": "jpcoar:subject",
+    "Version": "datacite:version",
+    "版.版": "dcndl:edition.value",
+    "Language": "dc:language",
+    "Page End": "jpcoar:pageEnd",
+    "Relation": "jpcoar:relation",
+    "Temporal": "dcterms:temporal",
+    "Publisher": "dc:publisher",
+    "大きさ": "dcterms:extent",
+    "部編名": "dcndl:volumeTitle",
+    "Conference": "jpcoar:conference",
+    "Identifier": "jpcoar:identifier",
+    "Page Start": "jpcoar:pageStart",
+    "版.言語": "dcndl:edition.language",
+    "Contributor": "jpcoar:contributor",
+    "Date.日付": "datacite:date.value",
+    "Degree Name": "dcndl:degreeName",
+    "Description": "datacite:description",
+    "File.日付": "hasPart.datacite:date",
+    "Date Granted": "dcndl:dateGranted",
+    "Geo Location": "datacite:geoLocation",
+    "Issue Number": "jpcoar:issue",
+    "Source Title": "jpcoar:sourceTitle",
+    "Title.言語": "dc:title.language",
+    "Version Type": "oaire:version",
+    "カタログ": "jpcoar:catalog",
+    "所蔵機関": "jpcoar:holdingAgent",
+    "Access Rights": "dcterms:accessRights",
+    "Resource Type": "dc:type",
+    "Rights Holder": "jpcoar:rightsHolder",
+    "Rights.言語": "dc:rights.language",
+    "Volume Number": "jpcoar:volume",
+    "Degree Grantor": "jpcoar:degreeGrantor",
+    "File.サイズ": "hasPart.jpcoar:extent",
+    "File.本文URL": "hasPart.jpcoar:URI",
+    "Heading.言語": "headline.language",
+    "Subject.主題": "jpcoar:subject.value",
+    "Subject.言語": "jpcoar:subject.language",
+    "Language.言語": "dc:language.value",
+    "Number of Pages": "jpcoar:numPages",
+    "Temporal.言語": "dcterms:temporal.language",
+    "出版者情報": "jpcoar:publisher",
+    "原文の言語": "dcndl:originalLanguage",
+    "物理的形態": "jpcoar:format",
+    "Issue Number.号": "jpcoar:issue.value",
+    "Publisher.言語": "dc:publisher.language",
+    "大きさ.Extent": "dcterms:extent.value",
+    "Alternative Title": "dcterms:alternative",
+    "Conference.回次": "jpcoar:conference.jpcoar:conferenceSequence",
+    "File.アクセス": "hasPart.dcterms:accessRights",
+    "File.グループ": "hasPart.department",
+    "File.表示形式": "hasPart.jpcoar:format",
+    "Funding Reference": "jpcoar:fundingReference",
+    "Source Identifier": "jpcoar:sourceIdentifier",
+    "Subject.主題URI": "jpcoar:subject.subjectURI",
+    "Volume Number.巻": "jpcoar:volume.value",
+    "カタログ.Thumbnail": "jpcoar:catalog.jpcoar:file",
+    "Degree Name.言語": "dcndl:degreeName.language",
+    "Description.言語": "datacite:description.language",
+    "File.日付.日付": "hasPart.datacite:date.value",
+    "Title.タイトル": "dc:title.value",
+    "カタログ.Title": "jpcoar:catalog.dc:title",
+    "大きさ.Language": "dcterms:extent.language",
+    "部編名.Language": "dcndl:volumeTitle.language",
+    "Dissertation Number": "dcndl:dissertationNumber",
+    "Publisher.出版者": "dc:publisher.value",
+    "Rights.権利情報": "dc:rights.value",
+    "Source Title.言語": "jpcoar:sourceTitle.language",
+    "カタログ.Rights": "jpcoar:catalog.dc:rights",
+    "部編名.部編名": "dcndl:volumeTitle.value",
+    "Conference.会議名": "jpcoar:conference.jpcoar:conferenceName",
+    "Conference.開催国": "jpcoar:conference.jpcoar:conferenceCountry",
+    "Conference.開催地": "jpcoar:conference.jpcoar:conferencePlace",
+    "Creator.作成者名": "jpcoar:creator.jpcoar:givenName",
+    "Creator.作成者姓": "jpcoar:creator.jpcoar:familyName",
+    "Date.日付タイプ": "datacite:date.dateType",
+    "File.ファイル名": "hasPart.name",
+    "File.ライセンス": "hasPart.license",
+    "Heading.大見出し": "headline.value",
+    "Heading.小見出し": "headline.alternativeHeadline",
+    "Identifier.識別子": "jpcoar:identifier.value",
+    "Subject.主題Scheme": "jpcoar:subject.subjectScheme",
+    "カタログ.License": "jpcoar:catalog.jpcoar:license",
+    "カタログ.Subject": "jpcoar:catalog.jpcoar:subject",
+    "Degree Name.学位名": "dcndl:degreeName.value",
+    "Relation.関連名称": "jpcoar:relation.jpcoar:relatedTitle",
+    "Conference.主催機関": "jpcoar:conference.jpcoar:conferenceSponsor",
+    "Conference.開催会場": "jpcoar:conference.jpcoar:conferenceVenue",
+    "Conference.開催期間": "jpcoar:conference.jpcoar:conferenceDate.language",
+    "Creator.作成者別名": "jpcoar:creator.jpcoar:creatorAlternative",
+    "Creator.作成者姓名": "jpcoar:creator.jpcoar:creatorName",
+    "Creator.作成者所属": "jpcoar:creator.jpcoar:affiliation",
+    "File.フォーマット": "hasPart.jpcoar:mimeType",
+    "Identifier Registration": "jpcoar:identifierRegistration",
+    "カタログ.Identifier": "jpcoar:catalog.jpcoar:identifier",
+    "Alternative Title.言語": "dcterms:alternative.language",
+    "Contributor.寄与者名": "jpcoar:contributor.jpcoar:givenName",
+    "Contributor.寄与者姓": "jpcoar:contributor.jpcoar:familyName",
+    "Creator.作成者名.名": "jpcoar:creator.jpcoar:givenName.value",
+    "Creator.作成者姓.姓": "jpcoar:creator.jpcoar:familyName.value",
+    "Description.内容記述": "datacite:description.value",
+    "File.サイズ.サイズ": "hasPart.jpcoar:extent.value",
+    "File.公開日.タイプ": "$Available",
+    "File.公開日.公開日": "hasPart.datePublished",
+    "File.本文URL.ラベル": "hasPart.@id",
+    "File.本文URL.本文URL": "hasPart.jpcoar:URI.value",
+    "Page End.終了ページ": "jpcoar:pageEnd.value",
+    "Relation.関連タイプ": "jpcoar:relation.relationType",
+    "Relation.関連識別子": "jpcoar:relation.jpcoar:relatedIdentifier",
+    "Temporal.時間的範囲": "dcterms:temporal.value",
+    "カタログ.Hosting Institution": "jpcoar:catalog.jpcoar:contributor",
+    "カタログ.Descriptions": "jpcoar:catalog.datacite:description",
+    "カタログ.Title.Title": "jpcoar:catalog.dc:title.value",
+    "原文の言語.Original Language": "dcndl:originalLanguage.language",
+    "日付（リテラル）": "dcterms:date",
+    "物理的形態.Language": "jpcoar:format.language",
+    "Bibliographic Information": "dcterms:medium",
+    "Source Title.収録物名": "jpcoar:sourceTitle.value",
+    "出版者情報.出版地": "jpcoar:publisher.dcndl:location",
+    "Creator.作成者タイプ": "jpcoar:creator.creatorType",
+    "Creator.作成者識別子": "jpcoar:creator.jpcoar:nameIdentifier",
+    "File.バージョン情報": "hasPart.datacite:version",
+    "Page Start.開始ページ": "jpcoar:pageStart.value",
+    "Rights Holder.権利者名": "jpcoar:rightsHolder.jpcoar:rightsHolderName",
+    "カタログ.Access Rights": "jpcoar:catalog.dcterms:accessRights",
+    "カタログ.Thumbnail.Thumbnail URI.Thumbnail URI": "jpcoar:catalog.jpcoar:file.jpcoar:URI",
+    "カタログ.Rights.Rights": "jpcoar:catalog.dc:rights.value",
+    "Conference.会議名.言語": "jpcoar:conference.jpcoar:conferenceName.language",
+    "Conference.開催地.言語": "jpcoar:conference.jpcoar:conferencePlace.language",
+    "Contributor.寄与者別名": "jpcoar:contributor.jpcoar:contributorAlternative",
+    "Contributor.寄与者姓名": "jpcoar:contributor.jpcoar:contributorName",
+    "Contributor.寄与者所属": "jpcoar:contributor.jpcoar:affiliation",
+    "Creator.作成者名.言語": "jpcoar:creator.jpcoar:givenName.language",
+    "Creator.作成者姓.言語": "jpcoar:creator.jpcoar:familyName.language",
+    "File.日付.日付タイプ": "hasPart.datacite:date.dateType",
+    "Rights.権利情報Resource": "dc:rights.rdf:resource",
+    "カタログ.Title.Language": "jpcoar:catalog.dc:title.language",
+    "Contributor.寄与者名.名": "jpcoar:contributor.jpcoar:givenName.value",
+    "Contributor.寄与者姓.姓": "jpcoar:contributor.jpcoar:familyName.value",
+    "Number of Pages.ページ数": "jpcoar:numPages.value",
+    "Relation.関連名称.言語": "jpcoar:relation.jpcoar:relatedTitle.language",
+    "Version Type.出版タイプ": "oaire:version.value",
+    "Version Type.査読の有無": "oaire:version.itemReviewed",
+    "カタログ.License.License": "jpcoar:catalog.jpcoar:license.value",
+    "カタログ.Rights.Language": "jpcoar:catalog.dc:rights.language",
+    "カタログ.Subject.Subject": "jpcoar:catalog.jpcoar:subject.value",
+    "出版者情報.出版者名": "jpcoar:publisher.jpcoar:publisherName",
+    "所蔵機関.所蔵機関名": "jpcoar:holdingAgent.jpcoar:holdingAgentName",
+    "Access Rights.アクセス権": "dcterms:accessRights.value",
+    "Bibliographic Information.号": "dcterms:medium.issueNumber",
+    "Bibliographic Information.巻": "dcterms:medium.volumeNumber",
+    "Identifier.識別子タイプ": "jpcoar:identifier.identifierType",
+    "Resource Type.資源タイプ": "dc:type.value",
+    "Version.バージョン情報": "datacite:version.value",
+    "カタログ.Thumbnail.Thumbnail URI.Object Type": "jpcoar:catalog.jpcoar:file.objectType",
+    "カタログ.License.Language": "jpcoar:catalog.jpcoar:license.language",
+    "カタログ.Subject.Language": "jpcoar:catalog.jpcoar:subject.language",
+    "Conference.主催機関.言語": "jpcoar:conference.jpcoar:conferenceSponsor.language",
+    "Conference.会議名.会議名": "jpcoar:conference.jpcoar:conferenceName.value",
+    "Conference.開催会場.言語": "jpcoar:conference.jpcoar:conferenceVenue.language",
+    "Conference.開催地.開催地": "jpcoar:conference.jpcoar:conferencePlace.value",
+    "Conference.開催期間.言語": "jpcoar:conference.jpcoar:conferenceDate",
+    "Contributor.寄与者タイプ": "jpcoar:contributor.contributorType",
+    "Contributor.寄与者識別子": "jpcoar:contributor.jpcoar:nameIdentifier",
+    "Creator.作成者別名.別名": "jpcoar:creator.jpcoar:creatorAlternative.value",
+    "Creator.作成者別名.言語": "jpcoar:creator.jpcoar:creatorAlternative.language",
+    "Creator.作成者姓名.姓名": "jpcoar:creator.jpcoar:creatorName.value",
+    "Creator.作成者姓名.言語": "jpcoar:creator.jpcoar:creatorName.language",
+    "データセットシリーズ": "jpcoar:datasetSeries",
+    "Contributor.寄与者名.言語": "jpcoar:contributor.jpcoar:givenName.language",
+    "Contributor.寄与者姓.言語": "jpcoar:contributor.jpcoar:familyName.language",
+    "出版者情報.出版者注記": "jpcoar:publisher.jpcoar:publisherDescription",
+    "日付（リテラル）.言語": "dcterms:date.language",
+    "物理的形態.物理的形態": "jpcoar:format.value",
+    "Access Rights.アクセス権URI": "dcterms:accessRights.rdf:resource",
+    "Identifier Registration.ID登録": "jpcoar:identifierRegistration.value",
+    "Rights Holder.権利者識別子": "jpcoar:rightsHolder.jpcoar:nameIdentifier",
+    "カタログ.Rights.RDF Resource": "jpcoar:catalog.dc:rights.rdf:resource",
+    "カタログ.Subject.Subject URI": "jpcoar:catalog.jpcoar:subject.subjectURI",
+    "Conference.開催期間.終了年": "jpcoar:conference.jpcoar:conferenceDate.endYear",
+    "Conference.開催期間.終了日": "jpcoar:conference.jpcoar:conferenceDate.endDay",
+    "Conference.開催期間.終了月": "jpcoar:conference.jpcoar:conferenceDate.endMonth",
+    "Conference.開催期間.開始年": "jpcoar:conference.jpcoar:conferenceDate.startYear",
+    "Conference.開催期間.開始日": "jpcoar:conference.jpcoar:conferenceDate.startDay",
+    "Conference.開催期間.開始月": "jpcoar:conference.jpcoar:conferenceDate.startMonth",
+    "Description.内容記述タイプ": "datacite:description.descriptionType",
+    "Funding Reference.助成機関名": "jpcoar:fundingReference.jpcoar:funderName",
+    "Funding Reference.研究課題名": "jpcoar:fundingReference.jpcoar:awardTitle",
+    "Rights Holder.権利者名.言語": "jpcoar:rightsHolder.jpcoar:rightsHolderName.value",
+    "カタログ.Descriptions.Language": "jpcoar:catalog.datacite:description.language",
+    "カタログ.License.License Type": "jpcoar:catalog.jpcoar:license.licenseType",
+    "カタログ.License.RDF Resource": "jpcoar:catalog.jpcoar:license.rdf:resource",
+    "原文の言語.Original Language": "dcndl:originalLanguage.value",
+    "Contributor.寄与者別名.別名": "jpcoar:contributor.jpcoar:contributorAlternative.value",
+    "Contributor.寄与者別名.言語": "jpcoar:contributor.jpcoar:contributorAlternative.language",
+    "Contributor.寄与者姓名.姓名": "jpcoar:contributor.jpcoar:contributorName.value",
+    "Contributor.寄与者姓名.言語": "jpcoar:contributor.jpcoar:contributorName.language",
+    "Date Granted.学位授与年月日": "dcndl:dateGranted.value",
+    "Geo Location.位置情報（点）": "datacite:geoLocation.datacite:geoLocationPoint",
+    "Relation.関連名称.関連名称": "jpcoar:relation.jpcoar:relatedTitle.value",
+    "カタログ.Identifier.Identifier": "jpcoar:catalog.jpcoar:identifier.value",
+    "所蔵機関.所蔵機関識別子": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier",
+    "Bibliographic Information.発行日": "dcterms:medium.datePublished",
+    "Bibliographic Information.雑誌名": "dcterms:medium.name",
+    "カタログ.Subject.Subject Scheme": "jpcoar:catalog.jpcoar:subject.subjectScheme",
+    "出版者情報.出版地.出版地": "jpcoar:publisher.dcndl:location.value",
+    "出版者情報.出版者名.言語": "jpcoar:publisher.jpcoar:publisherName.language",
+    "Conference.主催機関.主催機関": "jpcoar:conference.jpcoar:conferenceSponsor.value",
+    "Conference.開催会場.開催会場": "jpcoar:conference.jpcoar:conferenceVenue.value",
+    "Conference.開催期間.開催期間": "jpcoar:conference.jpcoar:conferenceDate.value",
+    "Degree Grantor.学位授与機関名": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName",
+    "Funding Reference.研究課題番号": "jpcoar:fundingReference.jpcoar:awardNumber",
+    "Source Identifier.収録物識別子": "jpcoar:sourceIdentifier.value",
+    "Version Type.出版タイプResource": "oaire:version.rdf:resource",
+    "カタログ.Descriptions.Description": "jpcoar:catalog.datacite:description.value",
+    "Geo Location.位置情報（空間）": "datacite:geoLocation.datacite:geoLocationBox",
+    "所蔵機関.所蔵機関名.Language": "jpcoar:holdingAgent.jpcoar:holdingAgentName.language",
+    "Bibliographic Information.ページ数": "dcterms:medium.numberOfPages",
+    "Creator.作成者メールアドレス": "jpcoar:creator.email",
+    "Dissertation Number.学位授与番号": "dcndl:dissertationNumber.value",
+    "Resource Type.資源タイプ識別子": "dc:type.rdf:resource",
+    "出版者情報.出版者注記.言語": "jpcoar:publisher.jpcoar:publisherDescription.language",
+    "Creator.作成者姓名.名前タイプ": "jpcoar:creator.jpcoar:creatorName.nameType",
+    "Creator.作成者所属.所属機関名": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName",
+    "Funding Reference.プログラム情報": "jpcoar:fundingReference.jpcoar:fundingStream",
+    "Funding Reference.助成機関識別子": "jpcoar:fundingReference.jpcoar:funderIdentifier",
+    "Rights Holder.権利者名.権利者名": "jpcoar:rightsHolder.jpcoar:rightsHolderName.language",
+    "カタログ.Access Rights.アクセス権URI": "jpcoar:catalog.dcterms:accessRights.rdf:resource",
+    "カタログ.Identifier.Identifier Type": "jpcoar:catalog.jpcoar:identifier.identifierType",
+    "Funding Reference.助成機関名.言語": "jpcoar:fundingReference.jpcoar:funderName.language",
+    "Funding Reference.研究課題名.言語": "jpcoar:fundingReference.jpcoar:awardTitle.language",
+    "Relation.関連識別子.関連識別子": "jpcoar:relation.jpcoar:relatedIdentifier.value",
+    "カタログ.Access Rights.アクセス権": "jpcoar:catalog.dcterms:accessRights.value",
+    "Bibliographic Information.終了ページ": "dcterms:medium.pageEnd",
+    "Bibliographic Information.開始ページ": "dcterms:medium.pageStart",
+    "Geo Location.位置情報（点）.経度": "datacite:geoLocation.datacite:geoLocationPoint.datacite:pointLongitude",
+    "Geo Location.位置情報（点）.緯度": "datacite:geoLocation.datacite:geoLocationPoint.datacite:pointLatitude",
+    "Identifier Registration.ID登録タイプ": "jpcoar:identifierRegistration.identifierType",
+    "カタログ.Hosting Institution.Hosting Institution Name": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName",
+    "カタログ.Hosting Institution.Hosting Institution Type": "jpcoar:catalog.jpcoar:contributor.contributorType",
+    "カタログ.Descriptions.Description Type": "jpcoar:catalog.datacite:description.descriptionType",
+    "出版者情報.出版者名.出版者名": "jpcoar:publisher.jpcoar:publisherName.value",
+    "Alternative Title.その他のタイトル": "dcterms:alternative.value",
+    "Bibliographic Information.発行日.日付": "dcterms:medium.datePublished.value",
+    "Bibliographic Information.雑誌名.言語": "dcterms:medium.name.language",
+    "Contributor.寄与者メールアドレス": "jpcoar:contributor.email",
+    "Degree Grantor.学位授与機関識別子": "jpcoar:degreeGrantor.jpcoar:nameIdentifier",
+    "File.本文URL.オブジェクトタイプ": "hasPart.jpcoar:URI.objectType",
+    "Contributor.寄与者姓名.名前タイプ": "jpcoar:contributor.jpcoar:contributorName.nameType",
+    "Contributor.寄与者所属.所属機関名": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName",
+    "Degree Grantor.学位授与機関名.言語": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName.language",
+    "Geo Location.位置情報（自由記述）": "datacite:geoLocation.datacite:geoLocationPlace",
+    "Relation.関連識別子.識別子タイプ": "jpcoar:relation.jpcoar:relatedIdentifier.identifierType",
+    "所蔵機関.所蔵機関名.所蔵機関名": "jpcoar:holdingAgent.jpcoar:holdingAgentName.value",
+    "Creator.作成者所属.所属機関識別子": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier",
+    "Creator.作成者識別子.作成者識別子": "jpcoar:creator.jpcoar:nameIdentifier.value",
+    "Source Identifier.収録物識別子タイプ": "jpcoar:sourceIdentifier.identifierType",
+    "データセットシリーズ.Dataset Series": "jpcoar:datasetSeries.value",
+    "Creator.作成者所属.所属機関名.言語": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName.language",
+    "Funding Reference.プログラム情報.言語": "jpcoar:fundingReference.jpcoar:fundingStream.language",
+    "出版者情報.出版地（国名コード）": "jpcoar:publisher.dcndl:publicationPlace",
+    "出版者情報.出版者注記.出版者注記": "jpcoar:publisher.jpcoar:publisherDescription.value",
+    "Bibliographic Information.雑誌名.タイトル": "dcterms:medium.name.value",
+    "Creator.作成者識別子.作成者識別子URI": "jpcoar:creator.jpcoar:nameIdentifier.nameIdentifierURI",
+    "Funding Reference.プログラム情報識別子": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier",
+    "Contributor.寄与者所属.所属機関識別子": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier",
+    "Contributor.寄与者識別子.寄与者識別子": "jpcoar:contributor.jpcoar:nameIdentifier.value",
+    "Funding Reference.助成機関名.助成機関名": "jpcoar:fundingReference.jpcoar:funderName.value",
+    "Funding Reference.研究課題名.研究課題名": "jpcoar:fundingReference.jpcoar:awardTitle.value",
+    "日付（リテラル）.日付（リテラル）": "dcterms:date.value",
+    "Contributor.寄与者所属.所属機関名.言語": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName.language",
+    "Geo Location.位置情報（空間）.北部緯度": "datacite:geoLocation.datacite:geoLocationBox.datacite:northBoundLatitude",
+    "Geo Location.位置情報（空間）.南部緯度": "datacite:geoLocation.datacite:geoLocationBox.datacite:southBoundLatitude",
+    "Geo Location.位置情報（空間）.東部経度": "datacite:geoLocation.datacite:geoLocationBox.datacite:eastBoundLongitude",
+    "Geo Location.位置情報（空間）.西部経度": "datacite:geoLocation.datacite:geoLocationBox.datacite:westBoundLongitude",
+    "カタログ.Hosting Institution.Hosting Institution Name.Language": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName.language",
+    "Bibliographic Information.発行日.日付タイプ": "dcterms:medium.datePublished.dateType",
+    "Creator.作成者識別子.作成者識別子Scheme": "jpcoar:creator.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "Rights Holder.権利者識別子.権利者識別子": "jpcoar:rightsHolder.jpcoar:nameIdentifier.value",
+    "Contributor.寄与者識別子.寄与者識別子URI": "jpcoar:contributor.jpcoar:nameIdentifier.nameIdentifierURI",
+    "Rights Holder.権利者識別子.権利者識別子URI": "jpcoar:rightsHolder.jpcoar:nameIdentifier.nameIdentifierURI",
+    "Contributor.寄与者識別子.寄与者識別子Scheme": "jpcoar:contributor.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "Creator.作成者所属.所属機関名.所属機関名": "jpcoar:creator.jpcoar:affiliation.jpcoar:affiliationName.value",
+    "Funding Reference.研究課題番号.研究課題番号": "jpcoar:fundingReference.jpcoar:awardNumber.value",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.value",
+    "Rights Holder.権利者識別子.権利者識別子Scheme": "jpcoar:rightsHolder.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "Degree Grantor.学位授与機関名.学位授与機関名": "jpcoar:degreeGrantor.jpcoar:degreeGrantorName.value",
+    "Funding Reference.助成機関識別子.助成機関識別子タイプ": "jpcoar:fundingReference.jpcoar:funderIdentifier.funderIdentifierType",
+    "Funding Reference.研究課題番号.研究課題番号URI": "jpcoar:fundingReference.jpcoar:awardNumber.awardURI",
+    "カタログ.Hosting Institution.Hosting Institution Name.Hosting Institution Name": "jpcoar:catalog.jpcoar:contributor.jpcoar:contributorName.value",
+    "Contributor.寄与者所属.所属機関名.所属機関名": "jpcoar:contributor.jpcoar:affiliationjpcoar:affiliationName.value",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子URI": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.nameIdentifierURI",
+    "Creator.作成者メールアドレス.メールアドレス": "jpcoar:creator.email.value",
+    "Funding Reference.プログラム情報.プログラム情報": "jpcoar:fundingReference.jpcoar:fundingStream.value",
+    "Funding Reference.助成機関識別子.助成機関識別子": "jpcoar:fundingReference.jpcoar:funderIdentifier.value",
+    "Contributor.寄与者メールアドレス.メールアドレス": "jpcoar:contributor.email.value",
+    "Funding Reference.研究課題番号.研究課題番号タイプ": "jpcoar:fundingReference.jpcoar:awardNumber.awardNumberType",
+    "Creator.作成者所属.所属機関識別子.所属機関識別子": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.value",
+    "所蔵機関.所蔵機関識別子.所蔵機関識別子スキーマ": "jpcoar:holdingAgent.jpcoar:holdingAgentNameIdentifier.nameIdentifierScheme",
+    "Creator.作成者所属.所属機関識別子.所属機関識別子URI": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierURI",
+    "Degree Grantor.学位授与機関識別子.学位授与機関識別子": "jpcoar:degreeGrantor.jpcoar:nameIdentifier.value",
+    "Contributor.寄与者所属.所属機関識別子.所属機関識別子": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.value",
+    "Creator.作成者所属.所属機関識別子.所属機関識別子Scheme": "jpcoar:creator.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "Contributor.寄与者所属.所属機関識別子.所属機関識別子URI": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierURI",
+    "Geo Location.位置情報（自由記述）.位置情報（自由記述）": "datacite:geoLocation.datacite:geoLocationPlace.value",
+    "Degree Grantor.学位授与機関識別子.学位授与機関識別子Scheme": "jpcoar:degreeGrantor.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "Contributor.寄与者所属.所属機関識別子.所属機関識別子Scheme": "jpcoar:contributor.jpcoar:affiliation.jpcoar:nameIdentifier.nameIdentifierScheme",
+    "出版者情報.出版地（国名コード）.出版地（国名コード）": "jpcoar:publisher.dcndl:publicationPlace.value",
+    "Funding Reference.プログラム情報識別子.プログラム情報識別子": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.value",
+    "Funding Reference.プログラム情報識別子.プログラム情報識別子タイプ": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.fundingStreamIdentifierType",
+    "Funding Reference.プログラム情報識別子.プログラム情報識別子タイプURI": "jpcoar:fundingReference.jpcoar:fundingStreamIdentifier.fundingStreamIdentifierTypeURI"
+}
+```
+
+#### "xxxx" is required.
+
+This error message appears when the mapping for an element that is required in the item type is missing or incorrect. The required elements differ depending on the settings of the item type. Examples are as follows.
+
+  - PubDate
+
+  - 資源タイプ (Resource Type)
+
+  - 資源タイプ.資源タイプ識別子 (Resource Type.Resource Type Identifier)
+
+  - 資源タイプ.資源タイプ (Resource Type.Resource Type)
+
+Add the mapping for "xxxx" according to the error message.
+
+#### "xxxx" is not in itemtype.
+
+This error message appears when an item type element specified in the mapping does not exist in the item type. If a similar item type element exists, a hint appears, as in '"xxxx" is not in itemtype, did you mean "yyyy"?'.
+
+For example, if the label of the title property is set to "タイトルa", the following mapping causes an error.
+
+```
+"タイトル": "dc:title",
+"タイトル.言語": "dc:title.language",
+"タイトル.タイトル": "dc:title.value",   
+```
+
+In this case, you can resolve the error by correcting the mapping as follows.
+
+```
+"タイトルa": "dc:title",
+"タイトルa.言語": "dc:title.language",
+"タイトルa.タイトル": "dc:title.value",   
+```
+
+## Set up the RO-Crate mapping
+
+This section explains how to set up the mapping between an item type and RO-Crate, which is used to output the metadata of items in the RO-Crate format (JSON-LD). You set up one mapping for each item type.
+
+The mapping set up in this screen is used to convert the metadata of items into the RO-Crate format in the APIs that return items in the RO-Crate format (the item search API "GET /api/v1/records", the search result list output API "POST /api/v1/records/list", and the item detail API "GET /api/v1/records/&lt;item ID&gt;").
+
+  - Items of an item type for which no RO-Crate mapping is set up are not included in the search targets of the item search API and the search result list output API.
+
+  - If you retrieve an item of an item type for which no RO-Crate mapping is set up with the item detail API, an error occurs.
+
+The RO-Crate mapping in this screen is a separate setting from the JSON-LD mapping ("Item Types" \> "JSON-LD Mapping"). The JSON-LD mapping is used when items are taken in (input) through the SWORD API or "RO-Crate Import", and the RO-Crate mapping is used when items are output. The mapping you select in "Select Mapping" on the "RO-Crate Import" screen is a JSON-LD mapping; the RO-Crate mapping in this screen is not used there (see "[Import items in the RO-Crate format](#import-items-in-the-ro-crate-format)").
+
+  - Available roles: System administrator, Repository administrator
+
+### Elements in the RO-Crate Mapping screen
+
+To access the mapping screen, click "Item Types" and then click "RO-Crate Mapping". If no item type is registered, "You do not even have an itemtype." appears.
+
+Table 2-6. The elements in the "RO-Crate Mapping" screen
+
+| Element | Description |
+|---|---|
+| "Item Type" | Select the item type for which you set up the mapping from the drop-down list. The latest version of each item type is shown in the "*item type name*(*tag*)" format. When you switch the selection, the registered mapping of the selected item type appears. |
+| "Layer" - "Number of layers" | Specify the number of layers of the tree structure. The first layer is fixed to "root". Increasing the number adds an input field for a layer name, and decreasing it removes the input field of the last layer. |
+| "Layer" - Layer name | Enter the name of each layer. The first layer name you add is output as the entity type (additionalType) of RO-Crate for the nodes in the first layer of the tree structure, the second layer name for the nodes in the second layer, and so on. |
+| "Tree structure" | The structure of the entities output to RO-Crate. "root" (the root dataset that represents the whole item) and "file" (the files of the item) are fixed nodes that cannot be renamed or deleted. Click "Add" to add a child node at that position, and enter the node name in the text box. Click "×" to delete a node. When you select the radio button of a node, you can edit the node name and the mapping of that node at the bottom of the screen. |
+| "Node name" | The name of the node selected in the tree structure. "root" and "file" cannot be edited. |
+| Localization Settings | Enter the name of the selected node for each registered language. On output, the name in the language specified in the API request is output. If the name in that language is not entered, the "Node name" is output. |
+| "Mapping" | Set up the correspondence between RO-Crate properties (left column) and item type elements (right column) for the selected node. The path of the node is shown in the header of the left column, and the item type name in the header of the right column.<br>- "Add": Adds a mapping row. Select an RO-Crate property from the drop-down list in the left column, and select an item type element (down to the child element, if any) from the drop-down list in the right column. Clicking "Add" in a row of the right column lets you map multiple item type elements to one RO-Crate property.<br>- "Add static value": Adds a row that outputs the entered fixed value regardless of the metadata of the item.<br>- "×": Deletes the row or the item type element.<br>- "Specify language": When checked, you can specify two elements, "Value" and "Language". On output, the value whose language matches the language specified in the API request is output (if there is no match, the English value; if there is no English value either, the first value).<br>- "Specify list index": Appears for repeatable elements. When checked and a number is entered, only the value with the specified number is output (numbers start from 0).<br>The choices of RO-Crate properties are properties for datasets for "root" and the added nodes, and properties for files for "file". The mapping of "file" is applied to each file of the item. |
+| "Save" | Saves the entire mapping (layers, tree structure, and the mapping of each node) of the selected item type. |
+
+### Create or edit an RO-Crate mapping
+
+1.  Click "Item Types", and then click "RO-Crate Mapping".
+
+    The "RO-Crate Mapping" screen appears.
+
+2.  From the "Item Type" drop-down list, select the item type for which you set up the mapping.
+
+    If a mapping has already been registered, the registered content appears.
+
+3.  If necessary, specify "Number of layers" and enter the name of each layer.
+
+4.  In "Tree structure", click "Add" to add nodes as necessary, and enter the node names.
+
+5.  Select the radio button of the node for which you set up the mapping.
+
+    For nodes other than "root" and "file", enter the name in "Node name" and Localization Settings.
+
+6.  Click "Add" (or "Add static value") in "Mapping" to add a row, and specify an RO-Crate property and an item type element (or a static value).
+
+7.  Repeat steps 5 and 6 for each node for which you set up the mapping.
+
+8.  Click "Save".
+
+    The input is checked, and if there is no problem, the settings are saved. "Successfully saved new mapping." appears at the top of the screen.
+
+    If the input is incomplete, a message in "Table 2-7. Error messages of the RO-Crate mapping" appears in the corresponding input field, and the settings are not saved.
+
+Table 2-7. Error messages of the RO-Crate mapping
+
+| No. | Message | Cause |
+|---|---|---|
+| 1 | Error : Layer name is blank. | A layer name is not entered. |
+| 2 | Error : Node name is blank. | A node name in the tree structure or the "Node name" is not entered. |
+| 3 | Error : RO-Crate property is blank. | An RO-Crate property is not selected in a mapping row. |
+| 4 | Error : Item property is blank. | An item type element is not selected in a mapping row. |
+| 5 | Error : Item property index is blank. | "Specify list index" is checked, but no number is entered. |
+| 6 | Error : Static value is blank. | No value is entered in a static value row. |
+| 7 | Error: (error details) | The save process failed. |
+
+Notes:
+
+  - If the node being edited has incomplete input, a message No. 2 to 6 in Table 2-7 appears, and you cannot select another node.
+
+  - If you switch the "Item Type" with unsaved changes, the confirmation dialog "Would you like to cancel your changes?" appears. Click "OK" to discard the changes and switch, or click "Close" to cancel switching.
+
+  - There is no feature to delete a saved mapping.
+
 # Items
 
 This chapter provides information on how to manage items.
 
 ## Bulk update with a license or an embargo
 
-This section explains how to bulk update the file attributes of items belonging to the index with a license or an embargo.\<INDEXWORD PRONOUNCE="らいせんす" INDEXITEM="ライセンス"\>\</INDEXWORD\>\<INDEXWORD PRONOUNCE="えんはあこ" INDEXITEM="エンバーゴ"\>\</INDEXWORD\>
+This section explains how to bulk update the file attributes of items belonging to the index with a license or an embargo.
 
 1.  Click "Items", and then click "Bulk Update".
 
@@ -7288,39 +8424,39 @@ A screen appears where you can bulk update items.
 
 2.  In the "Index Tree", select the index you want to bulk update the items.
 
-zu0502010.tif![](media/media/image64.png)
+![](media/media/image64.png)
 
 3.  Under "Fields for Update", select "Access Type" or "Licence".
 
 An input field appears.
 
-zu0502020.tif![](media/media/image65.png)
+![](media/media/image65.png)
 
 4.  Specify a value.
 
-zu0502030.tif![](media/media/image66.png)
+![](media/media/image66.png)
 
 5.  In the "Item list", select the item you want to update.
 
 If you want to select all items, click "Select All". To select individual items, select the corresponding check boxes.
 
-zu0502040.tif![](media/media/image67.png)
+![](media/media/image67.png)
 
 6.  Click "Update".
 
 The confirmation dialog appears, showing how the selected items will be updated.
 
-zu0502050.tif![](media/media/image68.png)
+![](media/media/image68.png)
 
 7.  Click "Continue".
 
 The information of the items displayed in the confirmation dialog is updated. The versions of these items are also updated.
 
-> ![](media/media/image69.png)
+![](media/media/image69.png)
 
-## LINKID=customsorting【参照先】LINKID=Importitems【参照先】Bulk delete items
+## Bulk delete items
 
-This section explains how to \<INDEXWORD PRONOUNCE="あいてむをいつかつさくしよ" INDEXITEM="アイテムを一括削除"\>bulk delete items\</INDEXWORD\>.
+This section explains how to bulk delete items.
 
 1.  Click "Items", and then click "Bulk Delete".
     
@@ -7340,8 +8476,6 @@ This section explains how to \<INDEXWORD PRONOUNCE="あいてむをいつかつ�
     
     ![](media/media/image71.png)
 
-zu0501020.tif
-
 ## Export items
 
 This section explains how to bulk export items.
@@ -7350,9 +8484,13 @@ This section explains how to bulk export items.
     
     A screen appears where you can export items.
 
+    For community administrators, "The last item ID" shows the ID of the last registered item that belongs to the managed communities.
+
 ![](media/media/image72.png)
 
-2.  To proceed, click "Export".
+2.  If you select an item type in "Item Type", the items of the specified item type are exported. If you specify item IDs, the items in the specified item ID range are exported.
+
+3.  To proceed, click "Export".
     
     When you click "Export", a confirmation dialog box will appear asking if you want to export all items. Select a button displayed in the dialog box.
     
@@ -7362,16 +8500,18 @@ This section explains how to bulk export items.
         
         Bulk export will be executed.
         
+        For community administrators, only the items that belong to the managed communities are exported.
+        
         If the process is executed successfully, the URL for the download appears on the screen.
         
         Click on the URL to download the zip file (export-all.zip).
         
         The exported file is structured as follows.
         
-        ![テキスト, 手紙 自動的に生成された説明](media/media/image74.png)
+        ![](media/media/image74.png)
         
-        A tsv file will be generated for each item type in the \<ItemTypeName (ItemTypeID)\> format. The content file for each item will not be generated.
-        If the number of items to be exported within an item type exceeds a certain threshold, the TSV file will be split accordingly. In such cases, the file name will follow the format \<ItemTypeName (ItemTypeID).part(partNo)\>.
+        A tsv file will be generated for each item type in the &lt;ItemTypeName (ItemTypeID)&gt; format. The content file for each item will not be generated.
+        If the number of items to be exported within an item type exceeds a certain threshold, the TSV file will be split accordingly. In such cases, the file name will follow the format &lt;ItemTypeName (ItemTypeID).part(partNo)&gt;.
     
     2.  #### If you select "Cancel":
         
@@ -7379,27 +8519,29 @@ This section explains how to bulk export items.
         
         While another user is performing the export operation, the "Export" button will be inactive, and you cannot click it.
 
-3.  If you do not want to proceed with the operation, click "Cancel".
+4.  If you do not want to proceed with the operation, click "Cancel".
     
     The initial state of the button is set to inactive. While the export operation is in progress, the button becomes active, and you can click it.
     
     When you click "Cancel", a confirmation dialog box will appear asking if you want to cancel the bulk export operation. Select a button displayed in the dialog box.
     
-    ![テーブル 低い精度で自動的に生成された説明](media/media/image75.png)
+    ![](media/media/image75.png)
 
 <!-- end list -->
 
-1)  If you select "Execute":
+1.  If you select "Execute":
     
     You will close the confirmation dialog without bulk exporting the items.
 
-2)  If you select "Cancel":
+2.  If you select "Cancel":
     
     The confirmation dialog will close without cancelling the bulk export.
 
 The following temporary file is generated when creating the export file.
 
 /home/invenio/.virtualenvs/invenio/var/instance/data/tmp/weko\_export\_xxxxxxxx
+
+  - **It has been reported that exporting a large number of items is likely to fail. Export items in units of several hundred, for example by specifying item IDs.**
 
 ## Import items
 
@@ -7409,14 +8551,14 @@ This section explains how to import items by specifying a file. You import files
 
 The "Select" tab is where you can start importing items.
 
-> ![](media/media/image76.png)zu0504010.tif
+> ![](media/media/image76.png)
 > 
 > If the "Administration" \> "Items" \> "Import" screen opens on another device while you are trying to import, the message "Import is in progress on another device" will appear on that device.
 > 
 > If the "Administration" \> "Items" \> "Import" screen opens on the same device on which you are trying to import, the message "Import is in progress" will appear. This situation happens when, for instance, the screen opens in a different browser, or you navigate from the "Result" tab back to the "Import" tab.
 
 2.  Select an item type from the "Item Type" drop-down list, and click "Download".  
-    The header information for the selected item type will be downloaded in the tsv format. The filename will be *\<item\_type\_name (item\_type\_ID)\>.tsv*.
+    The header information for the selected item type will be downloaded in the tsv format. The filename will be *&lt;item\_type\_name (item\_type\_ID)&gt;.tsv*.
     
     ![](media/media/image77.png)
     
@@ -7426,7 +8568,7 @@ The "Select" tab is where you can start importing items.
     
     If an error occurs when downloading an item type, the error message "Failed to download" will appear.
 
-Table 3‑1. The content of the downloaded item type template
+Table 3-1. The content of the downloaded item type template
 
 <table>
 <thead>
@@ -7454,12 +8596,16 @@ Table 3‑1. The content of the downloaded item type template
 <li><p>URI</p></li>
 <li><p>IndexID##</p></li>
 <li><p>POS_INDEX##</p></li>
-<li><p>FEEDBACK_MAIL</p></li>
 <li><p>PUBLISH_STATUS</p></li>
+<li><p>FEEDBACK_MAIL</p></li>
+<li><p>REQUEST_MAIL (only when the restricted access settings are configured to display the request form)</p></li>
+<li><p>ITEM_APPLICATION.WORKFLOW, ITEM_APPLICATION.TERMS, ITEM_APPLICATION.TERMS_DESCRIPTION (only when the usage application is enabled in the restricted access settings and the item type is a target of it)</p></li>
+<li><p>RESEAECHMAP_LINKAGE</p></li>
 <li><p>CNRI</p></li>
 <li><p>DOI_RA</p></li>
 <li><p>DOI</p></li>
-<li><p>EDIT_MODE</p></li>
+<li><p>[v2.1.0] BULK_DOI</p></li>
+<li><p>Keep/Upgrade Version</p></li>
 <li><p>Metadata defined for the item type</p></li>
 </ul></td>
 </tr>
@@ -7494,40 +8640,52 @@ For elements other than the metadata files defined for item types, see the "Supp
 > There are two directory structures used for import.
 
   - The directory structure that includes a bagit.txt file  
-    ![テキスト, 手紙 自動的に生成された説明](media/media/image79.png)
+    ![](media/media/image79.png)
 
   - The directory structure that does not include a bagit.txt file  
-    ![テキスト 自動的に生成された説明](media/media/image80.png)
+    ![](media/media/image80.png)
 
-> You can include multiple tsv files for different item types in a single import operation.zu0504020.tif
+> You can include multiple tsv files for different item types in a single import operation.
+> 
+> You can also place csv files (extension .csv) instead of tsv files directly under the data folder.
 
 4.  To import with the "Change Identifier Mode" option:
 
 <!-- end list -->
 
-1)  > Click "Change Identifier Mode".
+1.  > Click "Change Identifier Mode".
     
     ![](media/media/image81.png)
 
-2)  > Click "Next".
+2.  > Click "Next".
     
     A disclaimer appears in the "Change Identifier Mode" dialog box.![](media/media/image82.png)
 
-3)  > Click "I agree to the terms of use" and then click "OK".  
+3.  > Click "I agree to the terms of use" and then click "OK".  
     > The file is loaded and checked, and the "Import" tab appears. The "Import" tab displays the check results on the loaded file.  
     > ![](media/media/image83.png)
 
-4)  > Make sure that the results displayed under "Check Result" are either "Register" or "Update".
+    When "Change Identifier Mode" is enabled and a DOI is specified for an item, the System checks whether the DOI exists in the registered DOIs.
+
+    If a record that matches the specified DOI exists in the registered DOIs, error message No. 1 in Table 3-2 appears. If a withdrawn DOI is specified, error message No. 2 in Table 3-2 appears. If the specified DOI is duplicated in the import file, error message No. 3 in Table 3-2 appears.
+
+Table 3-2. Error messages of the DOI duplication check
+
+| No. | Type  | Message |
+| --- | ----- | ------- |
+| 1   | ERROR | Specified DOI has been used already for another item. Please specify another DOI. |
+| 2   | ERROR | Specified DOI was withdrawn. Please specify another DOI. |
+| 3   | ERROR | Specified DOI is duplicated with another import item. Please specify another DOI. |
+
+4.  > Make sure that the results displayed under "Check Result" are either "Register" or "Update".
 
 The message "Register with \[Change Identifier Mode\]" appears above the "Import" button.
 
 Items with "Error" results cannot be imported. Check the file and start again from Step 2.
 
-> ![](media/media/image84.png)
+![](media/media/image84.png)
 
-zu0504030.tif\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 3‑2. The elements on the "Import" tab
+Table 3-3. The elements on the "Import" tab
 
 <table>
 <thead>
@@ -7596,7 +8754,7 @@ Table 3‑2. The elements on the "Import" tab
 
 If an error occurs when downloading, the error message "Failed to download" will appear.
 
-Table 3‑3. Validation check results associated with the tsv format
+Table 3-4. Validation check results associated with the tsv format
 
 <table>
 <thead>
@@ -7691,10 +8849,72 @@ Table 3‑3. Validation check results associated with the tsv format
 <td>サーバ内部エラー</td>
 <td>A runtime error occurred (e.g. ElasticSearch locked, server connection not available, or network connection not available).</td>
 </tr>
+<tr class="even">
+<td>Error</td>
+<td>The specified {} does not exist in system.</td>
+<td></td>
+<td>You tried to import into an index that does not exist.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Your role cannot register items in this index.</td>
+<td>ロールの権限が足りずこのインデックスにアイテム登録ができません。</td>
+<td>You tried to import into an index for which you do not have the authority.</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>Upload_id is invalid format</td>
+<td>アップロードIDを正しく入力してください</td>
+<td>The upload ID is not in the UUID format.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Specified upload_id is not found</td>
+<td>指定されたアップロードIDが見つかりません</td>
+<td>The upload ID is not found.</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>Specified upload_id not completed or already linked to the item</td>
+<td>指定されたアップロードIDは完了していないか、すでにアイテムに紐づけられています</td>
+<td>An upload ID that is not completed or is already linked to the bucket of an item is specified.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Duplicate upload_id</td>
+<td>アップロードIDが重複していますIDが</td>
+<td>The same upload ID is used more than once in the file.</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>Total file size exceeds bucket size</td>
+<td>ファイルの合計サイズがバケットのサイズを超えています</td>
+<td>The quota size is exceeded.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Please enter only file_path or upload_id</td>
+<td>ファイルパスかアップロードIDのみ入力してください</td>
+<td>Both the file path [0] and the file upload ID [0] are entered.</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>Please set the file format corrctly</td>
+<td>ファイル形式を正しく設定してください</td>
+<td>The file upload ID [0] is entered, but File[0].format is not entered.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Files and Items have different locations</td>
+<td>ファイルとアイテムのロケーションが異なります</td>
+<td>The Location differs from that of the file specified by the upload ID.</td>
+</tr>
 </tbody>
 </table>
 
-Table 3‑4. Validation check results not associated with metadata elements
+\* The checks related to upload IDs in the table are for the large file upload feature, which has not been released (its release has been postponed). In the current version, you cannot specify an upload ID on import.
+
+Table 3-5. Validation check results not associated with metadata elements
 
 <table>
 <thead>
@@ -7915,7 +9135,7 @@ Table 3‑4. Validation check results not associated with metadata elements
 </tbody>
 </table>
 
-Table 3‑5. Validation check results associated with metadata elements
+Table 3-6. Validation check results associated with metadata elements
 
 | Type  | Element                                                                                  | English                                                                                                                                | Japanese                                                         | Description                                                                                                                                               |
 | ----- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7929,17 +9149,30 @@ Table 3‑5. Validation check results associated with metadata elements
 | Error | An error related to a DOI                                                                | Since the item has a DOI, it must be associated with an index whose index status is "Public" and whose Harvest Publishing is "Public". | アイテムにDOIが付与されているため、インデックス状態が「公開」かつハーベスト公開が「公開」のインデックスに関連付けが必要です。 | You tried to grant an item a DOI, although it was not associated with an index whose index status was "Public" and whose Harvest Publishing was "Public". |
 | Error | An error related to a DOI                                                                | Specified {DOI} is different from existing {DOI}.                                                                                      | 指定された{DOI}が登録済みの{DOI}と異なっています                                    | The DOI granted to an existing item differs from the DOI value specified in the import file.                                                              |
 
-5)  > Click "Import".  
+5.  > Click "Import".  
     > The files are imported. The "Result" tab appears.  
     > Specify the index to which you want to import the item based on the index ID and the value of POS\_INDEX.  
     > Register the DOI and CNRI specified for the new item you import.  
     > Edit the DOI and CNRI registered in the existing item.
     
-    If you perform import while editing an individual item, the message "Cannot update because the corresponding item is being edited" will appear.
+    If the specified DOI is used for another item, message No. 1 in Table 3-7 appears.
     
-    If you perform import after deleting an individual item, the message "The corresponding item has been deleted" will appear.
+    If the specified DOI has been withdrawn, message No. 2 in Table 3-7 appears.
+    
+    If you perform import after deleting an individual item, message No. 3 in Table 3-7 appears.
+    
+    If you perform import while editing an individual item, message No. 4 in Table 3-7 appears.
     
     If the user's session validity time is exceeded, the import process will still be executed.
+
+Table 3-7. Error messages of the import results
+
+| No. | Message |
+| --- | ------- |
+| 1   | This DOI has been already grant for another item. Please specify another DOI. |
+| 2   | This DOI was withdrawn. Please input another DOI. |
+| 3   | The corresponding item has been deleted. |
+| 4   | Cannot update because the corresponding item is being edited. |
 
 <!-- end list -->
 
@@ -7947,16 +9180,16 @@ Table 3‑5. Validation check results associated with metadata elements
 
 <!-- end list -->
 
-1)  > Click "Next".  
+1.  > Click "Next".  
     > The file is loaded and checked, and the "Import" tab appears. The "Import" tab displays the check results on the loaded file.
 
-2)  > Make sure that the results displayed under "Check Result" are either "Register" or "Update".  
+2.  > Make sure that the results displayed under "Check Result" are either "Register" or "Update".  
     > Items with "Error" results cannot be imported. Check the file and start again from Step 2.
     
-    ![](media/media/image85.png)For the description of the elements in the "Import" tab, see "Table 3-2. The elements on the "Import" tab".  
-    For the description of the validation check results on the imported files, see "Table 3-3. Validation check results associated with the tsv format", "Table 3-4. Validation check results not associated with metadata elements", and "Table 3-5. Validation check results associated with metadata elements".
+    ![](media/media/image85.png)For the description of the elements in the "Import" tab, see "Table 3-3. The elements on the "Import" tab".  
+    For the description of the validation check results on the imported files, see "Table 3-4. Validation check results associated with the tsv format", "Table 3-5. Validation check results not associated with metadata elements", and "Table 3-6. Validation check results associated with metadata elements".
 
-3)  > Click "Import".  
+3.  > Click "Import".  
     > The files are imported. The "Result" tab appears.  
     > Specify the index to which you want to import the item based on the index ID and the value of POS\_INDEX.  
     > Register the CNRI specified for the new item you import. Once you have specified \[DOI\_RA\], register the DOI as well.  
@@ -7972,9 +9205,7 @@ Table 3‑5. Validation check results associated with metadata elements
     
     ![](media/media/image86.png)
 
-zu0504040.tif\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 3‑6. The elements in the "Result" tab
+Table 3-8. The elements in the "Result" tab
 
 <table>
 <thead>
@@ -7988,20 +9219,24 @@ Table 3‑6. The elements in the "Result" tab
 <td>Download<sup>*</sup></td>
 <td><p>Downloads the items listed on the screen in tsv format.</p>
 <ul>
-<li><p>The character code is UTF-8 without BOM, and the line feed code is CR+LF.</p></li>
-<li><p>The filename will be "List_Download_&lt;Download_Date&gt;.tsv".</p></li>
+<li><p>The character code is UTF-8, and the line feed code is LF.</p></li>
+<li><p>The filename will be "List_Download_<em>YYYY</em>-<em>MM</em>-<em>DD</em>.tsv" (the download date).</p></li>
 </ul></td>
+</tr>
+<tr class="odd">
+<td>[v2.1.0] Success / Fail</td>
+<td>Displays the number of items that were imported successfully (Success) and the number of items that failed (Fail).</td>
 </tr>
 <tr class="even">
 <td>No.</td>
 <td>Shows the serial number of each item included in the imported file.</td>
 </tr>
 <tr class="odd">
-<td>Start Day</td>
+<td>Start Date</td>
 <td>Displays the date and time when the item registration process started after you had clicked "Import".</td>
 </tr>
 <tr class="even">
-<td>End Day</td>
+<td>End Date</td>
 <td>Displays the date and time when the item registration process finished.</td>
 </tr>
 <tr class="odd">
@@ -8009,12 +9244,24 @@ Table 3‑6. The elements in the "Result" tab
 <td>Displays the item ID of the item.</td>
 </tr>
 <tr class="even">
-<td>Action</td>
-<td>Displays the actions included in the workflow for the item.</td>
+<td>[v2.1.0] Status</td>
+<td><p>Displays the state of the import process of the item.</p>
+<ul>
+<li><p>Start: The process has not started yet.</p></li>
+<li><p>Started: The process is in progress.</p></li>
+<li><p>Success: The item was imported successfully.</p></li>
+<li><p>Error: The import of the item failed.</p></li>
+</ul></td>
 </tr>
 <tr class="odd">
-<td>Work Flow Status</td>
-<td>Displays the status of the workflow for the item.</td>
+<td>[v2.1.0] Import Result</td>
+<td><p>Displays the import result of the item.</p>
+<ul>
+<li><p>To Do: Waiting to be processed.</p></li>
+<li><p>Doing: Being processed.</p></li>
+<li><p>Done: The import is completed.</p></li>
+<li><p>Error message: If the import failed, the reason (such as "Failed to update Elasticsearch.") is displayed.</p></li>
+</ul></td>
 </tr>
 </tbody>
 </table>
@@ -8065,6 +9312,15 @@ Elements to be specified for a file
 <td>FEEDBACK_MAIL</td>
 <td>Email address assigned as the Feedback Mail Destination.</td>
 </tr>
+<tr class="odd">
+<td>REQUEST_MAIL</td>
+<td>Email address assigned as the Request Mail Destination. This element is output only when the restricted access settings are configured to display the request form.</td>
+</tr>
+<tr class="even">
+<td>RESEAECHMAP_LINKAGE</td>
+<td><p>Specifies researchmap achievement linkage. If a value is entered (not blank), the item is linked to researchmap after the registration of the imported item is completed. If it is blank, no linkage is performed.</p>
+<p>To use the linkage, the linkage with researchmap must be configured in "Setting" &gt; "CRIS Linkage". On export, this element is always output blank.</p></td>
+</tr>
 <tr class="even">
 <td>PUBLISH_STATUS</td>
 <td>The status of the item: public or private. You must set it to either public or private.</td>
@@ -8086,6 +9342,10 @@ Elements to be specified for a file
 <p>You must follow the rules below when specifying it.</p>
 <p>Length: up to 290 characters, including the prefix and suffix.</p>
 <p>Supported characters for the suffix: alphanumeric characters and a set of permitted symbols (_-. ;()/)</p></td>
+</tr>
+<tr class="odd">
+<td>[v2.1.0] BULK_DOI</td>
+<td>Used only with the bulk import API. If a DOI is specified, the metadata is complemented using that DOI before registration (see "Use the bulk import API" below). It is not used for imports from the Administration screen.</td>
 </tr>
 <tr class="even">
 <td>Keep/Upgrade Version</td>
@@ -8367,11 +9627,11 @@ If the import file contains doi or prefix, an error message will be displayed.
 
 ・If DOI is left blank:
 
-‏"Please specify {}." (DOI will be displayed in {})
+"Please specify {}." (DOI will be displayed in {})
 
 ・If the import file contains doi or prefix (when "prefix" or "prefix/" is selected):
 
-‏"Please specify DOI suffix."
+"Please specify DOI suffix."
 
 ・DOIs are granted according to the constraints table for granting PID's (JPCOAR\_JaLC\_Guideline\_appendix\_v1.pdf). Whether or not to grant a DOI is based on "Required" or "Selection required" conditions. If more than one required mapping element is contained in a single item type, the condition for granting a DOI is satisfied when one of the multiple elements is entered.
 
@@ -8383,23 +9643,175 @@ You cannot modify the resource type (dc:type) when updating. If you modify one, 
 
 ・When you update with an import file, if the original file of an existing item has the same name and contains the same file path, the following rules will be used to register the file.
 
-‏- Keep: Do not register duplicates
+- Keep: Do not register duplicates
 
-‏- Upgrade: Register duplicates (\* The rationale behind this is that, based on the filename alone, it is impossible to determine whether the two files are the same or different files with the same name).
+- Upgrade: Register duplicates (\* The rationale behind this is that, based on the filename alone, it is impossible to determine whether the two files are the same or different files with the same name).
 
-# ‏Index Tree
+## Import items in the RO-Crate format
+
+This section explains how to import items by specifying a zip file in the RO-Crate format (metadata in the JSON-LD format). The metadata is converted into the metadata of an item type according to a JSON-LD mapping, so you need to create the mapping beforehand in "Item Types" \> "JSON-LD Mapping".
+
+The zip file contains the metadata file "ro-crate-metadata.json" and the content files to be registered, organized under the data folder.
+
+```
+xxxxx.zip
+└data
+　├ro-crate-metadata.json
+　└(content files)
+```
+
+1.  Click "Items", and then click "RO-Crate Import".
+
+    The "Select" tab is where you can start importing items.
+
+    Community administrators can import items only into the indexes that belong to the communities they manage.
+
+2.  Click "Select File" to specify a zip file.
+
+3.  In "Select Mapping", select the JSON-LD mapping to be used.
+
+    If the list of JSON-LD mappings cannot be retrieved, the error message "Failed to get mapping list." appears.
+
+4.  To import with the "Change Identifier Mode" option, check "Change Identifier Mode".
+
+    The disclaimer appears in the "Change Identifier Mode" dialog. Click "I agree to the terms of use." and then click "OK".
+
+5.  Click "Next".
+
+    You cannot click "Next" until you have specified both a file and a mapping.
+
+    The file is read and checked, and the check results appear in the "Import" tab. The elements and checks in the "Import" tab are the same as those described in "Import items".
+
+    The following restrictions apply to RO-Crate import.
+
+      - Only one item can be registered with one zip file. If you describe multiple items by specifying wk:isSplited, the error "\`wk:isSplited\` flag cannot be used in RO-Crate Import." occurs.
+
+      - If you specify wk:metadataReplace, the error "'wk:metadataReplace' flag cannot be used in RO-Crate Import." occurs.
+
+      - A warning is displayed for metadata that is not defined in the mapping. If the item type has an element named "Extra", such metadata is stored together in that element; otherwise it is discarded.
+
+      - [v2.1.0] If replacement rules described in "[Replace metadata strings on import](#replace-metadata-strings-on-import)" are set, the replacement rules associated with the selected mapping are applied.
+
+6.  Click "Import".
+
+    The file is imported. The "Result" tab appears and shows the import results.
+
+    [v2.1.0] If wk:researchmapLinkage is set to true, the item is linked to researchmap after the registration of the item is completed.
+
+### WEKO-specific properties (wk:)
+
+In metadata in the JSON-LD format (JSON-LD registration through the SWORD API, and ro-crate-metadata.json imported with RO-Crate import), you can describe WEKO-specific properties (prefix "wk:") that specify how to register items, in addition to the metadata of the item type. These properties do not need to be defined in the JSON-LD mapping (no warning appears even if they are not defined in the mapping). The main properties are as follows.
+
+| Property | Description |
+|---|---|
+| wk:index | The index ID of the destination index (multiple values can be specified). |
+| wk:publishStatus | The publication status of the item (public/private). |
+| wk:editMode | How the version is handled on update (Keep/Upgrade). |
+| wk:feedbackMail | Email addresses for the feedback mail (multiple values can be specified). |
+| wk:requestMail | Email addresses for the request mail (multiple values can be specified). |
+| [v2.1.0] wk:researchmapLinkage | researchmap achievement linkage flag. If true is specified, the registered item is linked to researchmap. For direct registration, the linkage runs after the registration of the item is completed; for registration through a workflow, it runs when the workflow is completed (after approval). If not specified, it is treated as false (no linkage). To use the linkage, the linkage with researchmap must be configured in "Setting" \> "CRIS Linkage". |
+| wk:metadataReplace | A flag to keep the registered files and update only the metadata when updating an item. It cannot be used for new registration or RO-Crate import. |
+| wk:isSplited | A flag for describing multiple items in one JSON-LD. It cannot be used for RO-Crate import. |
+| wk:textExtraction | Whether to extract full text for each file (hasPart). Full text is not extracted for files for which false is specified. |
+
+### Replace metadata strings on import
+
+[v2.1.0] When metadata in the JSON-LD format is taken in (JSON-LD registration through the SWORD API, and RO-Crate import), you can replace specified strings in the metadata before registration for each JSON-LD mapping used (for example, replacing the half-width "|" with the full-width "｜"). This does not apply to imports in the TSV/CSV format.
+
+Replacement rules cannot be set on the screen. Describe the following two settings in the configuration file (such as instance.cfg).
+
+  - WEKO\_SEARCH\_UI\_IMPORT\_REPLACE\_RULES: Defines the replacement rules. For each rule name, specify the string before replacement (from), the string after replacement (to), whether to treat it as a regular expression (is\_regex; False if omitted), and the replacement targets (target\_path). For target\_path, specify the value on the right side of the JSON-LD mapping (for example, `creator.name.value` for `"Creator.Creator Name.Name": "creator.name.value"`). If target\_path is empty, the rule does not replace anything.
+
+  - WEKO\_SEARCH\_UI\_IMPORT\_REPLACE\_RULE\_MAP: The table of applied rules. Using the ID of a JSON-LD mapping as the key, specify the list of rule names to be applied.
+
+```
+WEKO_SEARCH_UI_IMPORT_REPLACE_RULES = {
+    "pipe_full_width": {
+        "from": "|",
+        "to": "｜",
+        "is_regex": False,
+        "target_path": [
+            "ams:industrialUse.value"
+        ]
+    }
+}
+WEKO_SEARCH_UI_IMPORT_REPLACE_RULE_MAP = {
+    "32001": [
+        "pipe_full_width"
+    ]
+}
+```
+
+By default, the rule "pipe\_full\_width" (half-width "|" to full-width "｜") is assigned to the mapping ID "32001", but no replacement is performed because target\_path is empty. To use it, specify the replacement targets in target\_path.
+
+If the replacement rules are set incorrectly (for example, a nonexistent rule name is specified, from/to is invalid, or the regular expression is wrong), the warning "Replacement failed.: ..." appears in the check results of the import, but the import process continues. The string specified in "to" is used as a literal string, not as a regular expression.
+
+## Use the bulk import API
+
+[v2.1.0] You can bulk register a zip file in the same format as in "Import items" (TSV/CSV format) through the REST API without using the Administration screen. Use this, for example, when an external system performs bulk registration periodically.
+
+  - Available roles: System administrator, Repository administrator
+
+  - Authentication: An OAuth2 access token is used. Issue the access token with the scope "item:bulkprocess" (for information on issuing access tokens, see "Manage applications" in the "User Account" chapter).
+
+  - Destination indexes: There is no restriction by community, and you can specify any index.
+
+Table 3-9. Endpoints of the bulk import API
+
+| No. | Request | Description |
+|-----|-----------|------|
+| 1 | POST /api/items/import-task | Uploads a zip file, and checks and imports it. |
+| 2 | GET /api/items/import-task/get\_bulk\_import\_task\_status/{task\_id} | Gets the processing status and results of the import by specifying the task ID returned by No. 1. |
+
+**Registering an import (POST /api/items/import-task)**
+
+```
+curl -X POST "https://{host name}/api/items/import-task?mode=import&is_change_identifier=false" \
+  -H "Authorization: Bearer {access token}" \
+  -H "Content-Disposition: attachment; filename=import.zip" \
+  -F "file=@import.zip;type=application/zip"
+```
+
+  - mode: Specify "check" to perform only the check, or "import" (default) to import after the check.
+
+  - is\_change\_identifier: Specify "true" to import in the Change Identifier Mode (default: false).
+
+  - The file name must be specified in the Content-Disposition header. If it is not specified, an error (400) is returned.
+
+  - The check waits for up to 60 seconds. If the check does not finish within 60 seconds, an error ("Check task timeout.") is returned. You can change the waiting time with WEKO\_ITEMS\_UI\_BULK\_IMPORT\_TIMEOUT in the configuration file.
+
+  - The response includes a summary of the check results (summary: total, number of new registrations, number of updates, number of errors, and number of warnings), the details of errors and warnings, and the task ID (task\_id). If the check finds even one error, the import is not performed (can\_import is false, and 400 is returned).
+
+  - For items for which a DOI is specified in "BULK\_DOI" of the TSV/CSV file, the metadata is complemented using that DOI before registration.
+
+**Checking the processing status (GET /api/items/import-task/get\_bulk\_import\_task\_status/{task\_id})**
+
+```
+curl -X GET "https://{host name}/api/items/import-task/get_bulk_import_task_status/{task ID}" \
+  -H "Authorization: Bearer {access token}"
+```
+
+  - The processing status (tasks) and results (such as the registered item IDs) of each item are returned. For a task that resulted in an error in the check, 400 (including the error details) is returned; otherwise, 200 is returned. Check whether the import of each item succeeded with each element of tasks (task\_status and task\_result).
+
+  - Task information can be referenced for 24 hours after registration (you can change this with WEKO\_ITEMS\_UI\_EXPIRE\_TIME in the configuration file). If you specify an expired task ID, 404 is returned.
+
+  - Users other than the user who registered the task cannot reference it (403).
+
+If you are not authenticated (for example, the access token is invalid), 401 is returned. If the role or scope is insufficient, 403 is returned.
+
+# Index Tree
 
 This chapter provides information on how to manage the index tree.
 
-## ‏Manage the index tree
+## Manage the index tree
 
-To access the screen where you can \<INDEXWORD PRONOUNCE="いんてつくすつりいのへんしゆう" INDEXITEM="インデックスツリーの編集"\>edit the index tree\</INDEXWORD\>, click "Index Tree" and then click "Edit Tree".
+To access the screen where you can edit the index tree, click "Index Tree" and then click "Edit Tree".
 
-### ‏Set up the index display
+### Set up the index display
 
 You can set the display size of the index tree shown in such places as the home screen.
 
-See "Section 15.11.4. Set up the index tree/facet display" for more information.
+See "Section 15.12.4. Configure the index tree/facet display" for more information.
 
 ### Add an index
 
@@ -8409,19 +9821,17 @@ This section explains how to add an index. Select an index from the tree and add
 
 An index ("New Index") is added to the bottom line of that index. No selection is necessary to add an index directly under the root index.
 
-zu0802010.tif![](media/media/image88.png)
+![](media/media/image88.png)
 
 2.  Drag and drop the newly added index to the desired position.
 
-zu0802020.tif![](media/media/image89.png)
+![](media/media/image89.png)
 
 3.  Select the index you added and enter information in "Index Edit".
     
-    ![](media/media/image90.png)zu0802030.tifThe following table lists the information you can enter for the index.
+    ![](media/media/image90.png)The following table lists the information you can enter for the index.
 
-\<TBLATT POSITION=”1” SCALE=”151”\>
-
-Table 4‑1. The elements in "Index Edit"
+Table 4-1. The elements in "Index Edit"
 
 <table>
 <thead>
@@ -8436,6 +9846,16 @@ Table 4‑1. The elements in "Index Edit"
 <td><p>Enter the index names. A name in English is required.</p>
 <p>Japanese: Displayed when the site's display language is set to Japanese.</p>
 <p>English: Displayed when the display language of the site is set to other than Japanese.</p></td>
+</tr>
+<tr class="even">
+<td>Index URL</td>
+<td><p>Displays the endpoint URL of the index.</p>
+<p>This element cannot be edited.</p></td>
+</tr>
+<tr class="odd">
+<td>CNRI</td>
+<td><p>Displays the CNRI of the index if it exists.</p>
+<p>This element cannot be edited.</p></td>
 </tr>
 <tr class="even">
 <td>Comment</td>
@@ -8459,7 +9879,7 @@ Table 4‑1. The elements in "Index Edit"
 <td>Index Link</td>
 <td><p>Specify whether to show the index in the index link on the top page.</p>
 <p>You can also specify the display names shown in the index link. A name in English is required. If you leave it blank, the index name will be shown.</p>
-<p>See "Section ANCHORID=indexlinksetting【参照元】15.2. Display the Index Link"【E】 for more information.</p></td>
+<p>See "Section 15.2. Display the Index Link" for more information.</p></td>
 </tr>
 <tr class="odd">
 <td>More Function</td>
@@ -8488,30 +9908,39 @@ Table 4‑1. The elements in "Index Edit"
 <tr class="even">
 <td>Browsing Privilege</td>
 <td><p>Specify the browsing privileges for viewing the index.</p>
-<p>Users who belong to the roles and groups listed in "Role Authorized" and "Group Authorized" can view the index.</p>
+<p>[v2.1.0] Users who have at least one of the roles listed in "Role Authorized" and also belong to at least one of the groups listed in "Group Authorized" can view the index.</p>
+<p>[v2.1.0] "Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in. "No Group" is a group that refers to users who are not logged in and logged-in users who do not belong to any group (including GakuNin mAP groups).</p>
+<p>Users with the system administrator or repository administrator role can view all indexes regardless of this setting. Therefore, these roles are not shown in the role list.</p>
+<p>When you add a new index, unless recursive application is set in the parent index, the index is created with privileges granted to all roles and all groups (including "No Group"). GakuNin mAP groups are granted the privilege only when the default privilege is enabled in the configuration file described below.</p>
 <ul>
 <li><p>Role</p></li>
 </ul>
-<p>Specify the browsing privilege for each user role. If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
+<p>[v2.1.0] Specify the browsing privilege for each user role. Even if GakuNin mAP integration is configured, GakuNin mAP roles (roles created from the group information of GakuNin mAP) are not shown in the role list and are not used to determine the browsing privilege. If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
 <ul>
 <li><p>Group</p></li>
 </ul>
-<p>Specify the browsing privilege for each group to which users belong. If you check "Set the group authorities of child indexes recursively", the group setting will be recursively applied to all child and descendant indexes.</p></td>
+<p>Specify the browsing privilege for each group to which users belong. If you check "Set the group authorities of child indexes recursively", the group setting will be recursively applied to all child and descendant indexes.</p>
+<p>[v2.1.0] If GakuNin mAP integration is configured, the group list shows, in addition to WEKO3 groups, the groups created according to the information from GakuNin mAP when users log in through the academic federation (GakuNin). A user satisfies the group condition if either a WEKO3 group or a GakuNin mAP group has the privilege.</p>
+<p>Roles and groups are treated as GakuNin mAP roles and groups when "WEKO_ACCOUNTS_IDP_ENTITY_ID" is set in the configuration file (instance.cfg) and their names start with the prefix for this repository (with the default settings, roles starting with "jc_{FQDN}_ro_", groups starting with "jc_{FQDN}_gr_", and "jc_roles_sysadm", which represents system administrators; {FQDN} is the host name of "WEKO_ACCOUNTS_IDP_ENTITY_ID" with "." and "-" replaced by "_"). Roles with prefixes for other repositories are treated as ordinary roles.</p>
+<p>To grant the browsing privilege to GakuNin mAP groups by default, set "WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSION = True" in the configuration file (instance.cfg) (default: False). When enabled, a newly created GakuNin mAP group is added to the browsing privileges of all indexes.</p></td>
 </tr>
 <tr class="odd">
 <td>Deposit Privilege</td>
-<td><p>Specify the deposit privileges for viewing the index.</p>
-<p>Users who belong to the roles and groups listed in "Role Authorized" and "Group Authorized" can register items to the index.</p>
+<td><p>Specify the privileges for depositing items to the index.</p>
+<p>[v2.1.0] Users who have at least one of the roles listed in "Role Authorized" and also belong to at least one of the groups listed in "Group Authorized" can register items to the index.</p>
+<p>[v2.1.0] "Authenticated User" is a role that refers to logged-in users, and "Guest" is a role that refers to users who are not logged in. "No Group" is a group that refers to users who are not logged in and logged-in users who do not belong to any group (including GakuNin mAP groups).</p>
+<p>As with the browsing privilege, the system administrator and repository administrator roles are not shown in the role list.</p>
 <ul>
 <li><p>Role</p></li>
 </ul>
-<p>Specify the deposit privilege for the base authority of each user role.</p>
+<p>[v2.1.0] Specify the deposit privilege for the base authority of each user role. GakuNin mAP roles are not shown in the role list and are not used to determine the deposit privilege.</p>
 <p>If you check "Set the base authorities of child indexes recursively", the base authority setting will be recursively applied to all child and descendant indexes.</p>
 <ul>
 <li><p>Group</p></li>
 </ul>
 <p>Specify the deposit privilege for each group to which users belong.</p>
-<p>If you check "Set the group authorities of child indexes recursively", the group setting will be recursively applied to all child and descendant indexes.</p></td>
+<p>If you check "Set the group authorities of child indexes recursively", the group setting will be recursively applied to all child and descendant indexes.</p>
+<p>If GakuNin mAP integration is configured, GakuNin mAP groups are also shown in the group list, as with the browsing privilege. To grant the deposit privilege to GakuNin mAP groups by default, set "WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSION = True" in the configuration file (instance.cfg) (default: False).</p></td>
 </tr>
 <tr class="even">
 <td>Display Format (Search Results)</td>
@@ -8544,15 +9973,15 @@ If there are no errors, the popup message "Index is updated successfully" appear
 
 ![](media/media/image91.png)
 
-### LINKID=changeindexitem【参照先】Modify an index
+### Modify an index
 
 This section explains how to modify the information in the index.
 
 1.  Select an index and enter information in "Index Edit".
 
-zu0802030.tif![](media/media/image92.png)
+![](media/media/image92.png)
 
-See "ANCHORID=addindexitem【参照元】Section 4.1.2. Add an index【E】" for information on the elements.
+See "Section 4.1.2. Add an index" for information on the elements.
 
 2.  Click "Send".
 
@@ -8568,7 +9997,7 @@ You cannot set the index to private if any of its subordinate items has a DOI gr
 
 ![](media/media/image94.png)
 
-### LINKID=deleteindexitem【参照先】Delete an index
+### Delete an index
 
 This section explains how to delete an index. When you delete an index, its child indexes and items are also deleted.
 
@@ -8576,7 +10005,7 @@ This section explains how to delete an index. When you delete an index, its chil
 
 A popup window appears for your to operate.
 
-zu0802040.tif![](media/media/image95.png)
+![](media/media/image95.png)
 
 2.  Select a relevant button on the popup to proceed.
     
@@ -8584,13 +10013,13 @@ zu0802040.tif![](media/media/image95.png)
 
 <!-- end list -->
 
-1)  > If you click "Delete All":
+1.  > If you click "Delete All":
 
 > All the child indexes and items will be deleted.
 > 
-> ![](media/media/image97.png)zu0802050.tif
+> ![](media/media/image97.png)
 
-2)  > If you click "Move Items To Parent Index":
+2.  > If you click "Move Items To Parent Index":
 
 > The items and child indexes under the index will be moved to be placed under the parent index.
 > 
@@ -8614,7 +10043,7 @@ Notes:
 
 ## Manage journal information
 
-You can specify \<INDEXWORD PRONOUNCE="さつししようほう" INDEXITEM="雑誌情報"\>journal information to the index in the tree. The journal information you specify can be generated in the KBART format.
+You can specify journal information to the index in the tree. The journal information you specify can be generated in the KBART format.
 
 ### Edit journal information
 
@@ -8628,13 +10057,13 @@ The "Journal Information" screen appears.
 
 If you select the root index or do not select any index, you cannot set journal information.
 
-zu0805010.tif![](media/media/image100.png)
+![](media/media/image100.png)
 
 3.  To export journal information, select "Output" displayed under "Journal" (the default selection is "Do Not Output").
 
 The setting elements for the journal information appear.
 
-zu0805020.tif![](media/media/image101.png)
+![](media/media/image101.png)
 
 4.  Enter journal information.
     
@@ -8642,7 +10071,7 @@ zu0805020.tif![](media/media/image101.png)
     
     ![](media/media/image102.png)
 
-Table 4‑2. "Journal Information" elements and their corresponding KBART values
+Table 4-2. "Journal Information" elements and their corresponding KBART values
 
 <table>
 <thead>
@@ -8658,6 +10087,17 @@ Table 4‑2. "Journal Information" elements and their corresponding KBART values
 <td>publication_title</td>
 <td><p>Enter the title of the journal information.</p>
 <p>This element is required.</p></td>
+</tr>
+<tr class="odd">
+<td>abstract</td>
+<td></td>
+<td>Enter the abstract.</td>
+</tr>
+<tr class="even">
+<td>ISSN-L</td>
+<td></td>
+<td><p>Enter the ISSN-L.</p>
+<p>Format: ^[0-9]{4}-[0-9]{3}[0-9X]</p></td>
 </tr>
 <tr class="even">
 <td>Print format identifier</td>
@@ -8693,7 +10133,7 @@ Table 4‑2. "Journal Information" elements and their corresponding KBART values
 <p>　* Specify "97", followed by "8" or "9", a hyphen (-), one or more digits of "0" to "9", a hyphen (-), one or more digits of "0" to "9", a hyphen (-), one or more digits of "0" to "9", a hyphen (-), and a single-digit of "0" to "9" or "X".</p></td>
 </tr>
 <tr class="even">
-<td> Date of first issue available online<sup>*</sup></td>
+<td> Date of first issue available online<sup>*</sup></td>
 <td>date_first_issue_online</td>
 <td><p>Enter the date of the first issue available online. This element is required.</p>
 <p>Format: YYYY-MM-DD, YYYY-MM, or YYYY</p></td>
@@ -8709,7 +10149,7 @@ Table 4‑2. "Journal Information" elements and their corresponding KBART values
 <td>Enter the number of the first issue available online.</td>
 </tr>
 <tr class="odd">
-<td> Date of last issue available online</td>
+<td> Date of last issue available online</td>
 <td>date_last_issue_online</td>
 <td><p>Enter the date of the last issue available online.</p>
 <p>Format: YYYY-MM-DD, YYYY-MM, or YYYY</p></td>
@@ -8749,7 +10189,7 @@ Table 4‑2. "Journal Information" elements and their corresponding KBART values
 <td>Enter the publisher name.</td>
 </tr>
 <tr class="even">
-<td>Publication type<sup>*</sup> </td>
+<td>Publication type<sup>*</sup> </td>
 <td>publication_type</td>
 <td><p>Select the publication type.</p>
 <p>Choice: Serial</p></td>
@@ -8827,11 +10267,11 @@ The asterisk (\*) denotes a required entry.
 
 Error messages will be automatically displayed if the entry does not meet the relevant restriction or format.
 
-Figure 4‑1. An error message when the entry does not meet the relevant format
+Figure 4-1. An error message when the entry does not meet the relevant format
 
 ![](media/media/image103.png)
 
-Figure 4‑2. An error message when the entry does not meet the relevant restriction
+Figure 4-2. An error message when the entry does not meet the relevant restriction
 
 ![](media/media/image104.png)
 
@@ -8843,13 +10283,13 @@ The information you enter is added to the index.
 
 This section explains how to output registered journal information in the KBART format.
 
-  - > The file is output to "your institution's repository URL" + "/weko/kbart/filelist.txt", using the filename in the KBART2 extended format with the last update date.
+  - > The file is output to "your institution's repository URL" + "/static/weko/kbart/filelist.txt", using the filename in the KBART2 extended format with the last update date.
 
-> ![](media/media/image105.png)
+![](media/media/image105.png)
 
-  - > The journal information is output to "your institution's repository URL" + "/weko/kbart/\[repository name\]\_Global\_AllTitles\_\[last modified date\].txt", as a tsv file in KBART2 extended format.
+  - > The journal information is output to "your institution's repository URL" + "/static/weko/kbart/\[repository name\]\_AllTitles\_\[last modified date\].txt", as a tsv file in KBART2 extended format.
 
-> ![](media/media/image106.png)
+![](media/media/image106.png)
 
 ## Change a sort order
 
@@ -8873,29 +10313,29 @@ A screen appears where you can bulk update the order in the listed items.
 
 The list of items placed directly under the selected index appears.
 
-zu0503010.tif![](media/media/image107.png)
+![](media/media/image107.png)
 
 3.  Click "Edit".
 
-zu0503020.tif![](media/media/image108.png)
+![](media/media/image108.png)
 
 4.  Assign a number to each item's "Display Priority" and click "Save".
 
 The order of the items is changed.
 
-zu0503030.tif![](media/media/image109.png)
+![](media/media/image109.png)
 
 # Web Design
 
 This chapter provides information on how to manage Web design.
 
-## LINKID=managecommunity【参照先】Managing widgets
+## Managing widgets
 
 Using widgets, you can specify different content for each language. The content of the widget displayed on the screen will change according to the display language setting of WEKO3. The English setting will apply if no widget corresponds to the display language setting.
 
-To access the screen where you can \<INDEXWORD PRONOUNCE="ういしえつとのかんり" INDEXITEM="ウィジェットの管理"\>manage widgets\</INDEXWORD\>, click "Web Design" and then click "Widget".
+To access the screen where you can manage widgets, click "Web Design" and then click "Widget".
 
-### LINKID=detailwidgets【参照先】Display a list of widgets
+### Display a list of widgets
 
 This section explains how to display a list of widgets.
 
@@ -8903,15 +10343,15 @@ This section explains how to display a list of widgets.
 
 A list of created widgets appears.
 
-zu0824009.tif![](media/media/image110.png)
+![](media/media/image110.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The detailed information on the widget appears.
 
-> ![](media/media/image112.png)
+![](media/media/image112.png)
 
-### LINKID=createwidgets【参照先】Create a widget
+### Create a widget
 
 This section explains how to create a widget.
 
@@ -8919,17 +10359,15 @@ This section explains how to create a widget.
 
 A screen appears where you can create a widget.
 
-zu0824010.tif![](media/media/image113.png)
+![](media/media/image113.png)
 
 2.  Enter information for each element.
 
-zu0824020.tif![](media/media/image114.png)
+![](media/media/image114.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 5‑1. Elements and descriptions for creating a widget
+Table 5-1. Elements and descriptions for creating a widget
 
 <table>
 <thead>
@@ -8941,12 +10379,13 @@ Table 5‑1. Elements and descriptions for creating a widget
 <tbody>
 <tr class="odd">
 <td>Repository<sup>*</sup></td>
-<td>Specify the repository to which you want to add the widget from the options below.</td>
+<td><p>Specify the repository to which you want to add the widget from the options below.</p>
+<p>[v2.1.0] Community administrators can select only the communities they manage. The repository is also checked when the widget is saved, and the widget cannot be saved if the repository is not a community managed by the administrator.</p></td>
 </tr>
 <tr class="even">
 <td>Type<sup>*</sup></td>
 <td><p>Specify the widget type.</p>
-<p>See "ANCHORID=typesetting【参照元】(1) Settings for the Type element【E】" for more information.</p>
+<p>See "(1) Settings for the Type element" for more information.</p>
 <ul>
 <li><p>Free description</p></li>
 <li><p>Access counter</p></li>
@@ -8969,7 +10408,7 @@ Table 5‑1. Elements and descriptions for creating a widget
 </tr>
 <tr class="odd">
 <td>Theme</td>
-<td><p>Specify the theme for the widget from the options below. See "ANCHORID=themesetting【参照元】(2) Settings for the Theme element【E】" for more information.</p>
+<td><p>Specify the theme for the widget from the options below. See "(2) Settings for the Theme element" for more information.</p>
 <ul>
 <li><p>Default</p></li>
 <li><p>Simple</p></li>
@@ -8991,7 +10430,7 @@ Table 5‑1. Elements and descriptions for creating a widget
 </tr>
 <tr class="odd">
 <td>Border Style</td>
-<td><p>Specify the border style of the widget from the options below. See "ANCHORID=borderstyle【参照元】(3) Settings for the Border Style element【E】" for more information.</p>
+<td><p>Specify the border style of the widget from the options below. See "(3) Settings for the Border Style element" for more information.</p>
 <ul>
 <li><p>None</p></li>
 <li><p>Solid</p></li>
@@ -9020,25 +10459,25 @@ The asterisk (\*) denotes a required entry.
 
 The widget is created. Click on the "List" tab to check that the widget you have created appears.
 
-If you click "Save" without entering the required fields, the error message "\<element\_name\> is required" will be displayed.
+If you click "Save" without entering the required fields, the error message "&lt;element\_name&gt; is required" will be displayed.
 
 ![](media/media/image115.png)
 
 An error message appears if the label name of the widget you specified exists in the System.
 
-> ![](media/media/image116.png)
+![](media/media/image116.png)
 
-#### LINKID=typesetting【参照先】Settings for the Type element
+#### Settings for the Type element
 
 Specify the widget type. The following are examples of input and display for each type.
 
 ##### Free description
 
-Figure 5‑1. Elements for the Free description setting
+Figure 5-1. Elements for the Free description setting
 
 ![](media/media/image117.png)
 
-zu0824030.tifTable 5‑2. Elements and descriptions for the free description setting
+Table 5-2. Elements and descriptions for the free description setting
 
 <table>
 <thead>
@@ -9128,41 +10567,41 @@ zu0824030.tifTable 5‑2. Elements and descriptions for the free description set
 </tbody>
 </table>
 
-Figure 5‑2. The formats for the header
+Figure 5-2. The formats for the header
 
 ![](media/media/image135.png)
 
-Figure 5‑3. Fonts
+Figure 5-3. Fonts
 
 ![](media/media/image136.png)
 
-Figure 5‑4. Text size
+Figure 5-4. Text size
 
 ![](media/media/image137.png)
 
-Figure 5‑5. Text color
+Figure 5-5. Text color
 
 ![](media/media/image138.png)
 
-Figure 5‑6. The background color of the text
+Figure 5-6. The background color of the text
 
 ![](media/media/image139.png)
 
-Figure 5‑7. The Insert Link popup
+Figure 5-7. The Insert Link popup
 
 ![](media/media/image140.png)
 
-Figure 5‑8. Sample Free description display
+Figure 5-8. Sample Free description display
 
-zu0824040.tif![](media/media/image141.png)
+![](media/media/image141.png)
 
 ##### Access counter
 
-Figure 5‑9. Elements for the Access counter setting
+Figure 5-9. Elements for the Access counter setting
 
-zu0824050.tif![](media/media/image142.png)
+![](media/media/image142.png)
 
-Table 5‑3. Elements and descriptions for the access counter setting
+Table 5-3. Elements and descriptions for the access counter setting
 
 <table>
 <thead>
@@ -9192,17 +10631,17 @@ Table 5‑3. Elements and descriptions for the access counter setting
 </tbody>
 </table>
 
-Figure 5.‑10. Sample Access counter display
+Figure 5-10. Sample Access counter display
 
-zu0824060.tif![](media/media/image143.png)
+![](media/media/image143.png)
 
 ##### Notice
 
-Figure 5‑11. Elements for the Notice setting
+Figure 5-11. Elements for the Notice setting
 
 ![](media/media/image144.png)
 
-Table 5‑4. Elements and descriptions for the Notice setting
+Table 5-4. Elements and descriptions for the Notice setting
 
 <table>
 <thead>
@@ -9241,17 +10680,17 @@ Table 5‑4. Elements and descriptions for the Notice setting
 </tbody>
 </table>
 
-zu0824070.tifFigure 5‑12. . Sample Notice display
+Figure 5-12. Sample Notice display
 
-zu0824080.tif![](media/media/image145.png)
+![](media/media/image145.png)
 
 ##### New arrivals
 
-Figure 5‑13. Elements for the New arrivals setting
+Figure 5-13. Elements for the New arrivals setting
 
 ![](media/media/image146.png)
 
-zu0824090.tifTable 5‑5. Elements and descriptions for New arrivals
+Table 5-5. Elements and descriptions for New arrivals
 
 <table>
 <thead>
@@ -9280,37 +10719,37 @@ zu0824090.tifTable 5‑5. Elements and descriptions for New arrivals
 </tbody>
 </table>
 
-Figure 5‑14. The New date pull-down
+Figure 5-14. The New date pull-down
 
 ![](media/media/image147.png)
 
-Figure 5‑15. The "Display Results" pull-down
+Figure 5-15. The "Display Results" pull-down
 
 ![](media/media/image148.png)
 
-Figure 5‑16. Sample New arrivals display
+Figure 5-16. Sample New arrivals display
 
-zu0824100.tif![](media/media/image149.png)
+![](media/media/image149.png)
 
 ##### Main contents
 
-Figure 5‑17. Elements for the Main contents setting
+Figure 5-17. Elements for the Main contents setting
 
-zu0824110.tif![](media/media/image150.png)
+![](media/media/image150.png)
 
 The elements for "Main contents" are only those described in "Table 5-1. Elements and descriptions for creating a widget".
 
-Figure 5‑18. Sample Main contents display
+Figure 5-18. Sample Main contents display
 
-zu0824120.tif![](media/media/image151.png)
+![](media/media/image151.png)
 
 ##### Menu
 
-Figure 5‑19. Elements for the Menu setting
+Figure 5-19. Elements for the Menu setting
 
-zu0824130.tif![](media/media/image152.png)
+![](media/media/image152.png)
 
-Table 5‑6. Elements and descriptions for Menu
+Table 5-6. Elements and descriptions for Menu
 
 <table>
 <thead>
@@ -9356,17 +10795,17 @@ Table 5‑6. Elements and descriptions for Menu
 </tbody>
 </table>
 
-Figure 5‑20. Color specification
+Figure 5-20. Color specification
 
 ![](media/media/image153.png)
 
-Figure 5‑21. Sample Menu display
+Figure 5-21. Sample Menu display
 
-zu0824140.tif![](media/media/image154.png)
+![](media/media/image154.png)
 
 ##### Header
 
-Figure 5‑22. Elements for the Header setting
+Figure 5-22. Elements for the Header setting
 
 ![](media/media/image155.png)
 
@@ -9376,19 +10815,19 @@ See "Figure 5-20. Color specification" for specifying a color. The default is se
 
 For the detailed settings for the Free description option, see "Table 5-2. Elements and descriptions for the free description setting".
 
-Figure 5‑23. Sample Header display
+Figure 5-23. Sample Header display
 
-zu0824160.tif![](media/media/image156.png)
+![](media/media/image156.png)
 
 ##### Footer
 
-Figure 5‑24. Elements for the Footer setting
+Figure 5-24. Elements for the Footer setting
 
-zu0824170.tif![](media/media/image157.png)
+![](media/media/image157.png)
 
-Figure 5‑25. Sample Footer display
+Figure 5-25. Sample Footer display
 
-zu0824180.tif![](media/media/image158.png)
+![](media/media/image158.png)
 
 You can specify the background color and free description for the footer.
 
@@ -9396,52 +10835,52 @@ See "Figure 5-20. Color specification" for specifying a color. The default is se
 
 For the detailed settings for the Free description option, see "Table 5-2. Elements and descriptions for the free description setting".
 
-#### LINKID=themesetting【参照先】Settings for the Theme element
+#### Settings for the Theme element
 
 Specify the theme of the widget.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 5‑7. Sample display for each theme
+Table 5-7. Sample display for each theme
 
 | Theme     | Sample display                             | Description                                                                                                |
 | --------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Default   | zu0824190.tif![](media/media/image159.png) | This is the default setting. A rectangular-shaped area is shown with a rounded border. Shading is applied. |
-| Simple    | zu0824210.tif![](media/media/image160.png) | This is a rectangular-shaped area with a hidden border. Shading is not applied.                            |
-| Side Line | zu0824200.tif![](media/media/image161.png) | This is a rectangular-shaped area with a vertical line on the left border. Shading is not applied.         |
+| Default   | ![](media/media/image159.png) | This is the default setting. A rectangular-shaped area is shown with a rounded border. Shading is applied. |
+| Simple    | ![](media/media/image160.png) | This is a rectangular-shaped area with a hidden border. Shading is not applied.                            |
+| Side Line | ![](media/media/image161.png) | This is a rectangular-shaped area with a vertical line on the left border. Shading is not applied.         |
 
-#### LINKID=borderstyle【参照先】Settings for the Border Style element
+#### Settings for the Border Style element
 
 Specify the border style of the widget.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 5‑8. Sample display for each border style
+Table 5-8. Sample display for each border style
 
 | Theme  | Sample display                             | Description                 |
 | ------ | ------------------------------------------ | --------------------------- |
-| None   | zu0824220.tif![](media/media/image160.png) | No line is displayed.       |
-| Solid  | zu0824230.tif![](media/media/image159.png) | A solid line is displayed.  |
-| Dotted | zu0824240.tif![](media/media/image162.png) | A dotted line is displayed. |
-| Double | zu0824250.tif![](media/media/image163.png) | A double line is displayed. |
+| None   | ![](media/media/image160.png) | No line is displayed.       |
+| Solid  | ![](media/media/image159.png) | A solid line is displayed.  |
+| Dotted | ![](media/media/image162.png) | A dotted line is displayed. |
+| Double | ![](media/media/image163.png) | A double line is displayed. |
 
-### LINKID=editwidgets【参照先】Edit a widget
+### Edit a widget
 
 This section explains how to edit a widget.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line for a widget.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line for a widget.
 
 The "Edit" tab appears.
 
 2.  Modify the setting of the widget.
 
-See "ANCHORID=createwidgets【参照元】Section 5.1.2. Create a widget【E】" for more information on the elements.
+See "Section 5.1.2. Create a widget" for more information on the elements.
 
 3.  Click "Save".
 
-The widget is updated. The message "Widget item updated successfully" appears at the top of the edit screen.
+The widget is updated. The message "Widget item updated successfully." appears at the top of the edit screen.
 
-### LINKID=deletewidgets【参照先】Delete a widget
+Notes:
+
+[v2.1.0] For community administrators, when the widget is saved, it is checked that both the repository to which the widget currently belongs and the repository specified in "Repository" are communities managed by the administrator. You cannot modify a widget that belongs to a repository not managed by the administrator (including Root Index), or move a widget to such a repository. Likewise, you can delete only widgets that belong to the communities you manage.
+
+### Delete a widget
 
 This section explains how to delete a widget.
 
@@ -9449,11 +10888,11 @@ This section explains how to delete a widget.
 
 <!-- end list -->
 
-1)  > In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line for a widget.
+1.  > In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line for a widget.
 
 > The widget is deleted. The message "Record was successfully deleted" appears.
 > 
-> If the widget you want to delete is used in "Page Layout", the message "Cannot delete widget (ID: \<widget\_ID\>, because it's setting in Widget Design)" will appear.
+> If the widget you want to delete is used in "Page Layout", the message "Cannot delete widget (ID: &lt;widget\_ID&gt;, because it's setting in Widget Design)" will appear.
 > 
 > ![](media/media/image166.png)
 
@@ -9461,24 +10900,24 @@ This section explains how to delete a widget.
 
 <!-- end list -->
 
-1)  > On the "Edit" tab, click "Delete".
+1.  > On the "Edit" tab, click "Delete".
 
 > You are prompted to confirm the deletion.  
 > ![](media/media/image167.png)
 
-2)  > Click "OK".
+2.  > Click "OK".
 
 > The widget is deleted. The message "Widget item has deleted successfully" appears.
 > 
 > ![](media/media/image168.png)
 > 
-> If the widget you want to delete is used in "Page Layout", the message "Cannot delete widget (ID: \<widget\_ID\>, because it's setting in Widget Design)" will appear.
+> If the widget you want to delete is used in "Page Layout", the message "Cannot delete widget (ID: &lt;widget\_ID&gt;, because it's setting in Widget Design)" will appear.
 > 
 > ![](media/media/image169.png)
 
-## LINKID=widgetdesignsetting【参照先】Manage the page layout
+## Manage the page layout
 
-You can \<INDEXWORD PRONOUNCE="へえしついか" INDEXITEM="ページ追加"\>add\</INDEXWORD\>, modify or remove pages from the repository. You can also \<INDEXWORD PRONOUNCE="ういしえつとをはいち" INDEXITEM="ウィジェットを配置"\>place widgets\</INDEXWORD\> into the pages.
+You can add, modify or remove pages from the repository. You can also place widgets into the pages.
 
 To access the screen where you can manage the page layout, click "Web Design" and then click "Page Layout".
 
@@ -9486,17 +10925,19 @@ To access the screen where you can manage the page layout, click "Web Design" an
 
 1.  In the "Repository" pull-down list, select a repository.
 
+[v2.1.0] Community administrators can select only the communities they manage. Loading and saving page layouts, and adding, modifying, and deleting pages, can be performed only for the communities managed by the administrator.
+
 The "Main Layout" page of the selected repository appears. "Widget List" also displays widgets.
 
 The widgets that are enabled in the "Widget" screen (i.e. "Enable" is checked) appear in "Widget List".
 
-zu0825010.tif![](media/media/image170.png)
+![](media/media/image170.png)
 
 2.  From the "Pages" pull-down list, select the page you want to specify the widget design.
 
-zu0825020.tif![](media/media/image171.png)
+![](media/media/image171.png)
 
-You can add a new page. See "Section ANCHORID=addpageonrepository【参照元】5.2.2. Add a page"【E】 for information on adding a page.
+You can add a new page. See "Section 5.2.2. Add a page" for information on adding a page.
 
 3.  To add a widget, click the "Add Widget" for the widget you want to add in "Widget List".
 
@@ -9506,11 +10947,11 @@ You need to adjust the position and the width of each widget.
 
 (The height will be automatically adjusted as you modify the widgets.)
 
-zu0825030.tif![](media/media/image172.png)
+![](media/media/image172.png)
 
 Notes:
 
-"Main Contents", "Header", and "Footer" cannot be set more than once on a page. The error message "\<widget\_type\_name\> has been existed in Preview panel" will be displayed if you try to set more than one widget for any of these types, and the "Add Widget" button will be disabled.
+"Main Contents", "Header", and "Footer" cannot be set more than once on a page. The error message "&lt;widget\_type\_name&gt; has been existed in Preview panel" will be displayed if you try to set more than one widget for any of these types, and the "Add Widget" button will be disabled.
 
 ![](media/media/image173.png)
 
@@ -9518,7 +10959,7 @@ Notes:
 
 The widget is removed from the "Preview" panel.
 
-zu0825040.tif![](media/media/image174.png)
+![](media/media/image174.png)
 
 5.  Click "Save".
     
@@ -9540,13 +10981,13 @@ This section explains how to add a page to the repository.
 
 The "Page" dialog box appears.
 
-zu0825050.tif![](media/media/image176.png)
+![](media/media/image176.png)
 
 2.  Specify the URL and the title for each language, and click "Save".
 
 The page is added. In the "Pages" pull-down list, the title of the page you added appears.
 
-zu0825060.tif![](media/media/image177.png)
+![](media/media/image177.png)
 
 > "URL" is a required element.
 > 
@@ -9562,35 +11003,35 @@ By placing the "Menu" widget, you can display a link to each page you add. The l
 
 This section explains how to change the title or URL of a page.
 
-1.  Click the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) that appears to the right of the "Pages" pull-down list.
+1.  Click the pencil icon (![](media/media/image164.png)) that appears to the right of the "Pages" pull-down list.
 
 The "Page" dialog box appears.
 
-zu0825070.tif![](media/media/image179.png)
+![](media/media/image179.png)
 
 2.  Modify the information on the page and click "Save".
 
 The change you made is saved. The message "Successfully saved page" appears.
 
-![](media/media/image180.png)zu0825060.tif
+![](media/media/image180.png)
 
 ### Delete a page
 
 This section explains how to delete a page from the repository.
 
-1.  Click the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) that appears to the right of the "Pages" pull-down list.
+1.  Click the trash can icon (![](media/media/image165.png)) that appears to the right of the "Pages" pull-down list.
 
 You are prompted to confirm the deletion.
 
-zu0825070.tif![](media/media/image181.png)
+![](media/media/image181.png)
 
-The trash can icon (![icontrashbox](media/media/image165.png)) does not appear for the "Main Layout" page because it is not a deletable page.
+The trash can icon (![](media/media/image165.png)) does not appear for the "Main Layout" page because it is not a deletable page.
 
 2.  Click "Submit".
 
 The page is deleted. The message "Successfully deleted page" appears.
 
-zu0825080.tif![](media/media/image182.png)LINKID=deletepageonrepository【参照先】
+![](media/media/image182.png)
 
 ### Edit a widget on the page
 
@@ -9622,14 +11063,13 @@ You can choose to upload files (including images) to widgets if they have a WYSI
 
 Image uploads will be converted to a file upload format through the BASE64 encoding.
 
-#   
-Author Management
+# Author Management
 
 This chapter provides information on how to manage the Author DB.
 
-## LINKID=managecommunity【参照先】Manage author information
+## Manage author information
 
-You can set up \<INDEXWORD PRONOUNCE="ちよしやめいてんきよ" INDEXITEM="著者名典拠"\>author name sources\</INDEXWORD\> and external author ID Prefixes.
+You can set up author name sources and external author ID Prefixes.
 
 To access the screen where you can manage author information, click "Author Management" and then click "Edit".
 
@@ -9637,7 +11077,7 @@ You can create associations between the author information under your administra
 
 1.  ### Manage author name sources
     
-    1.  #### LINKID=viewauthorid【参照先】View author IDs
+    1.  #### View author IDs
 
 This section explains how to Authoview author IDs.
 
@@ -9647,7 +11087,7 @@ The registered author IDs appear on the list in the "Author ID" tab.
 
 > The following table lists the information displayed.
 
-Table 6‑1. The elements in the Author ID list
+Table 6-1. The elements in the Author ID list
 
 <table>
 <thead>
@@ -9691,7 +11131,7 @@ This section explains how to search author IDs.
 
 1.  You can search Author IDs using the search box in the "Author ID" tab.
 
-zu0801010.tif![](media/media/image185.png)
+![](media/media/image185.png)
 
 You can perform AND searches using the following elements.
 
@@ -9709,9 +11149,9 @@ The search results appear.
 
 If there are no results, the message "Sorry, No results" appears.
 
-> ![](media/media/image186.png)
+![](media/media/image186.png)
 
-#### LINKID=addauthor【参照先】Add an author ID
+#### Add an author ID
 
 This section explains how to add an author ID.
 
@@ -9719,17 +11159,15 @@ This section explains how to add an author ID.
 
 The screen appears where you can add an author.
 
-zu0801020.tif![](media/media/image187.png)
+![](media/media/image187.png)
 
 2.  Enter the name.
 
-zu0801030.tif![](media/media/image188.png)
+![](media/media/image188.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 6‑2. The elements in the "Name" area
+Table 6-2. The elements in the "Name" area
 
 <table>
 <thead>
@@ -9753,13 +11191,52 @@ Table 6‑2. The elements in the "Name" area
 <p>You can choose from the following language options.</p>
 <ul>
 <li><blockquote>
-<p>ja-Kana</p>
-</blockquote></li>
-<li><blockquote>
 <p>ja</p>
 </blockquote></li>
 <li><blockquote>
+<p>ja-Kana</p>
+</blockquote></li>
+<li><blockquote>
 <p>en</p>
+</blockquote></li>
+<li><blockquote>
+<p>fr</p>
+</blockquote></li>
+<li><blockquote>
+<p>it</p>
+</blockquote></li>
+<li><blockquote>
+<p>de</p>
+</blockquote></li>
+<li><blockquote>
+<p>es</p>
+</blockquote></li>
+<li><blockquote>
+<p>zh-cn</p>
+</blockquote></li>
+<li><blockquote>
+<p>zh-tw</p>
+</blockquote></li>
+<li><blockquote>
+<p>ru</p>
+</blockquote></li>
+<li><blockquote>
+<p>la</p>
+</blockquote></li>
+<li><blockquote>
+<p>ms</p>
+</blockquote></li>
+<li><blockquote>
+<p>eo</p>
+</blockquote></li>
+<li><blockquote>
+<p>ar</p>
+</blockquote></li>
+<li><blockquote>
+<p>el</p>
+</blockquote></li>
+<li><blockquote>
+<p>ko</p>
 </blockquote></li>
 </ul></td>
 </tr>
@@ -9786,11 +11263,11 @@ Table 6‑2. The elements in the "Name" area
 
 3.  Enter the author ID.
 
-> ![](media/media/image189.png)
+![](media/media/image189.png)
 
 The following table lists the information you can enter.
 
-Table 6‑3. The elements in the "Author ID" area
+Table 6-3. The elements in the "Author ID" area
 
 <table>
 <thead>
@@ -9850,7 +11327,7 @@ Notes on the landing page URL:
     
     ![](media/media/image190.png)
 
-Table 6‑4. The elements in the "E-Mail" area
+Table 6-4. The elements in the "E-Mail" area
 
 <table>
 <thead>
@@ -9876,15 +11353,27 @@ Table 6‑4. The elements in the "E-Mail" area
 </tbody>
 </table>
 
-6.  If you want to delete the entry, click "Clear".
+6.  Enter the community information.
+
+Table 6-5. The elements in the "Community" area
+
+| Element          | Description |
+| ---------------- | ----------- |
+| "Community"      | Select the community that manages the author. |
+| "Add Community"  | Click to add a field for entering another community. |
+| "X"              | Click to remove the corresponding community field.<br>If only one input area is displayed, you cannot delete it. |
+
+7.  Enter the affiliation information.
+
+8.  If you want to delete the entry, click "Clear".
     
     The information you entered is cleared.
 
-7.  Click "Save".
+9.  Click "Save".
 
 The author ID is added.
 
-#### LINKID=editauthor【参照先】Edit an author ID
+#### Edit an author ID
 
 This section explains how to edit an author ID.
 
@@ -9892,17 +11381,23 @@ This section explains how to edit an author ID.
 
 The screen appears in which you can add an author.
 
-zu0801040.tif![](media/media/image191.png)
+![](media/media/image191.png)
 
 2.  Specify settings for each element.
 
-See the section "ANCHORID=addauthor【参照元】 (3) Add an author ID【E】" for information on the elements.
+See the section " (3) Add an author ID" for information on the elements.
 
 3.  Click "Save".
 
 The change you made is saved.
 
-#### LINKID=deleteauthor【参照先】Delete an author ID
+\* When the change is applied, the metadata linked to this author information is updated. The elements to be updated depend on the "Force Change Flag".
+
+  - If the "Force Change Flag" is off: the author ID
+
+  - If the "Force Change Flag" is on: the name, the author ID, the email address, and the affiliation identifier
+
+#### Delete an author ID
 
 This section explains how to delete an author ID.
 
@@ -9910,15 +11405,15 @@ This section explains how to delete an author ID.
 
 The screen appears in which you can add an author.
 
-zu0801040.tif![](media/media/image192.png)
+![](media/media/image192.png)
 
 2.  Click "Delete".
 
 The Author ID is deleted.
 
-zu0801050.tif![](media/media/image193.png)
+![](media/media/image193.png)
 
-#### LINKID=mergeauthorid【参照先】Merge author IDs
+#### Merge author IDs
 
 This section explains how to merge author information.
 
@@ -9926,23 +11421,23 @@ This section explains how to merge author information.
 
 You can check more than one "Origin" check box. You have only one selection allowed for "Target".
 
-zu0801060.tif![](media/media/image194.png)
+![](media/media/image194.png)
 
 2.  Click "Merge".
 
 A window appears showing the selected authors for "Origin" and "Target".
 
-zu0801070.tif![](media/media/image195.png)
+![](media/media/image195.png)
 
 3.  Click "Execute".
 
 The authors' information will be merged into the author specified in "Target".
 
-zu0801080.tif![](media/media/image196.png)
+![](media/media/image196.png)
 
 1.  ### Manage external author ID Prefixes
     
-    1.  #### LINKID=addidprefix【参照先】View external author ID Prefixes
+    1.  #### View external author ID Prefixes
 
 This section explains how to Authoview ID Prefixes.
 
@@ -9952,7 +11447,7 @@ The registered ID Prefixes appear in the list on the "ID Prefix" tab.
 
 > The following table lists the information displayed.
 
-Table 6‑5. The elements in the ID Prefix list
+Table 6-6. The elements in the ID Prefix list
 
 <table>
 <thead>
@@ -9975,6 +11470,10 @@ Table 6‑5. The elements in the ID Prefix list
 <td>Displays the URL of the ID Prefix.</td>
 </tr>
 <tr class="even">
+<td>"Community"</td>
+<td>Displays the communities that have the authority to manage the ID Prefix.</td>
+</tr>
+<tr class="odd">
 <td>"Control"</td>
 <td><p>Displays the control button available for the ID prefix.</p>
 <p>The control button is either "Edit" or "Add".</p></td>
@@ -9988,13 +11487,11 @@ This section explains how to add an external author ID Prefix.
 
 1.  In the "ID Prefix" tab, enter the information for the external author.
     
-    ![](media/media/image198.png)zu0801090.tif
+    ![](media/media/image198.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 6‑6. The elements for the external author ID Prefix
+Table 6-7. The elements for the external author ID Prefix
 
 <table>
 <thead>
@@ -10015,6 +11512,9 @@ Table 6‑6. The elements for the external author ID Prefix
 <ul>
 <li><blockquote>
 <p>e-Rad</p>
+</blockquote></li>
+<li><blockquote>
+<p>e-Rad_Researcher</p>
 </blockquote></li>
 <li><blockquote>
 <p>NRID</p>
@@ -10041,6 +11541,12 @@ Table 6‑6. The elements for the external author ID Prefix
 <p>GRID</p>
 </blockquote></li>
 <li><blockquote>
+<p>ROR</p>
+</blockquote></li>
+<li><blockquote>
+<p>researchmap</p>
+</blockquote></li>
+<li><blockquote>
 <p>Other</p>
 </blockquote></li>
 </ul>
@@ -10051,6 +11557,10 @@ Table 6‑6. The elements for the external author ID Prefix
 <tr class="odd">
 <td>URL<sup>*</sup></td>
 <td>Enter the URL to access the author ID.</td>
+</tr>
+<tr class="even">
+<td>Community</td>
+<td>Select the communities that manage the ID Prefix.</td>
 </tr>
 </tbody>
 </table>
@@ -10069,49 +11579,114 @@ About the URL:
 
 The external author ID Prefix is added. The message "Successfully added" appears.
 
-You must enter "Name" and "Scheme". If you do not enter them, clicking "+Add" will display the error message "enter the correct \<element\_name\>".
+You must enter "Name" and "Scheme". If you do not enter them, clicking "+Add" will display the error message "enter the correct &lt;element\_name&gt;".
 
-You cannot set up the same scheme multiple times in "Scheme". If you select a scheme that is already configured, clicking "+Add" will display the error message "Specified scheme already exists".
+You cannot set up the same scheme multiple times in "Scheme". If you select a scheme that is already configured, clicking "+Add" will display the error message "Specified scheme is already exist.".
 
-#### LINKID=editidprefix【参照先】Edit an external author ID Prefix
+"Community" is required for community administrators. If you do not select a managed community, clicking "+Add" will display the error message "You must include at least one managed community.".
+
+#### Edit an external author ID Prefix
 
 This section explains how to edit an external author ID Prefix.
 
 1.  Click "Edit" in the "ID Prefix" tab.
 
-zu0801100.tif![](media/media/image199.png)
+![](media/media/image199.png)
 
 2.  Specify settings for each element.
 
-zu0801110.tif![](media/media/image200.png)
+![](media/media/image200.png)
 
-See the section "ANCHORID=addidprefix【参照元】(2) Add an external author ID Prefix【E】" for information on the elements.
+See the section "(2) Add an external author ID Prefix" for information on the elements.
 
 3.  Click "Save".
 
 The change you made is saved. The message "Update completed" appears.
 
-#### LINKID=deleteidprefix【参照先】Delete an external author ID Prefix
+#### Delete an external author ID Prefix
 
 This section explains how to delete an external author ID prefix.
 
 1.  Click "Edit" in the "ID Prefix" tab.
 
-zu0801100.tif![](media/media/image201.png)
+![](media/media/image201.png)
 
 2.  Click "Delete".
 
 The external author ID Prefix is deleted. The message "Successfully deleted" appears.
 
-zu0801120.tif![](media/media/image202.png)
+![](media/media/image202.png)
 
 Notes:
 
 　★"WEKO" in the ID Prefix indicates that it is an author ID that is managed in the repository. It is automatically assigned upon a new registration of the author. It cannot be edited or deleted on the screen displaying the external author ID Prefixes.
 
+### Manage affiliation ID Prefixes
+
+#### View affiliation ID Prefixes
+
+To display the list of affiliation ID Prefixes, click the "Affiliation ID" tab.
+
+The registered affiliation ID Prefixes appear in the list.
+
+The following table lists the information displayed.
+
+Table 6-8. The elements in the affiliation ID Prefix list
+
+| Element     | Description |
+| ----------- | ----------- |
+| "Name"      | Displays an ID Prefix name. |
+| "Scheme"    | Displays the scheme of the ID Prefix. |
+| "URL"       | Displays the URL of the ID Prefix. |
+| "Community" | Displays the communities that have the authority to manage the ID Prefix. |
+| "Control"   | Displays the control buttons.<br>The control buttons are "Edit" and "Add". |
+
+#### Add an affiliation ID Prefix
+
+To add an affiliation ID Prefix, enter the affiliation identifier, the scheme name, and the URL in the "Affiliation ID" tab, and then click "+Add".
+
+The following table lists the information you can enter.
+
+Table 6-9. The elements in the "Affiliation ID" tab
+
+| Element                | Description |
+| ---------------------- | ----------- |
+| Name                   | Enter an ID Prefix name. |
+| Scheme                 | Select a scheme.<br>You can select from the following schemes.<br>- ISNI<br>- GRID<br>- Ringgold<br>- kakenhi<br>- ROR<br>- Other<br>If you select "Other," enter the scheme value manually. |
+| URL<sup>*</sup>        | Enter the URL to access the affiliation ID. |
+| Community              | Select the communities that manage the ID Prefix. |
+
+Notes\*
+
+About the URL:
+
+  - If you insert "\#\#" in the URL, the identifier URI is the URL in which "\#\#" is replaced with the entered identifier.
+
+  - If you do not insert "\#\#" in the URL, the identifier URI is the specified URL as it is.
+
+<!-- end list -->
+
+1.  Click "+Add".
+
+The affiliation ID Prefix is added. The message "Successfully added" appears.
+
+You must enter "Name" and "Scheme". If you do not enter them, clicking "+Add" will display the error message "enter the correct &lt;element\_name&gt;".
+
+You cannot set up the same scheme multiple times in "Scheme". If you select a scheme that is already configured, clicking "+Add" will display the error message "Specified scheme is already exist.".
+
+"Community" is required for community administrators. If you do not select a managed community, clicking "+Add" will display the error message "You must include at least one managed community.".
+
+#### Edit an affiliation ID Prefix
+
+To edit an affiliation ID Prefix, click "Edit". Each element becomes editable. After making changes, click "Save".
+
+#### Delete an affiliation ID Prefix
+
+To delete an affiliation ID Prefix, click "Edit", and then click "Delete".
+
 ## Export author information
 
-\<INDEXWORD PRONOUNCE="ちよしやめいてんきよ" INDEXITEM="著者名典拠"\>You can export author name source information as a batch file.\</INDEXWORD\>一括出力
+You can export author name source information as a batch file.
 
 This section explains how to bulk export author information.
 
@@ -10121,8 +11696,10 @@ This section explains how to bulk export author information.
 > 
 > ![](media/media/image203.png)
 
-2.  To proceed, click "Export".
+2.  To proceed, select the export target in "Export target", and then click "Export".
 
+> You can select the export target from "Author DB", "ID Prefix" (author identifiers), and "Affiliation ID" (affiliation identifiers).
+> 
 > When you click "Export", a confirmation dialog box will appear asking if you want to export all items. Select a button displayed in the dialog box.
 > 
 > ![](media/media/image204.png)
@@ -10135,7 +11712,7 @@ This section explains how to bulk export author information.
 > 
 > Click on the URL to download the tsv file.
 
-Table 6‑7. The elements of author information to be downloaded
+Table 6-10. The elements of author information to be downloaded
 
 <table>
 <thead>
@@ -10197,21 +11774,21 @@ Table 6‑7. The elements of author information to be downloaded
 </tr>
 <tr class="odd">
 <td>7</td>
-<td>authorNameInfo[0...n].idType</td>
+<td>authorIdInfo[0...n].idType</td>
 <td>Identifier Scheme</td>
 <td>外部著者ID 識別子</td>
-<td>Exports the identifier of the external author ID.</td>
+<td>Exports the identifier scheme of the external author ID.</td>
 </tr>
 <tr class="even">
 <td>8</td>
-<td>authorNameInfo[0...n].authorId</td>
-<td>Identifier URI</td>
-<td>外部著者ID URI</td>
+<td>authorIdInfo[0...n].authorId</td>
+<td>Identifier</td>
+<td>外部著者ID</td>
 <td>Exports the value of the external author ID.</td>
 </tr>
 <tr class="odd">
 <td>9</td>
-<td>authorNameInfo[0...n].authorIdShowFlg</td>
+<td>authorIdInfo[0...n].authorIdShowFlg</td>
 <td>Identifier Display</td>
 <td>外部著者ID 表示／非表示</td>
 <td><p>Exports the show/hide setting of the external author ID.</p>
@@ -10230,16 +11807,102 @@ Table 6‑7. The elements of author information to be downloaded
 <td>is_deleted</td>
 <td>Delete Flag</td>
 <td>削除フラグ</td>
-<td>Exports header elements and labels because logically deleted author information is not bulk exported via the Export feature.</td>
+<td>Exports "D" when the author is to be deleted. Because logically deleted author information is not exported, this element is blank in a bulk export.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].affiliationIdType</td>
+<td>Affiliation Identifier Scheme</td>
+<td>外部所属機関ID 識別子</td>
+<td>Exports the identifier scheme of the external affiliation ID.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].affiliationId</td>
+<td>Affiliation Identifier</td>
+<td>外部所属機関ID</td>
+<td>Exports the value of the external affiliation ID.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].identifierShowFlg</td>
+<td>Affiliation Identifier Display</td>
+<td>外部所属機関ID 表示／非表示</td>
+<td><p>Exports the show/hide setting of the external affiliation ID.</p>
+<p>Y: Display</p>
+<p>N: Hide</p></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationName</td>
+<td>Affiliation Name</td>
+<td>外部所属機関名</td>
+<td>Exports the name of the external affiliation.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationNameLang</td>
+<td>Language</td>
+<td>言語</td>
+<td>Exports the language of the external affiliation name.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationNameShowFlg</td>
+<td>Affiliation Name Display</td>
+<td>外部所属機関名・言語 表示／非表示</td>
+<td><p>Exports the show/hide setting of the external affiliation name and language.</p>
+<p>Y: Display</p>
+<p>N: Hide</p></td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>affiliationInfo[0...n].affiliationPeriodInfo[0...n].periodStart</td>
+<td>Affiliation Period Start</td>
+<td>外部所属機関 所属期間 開始日</td>
+<td><p>Exports the start date of the affiliation period.</p>
+<p>Format: yyyy-MM-dd (example: 2025-01-27)</p></td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>affiliationInfo[0...n].affiliationPeriodInfo[0...n].periodEnd</td>
+<td>Affiliation Period End</td>
+<td>外部所属機関 所属期間 終了日</td>
+<td><p>Exports the end date of the affiliation period.</p>
+<p>Format: yyyy-MM-dd (example: 2025-03-17)</p></td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>communityIds[0...n]</td>
+<td>Community</td>
+<td>コミュニティ</td>
+<td>Exports the IDs of the communities that have the management authority over the author.</td>
 </tr>
 </tbody>
 </table>
+
+  - The header information for author identifiers ("ID Prefix") and affiliation identifiers ("Affiliation ID") is as follows.
+
+    The first row contains a string indicating the target ("#author_prefix_settings" for author identifiers and "#author_affiliation_settings" for affiliation identifiers), the second row contains the header elements, the third row contains the English labels, and the fourth row contains the Japanese labels. The community ID is a repetitive element, and as many columns as the maximum number of managed communities (community_ids[0], community_ids[1], ...) are output.
+
+| #   | Header element        | Label (Japanese)      | Label (English)     | Description |
+| --- | --------------------- | --------------------- | ------------------- | ----------- |
+| 1   | scheme                | スキーム              | Scheme              | The scheme. |
+| 2   | name                  | 名前                  | Name                | The identifier name corresponding to the scheme. |
+| 3   | url                   | URL                   | URL                 | The URL corresponding to the scheme. |
+| 4   | is\_deleted           | 削除フラグ            | Delete Flag         | "D" is specified to delete the identifier.<br>All are blank on export. |
+| 5   | community\_ids[0...n] | コミュニティID[0...n] | Community ID[0...n] | Outputs the IDs of the communities that have the authority to manage the identifier. |
+
 
 > Notes:
 > 
 > ・Repetitive elements will have incremental values, \[1\], \[2\], ..., \[N\] added at the end of their element name in the header line (the first element name has \[0\] added).
 > 
 > ・"WEKO ID" and "Delete Flag" are not repetitive elements.
+> 
+> ・The elements for external affiliations are repeated in two levels, per affiliation and per element. The header element is output in the format "affiliationInfo[0].identifierInfo[0].affiliationIdType", and the label in the format "Affiliation Identifier Scheme[0][0]".
+> 
+> ・"#" is added to the first element of the header row and the label rows.
 > 
 > (2) If you select "Cancel":
 > 
@@ -10267,9 +11930,13 @@ Additional Information:
 
 ・When exporting, logically deleted author information will not be exported.
 
+・The organization information linked to author information is not exported.
+
+・For community administrators, authors that are not linked to the managed communities are not exported.
+
 ## Import author information
 
-This section explains how to import author information by specifying a file.著者 You import files in a tsv file.
+This section explains how to import author information by specifying a file. You import files in a tsv file.
 
 1.  Click "Author Management", and then click "Import".
 
@@ -10281,13 +11948,35 @@ This section explains how to import author information by specifying a file.著�
 > 
 > If the "Administration" \> "Author Management" \> "Import" screen opens on the same device on which you are trying to import, the message "Import is in progress" will appear. This situation happens when, for instance, the screen opens in a different browser, or you navigate from the "Result" tab back to the "Import" tab.
 
-2.  Click "Select File" to specify a tsv file.
+2.  Perform the following operations in the "Select" tab.
 
-> The filename appears.
-> 
-> Table 6-8 lists the imported elements contained in the tsv file.
+  - In "Import target", select the target to be imported.
 
-Table 6‑8. The imported elements of author information
+      - Author DB
+
+      - ID Prefix (author identifiers)
+
+      - Affiliation ID (affiliation identifiers)
+
+  - Click "Select File" to specify a tsv file. The filename appears.
+
+    If the file format does not match the target selected in "Import target", an error occurs.
+
+    Table 6-11 lists the imported elements contained in the tsv file when importing the author DB. Table 6-11-1 lists the elements contained in the tsv file when importing identifier information. The first row of identifier information contains a string indicating the table.
+
+      - \#author\_prefix\_settings (author identifiers)
+
+      - \#author\_affiliation\_settings (affiliation identifiers)
+
+  - If you select "Author DB" in "Import target" and specify a tsv file for the author DB, the "Force Change Mode" check box becomes available.
+
+      - If you check this check box, a dialog box with a disclaimer appears.
+
+      - Check the check box to the left of "I agree to the terms of use." and click "OK" to turn on the force change mode. If you update the author DB with this mode on, the metadata of the items linked to the author DB is forcibly changed. Read the disclaimer carefully and use this mode with caution.
+
+      - If you close the dialog box by any other operation, the force change mode is turned off.
+
+Table 6-12. The imported elements of author information
 
 <table>
 <thead>
@@ -10351,21 +12040,21 @@ Table 6‑8. The imported elements of author information
 </tr>
 <tr class="odd">
 <td>7</td>
-<td>authorNameInfo[0...n].idType</td>
+<td>authorIdInfo[0...n].idType</td>
 <td>Identifier Scheme</td>
 <td>外部著者ID 識別子</td>
-<td>Imports the identifier of the external author ID.</td>
+<td>Imports the identifier scheme of the external author ID.</td>
 </tr>
 <tr class="even">
 <td>8</td>
-<td>authorNameInfo[0...n].authorId</td>
-<td>Identifier URI</td>
-<td>外部著者ID URI</td>
+<td>authorIdInfo[0...n].authorId</td>
+<td>Identifier</td>
+<td>外部著者ID</td>
 <td>Imports the value of the external author ID.</td>
 </tr>
 <tr class="odd">
 <td>9</td>
-<td>authorNameInfo[0...n].authorIdShowFlg</td>
+<td>authorIdInfo[0...n].authorIdShowFlg</td>
 <td>Identifier Display</td>
 <td>外部著者ID 表示／非表示</td>
 <td><p>Imports the show/hide setting of the external author ID.</p>
@@ -10384,10 +12073,90 @@ Table 6‑8. The imported elements of author information
 <td>is_deleted</td>
 <td>Delete Flag</td>
 <td>削除フラグ</td>
-<td>Imports "D" for the author to be deleted.</td>
+<td>Enter "D" to delete the author.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].affiliationIdType</td>
+<td>Affiliation Identifier Scheme</td>
+<td>外部所属機関ID 識別子</td>
+<td>Imports the identifier scheme of the external affiliation ID.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].affiliationId</td>
+<td>Affiliation Identifier</td>
+<td>外部所属機関ID</td>
+<td>Imports the value of the external affiliation ID.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>affiliationInfo[0...n].identifierInfo[0...n].identifierShowFlg</td>
+<td>Affiliation Identifier Display</td>
+<td>外部所属機関ID 表示／非表示</td>
+<td><p>Imports the show/hide setting of the external affiliation ID.</p>
+<p>Y: Display</p>
+<p>N: Hide</p></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationName</td>
+<td>Affiliation Name</td>
+<td>外部所属機関名</td>
+<td>Imports the name of the external affiliation.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationNameLang</td>
+<td>Language</td>
+<td>言語</td>
+<td>Imports the language of the external affiliation name.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>affiliationInfo[0...n].affiliationNameInfo[0...n].affiliationNameShowFlg</td>
+<td>Affiliation Name Display</td>
+<td>外部所属機関名・言語 表示／非表示</td>
+<td><p>Imports the show/hide setting of the external affiliation name and language.</p>
+<p>Y: Display</p>
+<p>N: Hide</p></td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>affiliationInfo[0...n].affiliationPeriodInfo[0...n].periodStart</td>
+<td>Affiliation Period Start</td>
+<td>外部所属機関 所属期間 開始日</td>
+<td><p>Imports the start date of the affiliation period.</p>
+<p>Format: yyyy-MM-dd (example: 2025-01-27)</p></td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>affiliationInfo[0...n].affiliationPeriodInfo[0...n].periodEnd</td>
+<td>Affiliation Period End</td>
+<td>外部所属機関 所属期間 終了日</td>
+<td><p>Imports the end date of the affiliation period.</p>
+<p>Format: yyyy-MM-dd (example: 2025-03-17)</p></td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>communityIds[0...n]</td>
+<td>Community</td>
+<td>コミュニティ</td>
+<td>Imports the IDs of the communities that have the management authority over the author.</td>
 </tr>
 </tbody>
 </table>
+
+Table 6-13. The imported elements of identifier information
+
+| #   | Row 2<br>Header element (internal key) | Row 3<br>Label (English) | Row 4<br>Label (Japanese) | Description |
+| --- | --------------------- | ------------------- | --------------------- | ----------- |
+| 1   | scheme                | Scheme              | スキーム              | Enter the scheme. |
+| 2   | name                  | Name                | 名前                  | Enter the identifier name corresponding to the scheme. |
+| 3   | url                   | URL                 | URL                   | Enter the URL corresponding to the scheme. |
+| 4   | is\_deleted           | Delete Flag         | 削除フラグ            | Enter "D" to delete the identifier. |
+| 5   | community\_ids[0...n] | Community ID[0...n] | コミュニティID[0...n] | Enter the IDs of the communities that have the authority to manage the identifier. |
+
 
 > Notes:
 > 
@@ -10395,7 +12164,7 @@ Table 6‑8. The imported elements of author information
 > 
 > ・Make sure you enter either "Y" or "N" for "Name Display (authorNameInfo\[0...n\].nameShowFlg" for new registration)". The corresponding author information may not be imported from the author DB for item registration if you do not specify this information. Also, make sure you enter either "Y" or "N" for "Identifier Display (authorNameInfo\[0...n\].authorIdShowFlg)".
 > 
-> See "Table 6-11 Validation checks" for information on the validation checks on tsv files.
+> See "Table 6-16 Validation checks" for information on the validation checks on tsv files.
 
 3.  Click "Next".
 
@@ -10407,11 +12176,11 @@ Table 6‑8. The imported elements of author information
 > 
 > Items with "Error" results cannot be imported. Check the file and start again from Step 2.
 > 
-> For the description of the elements in the "Import" tab, see "Table 6-9. The elements on the "Import" tab".
+> For the description of the elements in the "Import" tab, see "Table 6-14. The elements on the "Import" tab".
 > 
-> See "Table 6-11 Validation checks" for information on the validation checks on import files.
+> See "Table 6-16 Validation checks" for information on the validation checks on import files.
 
-Table 6‑9. The elements on the "Import" tab
+Table 6-14. The elements on the "Import" tab
 
 <table>
 <thead>
@@ -10430,7 +12199,7 @@ Table 6‑9. The elements on the "Import" tab
 <td><p>Downloads the author information listed on the screen in tsv format.</p>
 <ul>
 <li><p>The character code is UTF-8 without BOM, and the line feed code is CR+LF.</p></li>
-<li><p>The filename will show the download date in the "Creator_check_YYYYMMDD.tsv" format.</p></li>
+<li><p>The filename will show the import target and the download date in the "<em>(import target)</em>_check_<em>YYYYMMDD</em>.tsv" format.</p></li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -10461,6 +12230,18 @@ Table 6‑9. The elements on the "Import" tab
 <li><p>Delete - This author will be deleted.</p></li>
 </ul></td>
 </tr>
+<tr class="even">
+<td>Scheme</td>
+<td>(Displayed when importing identifiers) Shows the scheme of the loaded data.</td>
+</tr>
+<tr class="odd">
+<td>Scheme Name</td>
+<td>(Displayed when importing identifiers) Shows the scheme name of the loaded data.</td>
+</tr>
+<tr class="even">
+<td>URL</td>
+<td>(Displayed when importing identifiers) Shows the scheme URL of the loaded data.</td>
+</tr>
 </tbody>
 </table>
 
@@ -10476,11 +12257,11 @@ When an error occurs, the error message "Failed to download" will appear.
 
 5.  Review the information in the "Result" tab.
 
-> The import results appear. See "Table 6-10. The elements in the "Result" tab" for information on the elements in the "Result" tab.
+> The import results appear. See "Table 6-15. The elements in the "Result" tab" for information on the elements in the "Result" tab.
 > 
-> See "Table 6-11 Validation checks" for information on the validation checks shown on the "Result" tab.
+> See "Table 6-16 Validation checks" for information on the validation checks shown on the "Result" tab.
 
-Table 6‑10. The elements in the "Result" tab
+Table 6-15. The elements in the "Result" tab
 
 <table>
 <thead>
@@ -10490,12 +12271,17 @@ Table 6‑10. The elements in the "Result" tab
 </tr>
 </thead>
 <tbody>
+<tr class="even">
+<td>Summary</td>
+<td><p>Displayed only when importing the author DB.</p>
+<p>Shows the following four counts: "Total", "Success", "Failure", and "To Do".</p></td>
+</tr>
 <tr class="odd">
 <td>Download<sup>*</sup></td>
 <td><p>Downloads the author information listed on the screen in tsv format.</p>
 <ul>
 <li><p>The character code is UTF-8 without BOM, and the line feed code is CR+LF.</p></li>
-<li><p>The filename will show the download date in the "Creator_List_Download_YYYYMMDD.tsv" format.</p></li>
+<li><p>The filename will show the import target and the download date in the "<em>{target}</em>_List_Download_<em>YYYYMMDD</em>.tsv" format.</p></li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -10503,11 +12289,11 @@ Table 6‑10. The elements in the "Result" tab
 <td>Shows the serial number of each author included in the file.</td>
 </tr>
 <tr class="odd">
-<td>Start Day</td>
+<td>Start Date</td>
 <td>Displays the date and time when the author registration process started after you had clicked "Import".</td>
 </tr>
 <tr class="even">
-<td>End Day</td>
+<td>End Date</td>
 <td>Displays the date and time when the author registration process finished.</td>
 </tr>
 <tr class="odd">
@@ -10525,6 +12311,14 @@ Table 6‑10. The elements in the "Result" tab
 <li><p>Delete Success - The author has been successfully deleted.</p></li>
 </ul></td>
 </tr>
+<tr class="odd">
+<td>Scheme</td>
+<td>(Displayed when importing identifiers) Shows the scheme of the loaded data.</td>
+</tr>
+<tr class="even">
+<td>Scheme Name</td>
+<td>(Displayed when importing identifiers) Shows the scheme name of the loaded data.</td>
+</tr>
 </tbody>
 </table>
 
@@ -10536,7 +12330,7 @@ When an error occurs, the error message "Failed to download" will appear.
 
 The following table lists the validation checks during the import process of author information.
 
-Table 6‑11 Validation checks
+Table 6-16. Validation checks
 
 <table>
 <thead>
@@ -10646,6 +12440,13 @@ Table 6‑11 Validation checks
 <td><p>・The specified identifier does not exist in the defined ID Prefixes.</p>
 <p>{1}: external author ID identifier</p></td>
 </tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>Specified Affiliation Identifier Scheme '{1}' does not exist.</td>
+<td>指定された外部所属機関ID 識別子'{1}'が存在していません。</td>
+<td><p>An identifier that does not exist in the DB is entered for Affiliation ID.</p><p>{1}: external affiliation ID identifier</p></td>
+</tr>
 <tr class="odd">
 <td>Error</td>
 <td>Import</td>
@@ -10660,6 +12461,20 @@ Table 6‑11 Validation checks
 <td>外部著者識別子がDBに存在しています。{1}</td>
 <td><p>External author identifiers exist in the DB.</p>
 <p>{1}: external author identifier</p></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>External Affiliation Period must be in the format: yyyy-MM-dd, blank. {1}</td>
+<td>(No Japanese translation. The English message is displayed.)</td>
+<td><p>The external affiliation period is not in the date format.</p><p>{1}: external affiliation period</p></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>Period end must be after Period start.</td>
+<td>(No Japanese translation. The English message is displayed.)</td>
+<td>The end date of the affiliation period is earlier than the start date.</td>
 </tr>
 <tr class="odd">
 <td>Error</td>
@@ -10689,18 +12504,85 @@ Table 6‑11 Validation checks
 <td>アイテムがリンクしているため、指定された著者は削除できません。</td>
 <td>Attempt was made to delete the author associated with an item.</td>
 </tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>Invalid community ID format: {1}</td>
+<td>無効なコミュニティID形式です。</td>
+<td>Symbols or control characters that are not allowed are entered in a community ID.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>Community ID(s) {1} does not exist.</td>
+<td>指定されたコミュニティID「{1}」は存在しません。</td>
+<td><p>The ID of a community that does not exist in the DB is entered in communityIds.</p><p>{1}: community ID</p></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>You do not have permission for this Author’s communities: {1}.</td>
+<td>著者IDに紐づく、コミュニティ「{1}」の管理権限がありません。</td>
+<td><p>A community administrator entered the ID of a community that is not managed by the administrator, or removed the link to such a community.</p><p>{1}: community ID</p></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>You cannot manage this record.</td>
+<td>このレコードを操作することはできません。</td>
+<td>A community administrator entered the pk_id of an author linked only to communities that are not managed by the administrator.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Import</td>
+<td>You must include at least one managed community.</td>
+<td>少なくとも1つの管理対象コミュニティを含める必要があります。</td>
+<td>A community administrator left communityIds blank.</td>
+</tr>
 </tbody>
 </table>
+
+The following table lists the validation checks during the import process of identifiers ("ID Prefix" and "Affiliation ID").
+
+Table 6-17. Validation checks for identifiers
+
+| Type | Tab to be checked | English | Japanese | Description |
+| ---- | ----------------- | ------- | -------- | ----------- |
+| Error | Select | The TSV file could not be read. Make sure the file format is TSV and that the file is UTF-8 encoded. | TSVファイルを読み込めませんでした。ファイル形式がTSVであること、またそのファイルがUTF-8でエンコードされているかを確認してください。 | The selected file is not a tsv file, the character encoding is not UTF-8, or the tsv format is wrong (e.g., no tabs, no header lines, no table name specified). |
+| Error | Select | There is no data to import. | インポートのデータがありません。 | The record is empty with only a header line. |
+| Error | Select | The keys are duplicated. | キーが重複しています。 | Duplicate keys due to the wrong header. |
+| Error | Select | Specified item does not consistency with DB item.{1} | 指定された項目とDBの項目が一致しません。{1} | Specified elements in the tsv are not consistent with elements in the DB. {1}: element name |
+| Error | Select/Import | Celery is not running. | Celeryは動いていません。 | Celery is not running. |
+| Error | Select/Import | Import is in progress. | インポートを実行中です。 | Import is in progress on this device. |
+| Error | Select/Import | Import is in progress on another device. | 他の端末でインポートを実行中です。 | Import is in progress on another device. |
+| Error | Import | Scheme is required item. | schemeを設定してください。 | Scheme is not specified. |
+| Error | Import | Name is required item. | nameを設定してください。 | Name is not specified. |
+| Error | Import | URL is not URL format. | urlをURLの形式にしてください。 | The url is not in the URL format. |
+| Error | Import | The specified identifier does not exist. | 指定された識別子が存在していません。 | The identifier to be deleted does not exist. |
+| Error | Import | The specified scheme is duplicated. | TSVファイルの中に重複するデータがあります。 | Duplicated data exist in the tsv file. |
+| Error | Import | The scheme WEKO cannot be used. | 著者識別子WEKOは編集できません。 | "WEKO" is entered in the scheme. |
+| Error | Select/Import/Result | Internal server error | サーバ内部エラー | An internal server error (e.g., network problem, unexpected exception) occurred. |
+| Info | Result | Register Success | 登録成功 | The registration succeeded. |
+| Info | Result | Update Success | 更新成功 | The update succeeded. |
+| Info | Result | Delete Success | 削除成功 | The deletion succeeded. |
+| Error | Result | Failed to import. | インポートに失敗しました。 | Import failed due to an error. |
+| Error | Import/Result | The specified scheme is used in the author ID. | 著者DBで使用されているため、指定された識別子は削除できません。 | An identifier linked to the author DB was deleted. |
+| Error | Import | Invalid community ID format: {1} | 無効なコミュニティID形式です。 | Symbols or control characters that are not allowed are entered in a community ID. |
+| Error | Import | Community ID(s) {1} does not exist. | 指定されたコミュニティID「{1}」は存在しません。 | The ID of a community that does not exist in the DB is entered in community_ids. {1}: community ID |
+| Error | Import | You do not have permission for this Author’s communities: {1}. | 著者IDに紐づく、コミュニティ「{1}」の管理権限がありません。 | A community administrator entered the ID of a community that is not managed by the administrator, or removed the link to such a community. {1}: community ID |
+| Error | Import | You cannot manage this record. | このレコードを操作することはできません。 | A community administrator entered the scheme of an identifier linked only to communities that are not managed by the administrator. |
+| Error | Import | You must include at least one managed community. | 少なくとも1つの管理対象コミュニティを含める必要があります。 | A community administrator left community_ids blank. |
+
 
 # Statistics
 
 This chapter provides information on how to set up statistics.
 
-## LINKID=feedbackmailsetting【参照先】LINKID=reportsetting【参照先】Set up reports
+## Set up reports
 
 To access the screen where you can manage reports, click "Statistics" and then click "Reports".
 
-### LINKID=numofitems【参照先】Check the number of registered items
+### Check the number of registered items
 
 In the "Number of items registered" section of the report management screen, you can see "Total number of items registered", "Number of public items registered" and "Number of private items registered".
 
@@ -10720,31 +12602,31 @@ Number of private items registered:
 
 ・The publish date of the item is in the future, even if the publish status of the index is "public".
 
-zu0902010.tif![](media/media/image209.png)
+![](media/media/image209.png)
 
-### LINKID=getreports【参照先】Download fixed form reports
+### Download fixed form reports
 
 There are eleven different tsv (tab-separated values) formats available for downloading as the fixed form reports. This section explains how to download fixed form reports.
 
 1.  In the report management screen, under "Fixed Form Reports", select "Type", "Year", and "Month" for "Aggregation month".
 
-See "ANCHORID=reportstype【参照元】Section 7.1.3 Types of fixed form reports【E】" for information on the elements that can be selected for "Type".
+See "Section 7.1.3 Types of fixed form reports" for information on the elements that can be selected for "Type".
 
-zu0902020.tif![](media/media/image210.png)
+![](media/media/image210.png)
 
 2.  Click "Download".
 
-The specified fixed form reports are downloaded. See "ANCHORID=reportstype【参照元】Section 7.1.3 Types of fixed form reports【E】" for information on the downloaded files.
+The specified fixed form reports are downloaded. See "Section 7.1.3 Types of fixed form reports" for information on the downloaded files.
 
 When an error occurs, the error message "Unexpected error occurred" will appear.
 
-> ![](media/media/image211.png)
+![](media/media/image211.png)
 
-### LINKID=reportstype【参照先】Types of fixed form reports
+### Types of fixed form reports
 
 The following is a list of fixed form reports that can be downloaded in the tsv format.
 
-Table 7‑1. The list of fixed form reports
+Table 7-1. The list of fixed form reports
 
 <table>
 <thead>
@@ -10921,65 +12803,65 @@ Table 7‑1. The list of fixed form reports
 </tbody>
 </table>
 
-Figure 7‑1. File Downloads
+Figure 7-1. File Downloads
 
 ![](media/media/image212.png)
 
-Figure 7‑2. Paid File Downloads
+Figure 7-2. Paid File Downloads
 
 ![](media/media/image213.png)
 
-Figure 7‑3. File Previews
+Figure 7-3. File Previews
 
 ![](media/media/image214.png)
 
-Figure 7‑4. Paid File Previews
+Figure 7-4. Paid File Previews
 
 ![](media/media/image215.png)
 
-Figure 7‑5. Index Access
+Figure 7-5. Index Access
 
 ![](media/media/image216.png)
 
-Figure 7‑6. Item View
+Figure 7-6. Item View
 
 ![](media/media/image217.png)
 
-Figure 7‑7. File Using Per User
+Figure 7-7. File Using Per User
 
 ![](media/media/image218.png)
 
-Figure 7‑8. Search Keyword
+Figure 7-8. Search Keyword
 
 ![](media/media/image219.png)
 
-Figure 7‑9. Top Page Access
+Figure 7-9. Top Page Access
 
 ![](media/media/image220.png)
 
-Figure 7‑10. Users
+Figure 7-10. Users
 
 ![](media/media/image221.png)
 
-Figure 7‑11. Site Access
+Figure 7-11. Site Access
 
-![](media/media/image222.png)\<TBLATT POSITION="1" SCALE="151"\>
+![](media/media/image222.png)
 
-### LINKID=mailreports【参照先】Send a fixed form report by email
+### Send a fixed form report by email
 
 This section explains how to send a fixed form report with a specified period to a registered email address.
 
-There are eleven different tsv (tab-separated values) formats available for downloading as the fixed form reports. This section explains how to download fixed form reports.
+The files sent as the fixed form reports are in eleven different tsv (tab-separated values) formats.
 
 1.  In the report management screen, under "Fixed Form Reports", select "Type", "Year", and "Month" for "Aggregation month".
 
-See "ANCHORID=reportstype【参照元】Section 7.1.3 Types of fixed form reports【E】" for information on the elements that can be selected for "Type".
+See "Section 7.1.3 Types of fixed form reports" for information on the elements that can be selected for "Type".
 
-zu0902020.tif![](media/media/image223.png)
+![](media/media/image223.png)
 
 2.  Enter an email address in "Receive Mail".
 
-zu0902030.tif![](media/media/image224.png)
+![](media/media/image224.png)
 
 3.  To add an email address, click "+Email Address".
     
@@ -10999,7 +12881,7 @@ zu0902030.tif![](media/media/image224.png)
 
 You are prompted to confirm the operation to send the email.
 
-zu0902040.tif![](media/media/image226.png)
+![](media/media/image226.png)
 
 7.  Click "Confirm" on the confirmation dialog that appears.
 
@@ -11009,29 +12891,27 @@ zu0902040.tif![](media/media/image226.png)
 
 When an error occurs while sending the email, the error message "Unexpected error occurred" will appear.
 
-> ![](media/media/image228.png)
+![](media/media/image228.png)
 
 8.  If you want to send emails regularly, specify "Frequency" for "Transmission Interval" under "Report Email Schedule" and select the "On" radio button.
 
-zu0902050.tif![](media/media/image229.png)
+![](media/media/image229.png)
 
 9.  Click "Save".
 
 The email schedule is set. Fixed form reports email will be sent based on the specified transmission interval.
 
-zu0902060.tif![](media/media/image230.png)
+![](media/media/image230.png)
 
-### LINKID=customreports【参照先】Sett up a custom report
+### Sett up a custom report
 
 1.  Enter the elements in "Custom Report".
 
-zu0902070.tif![](media/media/image231.png)
+![](media/media/image231.png)
 
 The following table lists the information you can enter.
 
-Table 7‑2. The elements for "Custom Report"
-
-\<TBLATT POSITION="0" SCALE="161"\>
+Table 7-2. The elements for "Custom Report"
 
 <table>
 <thead>
@@ -11080,65 +12960,77 @@ Table 7‑2. The elements for "Custom Report"
 
 The results appear in "Result".
 
-zu0902080.tif![](media/media/image232.png)
+![](media/media/image232.png)
 
-## LINKID=sitelicensestatisticssetting【参照先】 Set up feedback mails
+## Set up feedback mails
 
-This section explains how to configure the \<INDEXWORD PRONOUNCE="ふいいとはつくめえる" INDEXITEM="フィードバックメール"\>Feedback Mail\</INDEXWORD\> settings.
+This section explains how to configure the Feedback Mail settings.
 
 1.  > Click "Statistics", and then click "Feedback Mail".
 
 A screen appears where you can configure the feedback mail settings.
 
-2.  > For "Feedback email feature", select "Enable" or "Disable".
+2.  > Select the repository you want to configure from the repository pull-down (labeled "リポジトリ" on the screen regardless of the display language).
 
-zu0901010.tif![](media/media/image233.png)
+The values configured for the selected repository appear in the elements on the screen.
 
-3.  > Specify "Exclusion from sending".
+3.  > For "Feedback email feature", select "Enable" or "Disable".
+
+![](media/media/image233.png)
+
+4.  > Specify "Exclusion from sending".
 
 You can specify "Exclusion from sending" by using the "Input from author DB" screen or entering manually.
 
 > See the User Operation Manual in "Section 5.1.2 Register Items", which provides the section"(13) Configure the Feedback Mail Destination setting", for information on how to configure the setting.
 
-zu0901020.tif![](media/media/image234.png)
+![](media/media/image234.png)
 
-4.  > Click "Save".
+5.  > Click "Save".
 
 The setting is saved. Feedback mails will be sent based on the specified transmission interval.
 
 The historical feedback mails sent are also displayed in the "Send logs" table.
 
-> ![](media/media/image235.png)
+![](media/media/image235.png)
 
 ## Set up the site license
 
-To access the screen where you can aggregate usage logs for the \<INDEXWORD PRONOUNCE="さいとらいせんす" INDEXITEM="サイトライセンス"\>site license\</INDEXWORD\>, click "Statistics" and then click "Site License".
+To access the screen where you can aggregate usage logs for the site license, click "Statistics" and then click "Site License".
+
+[v2.1.0] For community administrators, only the repositories they manage are available. You cannot manually send statistics by email for a repository that you do not manage.
 
 You can aggregate and analyze usage logs by users with the site license and send feedback on the results.
 
+When you select a repository from the pull-down at the top of the screen, the settings on the screen and the statistics that can be obtained switch to those related to the repository. This allows you to change the settings and obtain statistics for each repository.
+
 You can specify certain item types to be excluded in the aggregation in the management screen.
 
-### LINKID=sitelicensestatisticsinfosetting【参照先】Send site license statistics automatically
+### Send site license statistics automatically
 
-1.  For "Automatic Send", click the "Enable" radio button.
+1.  From the pull-down at the top of the screen, select the repository whose settings you want to change.
 
-zu0903010.tif![](media/media/image236.png)
+2.  For "Automatic Send", click the "Enable" radio button.
 
-2.  Click "Save".
+![](media/media/image236.png)
 
-See "ANCHORID=sitelicenseusage【参照元】Section 7.3.3 Site license statistics【E】" for information on the files attached to feedback mails for site license statistics.
+3.  Click "Save".
 
-### LINKID=manuallysendsitelicense【参照先】Send site license statistics manually
+See "Section 7.3.3 Site license statistics" for information on the files attached to feedback mails for site license statistics.
 
-1.  In "Manual Send", specify the period for which you want to aggregate logs.
+### Send site license statistics manually
 
-zu0903020.tif![](media/media/image237.png)
+1.  From the pull-down at the top of the screen, select the repository for which you want to obtain statistics.
 
-2.  Click "Manual Send".
+2.  In "Manual Send", specify the period for which you want to aggregate logs.
 
-See "ANCHORID=sitelicenseusage【参照元】Section 7.3.3 Site license statistics【E】" for information on the files attached to feedback mails for site license statistics.
+![](media/media/image237.png)
 
-### LINKID=sitelicenseusage【参照先】Site license statistics
+3.  Click "Manual Send".
+
+See "Section 7.3.3 Site license statistics" for information on the files attached to feedback mails for site license statistics.
+
+### Site license statistics
 
 You obtain four types of tsv (tab-separated values) format files by unzipping the archive attached to a site license statistics feedback mail.
 
@@ -11148,9 +13040,7 @@ Notes:
 
   - When the aggregation period is one month, the "total" column will not be included in the output for each file.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 7‑3. Site license statistics
+Table 7-3. Site license statistics
 
 <table>
 <thead>
@@ -11189,51 +13079,77 @@ Table 7‑3. Site license statistics
 
 This chapter provides information on how to manage workflows.
 
-## LINKID=setflow【参照先】Set up flows
+## Set up flows
 
-A \<INDEXWORD PRONOUNCE="ふろお" INDEXITEM="フロー"\>flow\</INDEXWORD\> refers to a sequence of processes (actions) involved in item registration. To access the "Flow List" screen, click "WorkFlow" and then clicking "Flow List". You can view a list of flows and add or delete specified flows in this screen.
+A flow refers to a sequence of processes (actions) involved in item registration. To access the "Flow List" screen, click "WorkFlow" and then clicking "Flow List". You can view a list of flows and add or delete specified flows in this screen.
 
-### LINKID=addflow【参照先】Add a flow
+### Add a flow
 
-This section explains how to add a new flow. A flow created in this step does not have actions registered. See "ANCHORID=editflow【参照元】Section 8.1.2 Edit flow actions【E】" for information on how to add actions to a flow.
+This section explains how to add a new flow. A flow created in this step does not have actions registered. See "Section 8.1.2 Edit flow actions" for information on how to add actions to a flow.
 
 1.  > Click "+Create Flow".
 
 A screen appears where you can create a flow.
 
-zu1101010.tif![](media/media/image238.png)
+![](media/media/image238.png)
 
 2.  > Enter a flow name.
 
-zu1101020.tif![](media/media/image239.png)
+![](media/media/image239.png)
 
-3.  > Click "Save".
+3.  > Select the repository in which to register the flow in "Repository".
+
+4.  > Click "Save".
 
 The flow is added.
 
 The "Start" and "End" actions are automatically added to the flow, and the flow status becomes "Creating".
 
-zu1101030.tif![](media/media/image240.png)
+![](media/media/image240.png)
 
-You can then add actions to the flow. See "ANCHORID=editflow【参照元】Section 8.1.2 Edit flow actions【E】" for information on how to add actions to a flow.
+You can then add actions to the flow. See "Section 8.1.2 Edit flow actions" for information on how to add actions to a flow.
 
 > An error message appears when the flow name you specified already exists in the System.
 
 ![](media/media/image241.png)
 
-### LINKID=editflow【参照先】Edit flow actions
+#### Add a deletion flow
+
+To create a deletion flow, do the following:
+
+1.  On the Administration screen, click "WorkFlow", and then click "Flow List".
+
+2.  Click "+Create Flow" on the screen.
+
+3.  Enter an appropriate name in "Name" (for example, "Delete Flow").
+
+4.  Check the "for delete" check box.
+
+5.  Select "Root Index" in "Repository".
+
+6.  Click "Save".
+
+7.  Add the "Approval" action, and move it between "Start" and "End".
+
+8.  Finally, click "Save".
+
+### Edit flow actions
 
 This section explains how to add actions to the flow and change the order of actions.
+
+Notes:
+
+Adding or removing actions to the flow, changing the order of actions, etc., will also affect the activities using the target flow, so please be careful when making changes.
 
 1.  Click the flow name you want to edit.
 
 A screen appears where you can edit the flow.
 
-> zu1101040.tif![](media/media/image242.png)
+![](media/media/image242.png)
 
 2.  You can limit the roles or users who can perform the action by selecting them in the drop-down list.
 
-> zu1101050.tif
+    [v2.1.0] If GakuNin mAP integration is configured, the roles given by GakuNin mAP (the system administrator group and the repository-specific roles) are not shown in the role choices.
 
 ![](media/media/image243.png)For "Action User", you can configure which email to send in which approval flow using this screen.
 
@@ -11243,7 +13159,7 @@ If you select the "Specify Property" option for "Action User", a modal screen wi
 
 "Action List" appears.
 
-> zu1101060.tif![](media/media/image246.png)
+![](media/media/image246.png)
 
 4.  Click "Apply" to add an action. Click "Unusable" to delete an action.
 
@@ -11255,63 +13171,66 @@ For "Approval", you can add multiple "Approval" actions to the action list by cl
 
 You can also delete "Approval" actions from the action list by clicking the "Unusable" button. Clicking the button multiple times also deletes multiple actions. The "Approval" action with the largest branch number in the action list will be deleted first.
 
-> zu1101070.tif![](media/media/image247.png)
+![](media/media/image247.png)
 
 5.  To change the order of actions, use "Change Order" to move them up or down.
 
-> zu1101080.tif![](media/media/image248.png)
+![](media/media/image248.png)
 
 6.  Click "Save" at the bottom of the screen.
 
 The flow is saved. The message "Updated flow action successfully" appears.
 
-> zu1101090.tif![](media/media/image249.png)
+![](media/media/image249.png)
 
-### LINKID=delflow【参照先】Delete a flow
+### Delete a flow
 
 1.  Click the flow name you want to edit.
 
 A screen appears where you can edit the setting.
 
-> zu1101040.tif![](media/media/image250.png)
+![](media/media/image250.png)
 
 2.  Click "Delete".
 
 The flow is deleted.
 
-> zu1101100.tif![](media/media/image251.png)
+![](media/media/image251.png)
 
 Notes:
 
 You cannot delete a flow if it is used in a workflow. In this case, clicking "Delete" displays an error message.
 
-> ![](media/media/image252.png)
+![](media/media/image252.png)
 
-## LINKID=setworkflow【参照先】Set up workflows
+## Set up workflows
 
-A \<INDEXWORD PRONOUNCE="わあくふろお" INDEXITEM="ワークフロー"\>workflow\</INDEXWORD\> is a combination of flows and items. To access the "Flow List" screen, click "WorkFlow" and then clicking "WorkFlow List". You can view a list of workflows and add or delete specified workflows in this screen.
+A workflow is a combination of flows and items. To access the "WorkFlow List" screen, click "WorkFlow" and then click "WorkFlow List". You can view a list of workflows and add or delete specified workflows in this screen.
 
-### LINKID=addworkflow【参照先】Add a workflow
+### Add a workflow
 
 1.  > Click "+Create WorkFlow".
 
 A screen appears where you can create a new workflow.
 
-zu1101200.tif
-
 ![](media/media/image253.png)
 
 2.  > Specify a name for the workflow you want to create, select a flow, and select an item type.
-    
-    The "Flow" pull-down displays the list of flows registered in the "Flow List" screen.
-    
-    The "Item Type" pull-down displays the standard item types and the item types for harvesting registered in the "Metadata" screen.
-    
-    "Restricted Access Flag" is unchecked by default. If checked, it appears as a "WorkFlow" option for the content file in the "Providing Method" section of the item registration screen.
-    
-    "Registration Destination Index" is set to "Undesignated" as default. If you choose to select "Undesignated", you must designate an index when registering an item after entering the elements for the workflow. If you designate an index for the "Registration Destination Index" setting, you do not need to designate an index after entering the elements for the workflow; instead, the item will be registered automatically to the index specified in "Admin" \> "WorkFlow" \> "Flow List".
 
-zu1101300.tif
+Table 8-1. The elements for adding a workflow
+
+| Element | Description |
+| ------- | ----------- |
+| WorkFlow | Enter the workflow name. |
+| Flow | Select a flow from the pull-down.<br>The pull-down displays the list of flows registered in the "Flow List" screen. |
+| (For Delete) | Select a deletion flow from the pull-down. When a flow is selected, the workflow is executed when an item is deleted.<br>The pull-down displays the list of deletion flows registered in the "Flow List" screen. |
+| Item Type | Select an item type from the pull-down.<br>The pull-down displays the standard item types and the item types for harvesting registered in the "Metadata" screen. |
+| Repository | Select the repository in which to register the workflow.<br>The options are the default "Root Index" and the communities registered in the "Community" screen. |
+| Usage Application Flag | Unchecked by default. If checked, the workflow appears as a "WorkFlow" option for the content file in the "Providing Method" section of the item registration screen.<br>\* This element is displayed only when the restricted access feature is enabled, and only to system administrators. |
+| GakuNinRDM Flag | A flag that makes the workflow one for registering items from GakuNin RDM. |
+| Registration Destination Index Designation | The default is "Undesignated".<br>- If "Undesignated" is selected: you designate an index when registering an item after entering the elements for the workflow.<br>- If an index is designated: all items registered through the workflow are automatically registered to the designated index. |
+| Storage Location (shown as "Strage Location" on the screen) | Select the storage in which items are stored from the pull-down. If "Undesignated" is selected, the default Location is used. |
+| [v2.1.0] Display/Hide | You can specify whether the workflow is shown or hidden for each role.<br>If GakuNin mAP integration is configured, the roles given by GakuNin mAP are not shown. |
 
 ![](media/media/image254.png)
 
@@ -11319,73 +13238,109 @@ zu1101300.tif
 
 The workflow is saved. The message "Workflow created successfully" appears.
 
-### LINKID=editworkflow【参照先】Edit a workflow
+### Edit a workflow
 
 1.  Click on the Workflow name.
 
 A screen appears where you can edit the workflow.
 
-zu1101400.tif![](media/media/image255.png)
+![](media/media/image255.png)
 
-2.  Specify a name for the workflow you want to edit, select a flow, and select an item type.zu1101500.tif
+2.  Specify a name for the workflow you want to edit, select a flow, and select an item type.
 
 ![](media/media/image256.png)
 
+Notes:
 
+The flow and the item type can be changed regardless of whether the workflow is in use. If you change the flow, the flow used when an existing item is edited individually is as follows.
+
+  - Items with a registration/editing history (activities) through a workflow: Editing starts with the same workflow and flow (the flow before the change) as the last executed activity.
+
+  - Items without a registration/editing history through a workflow (items registered in bulk, for example by import): Editing starts with the changed flow of the workflow that corresponds to the item type.
 
 3.  Click "Save".
 
 The workflow is saved. If it is saved successfully, the message "Workflow created successfully" appears.
 
-### LINKID=deleteworkflow【参照先】Delete a workflow
+### Delete a workflow
 
 1.  Click on the Workflow name.
 
 A screen appears where you can edit the workflow.
 
-zu1101400.tif![](media/media/image257.png)
+![](media/media/image257.png)
 
 2.  Click "Delete".
 
 The workflow is deleted.
 
-zu1101600.tif![](media/media/image258.png)
+![](media/media/image258.png)
 
 Notes:
 
-You cannot delete a workflow if it is in use. In this case, clicking "Delete" displays an error message.
+You cannot delete a workflow if there are running activities (activities other than completed or canceled ones) that use the workflow. In this case, clicking "Delete" displays an error message.
 
 ![](media/media/image259.png)
+
+
+## Set up the workspace
+
+This section explains how to set the registration method used when items are registered from the workspace.
+
+To access the screen where you can configure this setting, click "WorkFlow" and then click "WorkSpaceWorkFlow Setting". Select "Direct Registration" or "WorkFlow Registration", and then click "Save". The message "WorkSpace WorkFlow Setting was updated." appears.
+
+### Set the registration method to Direct Registration
+
+When items are registered from the workspace, they are registered directly without using a workflow.
+
+The item type selected in "Item Type Select" is used for item registration.
+
+Items registered with Direct Registration are published immediately after registration. If you want to control publication, use WorkFlow Registration.
+
+### Set the registration method to WorkFlow Registration
+
+When items are registered from the workspace, they are registered using the workflow selected in "WorkFlow Select".
 
 # Communities
 
 This chapter provides information on how to manage communities.
 
-## LINKID=managecommunity【参照先】Manage communities
+## Manage communities
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="こみゆにてい" INDEXITEM="コミュニティ"\>communities\</INDEXWORD\>.
+This section explains how to manage communities.
 
 ★ To access the screen where you can manage communities, click "Communities" and then click "Community".
 
 By creating a community, you can make items available only to the users of the community.
 
-### LINKID=viewcommunity【参照先】View communities
+### View communities
 
-This section explains how to \<INDEXWORD PRONOUNCE="こみゆにていをさんしよう" INDEXITEM="コミュニティを参照"\>view communities\</INDEXWORD\>.
+This section explains how to view communities.
 
 1.  Click "Communities", and then click "Community".
 
-The "List" tab shows a list of communities. ★\<You can filter the list by selecting criteria and specifying values in "Add Filter".\>★
+The "List" tab shows a list of communities. ★&lt;You can filter the list by selecting criteria and specifying values in "Add Filter".&gt;★
 
-zu0201010.tif![](media/media/image260.png)
+![](media/media/image260.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createcommunity【参照先】Create a community
+[v2.1.0] If GakuNin mAP integration is configured (an IdP entity ID is set in WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID), the role names given by GakuNin mAP are converted to the following display names in "Owner" in the list, details, and edit screens.
 
-This section explains how to \<INDEXWORD PRONOUNCE="こみゆにていをさくせい" INDEXITEM="コミュニティを作成"\>create a community\</INDEXWORD\>.
+| GakuNin mAP role | Display name |
+| --- | --- |
+| System administrator group (default: jc\_roles\_sysadm) | System Administrator |
+| Repository-specific role (jc\_&lt;FQDN&gt;\_ro\_radm) | Repository Administrator |
+| Repository-specific role (jc\_&lt;FQDN&gt;\_ro\_cadm) | Community Administrator |
+| Repository-specific role (jc\_&lt;FQDN&gt;\_ro\_cont) | Contributor |
+
+\* &lt;FQDN&gt; is the host name of the IdP entity ID with "." and "-" replaced by "\_".
+
+### Create a community
+
+This section explains how to create a community.
 
 1.  > Click on the "Create" tab.
 
@@ -11393,51 +13348,63 @@ A screen appears where you can create a community.
 
 2.  > Enter information for each element.
 
-zu0201020.tif![](media/media/image261.png)
+![](media/media/image261.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 9‑1. The elements in the "Create" tab
+Table 9-1. The elements in the "Create" tab
 
 | Element         | Description                                                                           |
 | --------------- | ------------------------------------------------------------------------------------- |
 | Id              | Enter the ID. This element is required.                                               |
-| Owner           | Specifies the role of the community owner. This element is required.                  |
+| Cnri            | A handle is issued when CNRI is enabled.                                              |
+| [v2.1.0] Owner           | Specifies the role of the community owner. This element is required.<br>\* If GakuNin mAP integration is configured, the roles given by GakuNin mAP (the system administrator group and the repository-specific roles) are not shown in the choices. |
 | Index           | Select an index for which you want to set up the community. This element is required. |
+| [v2.1.0] Group           | Specify a group.<br>The choices are the GakuNin mAP groups created through GakuNin mAP integration. |
 | Title           | Enter a title.                                                                        |
 | Description     | Enter a description.                                                                  |
 | Page            | Enter the number of pages.                                                            |
 | Curation Policy | Enter the policy.                                                                     |
 | Ranking         | Specify the number of ranking entries to display.                                     |
 | Fixed Points    | Enter a fixed point.                                                                  |
+| Content Policy  | Enter the content policy. |
+| login\_menu\_enabled | Specify whether to display the login menu on the community screen. |
+| Thumbnail       | Select a thumbnail image file. |
+| Catalog         | Enter the tag information used to search for communities.<br>The elements are the following elements of the "Catalog" property. For details, see "Item Types" \> "Properties".<ul><li>Contributor</li><li>Identifier</li><li>Subject</li><li>License</li><li>Rights</li><li>Access Rights</li></ul>\* The elements are collapsed in the initial display. |
 
 3.  > Click "Save".
 
 A community is created.
 
-### LINKID=editcommunity【参照先】Edit a community
+\* When you create a new community, the following pages, which can be created from the page layout feature, are automatically created for the community. For details, see "Web Design" \> "Page Layout".
 
-This section explains how to \<INDEXWORD PRONOUNCE="こみゆにていをへんしゆう" INDEXITEM="コミュニティを編集"\>edit a community\</INDEXWORD\>.
+| Title            | URL                                    |
+| ---------------- | -------------------------------------- |
+| About            | /c/{community\_id}/page/about           |
+| Editorial board  | /c/{community\_id}/page/eb              |
+| OA Policy        | /c/{community\_id}/page/oapolicy        |
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+### Edit a community
+
+This section explains how to edit a community.
+
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createcommunity【参照元】Section 9.1.2 Create a community【E】" for information on the elements.
+See "Section 9.1.2 Create a community" for information on the elements.
 
-zu0201030.tif![](media/media/image262.png)
+![](media/media/image262.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-## LINKID=featuredcommunity【参照先】Manage favorite communities
+## Manage favorite communities
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="おきにいりのこみゆにてい" INDEXITEM="お気に入りのコミュニティ"\>favorite communities\</INDEXWORD\>. To access the screen where you can manage your favorite communities, click "Communities" and then click "Community".
+This section explains how to manage favorite communities. To access the screen where you can manage your favorite communities, click "Communities" and then click "Community".
 
-### LINKID=viewfeaturedcommunity【参照先】View favorite communities
+### View favorite communities
 
 This section explains how to view your favorite communities.
 
@@ -11445,13 +13412,13 @@ This section explains how to view your favorite communities.
 
 The "List" tab shows a list of communities.
 
-zu0202010.tif![](media/media/image263.png)
+![](media/media/image263.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createfeaturedcommunity【参照先】Create a favorite community
+### Create a favorite community
 
 This section explains how to create a favorite community.
 
@@ -11461,11 +13428,9 @@ A screen appears where you can specify your favorite community.
 
 Enter information for each element.
 
-zu0202020.tif![](media/media/image264.png)
+![](media/media/image264.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 9‑2. The elements in the "Create" tab
+Table 9-2. The elements in the "Create" tab
 
 | Element    | Description                                   |
 | ---------- | --------------------------------------------- |
@@ -11478,51 +13443,51 @@ Table 9‑2. The elements in the "Create" tab
 
 A featured community is created.
 
-### LINKID=editfeaturedcommunity【参照先】Edit a favorite community
+### Edit a favorite community
 
 This section explains how to edit a favorite community.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createfeaturedcommunity【参照元】Section 9.2.2 Create a favorite community【E】" for information on the elements.
+See "Section 9.2.2 Create a favorite community" for information on the elements.
 
-zu0202030.tif![](media/media/image265.png)
+![](media/media/image265.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deletefeaturedcommunity【参照先】Delete favorite communities
+### Delete favorite communities
 
 To delete communities individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected communities will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected communities will be deleted.
 
 To delete multiple communities at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0202040.tif![](media/media/image266.png)
+![](media/media/image266.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu0202050.tif![](media/media/image267.png)
+![](media/media/image267.png)
 
 3.  Click "OK".
 
 The selected communities are deleted.
 
-## LINKID=inclusionrequest【参照先】\<INDEXWORD PRONOUNCE="こみゆにていさんかようきゆう" INDEXITEM="コミュニティ参加要求"\>Manage inclusion requests\</INDEXWORD\>
+## Manage inclusion requests
 
 This section explains how to manage inclusion requests for joining communities. To access the screen where you can manage inclusion requests, click "Communities" and then click "Inclusion Request".
 
-### LINKID=viewinclusionrequest【参照先】View inclusion requests
+### View inclusion requests
 
 This section explains how to view inclusion requests.
 
@@ -11530,42 +13495,41 @@ This section explains how to view inclusion requests.
 
 The "List" tab shows a list of communities.
 
-zu0203010.tif![](media/media/image268.png)
+![](media/media/image268.png)
 
-### LINKID=deleteinclusionrequest【参照先】Delete inclusion requests
+### Delete inclusion requests
 
 To delete inclusion requests individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected inclusion requests will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected inclusion requests will be deleted.
 
 To delete multiple inclusion requests at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0203020.tif![](media/media/image269.png)
+![](media/media/image269.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu0203030.tif![](media/media/image270.png)
+![](media/media/image270.png)
 
 3.  Click "OK".
 
 The selected inclusion requests are deleted.
 
-#   
-OAI-PMH
+# OAI-PMH
 
 This chapter provides information on how to set up harvesting using the OAI-PMH.
 
-## LINKID=setharvesting【参照先】Set up harvesting
+## Set up harvesting
 
-You can perform harvesting from other institutions using \<INDEXWORD PRONOUNCE="oai－pmh" INDEXITEM="OAI-PMH"\>OAI-PMH\</INDEXWORD\>.
+You can perform harvesting from other institutions using OAI-PMH.
 
-The schemas that support harvesting are "JPCOAR" and "DDI". For information on other schemas, contact wekosoftware@nii.ac.jp.\<INDEXWORD PRONOUNCE="はあへすていんく" INDEXITEM="ハーベスティング"\> To access the screen where you can set up \</INDEXWORD\>harvesting, click "OAI-PMH" and then click "Harvesting".
+The schemas that support harvesting are "JPCOAR" and "DDI". For information on other schemas, contact wekosoftware@nii.ac.jp. To access the screen where you can set up harvesting, click "OAI-PMH" and then click "Harvesting".
 
-### LINKID=viewplanforharvesting【参照先】Run a harvesting plan
+### Run a harvesting plan
 
 You can run harvesting plans automatically or choose to run them manually.
 
@@ -11575,13 +13539,13 @@ If you want to select manual execution, do the following steps:
 
 1.  Click on the "List" tab to see a list of registered plans.
 
-zu0601010.tif![](media/media/image271.png)
+![](media/media/image271.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-> ![](media/media/image272.png)
+![](media/media/image272.png)
 
 3.  Click "Run".
     
@@ -11601,7 +13565,7 @@ The details appear.
     
     The error details appears in the "Error Message, Url" if an error occurs during the harvesting process.
 
-> ![](media/media/image274.png)
+![](media/media/image274.png)
 
 4.  If you want to suspend harvesting while the process is running, click "Pause".
 
@@ -11621,7 +13585,7 @@ The details appear.
 > 
 > ![](media/media/image277.png)
 
-### LINKID=createplanforharvesting【参照先】Create a harvesting plan
+### Create a harvesting plan
 
 1.  > Click on the "Create" tab.
     
@@ -11629,11 +13593,9 @@ The details appear.
 
 2.  > Enter information for each element.
 
-zu0601020.tif![](media/media/image278.png)
+![](media/media/image278.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 10‑1. The elements in the "Create" tab
+Table 10-1. The elements in the "Create" tab
 
 | Element           | Description                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------------------- |
@@ -11651,69 +13613,69 @@ Table 10‑1. The elements in the "Create" tab
     
     An output set is created.
 
-### LINKID=editplanforharvesting【参照先】Edit a harvesting plan
+### Edit a harvesting plan
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createplanforharvesting【参照元】Section 10.1.2 Create a harvesting plan【E】" for information on the elements.
+See "Section 10.1.2 Create a harvesting plan" for information on the elements.
 
-zu0601030.tif![](media/media/image279.png)
+![](media/media/image279.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-zu0601040.tif![](media/media/image280.png)
+![](media/media/image280.png)
 
 4.  In "Schedule", specify the interval at which harvesting is performed.
 
-zu0601050.tif![](media/media/image281.png)
+![](media/media/image281.png)
 
 5.  Click "Save".
 
 The setting is saved.
 
-zu0601060.tif![](media/media/image282.png)
+![](media/media/image282.png)
 
-### LINKID=deleteplanforharvesting【参照先】Delete harvesting plans
+### Delete harvesting plans
 
 To delete records individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected records will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected records will be deleted.
 
 To delete multiple records at once, do the following:
 
 2.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0601070.tif![](media/media/image283.png)
+![](media/media/image283.png)
 
 3.  > Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu0601080.tif![](media/media/image284.png)
+![](media/media/image284.png)
 
 4.  > Click "OK".
 
 The records are deleted.
 
-## LINKID=identify【参照先】Identify
+## Identify
 
 You can take the information used to output repository information from OAI-PMH and the base URL of OAI-PMH and map them to the standard format. To access the screen where you can configure the Identify setting, click "OAI-PMH" and then click "Identify"
 
 You use this setting to access the OAI-PMH provider feature.
 
-### LINKID=viewoutputset【参照先】View output sets
+### View output sets
 
 1.  Click on the "List" tab to display a list of registered prefix IDs.
 
-zu0602010.tif![](media/media/image285.png)
+![](media/media/image285.png)
 
-### LINKID=createoutputset【参照先】Create an output set
+### Create an output set
 
 1.  > Click on the "Create" tab.
 
@@ -11723,43 +13685,43 @@ zu0602010.tif![](media/media/image285.png)
 
 > You can specify the information to be used when outputting repository information from OAI-PMH.
 
-The repository information is available from "http://\[site\_URL\]/?action=repository\_oaipmh\&verb=Identify".
+The repository information is available from "http://[site_URL]/?action=repository_oaipmh&verb=Identify".
 
-zu0602020.tif![](media/media/image286.png)
+![](media/media/image286.png)
 
 3.  > Click "Save".
 
 An output set is created.
 
-### LINKID=editoutputset【参照先】Edit an output set
+### Edit an output set
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the ID line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the ID line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-zu0602030.tif![](media/media/image287.png)
+![](media/media/image287.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-## LINKID=set【参照先】Sets
+## Sets
 
 To access the screen where you can configure the Sets setting, click "OAI-PMH" and then click "Sets"
 
-### LINKID=viewset【参照先】View Sets
+### View Sets
 
 1.  Click on the "List" tab to display a list of registered IDs.
 
-zu0603010.tif![](media/media/image288.png)
+![](media/media/image288.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the ID line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the ID line.
 
 The details of the ID appear.
 
-### LINKID=createset【参照先】Create a Set
+### Create a Set
 
 1.  Click on the "Create" tab.
 
@@ -11767,21 +13729,21 @@ A screen appears where you can create a Set.
 
 2.  Enter information for each element.
 
-zu0603020.tif![](media/media/image289.png)
+![](media/media/image289.png)
 
 3.  Click "Save".
 
 The Set is created.
 
-### LINKID=editset【参照先】Edit a Set
+### Edit a Set
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the ID line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the ID line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-zu0603030.tif![](media/media/image290.png)
+![](media/media/image290.png)
 
 3.  Click "Save".
 
@@ -11853,20 +13815,27 @@ Additional Information:
 
 † Private indexes (private or OAI-PMH private) are not included in the output.
 
-#   
-Resource Sync
+[v2.1.0] Additional Information: Handling of items whose embargo period has ended
+
+If WEKO\_SEARCH\_FIX\_ACCESSRIGHTS is enabled (True) in instance.cfg, the output takes the end of the embargo period (the arrival of the publication date) into account as follows. By default (disabled), the output is determined only by the update date and time of the item, as before.
+
+  - In period specification with from/until for ListRecords and ListIdentifiers, an item whose embargo period has ended is also output if its publication date is within the specified period, in addition to its update date and time.
+
+  - The &lt;datestamp&gt; of an item whose embargo period has ended is the later of the update date and time and the publication date of the item.
+
+# Resource Sync
 
 This chapter provides information on how to manage Resource Sync.
 
 ## Manage Resource Lists
 
-You can output Resource Lists and Resource Dumps for each WEKO3 public index. For the specification of Resource Lists, see [http://www.openarchives.org/rs/1.1/resourcesync\#ResourceList](http://www.openarchives.org/rs/1.1/resourcesync#http://www.openarchives.org/rs/1.1/resourcesync).For the specification of Resource Dumps, see <http://www.openarchives.org/rs/1.1/resourcesync#ResourceDump>.
+You can output Resource Lists and Resource Dumps for each WEKO3 public index. For the specification of Resource Lists, see [http://www.openarchives.org/rs/1.1/resourcesync#ResourceList](http://www.openarchives.org/rs/1.1/resourcesync#ResourceList). For the specification of Resource Dumps, see <http://www.openarchives.org/rs/1.1/resourcesync#ResourceDump>.
 
 The Resource List setting screen is displayed by clicking "Resource Sync" and "Resource List".
 
 ### Output Resource Lists
 
-This section explains how to \</INDEXWORD\>output Resource Lists and Resource Dumps.
+This section explains how to output Resource Lists and Resource Dumps.
 
 1.  Click on the "List" tab to display the registered Resource Lists.
 
@@ -11875,20 +13844,24 @@ This section explains how to \</INDEXWORD\>output Resource Lists and Resource Du
 2.  If the "Status" is set to "Publish" and the corresponding index is set to public, Resource Lists and Resource Dumps for the index will be output.
 
 > The output will only include the latest version of the items.
+> 
+> [v2.1.0] The output also includes only public items (items whose publication status is public, whose publication date is on or before the current date, and that belong to a public index). If you access the URL of a zip file or manifest.xml of a private item, "The page you are looking for could not be found." appears.
+> 
+> [v2.1.0] The zip files and manifest.xml include only the files that the accessing user can download (the same determination as for files that can be downloaded on the item detail screen).
 
-1)  > Clicking on the link displayed in the "Resource List Url" will output the Resource Lists for the corresponding index.
+1.  > Clicking on the link displayed in the "Resource List Url" will output the Resource Lists for the corresponding index.
 
-> ![](media/media/image292.png)
+![](media/media/image292.png)
 
-Figure 11‑1. Sample output Resource Lists
+Figure 11-1. Sample output Resource Lists
 
 ![](media/media/image293.png)
 
-2)  > Clicking on the link displayed in the "Resource Dump Url" will output the Resource Dumps for the corresponding index.
+2.  > Clicking on the link displayed in the "Resource Dump Url" will output the Resource Dumps for the corresponding index.
 
-Figure 11‑2. Sample output Resource Dumps
+Figure 11-2. Sample output Resource Dumps
 
-> ![](media/media/image294.png)
+![](media/media/image294.png)
 
 3.  > If the "Status" is set to "Private" or the corresponding index is set to private, Resource Lists and Resource Dumps for the index will not be output.
 
@@ -11898,7 +13871,7 @@ Figure 11‑2. Sample output Resource Dumps
 
 ### Create a Resource List
 
-This section explains how to \</INDEXWORD\>create a Resource List.
+This section explains how to create a Resource List.
 
 1.  > Click on the "Create" tab.
 
@@ -11910,7 +13883,7 @@ This section explains how to \</INDEXWORD\>create a Resource List.
 > 
 > ![](media/media/image296.png)
 
-Table 11‑1. The elements on the Resource List create tab
+Table 11-1. The elements on the Resource List create tab
 
 <table>
 <thead>
@@ -11958,21 +13931,21 @@ Table 11‑1. The elements on the Resource List create tab
 
 ### Edit a Resource List
 
-This section explains how to \</INDEXWORD\>edit a Resource List.
+This section explains how to edit a Resource List.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 The Resource List edit screen appears.
 
 2.  Modify the setting.
 
-> See "ANCHORID=createcommunity【参照元】Section 11.1.2 Create a Resource List【E】" for information on the elements.
+> See "Section 11.1.2 Create a Resource List" for information on the elements.
 
 ### Delete a Resource List
 
-This section explains how to \</INDEXWORD\>delete a Resource List.
+This section explains how to delete a Resource List.
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line.
 
 > You are prompted to confirm the deletion.
 
@@ -11982,47 +13955,51 @@ This section explains how to \</INDEXWORD\>delete a Resource List.
 
 ## Manage Change Lists
 
-You can output Change Lists and Change Dumps for each WEKO3 public index. For the specification of Change Lists, see [http://www.openarchives.org/rs/1.1/resourcesync\#ChangeList](http://www.openarchives.org/rs/1.1/resourcesync#http://www.openarchives.org/rs/1.1/resourcesync).For the specification of Change Dumps, see [http://www.openarchives.org/rs/1.1/resourcesync\#ChangeDump](http://www.openarchives.org/rs/1.1/resourcesync#http://www.openarchives.org/rs/1.1/resourcesync).
+You can output Change Lists and Change Dumps for each WEKO3 public index. For the specification of Change Lists, see [http://www.openarchives.org/rs/1.1/resourcesync#ChangeList](http://www.openarchives.org/rs/1.1/resourcesync#ChangeList). For the specification of Change Dumps, see [http://www.openarchives.org/rs/1.1/resourcesync#ChangeDump](http://www.openarchives.org/rs/1.1/resourcesync#ChangeDump).
 
 The Change List setting screen is displayed by clicking "Resource Sync" and "Change List".
 
 ### View Change Lists
 
-This section explains how to \</INDEXWORD\>output Change Lists and Change Dumps.
+This section explains how to output Change Lists and Change Dumps.
 
 1.  > Click on the "List" tab to display the registered Change Lists.
 
-> ![](media/media/image297.png)
+![](media/media/image297.png)
 
 2.  > If the "Status" is set to "Publish" and the corresponding index is set to public, Change Lists and Change Dumps for the index will be output.
 
 > The output will only include the latest version of the items.
+> 
+> [v2.1.0] The output also includes only public items and deleted items (to notify the deletion). If you access the URL of a zip file or manifest.xml of a private item, "The page you are looking for could not be found." appears. The zip files and manifest.xml include only the files that the accessing user can download.
+> 
+> [v2.1.0] If WEKO\_SEARCH\_FIX\_ACCESSRIGHTS is enabled (True) in instance.cfg, an item whose embargo period has ended is output in the Change List and Change Dump of the date of its publication date (the end date of the embargo period) if the publication date is later than its update date and time. By default (disabled), it is output for the date of its update date and time.
 
-1)  > Clicking on the link displayed in the "Change List Url" will output the Change Lists for the corresponding index.
+1.  > Clicking on the link displayed in the "Change List Url" will output the Change Lists for the corresponding index.
 
-> ![](media/media/image298.png)
+![](media/media/image298.png)
 
-Figure 11‑3. Sample output Change Lists
+Figure 11-3. Sample output Change Lists
 
 ![](media/media/image299.png)
 
-2)  > Clicking on the URL shown for \<loc\> in the Change Lists will output the Change Lists for the corresponding date.
+2.  > Clicking on the URL shown for &lt;loc&gt; in the Change Lists will output the Change Lists for the corresponding date.
 
-Figure 11‑4. Sample output Change Lists
+Figure 11-4. Sample output Change Lists
 
 ![](media/media/image300.png)
 
-3)  > Clicking on the link displayed in the "Change Dump Url" will output the Change Dumps for the corresponding index.
+3.  > Clicking on the link displayed in the "Change Dump Url" will output the Change Dumps for the corresponding index.
 
-> ![](media/media/image301.png)
-> 
-> Figure 11‑5. Sample output Change Dumps
+![](media/media/image301.png)
+
+Figure 11-5. Sample output Change Dumps
 
 ![](media/media/image302.png)
 
-4)  > Clicking on the URL shown for \<loc\> in the Change Dumps will output the Change Dumps for the corresponding date.
+4.  > Clicking on the URL shown for &lt;loc&gt; in the Change Dumps will output the Change Dumps for the corresponding date.
 
-Figure 11‑6. Sample output Change Dumps
+Figure 11-6. Sample output Change Dumps
 
 ![](media/media/image303.png)
 
@@ -12034,7 +14011,7 @@ Figure 11‑6. Sample output Change Dumps
 
 ### Create a Change List
 
-This section explains how to \</INDEXWORD\>create a Change List.
+This section explains how to create a Change List.
 
 1.  > Click on the "Create" tab.
 
@@ -12046,7 +14023,7 @@ This section explains how to \</INDEXWORD\>create a Change List.
 > 
 > ![](media/media/image305.png)
 
-Table 11‑2. The elements on the Change List create tab
+Table 11-2. The elements on the Change List create tab
 
 <table>
 <thead>
@@ -12114,15 +14091,15 @@ Table 11‑2. The elements on the Change List create tab
 
 ### Edit a Change List
 
-This section explains how to \</INDEXWORD\>edit a Change List.
+This section explains how to edit a Change List.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 The Change List edit screen appears.
 
 2.  Modify the setting.
 
-> See "ANCHORID=createcommunity【参照元】Section 11.2.2 Create a Change List【E】" for information on the elements.
+> See "Section 11.2.2 Create a Change List" for information on the elements.
 > 
 > ![](media/media/image306.png)
 
@@ -12132,9 +14109,9 @@ The Change List edit screen appears.
 
 ### Delete a Change List
 
-This section explains how to \</INDEXWORD\>delete a Change List.
+This section explains how to delete a Change List.
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line.
 
 > You are prompted to confirm the deletion.
 
@@ -12156,11 +14133,11 @@ This section explains how to collect data.
 
 <!-- end list -->
 
-1)  In the "List" tab, click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line with the "Status" column set to "Automatic".
+1.  In the "List" tab, click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line with the "Status" column set to "Automatic".
 
 > The Resync details screen appears.
 
-2)  Click "OFF".
+2.  Click "OFF".
 
 > The collection process will be executed automatically at the configured execution interval.
 > 
@@ -12178,17 +14155,17 @@ This section explains how to collect data.
 
 <!-- end list -->
 
-1)  In the "List" tab, click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line with the "Status" column set to "Manual".
+1.  In the "List" tab, click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line with the "Status" column set to "Manual".
 
 > The Resync details screen appears.
 
-2)  Click "Sync".
+2.  Click "Sync".
 
 > Data collection is performed. The data collection results appear in the "Running logs" table with the "Log Type" set to "sync".
 > 
 > ![](media/media/image308.png)
 
-3)  Click "Import".
+3.  Click "Import".
 
 > The retrieved data is imported into your System.
 > 
@@ -12208,7 +14185,7 @@ This section explains how to create a Resync.
 > 
 > ![](media/media/image311.png)
 
-Table 11‑3. The elements on the Resync create tab
+Table 11-3. The elements on the Resync create tab
 
 <table>
 <thead>
@@ -12292,25 +14269,25 @@ Table 11‑3. The elements on the Resync create tab
 
 > The Resync is created.
 > 
-> If you do not specify the required fields, the error message "\<element\_name\> is required" will be displayed.
+> If you do not specify the required fields, the error message "&lt;element\_name&gt; is required" will be displayed.
 
 ### Edit a Resync
 
 This section explains how to edit a Resync.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 The Resync edit screen appears.
 
 2.  Modify the setting.
 
-> See "ANCHORID=createcommunity【参照元】Section 13.3.2 Create a Resync【E】" for information on the elements.
+> See "Section 11.3.2 Create a Resync" for information on the elements.
 
-### Delete a Resync 
+### Delete a Resync
 
 This section explains how to delete a Resync.
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line.
 
 > You are prompted to confirm the deletion.
 
@@ -12324,32 +14301,155 @@ The following temporary file is created when executing ResourceSyncServer with t
 
 /home/invenio/.virtualenvs/invenio/var/instance/data/tmp/weko\_resync\_xxxxxxxx
 
-#   
-Records
+
+# SWORD API
+
+This chapter provides information on how to configure the settings for linking items through the SWORD API. The setting method differs depending on the format of the metadata.
+
+Notes:
+
+  - [v2.1.0] Only users who have a role specified in WEKO\_SWORDSERVER\_DEPOSIT\_ROLE\_ENABLE in instance.cfg can register, update, and delete items through the SWORD API. The default roles are System Administrator, Repository Administrator, Community Administrator, and Contributor. Because this setting is read for each API request, changes made in instance.cfg are applied as they are.
+
+  - To use the API, you must register an OAuth2 application and issue an access token in advance. For details of the API specification, see "SWORD API" in the functional specifications.
+
+## Set up TSV/CSV
+
+This section explains how to configure the settings for linking items with metadata in the TSV/CSV format.
+
+1.  Click "SWORD API", and then click "TSV/XML".
+
+> The setting screen appears. If the screen for a different metadata format appears, click the "TSV/CSV" tab.
+
+2.  Set the required elements.
+
+> The following table lists the elements you can set.
+
+Table 12-1. The elements on the TSV/CSV tab
+
+| Element | Description |
+|---|---|
+| Active | If you select this check box, linking with metadata in the TSV/CSV format is enabled. If you clear the check box, linking with metadata in the TSV/CSV format results in an error. |
+| Registration Type | Select "Direct" or "WorkFlow". "WorkFlow" cannot be specified because the workflow that corresponds to the item type described in the metadata is selected automatically at the time of linking. |
+| Duplicate Check | Checks whether the metadata such as the title duplicates that of an item that is already registered at the time of linking. If you select this check box and an item that may be a duplicate is already registered as a result of the duplicate check, the linking is canceled. \* This element appears only when the item duplicate check feature is enabled (WEKO\_ITEMS\_UI\_ENABLE\_DUPLICATE\_CHECK = True in instance.cfg). |
+
+3.  Click "Save".
+
+## Set up XML
+
+This section explains how to configure the settings for linking items with metadata in the XML format.
+
+1.  Click "SWORD API", and then click "TSV/XML".
+
+2.  Click the "XML" tab.
+
+> The setting screen appears.
+
+3.  Set the required elements.
+
+> The following table lists the elements you can set.
+
+Table 12-2. The elements on the XML tab
+
+| Element | Description |
+|---|---|
+| Active | If you select this check box, linking with metadata in the XML format is enabled. By default, the check box is cleared (disabled). |
+| Registration Type | For the XML format, the destination index cannot be specified at present, so only "WorkFlow" can be selected ("Direct" cannot be selected). |
+| WorkFlow | Select the workflow to use. This element is required. Only the item types that are linked to the selected workflow can be registered. If the selected workflow has been deleted, an error message appears. Select a workflow again. |
+| Duplicate Check | Checks whether the metadata such as the title duplicates that of an item that is already registered at the time of linking. If you select this check box and an item that may be a duplicate is already registered as a result of the duplicate check, the linking is canceled. \* This element appears only when the item duplicate check feature is enabled (WEKO\_ITEMS\_UI\_ENABLE\_DUPLICATE\_CHECK = True in instance.cfg). |
+
+4.  Click "Save".
+
+## Create a JSON-LD setting
+
+This section explains how to create a setting for linking items with metadata in the JSON-LD format. Using an OAuth2 application and a mapping definition created in advance, you specify the registration type (direct registration or registration through a workflow). You also specify the priority of the APIs used when metadata is complemented by using a DOI at the time of linking.
+
+1.  Click "SWORD API", and then click "JSON-LD".
+
+2.  Click the "Create" tab.
+
+3.  Set each element.
+
+> The following table lists the elements you can set.
+
+Table 12-3. The elements on the JSON-LD create tab
+
+| Element | Description |
+|---|---|
+| Application<sup>\*</sup> | Select an OAuth2 application registered in advance. This element is required. The options are the applications other than personal access tokens for which a SWORD API setting has not yet been created. |
+| Active | If you select this check box, linking by this application is enabled. If you clear the check box, linking from this application results in an error. |
+| Registration Type<sup>\*</sup> | Select "Direct" or "WorkFlow". This element is required. |
+| WorkFlow | If you select "WorkFlow" for "Registration Type", select the workflow to use. Only the item types that are linked to the selected workflow can be registered. |
+| Mapping<sup>\*</sup> | Select a mapping definition (created in "Item Types" \> "JSON-LD Mapping"). This element is required. For registration through a workflow, only the mapping definitions for the same item type as that of the selected workflow appear as options. When you select a mapping definition, the result of checking the consistency between the item type name and the mapping definition appears below the "Mapping" field. If there is no problem, "✓" appears. If there is a problem, a red "✘" appears and you cannot click "Save". |
+| Duplicate Check | Checks whether the metadata such as the title duplicates that of an item that is already registered at the time of linking. If you select this check box and an item that may be a duplicate is already registered as a result of the duplicate check, the linking is canceled. \* This element appears only when the item duplicate check feature is enabled (WEKO\_ITEMS\_UI\_ENABLE\_DUPLICATE\_CHECK = True in instance.cfg). |
+| Metadata Retrieve API | Used to complement the metadata by using external APIs at the time of linking. Move the APIs to use from "Disable" to "Enable" and arrange them in order of priority. The available APIs are "JaLC API", "医中誌 Web API", "CrossRef", "DataCite", "CiNii Research", and "Original" (the original metadata received via the SWORD API). "Original" cannot be disabled. |
+
+4.  When the settings are complete, click "Save".
+
+Additional Information:
+
+  - Metadata is complemented when the metadata auto-fill flag (wk:metadataAutoFill) is enabled in the JSON-LD metadata and the DOI to be used for the complement is specified.
+
+  - [v2.1.0] If the researchmap linkage flag (wk:researchmapLinkage) is enabled in the JSON-LD metadata, the item is linked to researchmap as an achievement when the item is registered through a workflow (the linkage with researchmap must be configured). For details of each flag, see "[WEKO-specific properties (wk:)](#weko-specific-properties-wk)" and the custom vocabulary in "RO-Crate Import" in the functional specifications.
+
+## Edit a JSON-LD setting
+
+This section explains how to edit a setting for linking items with metadata in the JSON-LD format.
+
+1.  Click the "List" tab.
+
+2.  Click on the pencil icon displayed at the beginning of the line for the setting you want to edit.
+
+> The edit screen appears. "Application" cannot be changed.
+
+3.  Edit the required elements, and then click "Save".
+
+Notes:
+
+If there is an activity awaiting approval in the workflow specified in the setting, you cannot edit the setting. When you open the edit screen, the message "There are unapproved items in the workflow using this application. Until all are approved, no changes can be made to the configuration." appears, and you cannot operate the elements or "Save".
+
+## Delete a JSON-LD setting
+
+This section explains how to delete a setting for linking items with metadata in the JSON-LD format.
+
+1.  Click the "List" tab.
+
+2.  Click on the trash can icon displayed at the beginning of the line for the setting you want to delete.
+
+> You are prompted to confirm the deletion.
+
+3.  Click "OK" on the confirmation dialog that appears.
+
+> The setting is deleted.
+
+Notes:
+
+If there is an activity awaiting approval in the workflow specified in the setting, you cannot delete the setting. The message "There are unapproved items in the workflow using this application. Until all are approved, no changes can be made to the configuration." appears.
+
+# Records
 
 This chapter provides information on how to manage records.
 
-## LINKID=viewpersistentidentifier【参照先】View Persistent Identifiers
+## View Persistent Identifiers
 
-This section explains how to view \<INDEXWORD PRONOUNCE="persistentidentifier" INDEXITEM="Persistent Identifier"\>Persistent Identifiers\</INDEXWORD\>.
+This section explains how to view Persistent Identifiers.
 
 1.  Click "Records", and then click "Persistent Identifier".
 
 The "List" tab displays a list of Persistent Identifiers. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0701010.tif![](media/media/image312.png)
+![](media/media/image312.png)
 
-2.  > Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the ID line.
+2.  > Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the ID line.
     
     The details of the ID appear.
     
     In the "Object" column, click "View" to see the details of the Record Metadata.
 
-## LINKID=managerecordmetadata【参照先】Manage Record Metadata
+## Manage Record Metadata
 
-The "List" tab appears when you click "Records" and then click "\<INDEXWORD PRONOUNCE="recordmetadata" INDEXITEM="Record Metadata"\>Record Metadata\</INDEXWORD\>".
+The "List" tab appears when you click "Records" and then click "Record Metadata".
 
-### LINKID=viewrecordmetadata【参照先】View Record Metadata
+### View Record Metadata
 
 This section explains how to view Record Metadata.
 
@@ -12357,31 +14457,31 @@ This section explains how to view Record Metadata.
 
 The "List" tab displays a list of Record Metadata. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0702010.tif![](media/media/image313.png)
+![](media/media/image313.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the ID line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the ID line.
     
     The details of the Record Metadata appear.
 
-### LINKID=deleterecordmetadata【参照先】Delete Record Metadata
+### Delete Record Metadata
 
 This section explains how to delete Record Metadata.
 
 To delete records individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected records will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected records will be deleted.
 
 To delete multiple records at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0702020.tif![](media/media/image314.png)
+![](media/media/image314.png)
 
 2.  > Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu0702030.tif![](media/media/image315.png)
+![](media/media/image315.png)
 
 3.  > Click "OK".
 
@@ -12391,11 +14491,13 @@ The records are deleted.
 
 This chapter provides information on how to manage files.
 
-## LINKID=locationmanagement【参照先】 Manage Buckets
+[v2.1.0] \* Among the Files menus, repository administrators can use only "Location" (read access only). The other menus can be used only by system administrators.
 
-The "List" tab appears when you click "Files" and then click "\<INDEXWORD PRONOUNCE="bucket" INDEXITEM="Bucket"\>Bucket\</INDEXWORD\>".
+## Manage Buckets
 
-### LINKID=viewbucket【参照先】View Buckets
+The "List" tab appears when you click "Files" and then click "Bucket".
+
+### View Buckets
 
 This section explains how to view Buckets.
 
@@ -12403,13 +14505,13 @@ This section explains how to view Buckets.
 
 The "List" tab displays a list of Buckets. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0301010.tif![](media/media/image316.png)
+![](media/media/image316.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createbucket【参照先】Create a Bucket
+### Create a Bucket
 
 This section explains how to create a Bucket.
 
@@ -12419,11 +14521,9 @@ A screen appears where you can create a Bucket.
 
 2.  Enter information for each element.
 
-zu0301020.tif![](media/media/image317.png)
+![](media/media/image317.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 13‑1. The elements in the "Create" tab
+Table 14-1. The elements in the "Create" tab
 
 | Element               | Description                                                                                      |
 | --------------------- | ------------------------------------------------------------------------------------------------ |
@@ -12439,19 +14539,19 @@ Table 13‑1. The elements in the "Create" tab
 
 The Bucket is created.
 
-### LINKID=editbucket【参照先】Edit a Bucket
+### Edit a Bucket
 
 This section explains how to edit a Bucket.
 
-1.  > In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  > In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
-zu0301030.tif![](media/media/image318.png)
+![](media/media/image318.png)
 
 2.  > Modify the setting.
 
-See "ANCHORID=createbucket【参照元】Section 13.1.2 Create a Bucket【E】" for information on the elements.
+See "Section 13.1.2 Create a Bucket" for information on the elements.
 
 3.  > Click "Save".
 
@@ -12459,9 +14559,9 @@ The setting is saved.
 
 ## Manage File Instances
 
-The "List" tab appears when you click "Files" and then click "\<INDEXWORD PRONOUNCE="fileinstance" INDEXITEM="File Instance"\>File Instance\</INDEXWORD\>".
+The "List" tab appears when you click "Files" and then click "File Instance".
 
-### LINKID=viewfileinstance【参照先】View File Instances
+### View File Instances
 
 This section explains how to view File Instances.
 
@@ -12469,31 +14569,61 @@ This section explains how to view File Instances.
 
 The "List" tab displays a list of File Instances. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0302010.tif![](media/media/image319.png)
+![](media/media/image319.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=checkfixity【参照先】Run a fixity check
+### Run a fixity check
 
 This section explains how to run a fixity check to see if any file has been modified.
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0302020.tif![](media/media/image320.png)
+![](media/media/image320.png)
 
 2.  Click on the "With selected" tab, and select "Run fixity check".
 
 A dialog appears. A fixity check on the files is performed.
 
-zu0302030.tif![](media/media/image321.png)
+![](media/media/image321.png)
+
+### Delete File Instances
+
+[v2.1.0] This section explains how to delete File Instances.
+
+When you delete a File Instance, the File Instance record is deleted, and the used capacity (Size) of each Location is recalculated. If the file exists on the server (local storage), the file itself is also deleted. Note that deleted files cannot be restored.
+
+To delete File Instances individually, do the following:
+
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line.
+    
+    You are prompted to confirm the deletion.
+
+2.  Click "OK".
+    
+    The File Instance is deleted.
+
+To delete multiple File Instances at once, do the following:
+
+1.  In the "List" tab, check the check boxes at the beginning of the lines.
+
+2.  Click on the "With selected" tab, and select "Delete".
+    
+    You are prompted to confirm the deletion.
+
+3.  Click "OK".
+    
+    The File Instances are deleted.
+
+\* A File Instance referenced by an Object Version or a Multipart Object cannot be deleted. Before deleting, use the link in "Objects" in the list to make sure that no Object Version references the File Instance.
 
 ## Manage Locations
 
-This section explains how to manage Locations.\<INDEXWORD PRONOUNCE="location" INDEXITEM="Location"\> To access the screen where you can manage \</INDEXWORD\>Locations, click "Files" and then click "Location".
+This section explains how to manage Locations. To access the screen where you can manage Locations, click "Files" and then click "Location".
 
-### LINKID=viewlocation【参照先】View Locations
+### View Locations
 
 This section explains how to view Locations.
 
@@ -12501,15 +14631,23 @@ This section explains how to view Locations.
 
 The "List" tab shows a list of Locations. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0303010.tif![](media/media/image322.png)
+![](media/media/image322.png)
 
-2.  > Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  > Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createlocation【参照先】Create a Location
+[v2.1.0] \* Only system administrators can create, edit, and delete Locations. Repository administrators can view the list and details of Locations, including the Location set as the default, but cannot create, edit, or delete them (the "Create" tab, the pencil icon, and the trash can icon are not displayed).
 
-This section explains how to create a Location.
+\* Warning messages: A warning message appears at the top of the list screen when there are zero or two or more Locations set as the default.
+
+  - If no Location is set as the default: "No default location is set. Please configure one location as default."
+
+  - If two or more Locations are set as the default: "Multiple locations are set as default. Only one default location can be configured. Please correct the settings."
+
+### Create a Location
+
+[v2.1.0] This section explains how to create a Location. Only system administrators can create Locations.
 
 1.  Click on the "Create" tab.
 
@@ -12517,109 +14655,214 @@ A screen appears where you can create a Location.
 
 Enter information for each element.
 
-zu0303020.tif![](media/media/image323.png)
+![](media/media/image323.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 13‑2. The elements in the "Create" tab
+Table 14-2. The elements in the "Create" tab
 
 | Element    | Description                                        |
 | ---------- | -------------------------------------------------- |
 | Name       | Specify a Location name. This element is required. |
-| URI        | Specify the URI for the Location.                  |
-| Type       | Select a type.                                     |
+| URI        | Specify the URI for the Location. For an S3-compatible storage, specify "S3://*bucket name*". If Type is S3 Virtual Host, specify a URL starting with "https://". |
+| Type       | Select a type. The types are blank, "S3 Path", and "S3 Virtual Host" (shown as "S3 Virtural Host" on the screen). If you select S3 Path or S3 Virtual Host, the elements for S3-compatible object storage appear (see "Table 14-3"). |
 | Quota Size | Specify an upper limit for the capacity.           |
-| Default    | Check if you want to use it as the default.        |
+| Default    | Check if you want to use it as the default.<br>\* If another Location is already set as the default, this element is grayed out (inactive) and cannot be selected. You can set a new Location as the default after clearing the existing default Location. |
+
+[v2.1.0] If you select "S3 Path" or "S3 Virtual Host" for Type, the following elements appear. Only system administrators can create and edit Locations.
+
+Table 14-3. The elements for S3-compatible object storage
+
+| Element    | Description |
+| ---------- | ----------- |
+| access\_key | Enter the access key of the S3-compatible object storage. This element is required. It is used for operations that involve writing, such as uploading, deleting, and copying files. |
+| secret\_key | Enter the secret key of the S3-compatible object storage. This element is required. |
+| readonly\_access\_key | Enter the read-only access key of the S3-compatible object storage. This element is required. It is used for read-only operations, such as downloading files and issuing presigned URLs. |
+| readonly\_secret\_key | Enter the secret key corresponding to the read-only access key. This element is required. |
+| endpoint\_url | Enter the endpoint URL of the S3-compatible object storage. If Type is S3 Virtual Host, this element is not displayed, and the URI value is used as the endpoint URL. |
+| send\_file\_directly | Specifies whether files are downloaded directly from the storage or indirectly through the Web application. If unchecked, files are downloaded directly from the storage (redirect to a presigned URL).<br>\* When a Location is created, it is saved as checked (through the Web application) regardless of the input. To use direct download, uncheck it on the edit screen after creation. |
+| default\_block\_size | The block size (bytes) used when uploading a file to the storage in parts. If left blank, 5242880 is set. |
+| maximum\_number\_of\_parts | The maximum number of parts for multipart upload. If left blank, 10000 is set. |
+| region\_name | Enter the region name of the S3-compatible object storage. This element is required. |
+| signature\_version | Select s3 or s3v4. Select s3v4 unless there is a specific reason.<br>\* The value is not saved when a Location is created. Set it on the edit screen after creation. |
+| url\_expiration | The validity period (seconds) of the presigned URL for downloading. If left blank, 60 is set. |
 
 2.  Click "Save".
 
 The location is created.
 
-### LINKID=editlocation【参照先】Edit a Location
+### Edit a Location
 
-This section explains how to edit a Location.
+[v2.1.0] This section explains how to edit a Location. Only system administrators can edit Locations.
 
-1.  > In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  > In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  > Modify the setting.
 
-See "ANCHORID=createlocation【参照元】Section 13.3.2 Create a Location【E】" for information on the elements.
+See "Section 14.3.2 Create a Location" for information on the elements.
 
-zu0303030.tif![](media/media/image324.png)
+![](media/media/image324.png)
 
 3.  > Click "Save".
 
 The setting is saved.
 
-### LINKID=deletelocation【参照先】Delete Locations
+### Delete Locations
+
+[v2.1.0] This section explains how to delete Locations. Only system administrators can delete Locations.
 
 To delete Locations individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected locations will then be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected locations will then be deleted.
 
 To delete multiple Locations at once, do the following:
 
 1.  > In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu0303050.tif![](media/media/image325.png)
+![](media/media/image325.png)
 
 2.  > Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu0303060.tif![](media/media/image326.png)
+![](media/media/image326.png)
 
 3.  > Click "OK".
 
 The records are deleted.
 
-## LINKID=managebucket【参照先】LINKID=manageobjectversion【参照先】Manage Multipart Objects
+## Manage Multipart Objects
 
 This section explains how to manage Multipart Objects. (This feature is currently unavailable.)
 
-### LINKID=viewmultipartobject【参照先】View Multipart Objects
+### View Multipart Objects
 
-This section explains how to view \<INDEXWORD PRONOUNCE="multipartobject" INDEXITEM="Multipart Object"\>Multipart Objects\</INDEXWORD\>.
+This section explains how to view Multipart Objects.
 
 1.  Click "Files", and then click "Multipart Object".
 
 The "List" tab displays a list of Multipart Objects. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0304010.tif![](media/media/image327.png)
+![](media/media/image327.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
+
+\* The Multipart Object management screen is read-only. You cannot create, edit, or delete Multipart Objects from the management screen.
 
 ## Manage Object Versions
 
 This section explains how to manage Object Versions.
 
-### LINKID=viewobjectversion【参照先】View Object Versions
+### View Object Versions
 
-This section explains how to view \<INDEXWORD PRONOUNCE="objectversion" INDEXITEM="Object Version"\>Object Versions\</INDEXWORD\>.
+This section explains how to view Object Versions.
 
 1.  Click "Files", and then click "Object Version".
 
 The "List" tab displays a list of Object Versions. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu0305010.tif![](media/media/image328.png)
+![](media/media/image328.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-# LINKID=managemultipartobject【参照先】LINKID=managefileinstance【参照先】User Management
+
+## Use the institutional storage feature
+
+The institutional storage feature allows you to add a storage (Location) as a destination for storing repository data. It is provided as an option for cases where the storage provided by JAIRO Cloud is not sufficient.
+
+[v2.1.0] Only system administrators can create, edit, and delete Locations. Repository administrators cannot add or change Locations; they can only view the list and details. Repository administrators can select the storage destination for each workflow. For example, you can store data registered through the research data registration workflow in the institutional storage, and data registered through other workflows in the JAIRO Cloud storage.
+
+Note that the storage destination cannot be changed after an item is registered. To change the storage destination, you need to upload the files again.
+
+A storage that can be used as an institutional storage for JAIRO Cloud must meet the following conditions.
+
+  - "Path Style" or "Virtual Hosted Style" can be used for object URLs.
+
+  - Presigned URLs can be used. They are used to let users download files directly from the institutional storage.
+
+However, since there is no clear definition of S3-compatible storage, a storage may not be usable even if it meets the above conditions.
+
+To use an institutional storage, contact the JAIRO Cloud help desk with the following information: the product name of the institutional storage, the endpoint URL, the object URL style ("Path Style" or "Virtual Hosted Style"), the signature version ("S3" or "S3v4"), and the name and email address of the contact person.
+
+### Add an institutional storage
+
+1.  [v2.1.0] Add an institutional storage on the Administration screen. Log in as a system administrator and access the Administration screen. Repository administrators cannot add institutional storages (Locations); a system administrator adds one after the help desk above has been contacted.
+
+2.  Click "Files", and then click "Location".
+
+[v2.1.0] The list of Locations appears.
+
+3.  Click on the "Create" tab.
+
+A screen appears where you can create a Location.
+
+4.  Specify "Name", "URI", and "Type". If you select "S3 Path" or "S3 Virtual Host" for "Type", make sure to also enter access\_key, secret\_key, readonly\_access\_key, readonly\_secret\_key, and region\_name, which appear when the type is selected. For "S3 Path", also enter the value of the institutional storage for endpoint\_url.
+
+For example, if you use "jctest" as the bucket name and the S3 Path style for the object URLs of the institutional storage, specify the settings as follows.
+
+Table 14-4. Example settings for an institutional storage
+
+| Element | Value        |
+| ------- | ------------ |
+| Name    | s3storage    |
+| URI     | s3://jctest/ |
+| Type    | S3 Path      |
+
+5.  Click "Save".
+
+6.  In the list screen, click on the pencil icon displayed at the beginning of the line of the created Location to open the edit screen. When a Location is created, send\_file\_directly is saved as checked and signature\_version is not saved, so configure the following settings on the edit screen.
+
+7.  Make sure that access\_key, secret\_key, readonly\_access\_key, readonly\_secret\_key, endpoint\_url, and region\_name of the institutional storage are set correctly. For readonly\_access\_key and readonly\_secret\_key, set the read-only keys used for read operations such as downloading.
+
+8.  Uncheck send\_file\_directly. This allows files to be downloaded directly from the institutional storage.
+
+9.  For signature\_version, select the signature version supported by the institutional storage.
+
+10. Set "Quota Size" if you want to limit the usage of the institutional storage. Specify the value in bytes.
+
+11. Click "Save".
+
+### Change the storage location of a workflow
+
+1.  Change the storage location of a workflow on the Administration screen. Log in as a repository administrator or a system administrator and access the Administration screen.
+
+2.  Click "WorkFlow", and then click "WorkFlow List".
+
+3.  Create a new workflow, or click the name of an existing workflow.
+
+4.  Select the institutional storage for "Storage Location" (shown as "Strage Location" on the screen).
+
+5.  Click "Save".
+
+This completes the setup of the institutional storage. Files registered through the workflow will be stored in the institutional storage from the next registration.
+
+### Notes on the institutional storage feature
+
+  - A Location in which files have ever been stored cannot be deleted.
+
+  - The location of files stored in a Location cannot be changed after registration.
+
+  - If you change the storage location of a workflow, the new storage location is used for registrations made after the change. The storage location of items that are already registered is not changed.
+
+  - You can change the storage location of a workflow while an activity using the workflow is running. However, if files have already been uploaded in the activity, the previous storage location is used.
+
+  - Files stored in an institutional storage cannot be managed on the JAIRO Cloud side. Since JAIRO Cloud cannot handle troubles such as accidentally deleted files, establish a backup system on the institution side.
+
+# User Management
 
 This chapter provides information on how to manage users.
 
-## LINKID=accessrolesetting【参照先】Access: Roles
+\* Among the User Management menus, repository administrators can use "User", "User Profile", and "Session Activity", and community administrators can use "User". The other menus can be used only by system administrators.
 
-This section explains how to add an action to a \<INDEXWORD PRONOUNCE="ろおる" INDEXITEM="ロール"\>role\</INDEXWORD\>. To access the screen where you can manage roles, click "User Management" and then click "Access: Roles".
+## Access: Roles
 
-### LINKID=viewaccessrole【参照先】View role-based actions
+This section explains how to add an action to a role. To access the screen where you can manage roles, click "User Management" and then click "Access: Roles".
+
+### View role-based actions
 
 This section explains how to view role-based actions.
 
@@ -12627,13 +14870,13 @@ This section explains how to view role-based actions.
 
 The "List" tab shows a list of actions added to the role.
 
-zu1001010.tif![](media/media/image329.png)
+![](media/media/image329.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=addaccessrole【参照先】Add an action to a role
+### Add an action to a role
 
 This section explains how to add an action to a role.
 
@@ -12643,11 +14886,9 @@ A screen appears where you can create an action.
 
 2.  Enter information for each element.
 
-zu1001020.tif![](media/media/image330.png)
+![](media/media/image330.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑1. The elements in the "Create" tab
+Table 15-1. The elements in the "Create" tab
 
 | Element  | Description                              |
 | -------- | ---------------------------------------- |
@@ -12660,51 +14901,51 @@ Table 14‑1. The elements in the "Create" tab
 
 The action is added to the role.
 
-### LINKID=changeaccessrole【参照先】Modify a role-based action
+### Modify a role-based action
 
 This section explains how to edit a role-based action.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=addaccessrole【参照元】Section 14.1.2 Add an action to a role【E】" for information on the elements.
+See "Section 14.1.2 Add an action to a role" for information on the elements.
 
-zu1001030.tif![](media/media/image331.png)
+![](media/media/image331.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deleteaccessrole【参照先】Delete actions from a role
+### Delete actions from a role
 
 To delete actions individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
 
 To delete multiple actions at once, do the following:
 
-1)  > In the "List" tab, check the check boxes at the beginning of the lines.
+1.  > In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1001040.tif![](media/media/image332.png)
+![](media/media/image332.png)
 
-2)  > Click on the "With selected" tab, and select "Delete".
+2.  > Click on the "With selected" tab, and select "Delete".
 
 > You are prompted to confirm the deletion.
 
-zu1001050.tif![](media/media/image333.png)
+![](media/media/image333.png)
 
-3)  > Click "OK".
+3.  > Click "OK".
 
 > The actions are deleted.
 
-## LINKID=accesssystemrolesetting【参照先】Access: System Roles
+## Access: System Roles
 
-This section explains how to add an action to a \<INDEXWORD PRONOUNCE="しすてむろおる" INDEXITEM="システムロール"\>system role\</INDEXWORD\>. To access the screen where you can manage system roles, click "User Management" and then click "Access: System Roles".
+This section explains how to add an action to a system role. To access the screen where you can manage system roles, click "User Management" and then click "Access: System Roles".
 
-### LINKID=viewsystemrole【参照先】View system role-based actions
+### View system role-based actions
 
 1.  This section explains how to view system role-based actions
 
@@ -12712,13 +14953,13 @@ Click "User Management" and then click "Access: System Roles".
 
 The "List" tab shows a list of actions added to the role.
 
-zu1002010.tif![](media/media/image334.png)
+![](media/media/image334.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=addsystemrole【参照先】Add an action to a system role
+### Add an action to a system role
 
 This section explains how to add an action to a system role.
 
@@ -12728,11 +14969,9 @@ A screen appears where you can create an action.
 
 Enter information for each element.
 
-zu1002020.tif![](media/media/image335.png)
+![](media/media/image335.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑2. The elements in the "Create" tab
+Table 15-2. The elements in the "Create" tab
 
 | Element     | Description                                     |
 | ----------- | ----------------------------------------------- |
@@ -12745,51 +14984,51 @@ Table 14‑2. The elements in the "Create" tab
 
 The action is added to the system role.
 
-### LINKID=changesystemrole【参照先】Modify a system role-based action
+### Modify a system role-based action
 
 This section explains how to edit a system role-based action.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=addsystemrole【参照元】Section 14.2.2 Add an action to a system role【E】" for information on the elements.
+See "Section 14.2.2 Add an action to a system role" for information on the elements.
 
-zu1002030.tif![](media/media/image336.png)
+![](media/media/image336.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deletesystemrole【参照先】Delete actions from a system role
+### Delete actions from a system role
 
 To delete actions individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
 
 To delete multiple actions at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1002040.tif![](media/media/image337.png)
+![](media/media/image337.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu1002050.tif![](media/media/image338.png)
+![](media/media/image338.png)
 
 3.  Click "OK".
 
 The actions are deleted.
 
-## LINKID=accessusers【参照先】Access: Users
+## Access: Users
 
-This section explains how to add an action to a \<INDEXWORD PRONOUNCE="ゆうさあ" INDEXITEM="ユーザー"\>user\</INDEXWORD\>. To access the screen where you can manage users, click "User Management" and then click "Access: Users".
+This section explains how to add an action to a user. To access the screen where you can manage users, click "User Management" and then click "Access: Users".
 
-### LINKID=viewusers【参照先】View user actions
+### View user actions
 
 1.  This section explains how to view user actions.
 
@@ -12797,13 +15036,13 @@ Click "User Management" and then click "Access: Users".
 
 The "List" tab shows a list of actions added to the role.
 
-zu1003010.tif![](media/media/image339.png)
+![](media/media/image339.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=addusers【参照先】Add an action to a user
+### Add an action to a user
 
 This section explains how to add an action to a user.
 
@@ -12813,11 +15052,9 @@ A screen appears where you can create an action.
 
 Enter information for each element.
 
-zu1003020.tif![](media/media/image340.png)
+![](media/media/image340.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑3. The elements in the "Create" tab
+Table 15-3. The elements in the "Create" tab
 
 | Element  | Description                              |
 | -------- | ---------------------------------------- |
@@ -12830,51 +15067,51 @@ Table 14‑3. The elements in the "Create" tab
 
 The action is added to the user.
 
-### LINKID=changeusers【参照先】Modify a user action
+### Modify a user action
 
 This section explains how to edit a user action.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=addusers【参照元】Section 14.3.2 Add an action to a user【E】" for information on the elements.
+See "Section 14.3.2 Add an action to a user" for information on the elements.
 
-zu1003030.tif![](media/media/image341.png)
+![](media/media/image341.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deleteusers【参照先】Delete user actions
+### Delete user actions
 
 To delete actions individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected actions will then be deleted.
 
 To delete multiple actions at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1003040.tif![](media/media/image342.png)
+![](media/media/image342.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu1003050.tif![](media/media/image343.png)
+![](media/media/image343.png)
 
 3.  Click "OK".
 
 The actions are deleted.
 
-## LINKID=managelinkedaccountidentities【参照先】Manage Linked account identities
+## Manage Linked account identities
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="linkedaccount" INDEXITEM="Linked account"\>Linked account\</INDEXWORD\> identities. To access the screen where you can manage Linked account identities, click "User Management" and then click "Linked account identities".
+This section explains how to manage Linked account identities. To access the screen where you can manage Linked account identities, click "User Management" and then click "Linked account identities".
 
-### LINKID=viewlinkedaccountidentities【参照先】View Linked account identities
+### View Linked account identities
 
 This section explains how to view Linked account identities.
 
@@ -12882,17 +15119,17 @@ This section explains how to view Linked account identities.
     
     The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1004010.tif![](media/media/image344.png)
+![](media/media/image344.png)
 
-2.  > Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  > Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
     
     The details appear.
     
-    1.  ### LINKID=deletelinkedaccountidentities【参照先】Delete Linked account identities
+### Delete Linked account identities
 
 To delete identities individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected identities will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected identities will be deleted.
 
 To delete multiple identities at once, do the following:
 
@@ -12906,11 +15143,11 @@ You are prompted to confirm the deletion.
 
 The identities are deleted.
 
-## LINKID=managelinkedaccounttokens【参照先】Manage Linked account tokens
+## Manage Linked account tokens
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="linkedaccountのとおくん" INDEXITEM="Linked accountのトークン"\>Linked account\</INDEXWORD\> tokens. To access the screen where you can manage Linked account tokens, click "User Management" and then click "Linked account tokens".
+This section explains how to manage Linked account tokens. To access the screen where you can manage Linked account tokens, click "User Management" and then click "Linked account tokens".
 
-### LINKID=viewlinkedaccounttokens【参照先】View Linked account tokens
+### View Linked account tokens
 
 This section explains how to view Linked account tokens.
 
@@ -12918,13 +15155,13 @@ This section explains how to view Linked account tokens.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1005010.tif![](media/media/image345.png)
+![](media/media/image345.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createlinkedaccounttokens【参照先】Create a Linked account token
+### Create a Linked account token
 
 This section explains how to create a Linked account token.
 
@@ -12934,11 +15171,9 @@ A screen appears where you can create a token.
 
 Enter information for each element.
 
-zu1005020.tif![](media/media/image346.png)
+![](media/media/image346.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑4. The elements in the "Create" tab
+Table 15-4. The elements in the "Create" tab
 
 | Element        | Description                                        |
 | -------------- | -------------------------------------------------- |
@@ -12949,27 +15184,27 @@ Table 14‑4. The elements in the "Create" tab
 
 The token is created.
 
-### LINKID=editlinkedaccounttokens【参照先】Edit a Linked account token
+### Edit a Linked account token
 
 This section explains how to edit a Linked account token.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createlinkedaccounttokens【参照元】Section 14.5.2 Create a Linked account token【E】" for information on the elements.
+See "Section 14.5.2 Create a Linked account token" for information on the elements.
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deletelinkedaccounttokens【参照先】Delete Linked account tokens
+### Delete Linked account tokens
 
 To delete tokens individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected identities will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected identities will be deleted.
 
 To delete multiple tokens at once, do the following:
 
@@ -12983,11 +15218,11 @@ You are prompted to confirm the deletion.
 
 The tokens are deleted.
 
-## LINKID=managelinkedaccounts【参照先】Manage Linked accounts
+## Manage Linked accounts
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="linkedaccount" INDEXITEM="Linked account"\>Linked accounts\</INDEXWORD\>. To access the screen where you can manage Linked accounts, click "User Management" and then click "Linked accounts".
+This section explains how to manage Linked accounts. To access the screen where you can manage Linked accounts, click "User Management" and then click "Linked accounts".
 
-### LINKID=viewlinkedaccounts【参照先】View Linked accounts
+### View Linked accounts
 
 This section explains how to view Linked accounts.
 
@@ -12995,13 +15230,13 @@ This section explains how to view Linked accounts.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1006010.tif![](media/media/image347.png)
+![](media/media/image347.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createlinkedaccounts【参照先】Create a Linked account
+### Create a Linked account
 
 This section explains how to create a Linked account.
 
@@ -13011,15 +15246,15 @@ A screen appears where you can create an account.
 
 Enter information for each element.
 
-zu1006020.tif![](media/media/image348.png)
+![](media/media/image348.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑5. The elements in the "Create" tab
+Table 15-5. The elements in the "Create" tab
 
 | Element       | Description                               |
 | ------------- | ----------------------------------------- |
 | User          | Select a user. This element is required.  |
+| Created       | Enter the date and time of creation.      |
+| Updated       | Enter the date and time of update.        |
 | Client ID     | Enter a client ID.                        |
 | Remote Tokens | Select this option to add a Remote Token. |
 
@@ -13027,51 +15262,51 @@ Table 14‑5. The elements in the "Create" tab
 
 The account is created.
 
-### LINKID=editlinkedaccounts【参照先】Edit a Linked account
+### Edit a Linked account
 
 This section explains how to edit a Linked account.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createlinkedaccounts【参照元】Section 14.6.2 Create a Linked account【E】" for information on the elements.
+See "Section 14.6.2 Create a Linked account" for information on the elements.
 
-zu1006030.tif![](media/media/image349.png)
+![](media/media/image349.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deletelinkedaccounts【参照先】Delete Linked accounts
+### Delete Linked accounts
 
 To delete accounts individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected accounts will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected accounts will be deleted.
 
 To delete multiple accounts at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1006040.tif![](media/media/image350.png)
+![](media/media/image350.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu1006050.tif![](media/media/image351.png)
+![](media/media/image351.png)
 
 3.  Click "OK".
 
 The accounts are deleted.
 
-## LINKID=manageoauthapplitokens【参照先】Manage OAuth Application Tokens
+## Manage OAuth Application Tokens
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="oauthapplicationのとおくん" INDEXITEM="OAuth Applicationのトークン"\>OAuth Application tokens\</INDEXWORD\>. To access the screen where you can manage OAuth Application Tokens, click "User Management", and then click "OAuth Application Tokens".
+This section explains how to manage OAuth Application tokens. To access the screen where you can manage OAuth Application Tokens, click "User Management", and then click "OAuth Application Tokens".
 
-### LINKID=viewoauthapplitokens【参照先】View OAuth Application Tokens
+### View OAuth Application Tokens
 
 This section explains how to view OAuth Application tokens.
 
@@ -13079,17 +15314,17 @@ This section explains how to view OAuth Application tokens.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1007010.tif![](media/media/image352.png)
+![](media/media/image352.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=deleteoauthapplitokens【参照先】Delete OAuth Application Tokens
+### Delete OAuth Application Tokens
 
 To delete tokens individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected tokens will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected tokens will be deleted.
 
 To delete multiple tokens at once, do the following:
 
@@ -13103,11 +15338,17 @@ You are prompted to confirm the deletion.
 
 The tokens are deleted.
 
-## LINKID=manageoauthappli【参照先】Manage OAuth Applications
+## Manage OAuth Applications
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="oauthapplication" INDEXITEM="OAuth Application"\>OAuth Applications\</INDEXWORD\>. To access the screen where you can manage OAuth Applications, click "User Management", and then click "OAuth Applications".
+This section explains how to manage OAuth Applications. To access the screen where you can manage OAuth Applications, click "User Management", and then click "OAuth Applications".
 
-### LINKID=viewoauthappli【参照先】View OAuth Applications
+In the management screen, you can only view and delete registered OAuth Applications. Each user registers OAuth Applications and issues tokens from the "Applications" screen of the account settings.
+
+[v2.1.0] \* The scopes that can be given to a token include the scopes for Web APIs such as items, indexes, and authors, as well as the scope "item:bulkprocess" for the bulk import API. The bulk import API can be used by users with the system administrator or repository administrator role.
+
+[v2.1.0] \* If the scope specified in an authorization request of an OAuth Application is invalid (it contains no valid scope), the authorization screen is not displayed, and the error screen shows "error: The scope is incorrect."
+
+### View OAuth Applications
 
 This section explains how to view OAuth Applications.
 
@@ -13115,17 +15356,17 @@ This section explains how to view OAuth Applications.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1008010.tif![](media/media/image353.png)
+![](media/media/image353.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=deleteoauthappli【参照先】Delete OAuth Applications
+### Delete OAuth Applications
 
 To delete applications individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected applications will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected applications will be deleted.
 
 To delete multiple applications at once, do the following:
 
@@ -13139,13 +15380,13 @@ You are prompted to confirm the deletion.
 
 The applications are deleted.
 
-## LINKID=manageroles【参照先】Manage roles
+## Manage roles
 
-This section explains how to \<INDEXWORD PRONOUNCE="ろおるかんり" INDEXITEM="ロール管理"\>manage roles\</INDEXWORD\>. To access the screen where you can manage roles, click "User Management" and then click "Role".
+This section explains how to manage roles. To access the screen where you can manage roles, click "User Management" and then click "Role".
 
 Depending on the role, the menus and actions that appear will differ (e.g., workflow approval permissions). For information on the features available for each role, see "Table 1-2. Administrator roles for the System" and "Table 1-3. System features and administrator roles".
 
-### LINKID=viewroles【参照先】View roles
+### View roles
 
 This section explains how to view roles.
 
@@ -13153,13 +15394,13 @@ This section explains how to view roles.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1009010.tif![](media/media/image354.png)
+![](media/media/image354.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createroles【参照先】Create a role
+### Create a role
 
 This section explains how to create a role.
 
@@ -13169,11 +15410,9 @@ A screen appears where you can create a role.
 
 Enter information for each element.
 
-zu1009020.tif![](media/media/image355.png)
+![](media/media/image355.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑6. The elements in the "Create" tab
+Table 15-6. The elements in the "Create" tab
 
 | Element     | Description          |
 | ----------- | -------------------- |
@@ -13185,51 +15424,51 @@ Table 14‑6. The elements in the "Create" tab
 
 The account is created.
 
-### LINKID=editroles【参照先】Edit a role
+### Edit a role
 
 This section explains how to create a role.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createroles【参照元】Section 14.9.2 Create a role【E】" for information on the elements.
+See "Section 14.9.2 Create a role" for information on the elements.
 
-zu1009030.tif![](media/media/image356.png)
+![](media/media/image356.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=deleteroles【参照先】Delete roles
+### Delete roles
 
 To delete roles individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected roles will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected roles will be deleted.
 
 To delete multiple roles at once, do the following:
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1009040.tif![](media/media/image357.png)
+![](media/media/image357.png)
 
 2.  Click on the "With selected" tab, and select "Delete".
 
 You are prompted to confirm the deletion.
 
-zu1009050.tif![](media/media/image358.png)
+![](media/media/image358.png)
 
 3.  Click "OK".
 
 The roles are deleted.
 
-## LINKID=managesessionact【参照先】Manage Session Activities
+## Manage Session Activities
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="sessionactivity" INDEXITEM="Session Activity"\>Session Activity\</INDEXWORD\>. To access the screen where you can manage Session Activity, click "User Management", and then click "Session Activity".
+This section explains how to manage Session Activity. To access the screen where you can manage Session Activity, click "User Management", and then click "Session Activity".
 
-### LINKID=viewsessionact【参照先】View Session Activities
+### View Session Activities
 
 This section explains how to view Session Activities.
 
@@ -13237,15 +15476,21 @@ This section explains how to view Session Activities.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1010010.tif![](media/media/image359.png)
+![](media/media/image359.png)
 
-### LINKID=deletesessionact【参照先】Delete Session Activities
+### Delete Session Activities
 
 This section explains how to delete sessions.
 
+\* You cannot delete your own current session. If the selected sessions include your own session, "You could not remove your current session" appears, and the session is not deleted.
+
+To delete a session individually, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line in the "List" tab.
+
+To delete multiple sessions at once, do the following:
+
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-2.  Click on the "With selected" tab, and select "Delete".
+2.  Click on the "With selected" tab, and select "Delete selected sessions".
 
 You are prompted to confirm the deletion.
 
@@ -13253,11 +15498,11 @@ You are prompted to confirm the deletion.
 
 The sessions are deleted.
 
-## LINKID=manageuser【参照先】Manage users
+## Manage users
 
-This section explains how to \<INDEXWORD PRONOUNCE="ゆうさあをかんり" INDEXITEM="ユーザー管理"\>manage users\</INDEXWORD\>. To access the screen where you can manage users, click "User Management" and then click "User".
+This section explains how to manage users. To access the screen where you can manage users, click "User Management" and then click "User".
 
-### LINKID=viewuser【参照先】View users
+### View users
 
 This section explains how to view users.
 
@@ -13265,15 +15510,19 @@ This section explains how to view users.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1011010.tif![](media/media/image360.png)
+For community administrators, only the users who belong to the communities they manage are displayed.
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+\* Only system administrators can add, edit, disable, and enable users. Repository administrators and community administrators can only view the list and details of users.
+
+![](media/media/image360.png)
+
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=createuser【参照先】Add a user
+### Add a user
 
-This section explains how to add a user.
+This section explains how to add a user. Only system administrators can add users.
 
 1.  Click on the "Create" tab.
 
@@ -13281,65 +15530,64 @@ The screen appears where you can add a user.
 
 Enter information for each element.
 
-zu1011020.tif![](media/media/image361.png)
+![](media/media/image361.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 14‑7. The elements in the "Create" tab
+Table 15-7. The elements in the "Create" tab
 
 | Element                | Description                                                  |
 | ---------------------- | ------------------------------------------------------------ |
 | Email                  | Enter an email address. This element is required.            |
 | Password               | Enter the corresponding password.                            |
 | Active                 | Check "Active" to allow the user you create to log in.       |
-| Roles                  | Select a role for the user.                                  |
+| [v2.1.0] Roles                  | Select a role for the user.<br>\* If GakuNin mAP integration is configured (WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID is set), the GakuNin mAP roles (the system administrator group and the roles for this repository) and the GakuNin mAP groups are not shown in the choices. |
+| [v2.1.0] Groups                 | Select groups for the user.<br>The choices show the GakuNin mAP groups for this repository. If GakuNin mAP integration is not configured (WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID is not set), no choices are shown. |
 | Send User Notification | Check this box to send the user an email about this account. |
 
 2.  Click "Save".
 
 The user is created.
 
-### LINKID=edituser【参照先】Edit a user
+### Edit a user
 
-This section explains how to edit a user.
+This section explains how to edit a user. Only system administrators can edit users.
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
 
-See "ANCHORID=createuser【参照元】Section 14.11.2 Add a user【E】" for information on the elements.
+See "Section 14.11.2 Add a user" for information on the elements.
 
-zu1011030.tif![](media/media/image362.png)
+![](media/media/image362.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
-### LINKID=inacivateuser【参照先】Disable or enable users
+### Disable or enable users
 
-This section explains how to disable or enable users.
+This section explains how to disable or enable users. Only system administrators can disable or enable users.
 
 1.  In the "List" tab, check the check boxes at the beginning of the lines.
 
-zu1011040.tif![](media/media/image363.png)
+![](media/media/image363.png)
 
 2.  Click on the "With selected" tab, and select "Inactivate" or "Activate".
 
 You are prompted to confirm the operation.
 
-zu1011050.tif![](media/media/image364.png)
+![](media/media/image364.png)
 
 3.  Click "OK".
 
 The users are disabled or enabled according to the configuration.
 
-## LINKID=manageuserprofile【参照先】Manage User Profiles
+## Manage User Profiles
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="userprofile" INDEXITEM="User Profile"\>User Profiles\</INDEXWORD\>. To access the screen where you can manage User Profiles, click "User Management" and then click "User Profile".
+This section explains how to manage User Profiles. To access the screen where you can manage User Profiles, click "User Management" and then click "User Profile".
 
-### LINKID=viewuserprofile【参照先】View User Profiles
+### View User Profiles
 
 This section explains how to view User Profiles.
 
@@ -13347,17 +15595,19 @@ This section explains how to view User Profiles.
 
 The "List" tab shows a list of identities. You can filter the list by selecting criteria and specifying values in "Add Filter".
 
-zu1012010.tif![グラフィカル ユーザー インターフェイス, テキスト, アプリケーション, メール 自動的に生成された説明](media/media/image365.png)
+![](media/media/image365.png)
 
-2.  Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line.
+2.  Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line.
 
 The details appear.
 
-### LINKID=deleteuserprofile【参照先】Delete User Profiles
+### Delete User Profiles
+
+This section explains how to delete User Profiles. Only system administrators can delete User Profiles.
 
 To delete User Profiles individually, do the following:
 
-1.  In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected user profiles will be deleted.
+1.  In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The selected user profiles will be deleted.
 
 To delete multiple User Profiles at once, do the following:
 
@@ -13375,9 +15625,9 @@ The User Profiles are deleted.
 
 This chapter provides information on how to manage the system settings.
 
-## LINKID=authormanagement【参照先】Configure the author display setting
+## Configure the author display setting
 
-This section explains how to \<INDEXWORD PRONOUNCE="ちよしやしようほうをひようし" INDEXITEM="著者情報を表示"\>display author information\</INDEXWORD\> with items.
+This section explains how to display author information with items.
 
 1.  Click "Setting", and then click "Items".
 
@@ -13385,13 +15635,11 @@ A screen appears where you can configure the setting.
 
 2.  Specify settings for each element.
 
-zu0809010.tif![](media/media/image366.png)
+![](media/media/image366.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑1. The elements in "Items".
+Table 16-1. The elements in "Items".
 
 <table>
 <thead>
@@ -13403,16 +15651,20 @@ Table 15‑1. The elements in "Items".
 <tbody>
 <tr class="odd">
 <td>Display Email</td>
-<td><p>Specify whether or not to show the author's email address with items.</p>
-<p>The default is set to "Display Email" (checked).</p></td>
+<td><p>Select whether to show the author's email address with items ("Display Email") or not ("Hide Email").</p>
+<p>The default is "Display Email".</p></td>
 </tr>
 <tr class="even">
 <td>Open Date</td>
-<td><p>Specify whether or not to show the publish date in the item list and the item detail screen displayed for guest users.</p>
-<p>The default is set to "Display" (checked).</p></td>
+<td><p>Select whether to show the publish date in the item list and the item detail screen displayed for guest users ("Display") or not ("Hide Open Date").</p>
+<p>The default is "Display".</p></td>
 </tr>
 </tbody>
 </table>
+
+Additional Information:
+
+Whether the request mail form can be used is set not in this screen but in "Request Form" in the "Restricted Access" screen.
 
 3.  Click "Save".
 
@@ -13420,7 +15672,7 @@ The setting is saved.
 
 ## Display the Index Link
 
-This section explains how to display the \<INDEXWORD PRONOUNCE="いんてつくすりんく" INDEXITEM="インデックスリンク"\>Index Link\</INDEXWORD\>. For information on setting up the indexes in the index links, see "Section ANCHORID=addindexitem【参照元】4.1.2 "Add an index"【E】.
+This section explains how to display the Index Link. For information on setting up the indexes in the index links, see "Section 4.1.2 "Add an index".
 
 1.  Click "Setting", and then click "Index Link".
 
@@ -13428,25 +15680,41 @@ A screen appears where you can configure the display of the Index Link.
 
 2.  Click "Enable" to display the Index Link. Click "Disable" to hide it.
 
-zu0806010.tif![](media/media/image367.png)
+![](media/media/image367.png)
 
 3.  Click "Update".
 
-The setting is saved. "Index Link" is set to display on the Home screen.LINKID=indextreesetting【参照先】
+The setting is saved. "Index Link" is set to display on the Home screen.
+
+## Configure the activity list display
+
+This section explains how to configure whether to show the column of approver email addresses in the workflow activity list.
+
+1.  Click "Setting", and then click "Activity List".
+    
+    A screen appears where you can configure the activity list.
+
+2.  In "Display Approver Email", select "Display" or "Hide".
+    
+    The default is "Display".
+
+3.  Click "Save".
+    
+    The setting is saved. The message "Activity setting was updated." appears.
 
 ## Set up languages
 
-This section explains how to set up \<INDEXWORD PRONOUNCE="けんこをせつてい" INDEXITEM="言語を設定"\>display languages\</INDEXWORD\>. The languages you configure here will be displayed in the "Language" drop-down menu on the Home screen.
+This section explains how to set up display languages. The languages you configure here will be displayed in the "Language" drop-down menu on the Home screen.
 
 1.  Click "Setting", and then click "Language".
 
 A screen appears where you can configure languages.
 
-2.  To add a display language, select it from "Target language" and click "\>". To remove a display language, select it from "Registered language" and click "\<".
+2.  To add a display language, select it from "Target language" and click "\>". To remove a display language, select it from "Registered language" and click "&lt;".
 
 According to your action, the language is added to or removed from "Registered language".
 
-zu0810010.tif![](media/media/image368.png)
+![](media/media/image368.png)
 
 3.  Click "Save".
 
@@ -13454,7 +15722,7 @@ The setting is saved.
 
 ## Display the PDF cover page
 
-You can set up the \<INDEXWORD PRONOUNCE="pdfのひようしかそう" INDEXITEM="PDFの表紙画像"\>PDF cover page\</INDEXWORD\> when displaying items. You can also choose to display text or an image in the header.
+You can set up the PDF cover page when displaying items. You can also choose to display text or an image in the header.
 
 The following elements can be displayed on the PDF cover page.
 
@@ -13487,17 +15755,15 @@ A screen appears where you can configure the PDF cover page.
 
 This setting will display the PDF cover page.
 
-zu0814010.tif![](media/media/image369.png)
+![](media/media/image369.png)
 
 3.  Specify the elements in "Header Settings".
 
 The following table lists the information displayed.
 
-zu0814020.tif![](media/media/image370.png)
+![](media/media/image370.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑2. The elements in "Header Settings"
+Table 16-2. The elements in "Header Settings"
 
 <table>
 <thead>
@@ -13533,7 +15799,7 @@ The setting is saved.
 
 ## Configure the ranking display
 
-This section explains how to configure the display, an aggregation method, and an aggregation period for \<INDEXWORD PRONOUNCE="らんきんく" INDEXITEM="ランキング"\>ranking\</INDEXWORD\>.
+This section explains how to configure the display, an aggregation method, and an aggregation period for ranking.
 
 1.  Click "Setting", and then click "Ranking".
 
@@ -13543,11 +15809,9 @@ A screen appears where you can configure the ranking display.
 
 The following table lists the elements displayed.
 
-zu0815010.tif![](media/media/image371.png)
+![](media/media/image371.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑3. The elements in "Ranking"
+Table 16-3. The elements in "Ranking"
 
 <table>
 <thead>
@@ -13564,20 +15828,21 @@ Table 15‑3. The elements in "Ranking"
 </tr>
 <tr class="even">
 <td>Period To Judge As New Item</td>
-<td>Specify the period that registered items are treated as new.</td>
+<td>Specify the period, in days (1 to 30), that registered items are treated as new.</td>
 </tr>
 <tr class="odd">
 <td>Statistical Period</td>
-<td>Specify the period that the log is aggregated for ranking.</td>
+<td>Specify the period, in days (1 to 3650), that the log is aggregated for ranking.</td>
 </tr>
 <tr class="even">
 <td>Display Rank</td>
-<td>Specify the number of ranks to be displayed.</td>
+<td>Specify the number of ranks to be displayed (1 to 100).</td>
 </tr>
 <tr class="odd">
 <td>Rankings</td>
 <td><p>Specify which ranking to display.</p>
-<p>Check the desired ranking you want to display.</p></td>
+<p>Check the desired ranking you want to display.</p>
+<p>Select from "Most Viewed Items", "Most Downloaded Items", "User Who Created The Most Items", "Most Searched Keywords", and "New Items".</p></td>
 </tr>
 </tbody>
 </table>
@@ -13602,7 +15867,7 @@ A screen appears where you can configure the statistics setting.
 
 2.  Select "On" for "Show/Hide Record Stats".
 
-zu0821010.tif![](media/media/image372.png)
+![](media/media/image372.png)
 
 3.  Click "Save".
 
@@ -13620,7 +15885,7 @@ A screen appears where you can configure the color. The default is set to white.
     
     The color palette appears.
 
-zu0822010.tif![](media/media/image373.png)
+![](media/media/image373.png)
 
 3.  Pick a background color from the color palette.
     
@@ -13638,11 +15903,11 @@ zu0822010.tif![](media/media/image373.png)
 
 <!-- end list -->
 
-1)  > Repeatedly click the "RGB" bar until the label displays "HSL".
+1.  > Repeatedly click the "RGB" bar until the label displays "HSL".
     
     ![](media/media/image376.png)
 
-2)  > Specify the HSL values in percentage points in the respective "H", "S", and "L" boxes.
+2.  > Specify the HSL values in percentage points in the respective "H", "S", and "L" boxes.
     
     The background color reflects the specified HSL value.
     
@@ -13654,9 +15919,9 @@ zu0822010.tif![](media/media/image373.png)
 
 <!-- end list -->
 
-1)  > Repeatedly click the "RGB" bar until the label displays "HEX".
+1.  > Repeatedly click the "RGB" bar until the label displays "HEX".
 
-2)  > Specify the color code in the HEX text box.
+2.  > Specify the color code in the HEX text box.
     
     The background color reflects the specified color code.
     
@@ -13670,19 +15935,19 @@ The background color you specified is saved. The message "Successfully update co
 
 ## Set up Identifiers
 
-This section explains how to set up the Prefix IDs for the \<INDEXWORD PRONOUNCE="jalcdoi" INDEXITEM="JaLC DOI"\>JaLC DOI\</INDEXWORD\> handle server, the \<INDEXWORD PRONOUNCE="jalccrossrefdoi" INDEXITEM="JaLC CrossRef DOI"\>JaLC CrossRef DOI\</INDEXWORD\> handle server, and the \<INDEXWORD PRONOUNCE="jalcdatacitedoi" INDEXITEM="JaLC DataCite DOI"\>JaLC DataCite DOI\</INDEXWORD\> handle server. To access the screen where you can configure these settings, click "Setting" and then click "Identifier".
+This section explains how to set up the Prefix IDs for the JaLC DOI handle server, the JaLC CrossRef DOI handle server, and the JaLC DataCite DOI handle server. To access the screen where you can configure these settings, click "Setting" and then click "Identifier".
 
-### LINKID=viewidentifier【参照先】View Identifiers
+### View Identifiers
 
 1.  > Click on the "List" tab to display a list of registered prefix IDs.
 
-zu0804010.tif![](media/media/image379.png)
+![](media/media/image379.png)
 
-2.  > Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the ID line.
+2.  > Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the ID line.
 
 The details of the ID appear.
 
-### LINKID=createidentifier【参照先】Create an Identifier
+### Create an Identifier
 
 1.  Click on the "Create" tab.
 
@@ -13690,48 +15955,47 @@ A screen appears where you can create a Prefix ID.
 
 2.  Specify the values for "Prefix".
 
-zu0804020.tif![](media/media/image380.png)
+![](media/media/image380.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑4. The elements in "Prefix"
+Table 16-4. The elements in "Prefix"
 
 | Element           | Description                                                           |
 | ----------------- | --------------------------------------------------------------------- |
 | Repository        | Specify a repository.                                                 |
 | JaLC DOI          | You can set up the Prefix ID for the JaLC DOI handle server.          |
 | JaLC CrossRef DOI | You can set up the Prefix ID for the JaLC CrossRef DOI handle server. |
-| JaLC DataCite DOI | You can set up the Prefix ID for the JaLC DataCite DOI handle server. |
+| JaLC DataCite DOI | You can set up the Prefix ID for the JaLC DataCite DOI handle server (currently, JaLC DataCite DOIs cannot be assigned). |
+| NDL JaLC DOI      | You can set up the Prefix ID for the NDL JaLC DOI handle server (currently, NDL JaLC DOIs cannot be assigned). |
 
 3.  Specify the value for "Suffix".
 
 When a single institution operates multiple WEKO Systems, you can avoid conflicting DOI values by adding a suffix to a Prefix ID.
 
-zu0804030.tif![zu0804030](media/media/image381.png)
+![](media/media/image381.png)
 
 You cannot modify the setting if you have already registered an item with a DOI.
 
-zu0804040.tif![](media/media/image382.png)
+![](media/media/image382.png)
 
 4.  For "Enable/Disable", specify servers for which you want to enable Prefix ID by moving them to "Enable".
 
-zu0804050.tif![](media/media/image383.png)
+![](media/media/image383.png)
 
 5.  Click "Save".
 
 The Prefix ID is created. The "List" tab will display the Prefix ID.
 
-### LINKID=editidentifier【参照先】Edit an Identifier
+### Edit an Identifier
 
-1.  In the "List" tab, click on the pencil icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the ID line.
+1.  In the "List" tab, click on the pencil icon (![](media/media/image164.png)) displayed at the beginning of the ID line.
 
 A screen appears where you can edit the setting.
 
 2.  Modify the setting.
     
-    See "ANCHORID=createidentifier【参照元】Section 15.8.2 Create an Identifier【E】" for information on the elements.
+    See "Section 15.9.2 Create an Identifier" for information on the elements.
 
-![](media/media/image384.png)zu0804060.tif
+![](media/media/image384.png)
 
 3.  Click "Save".
 
@@ -13749,7 +16013,7 @@ The registered Identifier setting will be reflected in the "Identifier Grant" sc
 
 ## Modify the export settings
 
-When you \<INDEXWORD PRONOUNCE="えくすほおと" INDEXITEM="エクスポート"\>export\</INDEXWORD\> item data in the item detail screen or the item export screen, content files will be compressed into a single zip file (export file) and downloaded.
+When you export item data in the item detail screen or the item export screen, content files will be compressed into a single zip file (export file) and downloaded.
 
 This section explains how to allow item export and allow content files to be exported.
 
@@ -13759,13 +16023,11 @@ A screen appears where you can configure item export.
 
 2.  Specify settings for each element.
 
-zu0808010.tif![](media/media/image385.png)
+![](media/media/image385.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑5. The elements in "Item Export"
+Table 16-5. The elements in "Item Export"
 
 | Element                       | Description                                       |
 | ----------------------------- | ------------------------------------------------- |
@@ -13778,7 +16040,7 @@ The setting is saved.
 
 ## Configure the log analysis settings
 
-You can specify IP addresses to be excluded from \<INDEXWORD PRONOUNCE="ろくかいせき" INDEXITEM="ログ解析"\>log analysis\</INDEXWORD\>. You can also configure the shared crawler list provided by the NII.
+You can specify IP addresses to be excluded from log analysis. You can also configure the shared crawler list provided by the NII.
 
 1.  Click "Setting", and then click "Log Analysis".
 
@@ -13786,13 +16048,11 @@ A screen appears where you can configure the log analysis settings.
 
 2.  Specify settings for each element.
 
-zu0811010.tif![](media/media/image386.png)
+![](media/media/image386.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑6. The elements in "Items".
+Table 16-6. The elements in "Items".
 
 | Element                          | Description                                                    |
 | -------------------------------- | -------------------------------------------------------------- |
@@ -13805,7 +16065,7 @@ The setting is saved.
 
 ## Configure the search conditions, the number of results displayed, and the initial display
 
-To access the screen where you can \<INDEXWORD PRONOUNCE="けんさくのせつてい" INDEXITEM="検索の設定"\>configure the search settings\</INDEXWORD\>, click "Setting" and then click "Search".
+To access the screen where you can configure the search settings, click "Setting" and then click "Search".
 
 ### Configure the author search setting
 
@@ -13817,7 +16077,7 @@ This section explains how to configure the author search.
 > 
 > The following table lists the elements displayed.
 
-Table 15‑7. The elements in the "Search Author Setting" area
+Table 16-7. The elements in the "Search Author Setting" area
 
 <table>
 <thead>
@@ -13847,11 +16107,9 @@ This section explains how to configure the search results settings.
 
 The following table lists the elements displayed.
 
-zu0816010.tif![](media/media/image388.png)
+![](media/media/image388.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑8. The elements in "Search Results Setting"
+Table 16-8. The elements in "Search Results Setting"
 
 <table>
 <thead>
@@ -13863,7 +16121,7 @@ Table 15‑8. The elements in "Search Results Setting"
 <tbody>
 <tr class="odd">
 <td>Default Display Number</td>
-<td>Specify the default number of search results from the select box.</td>
+<td>Specify the default number of search results (20, 50, 75, or 100) from the select box. The default is 20.</td>
 </tr>
 <tr class="even">
 <td>Default Display Sort (Index Search)</td>
@@ -13894,7 +16152,7 @@ This section explains how to configure the detail search results settings.
 
 You can specify items you want to use for detail searches by checking the corresponding boxes under "Useable Item". The items with the "Initial Condition" turned on will be displayed as default in the detail search screen.
 
-zu0816020.tif![](media/media/image389.png)
+![](media/media/image389.png)
 
 2.  Click "Save".
 
@@ -14015,6 +16273,54 @@ Informational: The items specified in the search condition will be used to searc
 </tbody>
 </table>
 
+### Change the labels of detail search items
+
+You can change the labels of the items displayed in the detail search by clicking "Edit" for a search condition.
+
+1.  Click "Edit".
+
+2.  Edit the label, and then click "Save".
+
+3.  Click "Save" at the bottom of the screen to apply the changes to the search settings.
+
+### Customize the detail search
+
+In the detail search, you can set up a detail search for specific elements of an item type.
+
+1.  Click "Search item setting".
+
+2.  In "Item Type List", select the item type to be searched.
+
+3.  Select a search item (such as "text1"), and specify the metadata element to be searched as that search item by using a json path or an xml path.
+
+    (Example of a json path: $.item\_1592405734122.attribute\_value\_mlt\[\*\].subitem\_1592369405220)
+
+    \* This setting takes effect when an item is registered or updated. It is not applied retroactively to items registered before the setting.
+
+#### Get a json path by using the Chrome extension "JSONVue"
+
+Installing the Chrome extension "JSONVue" makes it easier to get a json path.
+
+After installing JSONVue, access https://FQDN/records/*item ID*/export/json to display the JSON data of the item in the browser.
+
+Right-click the JSON key that contains the target of the search.
+
+From the menu that appears, select "JSONVue" \> "Copy path" to get the JSON path of the JSON key.
+
+For example, to use the title as a search item, execute "Copy path" on subitem\_title to get the following JSON path.
+
+```
+metadata.item_30002_title0.attribute_value_mlt[0].subitem_title
+```
+
+Replace "[0]" with "[\*]", and replace "metadata." with "$.".
+
+```
+$.item_30002_title0.attribute_value_mlt[*].subitem_title
+```
+
+By setting the above json path, you can perform a detail search on the title.
+
 ### Configure the index tree/facet display
 
 This section explains how to configure the index tree/facet display.
@@ -14025,7 +16331,7 @@ This section explains how to configure the index tree/facet display.
 > 
 > ![](media/media/image390.png)
 
-Table 15‑9. The elements in "Index Tree/Facet Display Setting"
+Table 16-9. The elements in "Index Tree/Facet Display Setting"
 
 <table>
 <thead>
@@ -14043,7 +16349,7 @@ Table 15‑9. The elements in "Index Tree/Facet Display Setting"
 </tr>
 <tr class="even">
 <td>Width (Grid)</td>
-<td>Select a value from the drop-down menu. The value you specify is the number of grids. For information on the grid, see <a href="https://getbootstrap.com/docs/4.1/layout/grid/">https://getbootstrap.com/docs/4.1/layout/grid/</a>.</td>
+<td>Select a value (1 to 11) from the drop-down menu. The value you specify is the number of grids. For information on the grid, see <a href="https://getbootstrap.com/docs/4.1/layout/grid/">https://getbootstrap.com/docs/4.1/layout/grid/</a>.</td>
 </tr>
 <tr class="odd">
 <td>Height (Pixel)</td>
@@ -14055,12 +16361,58 @@ Table 15‑9. The elements in "Index Tree/Facet Display Setting"
 <p>Check the "Display" checkbox to display the facet.</p>
 <p>The default is set to the unchecked state.</p></td>
 </tr>
+<tr class="odd">
+<td>Community</td>
+<td><p>Specify the display of the Community tab.</p>
+<p>Check the "Display" checkbox to display the Community tab.</p>
+<p>The default is set to the unchecked state.</p></td>
+</tr>
 </tbody>
 </table>
 
 2.  Click "Save".
 
 > The setting is saved.
+
+### Configure generic detail search items
+
+This section explains the generic detail search items.
+
+The generic detail search items consist of the items in the following table. (The names shown are those displayed on the English screen. On the Japanese screen, they are displayed as "テキスト1", "integer\_JA\_1", and so on.)
+
+| Generic item | Description |
+| ------------ | ----------- |
+| text1 | Text-type generic detail search item |
+| text2 |  |
+| text3 |  |
+| text4 |  |
+| text5 |  |
+| text6 |  |
+| text7 |  |
+| text8 |  |
+| text9 |  |
+| text10 |  |
+| integer\_EN\_1 | Integer-type generic detail search item |
+| integer\_EN\_2 |  |
+| integer\_EN\_3 |  |
+| integer\_EN\_4 |  |
+| integer\_EN\_5 |  |
+| float\_EN\_1 | Float-type generic detail search item |
+| float\_EN\_2 |  |
+| float\_EN\_3 |  |
+| float\_EN\_4 |  |
+| float\_EN\_5 |  |
+| date\_EN\_1 | Date-type generic detail search item |
+| date\_EN\_2 |  |
+| date\_EN\_3 |  |
+| date\_EN\_4 |  |
+| date\_EN\_5 |  |
+| geopoint\_EN\_1 | Latitude and longitude |
+| geoshape\_EN\_1 | Type and coordinates |
+
+\* For information on the setting of the displayed items, see "16.12.3 Configure detail search results settings".
+
+\* For information on the setting of the labels, see "16.12.4 Change the labels of detail search items".
 
 ### Configure the initial display
 
@@ -14072,7 +16424,7 @@ You can configure the elements in the main content when the top page screen is i
 > 
 > ![](media/media/image391.png)
 
-Table 15‑10. The elements in "Main Screen Initial Display Setting"
+Table 16-10. The elements in "Main Screen Initial Display Setting"
 
 <table>
 <thead>
@@ -14108,7 +16460,7 @@ Table 15‑10. The elements in "Main Screen Initial Display Setting"
 </tr>
 <tr class="odd">
 <td>Initial Display Index</td>
-<td><p>Specify the facet display.</p>
+<td><p>Specify the index to be displayed initially.</p>
 <p>You can select an index from the displayed index tree.</p>
 <p>The default is set to "Root Index".</p></td>
 </tr>
@@ -14178,15 +16530,15 @@ The following facet elements are defined by default.
 | アクセス制限                   | Access                  | accessRights                 |
 | 配布者                      | Distributor             | contributor.contributorName  |
 
-The "List" tab shows a list of actions added to the role.
+The "List" tab shows a list of the registered facet elements.
 
 ![](media/media/image392.png)
 
-Click on the eye icon (iconeye.tif![iconeye](media/media/image111.png)) displayed at the beginning of the line. The "Details" screen appears.
+Click on the eye icon (![](media/media/image111.png)) displayed at the beginning of the line. The "Details" screen appears.
 
 ![](media/media/image393.png)
 
-Click on the eye icon (iconpen.tif![iconpen](media/media/image164.png)) displayed at the beginning of the line. The "Edit" screen appears.
+Click on the eye icon (![](media/media/image164.png)) displayed at the beginning of the line. The "Edit" screen appears.
 
 ![](media/media/image394.png)
 
@@ -14231,14 +16583,36 @@ The elements to configure are as follows
 <td>Display/Hide</td>
 <td>Specify whether to show or hide the facet element on the Web screen.</td>
 </tr>
+<tr class="even">
+<td>UI</td>
+<td>Specify the UI type of the facet element.</td>
+</tr>
+<tr class="odd">
+<td>Display Number</td>
+<td>Specify the number of values to display.<br />
+This element can be entered only when the UI is "CheckboxList", in which case it is required. Enter an integer from 1 to 99.</td>
+</tr>
+<tr class="even">
+<td>Open/Close</td>
+<td>Specify the open/close state.</td>
+</tr>
+<tr class="odd">
+<td>search condition</td>
+<td>Specify the search condition (OR/AND) applied when multiple values are selected in the facet.<br />
+If the UI is "RangeSlider", only "AND" can be selected.</td>
+</tr>
 </tbody>
 </table>
 
 Click on the "Create" tab, and the "Create" screen appears. You can add a facet element by specifying the elements shown.
 
+[v2.1.0] Additional Information:
+
+If "WEKO\_SEARCH\_FIX\_ACCESSRIGHTS" is enabled (True) in the configuration file (default: disabled), the facet for access restrictions (accessRights) is aggregated and filtered taking the embargo state into account. For example, an item whose access right is "embargoed access" but whose publication date has passed and all of whose files are public is treated as "open access". If disabled, the values are aggregated as the access right values registered for the items.
+
 ![](media/media/image395.png)
 
-In the "List" tab, click on the trash can icon (icontrashbox.tif![icontrashbox](media/media/image165.png)) displayed at the beginning of the line you want to delete. The relevant "Delete" screen appears. When you click the "Delete" button, a popup window will appear asking you to confirm the action. Click the \[OK\] button to delete the facet element.
+In the "List" tab, click on the trash can icon (![](media/media/image165.png)) displayed at the beginning of the line you want to delete. The relevant "Delete" screen appears. When you click the "Delete" button, a popup window will appear asking you to confirm the action. Click the \[OK\] button to delete the facet element.
 
 ![](media/media/image396.png)
 
@@ -14254,11 +16628,9 @@ A screen appears where you can configure the site information
 
 The following table lists the elements displayed.
 
-zu0818010.tif![](media/media/image397.png)
+![](media/media/image397.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑11. The elements in "Site Info"
+Table 16-11. The elements in "Site Info"
 
 <table>
 <thead>
@@ -14296,14 +16668,15 @@ Table 15‑11. The elements in "Site Info"
 <td>Specify the tracking ID for Google Analytics.</td>
 </tr>
 <tr class="odd">
-<td>AddThis ID</td>
-<td>Specify the tracking ID for AddThis.</td>
-</tr>
-<tr class="even">
 <td>OGP Image</td>
 <td><p>Select an image to upload for og:image.</p>
 <p>The file must be in the JPG, PNG, WEBP, or GIF format and less than 5MB in size.</p>
 <p>The full path of the image file you specify will be included in the meta tag content in the head tab of the Web page.</p></td>
+</tr>
+<tr class="even">
+<td>Log in Instructions</td>
+<td><p>Enter the instructions displayed on the login screen for each language. Click "Add Instructions" to add an input field. Enter up to 1000 characters.</p>
+<p>This element appears only when "WEKO_ADMIN_ENABLE_LOGIN_INSTRUCTIONS" is enabled (True) in the configuration file (default: disabled).</p></td>
 </tr>
 </tbody>
 </table>
@@ -14312,19 +16685,19 @@ Table 15‑11. The elements in "Site Info"
 
 <!-- end list -->
 
-1)  > Specify a site name in the default language.
+1.  > Specify a site name in the default language.
     
     The initial display is the language shown at the top of the "Registered language" list in the "Language" screen.
 
-2)  > Click "+Add site name".
+2.  > Click "+Add site name".
     
     A field is added for an additional site name
 
-3)  > Select a language and specify a site name.
+3.  > Select a language and specify a site name.
     
     The language options shown in the pull-down are those included in the "Registered language" list in the "Language" screen.
 
-4)  > Click "Delete" to delete a site name.
+4.  > Click "Delete" to delete a site name.
     
     The field for the corresponding site name is deleted.
     
@@ -14336,13 +16709,13 @@ Table 15‑11. The elements in "Site Info"
 
 <!-- end list -->
 
-1)  > Click "Select icon file".
+1.  > Click "Select icon file".
 
 > A dialog appears where you can select an icon file.
 
 You can select an icon with the extension ".ico".
 
-2)  > Select an icon and click the "Open" button.
+2.  > Select an icon and click the "Open" button.
     
     The selected icon name appears with the corresponding image.
 
@@ -14352,45 +16725,51 @@ You can select an icon with the extension ".ico".
 
 The setting is saved. The message "Site info is saved successfully" appears.
 
-If you specify multiple site names for a single language, you will get the error message "The same language is set for many site names".
+If you specify multiple site names for a single language, you will get the error message "The same language is set for many site names."
 
-> ![](media/media/image398.png)
+![](media/media/image398.png)
 
 ## Configure IP addresses permitted by the site license
 
-This section explains how to configure IP addresses permitted by a \<INDEXWORD PRONOUNCE="さいとらいせんす" INDEXITEM="サイトライセンス"\>site license\</INDEXWORD\>. Users can download paid files free of charge when they access from IP addresses permitted by the site license. You can also exclude certain item types from free downloads even when they access from permitted IP addresses. You can give feedback on usage by site license users on the report screen.
+This section explains how to configure IP addresses permitted by a site license. Users can download paid files free of charge when they access from IP addresses permitted by the site license. You can also exclude certain item types from free downloads even when they access from permitted IP addresses. You can give feedback on usage by site license users on the report screen. Site licenses can be set for each community.
 
 1.  Click "Setting", and then click "Site License".
 
 A screen appears where you can configure permissions for the site license.
+For community administrators, only the site licenses set by the communities they manage are displayed.
 
 2.  Click "+More Input Row".
 
 A screen appears where you can enter information for the site license.
 
-zu0819010.tif![](media/media/image399.png)
+![](media/media/image399.png)
 
 3.  Specify the elements for the site license.
 
-zu0819020.tif![](media/media/image400.png)
+![](media/media/image400.png)
+
+Notes:
+
+  - The mail address specified here is used as the destination of the emails sent from Administration > Statistics > Site License. Be careful when you specify it.
+  - [v2.1.0] When sending emails manually from Statistics > Site License, system administrators and repository administrators can select any repository, but community administrators can select only the repositories (communities) they manage. Emails cannot be sent for repositories they do not manage.
 
 4.  To add a site license, click "+More Input Row".
 
 To change the display order of site licenses, use the arrow buttons displayed on the right.
 
-zu0819030.tif![](media/media/image401.png)
+![](media/media/image401.png)
 
 5.  Specify the permitted item types in the "Allow" list and the excluded item types in the "Deny" list.
 
-zu0819040.tif![](media/media/image402.png)
+![](media/media/image402.png)
 
 6.  Click "Save".
 
 The setting is saved.
 
-## LINKID=sitemapcreating【参照先】Create a sitemap
+## Create a sitemap
 
-You can create and update a \<INDEXWORD PRONOUNCE="さいとまつふ" INDEXITEM="サイトマップ"\>sitemap\</INDEXWORD\>. You must have administrative privileges to create and update a sitemap.
+You can create and update a sitemap. You must have administrative privileges to create and update a sitemap.
 
 1.  Click "Setting", and then click "Sitemap".
 
@@ -14400,21 +16779,23 @@ A screen appears where you can create a sitemap.
 
 When the sitemap has been created, "SUCCESS" appears in the "Status" column.
 
-zu0820010.tif![](media/media/image403.png)
+![](media/media/image403.png)
 
 Additional Information:
 
+[v2.1.0] Only public items are output to the sitemap: items whose publication status is "Public", whose publication date has passed, and that belong to an index that users who are not logged in can view. Private items, items whose publication date is in the future, and items that belong only to private indexes are not output.
+
 An output xml file is stored in the following place:
 
-https://{FQDN}/weko/sitemaps/sitemapindex.xml
+`https://{FQDN}/weko/sitemaps/sitemapindex.xml`
 
 The file is output in the "sitemap\_\*\*\*\*.xml.gz" form (\*\*\*\* is incremented starting at 1). It can be accessed as follows:
 
-https://{FQDN}/ weko/sitemaps/sitemap\_\*\*\*\*.xml.gz
+`https://{FQDN}/weko/sitemaps/sitemap_****.xml.gz`
 
 ## Set up emails
 
-This section explains how to \</INDEXWORD\>set up emails\<INDEXWORD PRONOUNCE="めえるをせつてい" INDEXITEM="メールを設定"\> sent from the System.
+This section explains how to set up emails sent from the System.
 
 1.  Click "Setting", and then click "Mail".
 
@@ -14422,13 +16803,11 @@ A screen appears where you can configure the email setting.
 
 2.  Enter the elements in "Mail Setting".
 
-zu0812010.tif![](media/media/image404.png)
+![](media/media/image404.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15.‑12. The elements in "Mail Setting"
+Table 16-12. The elements in "Mail Setting"
 
 | Element        | Description                              |
 | -------------- | ---------------------------------------- |
@@ -14438,21 +16817,20 @@ Table 15.‑12. The elements in "Mail Setting"
 | Use SSL        | Check if you want to use SSL.            |
 | Username       | Enter a username.                        |
 | Password       | Enter the corresponding password.        |
+| Domain         | Enter the sender domain.                 |
 | Default sender | Enter an email address.                  |
 
 3.  Click "Update".
 
-The setting is saved.
+The setting is saved. If Server, Port, or Default sender is blank, the setting is not saved and an error message appears.
 
 4.  Enter the elements in "Send Test Mail".
 
-zu0812020.tif![](media/media/image405.png)
+![](media/media/image405.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑13. The elements in "Send Test Mail"
+Table 16-13. The elements in "Send Test Mail"
 
 | Element   | Description                        |
 | --------- | ---------------------------------- |
@@ -14464,6 +16842,534 @@ Table 15‑13. The elements in "Send Test Mail"
 
 A test email message is sent out. Verify that the recipient has received the test email message.
 
+
+## Edit mail templates
+
+This section explains how to edit the templates of emails sent from the System.
+
+The mail template feature is provided to the institutions participating in the early use of the application-for-use feature. Institutions that have not applied for the early use of this feature cannot use it. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
+
+1.  Click "Setting", and then click "Mail Templates".
+
+A screen appears where you can edit mail templates. The list of mail templates appears on the left side of the screen.
+
+2.  Select the mail template you want to edit.
+
+If you want to create a new mail template, click "Add".
+
+The text boxes on the right side of the screen become editable.
+
+3.  Edit the mail template in the text boxes on the right side of the screen.
+
+Enter the subject in "Subject" and the body in the text box below it. "Subject" and the body are required.
+
+A string enclosed in square brackets ([ ]) is used as a variable. The following table lists the variables you can use and their contents.
+
+Table 16-14. The variables available in mail templates
+
+| Variable                                | Content                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| url\_guest\_user                        | URL of the guide to registering an application for use (for guest users) |
+| register\_date                          | Registration date or report date                                |
+| restricted\_fullname                    | Name of the registrant                                          |
+| restricted\_university\_institution     | Affiliation of the registrant                                   |
+| restricted\_activity\_id                | Application number of the application for use                  |
+| restricted\_research\_title             | Research title of the registrant                                |
+| restricted\_data\_name                  | Data requested in the application for use                       |
+| restricted\_application\_date           | Date of the application for use                                 |
+| restricted\_mail\_address               | Email address of the registrant                                 |
+| advisor\_fullname                       | Full name of the advisor                                        |
+| advisor\_university\_institution        | Affiliation of the advisor                                      |
+| guarantor\_fullname                     | Full name of the guarantor                                      |
+| guarantor\_university\_institution      | Affiliation of the guarantor                                    |
+| restricted\_download\_link              | Download link of the file                                       |
+| restricted\_expiration\_date            | Expiration of the download URL                                  |
+| restricted\_expiration\_date\_ja/en     | Description of the download expiration (Japanese/English)       |
+| restricted\_site\_name\_ja/en           | Site name (Japanese/English)                                    |
+| restricted\_institution\_name\_ja/en    | Institution name of the site (Japanese/English)                 |
+| restricted\_site\_mail                  | Contact email address of the site                               |
+| restricted\_site\_url                   | URL of the site                                                 |
+| data\_download\_date                    | Date the data was downloaded                                    |
+| usage\_report\_url                      | URL of the guide to registering a data usage report             |
+| restricted\_usage\_activity\_id         | Application number of the data usage report                     |
+| output\_report\_activity\_id            | Application number of the output registration                   |
+| output\_report\_title                   | Title of the output registration                                |
+| terms\_of\_use\_jp/en                   | Terms of use of the requested data (Japanese/English)           |
+| secret\_url                             | Secret URL for private or embargoed data                        |
+| landing\_url                            | URL of the landing page of the requested data                   |
+| 1                                       | Affiliation of the applicant                                    |
+| 2                                       | Full name of the applicant                                      |
+| 3                                       | Activity ID of the application workflow                         |
+| 4                                       | Email address of the applicant                                  |
+| 6                                       | Name of the requested item                                      |
+| 10                                      | URL                                                             |
+| 13                                      | Approval date                                                   |
+| 14                                      | Date 7 days after the approval date                             |
+| 15                                      | Last day of the fiscal year                                     |
+| 16                                      | Activity ID                                                     |
+| restricted\_approver\_name              | \*                                                              |
+| restricted\_approver\_affiliation       | \*                                                              |
+| restricted\_supervisor                  | \*                                                              |
+| restricted\_reference                   | \*                                                              |
+| file\_name                              | File name                                                       |
+| restricted\_download\_count             | Number of downloads                                             |
+| restricted\_download\_count\_ja/en      | Description of the number of downloads (Japanese/English)       |
+| restricted\_research\_plan              | Research plan                                                   |
+
+\*: These strings have no specific meaning as variables, but they become blank if enclosed in square brackets ([ ]).
+
+4.  Click "Save".
+
+The edited content is saved. If "Subject" or the body is blank, the content is not saved and the message "Please input the Mail Subject and Mail Body." appears.
+
+### Extended mail template features
+
+> This feature is not provided in the JAIROCloud environment.
+
+By default, the mail template edit screen displays only two required items: "Subject" and the body.
+
+If the system administrator enables "INVENIO\_MAIL\_ADDITIONAL\_RECIPIENTS\_ENABLED" (sets it to True) in the WEKO3 configuration file (it is disabled by default), the following three items are additionally displayed on the screen.
+
+  - Recipients
+
+  - CC
+
+  - BCC
+
+With this feature, when a mail template is used, the email is also sent automatically to the email addresses set in these items.
+
+These items are optional. When you enter them, the following restrictions apply.
+
+  - The email addresses must be registered in the WEKO system.
+
+  - The users associated with the email addresses must not be deactivated.
+
+  - To register multiple email addresses, separate them with commas (,).
+
+If you disable this feature after setting email addresses in a template, emails are not sent to those email addresses.
+
+If a user whose email address is set in a template is deleted or deactivated after the template is registered, the email address is automatically removed from the template.
+
+### Default mail templates
+
+The following mail templates are registered in the initial state. The subject and body of each template are written in both Japanese and English. The body consists of the Japanese text, a separator line, and the English text; only the English text is shown below.
+
+1.  Guidance for registering an application for use
+
+<!-- end list -->
+
+  - Recipient: The applicant for use (guest user)
+
+  - Overview: An email that guides a guest user who wants to apply for the use of a restricted access item to the application for use.
+
+  - Subject: 利用申請登録のご案内／Register Application for Use
+
+  - Body (English text):
+
+<!-- end list -->
+
+    This is a message from [restricted_site_name_en].
+    Please access the link below and register your Application.
+
+    [url_guest_user]
+
+    Please do not reply to this email as it has been sent automatically.
+    Please direct all inquiries to the following address.
+    Also, if you received this message in error, please notify [restricted_site_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+2.  Notification of receipt of an application for data use
+
+<!-- end list -->
+
+  - Recipient: The applicant for use
+
+  - Overview: An email that notifies the applicant that the application for use has been received.
+
+  - Subject: データ利用申請の受付のお知らせ／Your Application was Received
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear [restricted_fullname],
+
+    This is a message from [restricted_institution_name_en].
+    Thank you for using [restricted_site_name_en].
+
+    We received the below application:
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    You will be notified once the application is approved.
+
+    Please do not reply to this email as it has been sent automatically.
+    Please direct all inquiries to the following address.
+    Also, if you received this message in error, please notify [restricted_institution_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+3.  Request for approval (application from a logged-in user)
+
+<!-- end list -->
+
+  - Recipient: The approver (the user specified as the Action User)
+
+  - Overview: An email that asks the user specified as the approver to perform the approval.
+
+  - Subject: データ利用申請の承認のお願い（ログインユーザー向け）／Request for Approval of Application for Use （for logged in users）
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear [advisor_fullname],
+
+    This is a message from [restricted_site_name_en].
+    We received the below application from [restricted_university_institution] [restricted_fullname]
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    Please log in your account and From [Workflow], confirm the above application by clicking on “approve” or “reject”.
+
+    Please do not reply to this email as it has been sent automatically.
+    If you received this message in error, please notify the [restricted_site_name_en]
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+4.  Request for approval (application from a guest user)
+
+<!-- end list -->
+
+  - Recipient: The approver (the user specified as the Action User)
+
+  - Overview: An email that asks the user specified as the approver to perform the approval.
+
+  - Subject: データ利用申請の承認のお願い（ゲストユーザー向け）／Request for Approval of Application for Use （for guest user）
+
+  - Body (English text): The same as "Request for approval (application from a logged-in user)".
+
+5.  Notification of rejection (to a logged-in user)
+
+<!-- end list -->
+
+  - Recipient: The applicant for use
+
+  - Overview: An email that notifies the applicant that the approval flow has been rejected.
+
+  - Subject: 利用申請の審査結果について（ログインユーザー向け）／The results of the review of your application （for logged in users）
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear [restricted_fullname],
+
+    Thank you for using [restricted_site_name_en].
+    Based on the content of your application, after careful consideration within our office,
+    we have decided not to provide the content at this time.
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    We are very sorry for this reply despite your application.
+    Thank you for your continued support of [restricted_site_name_en].
+
+    Please do not reply to this email as it has been sent automatically.
+    If you received this message in error, please notify the [restricted_site_name_en]
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+6.  Notification of rejection (to a guest user)
+
+<!-- end list -->
+
+  - Recipient: The applicant for use
+
+  - Overview: An email that notifies the applicant that the approval flow has been rejected.
+
+  - Subject: 利用申請の審査結果について（ゲストユーザー向け）／The results of the review of your application （for guest user）
+
+  - Body (English text): The same as "Notification of rejection (to a logged-in user)".
+
+7.  Notification of approval (to a logged-in user)
+
+<!-- end list -->
+
+  - Recipient: The applicant for use
+
+  - Overview: An email that notifies the registrant that the workflow has been approved.
+
+  - Subject: 利用申請の承認のお知らせ（ログインユーザー向け）／Your application was approved （for logged in users）
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear [restricted_fullname],
+
+    Thank you for using [restricted_site_name_en].
+    Your application below has been approved.
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    The data can be downloaded from the address below.
+
+    [landing_url]
+
+    Please access [restricted_site_name_en] from the above address and login with your registered account.
+    If you logged in, you will be able to download the submitted data from the download button.
+
+    Please do not reply to this email as it has been sent automatically.
+    If you received this message in error, please notify the [restricted_site_name_en]
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+8.  Notification of approval (to a guest user)
+
+<!-- end list -->
+
+  - Recipient: The applicant for use
+
+  - Overview: An email that notifies the registrant that the workflow has been approved.
+
+  - Subject: 利用申請の承認のお知らせ（ゲストユーザー向け）／Guest's application was approved （for guest user）
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear [restricted_fullname]
+
+    Thank you for using [restricted_site_name_en].
+    Your application below has been approved.
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    The data can be downloaded from the address below.
+
+    [restricted_download_link]
+
+    If you click the address, you will be required to enter your email address.
+    You can download the content you have applied for by entering the email address you registered when applying for use.
+
+    Please do not reply to this email as it has been sent automatically.
+    If you received this message in error, please notify the [restricted_site_name_en]
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+9.  Notification of the data usage report workflow
+
+<!-- end list -->
+
+  - Recipient: The user who downloaded a content file of an item that requires an application for use
+
+  - Overview: An email that provides the applicant with the link to the data usage report workflow when the applicant downloads the data.
+
+  - Subject: 利用報告の登録のお願い／Request for register Data Usage Report
+
+  - Body (English text):
+
+<!-- end list -->
+
+    This is a message from [restricted_site_name_en].
+    We have confirmed that the dataset which you registered at below has been downloaded.
+
+    Application No.：[restricted_usage_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    For the downloaded data, please register the Data Usage Report by the link below.
+
+    [usage_report_url]
+
+    Please do not reply to this email as it has been sent automatically.
+    Please direct all inquiries to the following address.
+    Also, if you received this message in error, please notify [restricted_site_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+10. Reminder of the data usage report
+
+<!-- end list -->
+
+  - Recipient: Users who have not submitted a data usage report
+
+  - Overview: A reminder email to users who have not submitted a data usage report.
+
+  - Subject: 利用報告の登録のお願い／Request for register Data Usage Report
+
+  - Body (English text):
+
+<!-- end list -->
+
+    This is a message from [restricted_site_name_en].
+    At this time, the Data Usage Report below has not been registered.
+
+    Usage Report No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Usage Dataset：[restricted_data_name]
+    Download date：[data_download_date]
+
+    Please register the Data Usage Report from the link below.
+
+    [usage_report_url]
+
+    Please do not reply to this email as it has been sent automatically.
+    Please direct all inquiries to the following address.
+    Also, if you received this message in error, please notify [restricted_site_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+11. Notification of a secret URL
+
+<!-- end list -->
+
+  - Recipient: The registrant
+
+  - Overview: An email for issuing and sending a secret URL.
+
+  - This email template is not displayed unless the secret URL download feature is turned on in the settings. For how to turn it on or off, see "Manage restricted access".
+
+  - Subject: シークレットURL提供のお知らせ／Notice of providing secret URL
+
+  - Body (English text):
+
+<!-- end list -->
+
+    [restricted_university_institution]
+    [restricted_fullname]
+
+    This is a message from [restricted_site_name_en].
+    Secret URL for [file_name] registered in [restricted_data_name] is created.
+
+    The data can be downloaded from the address below.
+
+
+    [secret_url]
+
+    This URL is valid until [restricted_expiration_date][restricted_expiration_date_en]. You can download it up to [restricted_download_count][restricted_download_count_en] times.
+
+    Please do not reply to this email as it has been sent automatically.
+    If you received this message in error, please notify the [restricted_site_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+12. Notification of an application for use
+
+<!-- end list -->
+
+  - Recipient: The registrant of the item (the registrant of the item for which the application for use is made)
+
+  - Overview: An email sent to the registrant of the item for which an application for use is made.
+
+  - Subject: 利用申請のお知らせ / Notice of application for use
+
+  - Body (English text):
+
+<!-- end list -->
+
+    Dear Data Provider,
+
+    This is a message from [restricted_institution_name_en].
+    We received the below application from [restricted_fullname].
+
+    Application No.：[restricted_activity_id]
+    Name：[restricted_fullname]
+    E-mail：[restricted_mail_address]
+    Affiliation：[restricted_university_institution]
+    Title of research：[restricted_research_title]
+    Dataset requested ：[restricted_data_name]
+    Application date：[restricted_application_date]
+
+    Please do not reply to this email as it has been sent automatically.
+    Please direct all inquiries to the following address.
+    Also, if you received this message in error, please notify [restricted_institution_name_en].
+
+    [restricted_site_name_en]：[restricted_site_url]
+    E-mail：[restricted_site_mail]
+
+13. Notification of receipt of a data usage report
+
+<!-- end list -->
+
+  - Recipient: The registrant of the data usage report (when this template is selected in the notification email settings of the flow)
+
+  - Overview: An email notifying that the data usage report has been received. The text is written in both Japanese and English.
+
+  - Subject: 利用報告の受付のお知らせ／Your Application was Received
+
+  - Body: The same text as "2. Notification of receipt of an application for data use".
+
+14. Notification of approval of a data usage report
+
+<!-- end list -->
+
+  - Recipient: The registrant of the data usage report (when this template is selected in the notification email settings of the flow)
+
+  - Overview: An email notifying that the data usage report has been approved. The text is written in both Japanese and English.
+
+  - Subject: 利用報告の承認のお知らせ／Guest's application was approved （for guest user）
+
+  - Body: Similar text to "8. Notification of approval (to a guest user)".
+
+15. Result of the review of a data usage report
+
+<!-- end list -->
+
+  - Recipient: The registrant of the data usage report (when this template is selected in the notification email settings of the flow)
+
+  - Overview: An email notifying the result (rejection) of the review of the data usage report. The text is written in both Japanese and English.
+
+  - Subject: 利用報告の審査結果について／The results of the review of your application （for guest user）
+
+  - Body: Similar text to "6. Notification of rejection (to a guest user)".
+
 ## Set up a WebAPI Account
 
 This section explains how to set up a WebAPI account.
@@ -14474,11 +17380,11 @@ A screen appears where you can configure the setting.
 
 2.  Select an option from "Input Type".
 
-zu0823010.tif![](media/media/image406.png)
+![](media/media/image406.png)
 
 3.  Enter information for the field that appears when you select the option.
 
-zu0823020.tif![](media/media/image407.png)
+![](media/media/image407.png)
 
 4.  Click "Save".
 
@@ -14486,7 +17392,7 @@ The setting is saved.
 
 ## Configure the file preview settings
 
-This section explains how to configure the \<INDEXWORD PRONOUNCE="ふれひゆう" INDEXITEM="プレビュー"\>preview\</INDEXWORD\> settings for PDF files.
+This section explains how to configure the preview settings for PDF files.
 
 1.  Click "Setting", and then click "File Preview".
 
@@ -14494,13 +17400,11 @@ The "File Preview" screen appears.
 
 2.  Specify settings for each element.
 
-zu0803010.tif![](media/media/image408.png)
+![](media/media/image408.png)
 
 The following table lists the information you can enter.
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 15‑14. The elements in "File Preview"
+Table 16-15. The elements in "File Preview"
 
 | Element       | Description                                                    |
 | ------------- | -------------------------------------------------------------- |
@@ -14513,28 +17417,119 @@ The "File Preview" settings are saved.
 
 ## Allow Shibboleth users
 
-This section explains how to allow \<INDEXWORD PRONOUNCE="しほれすゆうさあ" INDEXITEM="シボレスユーザー"\>Shibboleth users\</INDEXWORD\> to log in.
+This section explains how to allow Shibboleth users to log in.
 
 1.  Click "Setting", and then click "Shibboleth".
 
 A screen appears where you can configure the setting for Shibboleth users.
 
-2.  Enable or disable Shibboleth user authentication by selecting the relevant radio button.
+2.  Click either the "Allow shibboleth user" or "Deny shibboleth user" radio button.
 
-zu0817010.tif![](media/media/image409.png)
+![](media/media/image409.png)
 
-3.  Click "Save".
+3.  If necessary, configure "Default Role", "Attribute Mapping", and "Block User".
+
+The following table lists the elements.
+
+<table>
+<thead>
+<tr class="header">
+<th>Element title</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Default Role</td>
+<td><p>Select from the drop-down lists the role given to users who log in with Shibboleth, for each IdP category. The target institutions (organization names) of each category are defined in the configuration file.</p>
+<p>- Gakunin IdP: The default is "Contributor".</p>
+<p>- Outside Orthros: The default is "Community Administrator".</p>
+<p>- Extra IdP (other IdPs): The default is "None" (no role is given).</p>
+<p>The selectable roles are "System Administrator", "Repository Administrator", "Community Administrator", "Contributor", and "None".</p></td>
+</tr>
+<tr class="even">
+<td>Attribute Mapping</td>
+<td><p>Select from the drop-down lists the Shibboleth attributes that correspond to the user information used by WEKO (shib_eppn, shib_role_authority_name, shib_mail, and shib_user_name).</p>
+<p>The defaults are shib_eppn: eppn, shib_role_authority_name: HTTP_WEKOSOCIETYAFFILIATION, shib_mail: mail, and shib_user_name: DisplayName.</p></td>
+</tr>
+<tr class="odd">
+<td>Block User</td>
+<td><p>Enter the ePPN of a user whose Shibboleth login is to be denied, and click "Add" to add it to the block user list. Select an entry in the list and click "Delete" to remove it from the list.</p>
+<p>You can use "*" (any string) in the ePPN. When a user who matches a block user tries to log in with Shibboleth, the login fails.</p></td>
+</tr>
+</tbody>
+</table>
+
+4.  Click "Save".
 
 The setting is saved.
 
-## LINKID=editindextree【参照先】LINKID=filepreviewsetting【参照先】LINKID=identifiersetting【参照先】LINKID=siteinfosetting【参照先】LINKID=widgetsetting【参照先】Manage restricted access
+Notes:
+
+・[v2.1.0] User attributes sent from the Shibboleth SP are accepted only when sent from the SP login script (login.py) on the Web server. The accepted source addresses are specified with "WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS" in the configuration file (default: "127.0.0.1" and "::1"). Transmissions from other addresses are rejected. When you update an existing environment, update the login script (login.py) and the nginx settings at the same time. If you update only one of them, Shibboleth login will fail.
+
+・Logins to the WEKO API (/api/&lt;version&gt;/login) are rate-limited per source IP address. The limit is specified with "WEKO_API_LIMIT_RATE_DEFAULT" in the configuration file (default: 100 per minute).
+
+## Manage restricted access
 
 ### Configure restricted access
 
-This section explains the setup used for restricted access.![](media/media/image410.png)
+This section explains the settings used for restricted access (the secret URL feature and the usage application feature).
 
-1.  Content File Download
+\* This screen is the setting screen for the early adopters of the usage application feature. For institutions that have not applied for early use of this feature, only "Secret URL Download" is displayed. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
 
+![](media/media/image410.png)
+
+### Secret URL feature
+
+By enabling the secret URL feature on the Administration screen, you can issue secret URLs.
+
+A secret URL is a one-time address that can be issued by the contributor (including a proxy contributor), the system administrator, and the repository administrator. Anyone who knows the URL can download the target content file.
+
+**This feature does not grant new access rights to public content or to content that is accessible to site license users through the site license feature, nor does it restrict access to such content to access through secret URLs.**
+
+The elements in "Secret URL Download" are as follows.
+
+・"Enable" check box
+
+You can enable or disable the secret URL feature. When this feature is enabled, the "Secret URL" button and the list of issued secret URLs appear on the Information screen of a file, only for users with the authority (see "The Information screen" in the User Operation Manual). Clicking the "Secret URL" button displays a form for creating a URL, from which you can issue a new secret URL.
+
+If you disable the feature, the created secret URLs are disabled. If you access a secret URL that has been disabled or deleted from the Information screen, an error message corresponding to the status is displayed.
+
+\* Disabled secret URLs become valid again when you enable the feature. (Deleted secret URLs are not restored.)
+
+・"Expiration Date Initial Value"
+
+When issuing a secret URL, the user can set the expiration date of the secret URL. You can set its initial value as an integer from 1 to the value of "Max Expiration Date". The default is 30 days. If you access a secret URL that has expired, an error message is displayed.
+
+・"Download Limit Initial Value"
+
+When issuing a secret URL, the user can set the number of downloads allowed for the secret URL. You can set its initial value as an integer of 1 or more. The default is 10 times. If you access a secret URL whose download limit has been exceeded, an error message is displayed.
+
+・"Max Expiration Date"
+
+When issuing a secret URL, the user can set the expiration date of the secret URL. You can set its upper limit as an integer equal to or greater than "Expiration Date Initial Value". The default is 30 days.
+
+・"Max Download Limit"
+
+When issuing a secret URL, the user can set the number of downloads allowed for the secret URL. You can set its upper limit as an integer equal to or greater than "Download Limit Initial Value". The default is 10 times.
+
+・Download statistics with secret URLs
+
+Downloads through secret URLs are added to the download count in the statistics.
+
+2.  Content File Download
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
+
+> For a file whose access setting is "Restricted Access", a temporary download URL (one-time URL) can be issued to a user through the following process.
+> 
+>   - 1: A user who wants to use the content file clicks the "Apply" button on the item detail screen to create a usage application workflow.
+> 
+>   - 2: A user with administrator authority approves the usage application workflow.
+> 
+>   - 3: An email containing the one-time URL is sent to the applicant.
+> 
 > When a workflow started from the "Apply" button on the item detail screen becomes "Done", a URI for downloading is notified by email. You can specify the period before the download link expires and the number of times the download can be performed.
 > 
 > ・Expiration Date
@@ -14561,9 +17556,13 @@ This section explains the setup used for restricted access.![](media/media/image
 > 
 > ![](media/media/image412.png)
 > 
+> Users with the authority can check the list of currently valid URLs in the section of issued one-time URLs. Issued URLs can also be deleted or copied there as needed. If a URL deleted by a user with the authority is accessed, an error message is displayed.
+> 
 > Note that if an item is set to public at registration but is later made private or deleted, the file will no longer be available for download even if the expiration date has not been met. The file will also become unavailable for download even within the download period if you change the index to private.
 
-2.  Usage Report Workflow Access
+3.  Usage Report Workflow Access
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
 
 > You can specify an expiration date for non-logged-in users to access the Usage Report Workflow when they download a content file registered with restricted access.
 > 
@@ -14575,7 +17574,57 @@ This section explains the setup used for restricted access.![](media/media/image
 > 
 > 　If you access a link that has exceeded the specified expiration date, an error page will be displayed.
 
-3.  Terms and Conditions
+4.  Application for use of items without content
+
+This is an experimental feature. It is not provided in the JAIRO Cloud environment.
+
+> You can turn on or off the feature that allows usage applications for items with no content registered.
+> 
+> If you check the check box, you can set the item types for which usage applications are allowed with no content registered. For details of the feature, see "The item details screen" and "Register items" in the User Operation Manual.
+> 
+> ・"Item types available for application" and "Item types not available for application"
+> 
+> 　By default, all item types are in "Item types not available for application". This feature is enabled only for the item types set in "Item types available for application".
+> 
+> 　Select an item type in "Item types not available for application" and click the left arrow button to make it available for application.
+> 
+> 　To remove an item type from the item types available for application, select the item type in "Item types available for application" and click the right arrow button.
+
+5.  File preview in approval actions
+
+This is an experimental feature. It is not provided in the JAIRO Cloud environment.
+
+> You can turn on or off the file preview feature in the approval action of usage application activities.
+> 
+> If you check the check box, the preview feature is displayed in the approval action of "usage application" and "two-step usage application" activities for restricted access items, regardless of the display format of the item registered at the time of application.
+
+6.  Edit mail templates
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
+
+> You can turn on or off the editing of the templates of the emails to be sent.
+> 
+> If you check the check box, save the setting, and then refresh the Administration screen, the menu for editing the mail templates appears. For details, see "16.18 Edit mail templates".
+
+7.  Display request form
+
+This is an experimental feature. It is not provided in the JAIRO Cloud environment.
+
+> You can turn on or off the request email sending form.
+> 
+> If you check the check box, emails can be sent to the email addresses set as the destinations of request emails when an item is created or edited. For details, see "The item details screen" in the User Operation Manual.
+
+8.  Password check function when downloading for guest user
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
+
+> You can turn on or off the password check function used when a non-logged-in user downloads content.
+> 
+> If you check the check box, a password field appears below the email address field when a usage application is made. Content cannot be downloaded with an application for which no password is set, even if the application has been approved.
+
+9.  Terms and Conditions
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
 
 > You can set up a template that can be selected for the terms and conditions pull-down for the workflow.
 > 
@@ -14603,7 +17652,23 @@ This section explains the setup used for restricted access.![](media/media/image
 > 
 > 　Use this text area to specify the English text of the terms and conditions. There is no limit to the number of characters.
 
-4.  Usage Report Reminder Email
+10. Error Message
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
+
+> You can edit the error message displayed when a user without the authority to apply accesses a restricted access item. There is no limit to the number of characters.
+> 
+> By default, the following error messages are entered.
+> 
+> Japanese: "このデータは利用できません（権限がないため）。"
+> 
+> English: "This data is not available for this user"
+> 
+> An error occurs if you save the setting with the text area left blank.
+
+11. Usage Report Reminder Email
+
+This feature is provided to the early adopters of the usage application feature. It is not available to institutions that have not applied for early use of this feature. If you are interested in using this feature, contact wekosoftware@nii.ac.jp.
 
 > Displays the history of the usage report reminder emails sent. Clicking on an activity link will launch the corresponding workflow.
 
@@ -14643,7 +17708,7 @@ The following are sample messages for these three types of automatic email notif
 <td>[Affiliation] です。</td>
 </tr>
 <tr class="odd">
-<td>[Repository name (Japanese)] をご利用いただいて、ありがとうございます。。</td>
+<td>[Repository name (Japanese)] をご利用いただいて、ありがとうございます。</td>
 </tr>
 <tr class="even">
 <td></td>
@@ -15355,7 +18420,7 @@ The following describes the text embedded in the messages.
 
 ## Set up an institution name
 
-\<INDEXWORD PRONOUNCE="きかんめいをせつてい" INDEXITEM="機関名を設定"\>This section explains how to set up an institution name\</INDEXWORD\>.
+This section explains how to set up an institution name.
 
 1.  Click "Setting", and then click "Others".
 
@@ -15363,55 +18428,177 @@ A screen appears where you can set up an institution name.
 
 2.  Specify a name in "Institution Name".
 
-zu0813010.tif![](media/media/image413.png)
+![](media/media/image413.png)
 
 3.  Click "Save".
 
 The setting is saved.
 
+
+## Manage the CRIS linkage
+
+This section explains how to manage the linkage with CRIS (researchmap).
+
+To display the CRIS linkage screen, click "Setting", and then click "CRIS Linkage".
+
+### Set up API keys
+
+This section explains how to set up the API keys.
+
+You can set up the following two keys in "API Key" on this screen. To set up a key, click "Select file", select the key file, and then click "Save". "Registered" is displayed for a key that has already been registered.
+
+1.  client id key
+
+The client ID that each institution can obtain.
+
+If the content of the file is too large (more than 100 characters), the error messages "Failurely Changed Settings." and "client id key size too large." appear.
+
+2.  private key
+
+The private key used to sign the JWT.
+
+If the content of the file is too large (more than 5,000 characters), the error messages "Failurely Changed Settings." and "private key size too large." appear.
+
+If you click "Save" while neither key is selected, the error messages "Failurely Changed Settings." and "Please input at least one of client id key or private key" appear.
+
+Notes:
+
+・The URL of the researchmap API to be linked is specified with "WEKO\_ITEMS\_UI\_CRIS\_LINKAGE\_RESEARCHMAP\_BASE\_URL" and "WEKO\_ITEMS\_UI\_CRIS\_LINKAGE\_RESEARCHMAP\_HOST" in the configuration file. The default is the researchmap trial environment (api-trial.researchmap.jp). To link with the production environment, change the configuration file.
+
+### Set up the merge mode
+
+This section explains how to set up the merge mode.
+
+On this screen, you can select the merge mode used for data linkage with researchmap in "Merge Mode", and then click "Save". You can select one of the following four merge modes.
+
+1.  similar merge(similar data priority)
+
+If a similar document exists in the achievement list of the member whose achievements are to be added or updated, the similar document takes priority, and the input data (or the input data merged with the specified document) is merged into it.
+
+2.  similar merge(input data priority)
+
+If a similar document exists in the achievement list of the member whose achievements are to be added or updated, the input data (or the input data merged with the specified document) takes priority, and the similar document is merged into it.
+
+3.  merge
+
+If no specified document exists, a new achievement is registered. If a similar document exists in the achievement list of the member whose achievements are to be added or updated, an error occurs.
+
+4.  force
+
+Even if a similar document exists, the input data is treated as a separate achievement and forcibly registered as new. However, if the similar document has been registered or updated by someone other than the institution (such as the member themselves), the input data cannot be added.
+
+By default, "similar merge(similar data priority)" is selected.
+
+
+# Log Management
+
+This chapter provides information on how to manage logs.
+
+## Export the basic audit logs
+
+This section explains how to export all of the basic audit logs.
+
+1.  Select "Logs" and then "Export" from the menu.
+
+The screen for exporting files appears.
+
+2.  To start the export, click "Export".
+
+A dialog appears asking whether you are sure you want to export all logs ("Are you sure you want to export all logs?").
+
+3.  Click "Execute".
+
+The export of all logs starts.
+
+When the export is completed successfully, a download URL appears on the screen.
+
+Click the URL to download a zip file (export\_log.zip).
+
+The basic audit logs are stored in the export file in TSV format.
+
+**The TSV file is named "user\_activity\_logs\_yyMMddhhmmss.tsv".**
+
+4.  To stop the export, click "Cancel".
+
+The "Cancel" button is disabled by default. It is enabled only while an export is in progress.
+
+**When you click "Cancel", a dialog appears asking whether you are sure you want to cancel the export ("Are you sure you want to cancel process of exporting all logs?"). Click "Execute" to cancel the export, or "Cancel" to continue it.**
+
+# Maintenance
+
+This chapter provides information on maintenance.
+
+## Set up the ElasticSearch index
+
+This section explains how to rebuild the ElasticSearch index.
+
+1.  Select "Maintenance" and then "ElasticSearch Index" from the menu.
+
+The "ElasticSearch Index" screen appears.
+
+2.  Select either the "reindex Item Index" or the "Reindex Item" radio button.
+
+3.  Click "Execute".
+
+A confirmation dialog appears.
+
+4.  Click "Execute" in the dialog.
+
+The selected reindexing method is executed.
+
+While it is running, the "Execute" button is disabled and the status next to the button changes to "executing...".
+
 # User Account
 
 This chapter provides information on how to manage user accounts.
 
-## LINKID=updateprofile【参照先】Update a profile
+## Update a profile
 
-See the Data Registration Guide for information on updating a \<INDEXWORD PRONOUNCE="ゆうさあふろふいいる" INDEXITEM="ユーザープロフィール"\>user profile\</INDEXWORD\>.
+See the Data Registration Guide for information on updating a user profile.
 
-## LINKID=changepassword【参照先】Change a password
+## Change a password
 
-See the Data Registration Guide for information on how to \<INDEXWORD PRONOUNCE="はすわあとをへんこう" INDEXITEM="パスワードを変更"\>change a password\</INDEXWORD\>.
+See the Data Registration Guide for information on how to change a password.
 
-## LINKID=checklogindevice【参照先】Determine which device is used to log in to an account
+## Determine which device is used to log in to an account
 
 See the Data Registration Guide for information on how to determine which device is used to log in to an account.
 
-## LINKID=manageapplication【参照先】Manage applications
+## Manage applications
 
 See the Data Registration Guide for information on how to manage applications.
 
-## LINKID=managegroup【参照先】Manage groups
+## Manage groups
 
-This section explains how to manage \<INDEXWORD PRONOUNCE="くるうふ" INDEXITEM="グループ"\>groups\</INDEXWORD\>. To access the screen where you can manage groups, select "Groups" from the user account pull-down menu in the upper right corner of the screen.
+This section explains how to manage groups. To access the screen where you can manage groups, select "Groups" from the user account pull-down menu in the upper right corner of the screen.
 
-### LINKID=inclusiverequest【参照先】Accept a request or invitation to join a group
+Notes:
+
+・[v2.1.0] Creating, editing (managing), and deleting groups, listing members, inviting members, approving join requests, and removing members can be performed only by users with the system administrator, repository administrator, or community administrator role. If other users try these operations, an error (403) occurs.
+
+・[v2.1.0] In addition to the roles above, editing and deleting a group, approving join requests, and removing members can be performed only by the administrator of the group (the creator of the group). Members can be invited by the administrator of the group, and also by members of the group if its join policy is "Open". Groups created on the screen have the join policy "Open with approval" (approval required), so only the administrator of the group can invite members.
+
+・Any logged-in user can accept or reject invitations and join requests, and leave a group.
+
+### Accept a request or invitation to join a group
 
 1.  Select "Groups" from the user account pull-down menu in the upper right corner of the screen.
 
 The "My Groups" screen appears.
 
-zu1205010.tif![](media/media/image414.png)
+![](media/media/image414.png)
 
 2.  Click "Requests" or "Invitations".
 
 The "Pending requests" or "Pending invitations" screen appears.
 
-zu1205020.tif![](media/media/image415.png)
+![](media/media/image415.png)
 
 3.  Click "Accept" to join the group.
 
 Group membership is granted.
 
-### LINKID=creategroup【参照先】Create a group
+### Create a group
 
 This section explains how to create a group.
 
@@ -15419,15 +18606,13 @@ This section explains how to create a group.
 
 A screen appears where you can create a group.
 
-zu1205030.tif![](media/media/image416.png)
+![](media/media/image416.png)
 
 2.  Enter information for each element.
 
-zu1205040.tif![](media/media/image417.png)
+![](media/media/image417.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 16‑1. The elements in "New group"
+Table 19-1. The elements in "New group"
 
 | Element     | Description                       |
 | ----------- | --------------------------------- |
@@ -15438,7 +18623,7 @@ Table 16‑1. The elements in "New group"
 
 The group is created.
 
-### LINKID=addusertogroup【参照先】Invite members to a group
+### Invite members to a group
 
 This section explains how to invite members to a group.
 
@@ -15446,25 +18631,25 @@ This section explains how to invite members to a group.
 
 A list of members appears.
 
-zu1205050.tif![](media/media/image418.png)
+![](media/media/image418.png)
 
 2.  Click "+Invite".
 
 A screen appears where you can enter information.
 
-zu1205060.tif![](media/media/image419.png)
+![](media/media/image419.png)
 
 3.  Enter an email address.
 
 Enter one email address per line to send the invitation to multiple addresses.
 
-zu1205070.tif![](media/media/image420.png)
+![](media/media/image420.png)
 
 4.  Click "Invite".
 
 An email is sent out.
 
-### LINKID=editgroup【参照先】Edit a group
+### Edit a group
 
 This section explains how to modify the information of a group.
 
@@ -15472,15 +18657,13 @@ This section explains how to modify the information of a group.
 
 A screen appears where you can edit the setting.
 
-zu1205080.tif![](media/media/image421.png)
+![](media/media/image421.png)
 
 2.  Enter information for each element.
 
-zu1205090.tif![](media/media/image422.png)
+![](media/media/image422.png)
 
-\<TBLATT POSITION="1" SCALE="151"\>
-
-Table 16‑2. The input elements
+Table 19-2. The input elements
 
 | Element     | Description                       |
 | ----------- | --------------------------------- |
@@ -15491,7 +18674,7 @@ Table 16‑2. The input elements
 
 The group information is updated.
 
-### LINKID=deletegroup【参照先】Delete a group
+### Delete a group
 
 This section explains how to delete a group.
 
@@ -15499,21 +18682,21 @@ This section explains how to delete a group.
 
 A screen appears where you can edit the setting.
 
-zu1205100.tif![](media/media/image423.png)
+![](media/media/image423.png)
 
 2.  Click "Delete".
 
 You are prompted to confirm the deletion.
 
-zu1205110.tif![](media/media/image424.png)
+![](media/media/image424.png)
 
 3.  Click "Delete".
 
 The group is deleted.
 
-zu1205120.tif![](media/media/image425.png)
+![](media/media/image425.png)
 
-## LINKID=changetimeout【参照先】Modify the session validity time
+## Modify the session validity time
 
 This section explains how to modify the session validity time.
 
@@ -15521,16 +18704,108 @@ This section explains how to modify the session validity time.
 
 The "Life Time" screen appears.
 
-zu1206010.tif![](media/media/image426.png)
+![](media/media/image426.png)
 
 2.  Select the session validity time.
 
-zu1206020.tif![](media/media/image427.png)
+![](media/media/image427.png)
 
 3.  Click "Update".
 
 The validity time is updated.
 
-## LINKID=openadmin【参照先】Access the Administration screen
+<a id="access-the-administration-screen-1"></a>
 
-See "ANCHORID=adminwindow【参照元】Section 1.4 Access the Administration screen【E】" for instruction.
+## Access the Administration screen
+
+See "Section 1.4 Access the Administration screen" for instruction.
+
+
+# Advanced Menu
+
+Notes:
+
+This feature is experimental. It is not provided in the JAIRO Cloud environment.
+
+This chapter provides information on the Advanced menu.
+
+## The "Profile Settings" screen
+
+1.  Select "Profile Settings" from the "Advanced" pull-down menu on the left side of the screen.
+
+The "Profile Settings" screen appears.
+
+## Edit the user profile settings
+
+1.  Edit the label name.
+
+You can edit the label of each item in the text box.
+
+2.  Edit the input format.
+
+You can select the input format from the pull-down menu.
+
+The following five input formats are available.
+
+Table 20-1. The input formats
+
+| Input format    | Description                                                              |
+| --------------- | ------------------------------------------------------------------------ |
+| text            | Text input                                                               |
+| select          | Pull-down menu                                                           |
+| identifier      | Half-width digits only                                                   |
+| phonenumber     | Half-width digits with hyphens (-), or half-width digits only            |
+| position(other) | Can be entered only when the value of the "position" item is "Others (Input Detail)" |
+
+3.  Edit the options.
+
+You can edit the options, which appear only when the input format is "select". Separate the options with the "|" character.
+
+4.  Edit the display setting.
+
+You can specify whether each item is displayed on the profile screen. Select the "Display" check box to display the item on the screen.
+
+The displayed items are automatically entered in the applicant property items of the usage application flow and the usage report flow. (Items that are not displayed are excluded from the automatically entered items.)
+
+5.  Save the settings.
+
+Click "SAVE" at the bottom of the screen to save your changes.
+
+The message "Settings updated successfully" appears.
+
+If a label name or the options are left blank, the settings cannot be saved and the message "Failed to update settings." appears. Enter the blank items and click "SAVE" again.
+
+6.  Initial settings
+
+There are 20 items in total. Their initial settings are as follows.
+
+Table 20-2. The initial settings of the items
+
+| Item       | Label name                                          | Input format    | Display |
+| ---------- | --------------------------------------------------- | --------------- | ------- |
+| fullname   | 氏名 (Full name)                                     | text            | true    |
+| university | 大学・機関名 (University/Institution)                 | text            | true    |
+| department | 所属部局・部署 (Department/Division)                  | text            | true    |
+| position   | 役職 (Position)                                      | select          | true    |
+| item1      | 役職（その他） (Position (Other))                      | position(other) | true    |
+| item2      | 電話番号 (Phone number)                               | phonenumber     | true    |
+| item3      | 所属学会名 (Academic society)                          | text            | true    |
+| item4      | 所属学会役職 (Position in the academic society)         | select          | true    |
+| item5      | 所属学会名 (Academic society)                          | text            | true    |
+| item6      | 所属学会役職 (Position in the academic society)         | select          | true    |
+| item7      | 所属学会名 (Academic society)                          | text            | true    |
+| item8      | 所属学会役職 (Position in the academic society)         | select          | true    |
+| item9      | 所属学会名 (Academic society)                          | text            | true    |
+| item10     | 所属学会役職 (Position in the academic society)         | select          | true    |
+| item11     | 所属学会名 (Academic society)                          | text            | true    |
+| item12     | 所属学会役職 (Position in the academic society)         | select          | true    |
+| item13     | item13                                              | text            | false   |
+| item14     | item14                                              | text            | false   |
+| item15     | item15                                              | text            | false   |
+| item16     | item16                                              | text            | false   |
+
+Notes:
+
+The initial label names are set in Japanese in the configuration (WEKO\_USERPROFILES\_DEFAULT\_FIELDS\_SETTINGS). The English text in parentheses is a translation for reference.
+
+You can turn the Profile Settings feature on and off with "WEKO\_USERPROFILES\_CUSTOMIZE\_ENABLED" in the configuration file. It is disabled (False) by default; "Profile Settings" appears in the "Advanced" menu only when it is enabled.

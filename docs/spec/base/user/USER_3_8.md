@@ -1,20 +1,20 @@
-### Google Scholar メタデータ出力
+# Google Scholar メタデータ出力
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、アイテム詳細画面から特定のアイテム情報をGoogle Scholar向けにGoogle Scholar meta tagを付与した状態でアイテムメタデータを出力する機能である
 
-#### 利用方法
+## 利用方法
 
 アイテムリストから特定のアイテムを選択することで、アイテム詳細画面を構成する要素、構造化データのheaderのタグの一つとして、Google Scholar meta tagが付与されたアイテムメタデータが表示される。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 利用可否 | ○ | ○ | ○ | ○ | ○ | ○ |
 
-#### 機能内容
+## 機能内容
 
   - Google Scholar meta tagを利用することで、論文検索に特化したGoogle Scholarにメタデータを登録することが出来る。
 
@@ -22,16 +22,16 @@
 
   - そのため、OAI-PMH出力をしなければ、Google Scholar meta tagは出力されない。OAI-PMH出力時に、メタデータをXMLに出力すると、該当の情報もGoogle Scholarのmeta tagに出力される。
 
-#### 関連モジュール
+## 関連モジュール
 
   - weko_records_ui
 
-#### 処理概要
+## 処理概要
 
 1. 設定
 
 jpcoarのマッピングとGoogle Scholar meta tagとの対応をtarget_mapに設定する。  
-<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/utils.py#L1204-L1213>
+<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/utils.py#L1656-L1665>
 
   - 設定タグ：
 
@@ -51,7 +51,7 @@ jpcoarのマッピングとGoogle Scholar meta tagとの対応をtarget_mapに�
 
 Google Scholar出力をすることのできるリソースタイプ
 
-  - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/config.py#L526-L574>
+  - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/config.py#L636-L684>
 
   - 設定キー：「WEKO_RECORDS_UI_GOOGLE_SCHOLAR_OUTPUT_RESOURCE_TYPE」
 
@@ -78,8 +78,12 @@ resリストをgoogle_scholar_metaで受け取り、templating.render_template�
 
 - `weko_records_ui.utils.get_google_scholar_meta`（`default_view_method` から `record_tree` 付きで呼ぶ）。config `WEKO_RECORDS_UI_GOOGLE_SCHOLAR_OUTPUT_RESOURCE_TYPE`。`target_map` のほか citation_doi / citation_issn / citation_pdf_url / citation_dissertation_institution（`InstitutionName`）等も出力する。
 
-#### 更新履歴
+- 【v2.2.0以降】実装補足（v2.2.0 以降、XML のキャッシュ）：アイテム詳細画面でメタタグ生成のために組み立てる JPCOAR 形式の OAI-PMH XML（`getrecord(metadataPrefix='jpcoar')`）は invenio-cache に `record_jpcoar_xml_<OAI ID>_<レコードの revision_id>` をキーとしてキャッシュされる（v2.2.0 以降の 502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない。`weko_records_ui.views.default_view_method`）。アイテム編集で revision が上がると別キーになり即時反映される。有効期間 `WEKO_RECORDS_UI_GOOGLE_XML_CACHE_TTL`（既定 300 秒）は、revision に表れない変更（アイテムタイプのマッピング変更等）の反映遅延の上限となる。
+
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：メタタグ生成用 JPCOAR XML のキャッシュ（`WEKO_RECORDS_UI_GOOGLE_XML_CACHE_TTL`）を追記 |
+| 2026/10/05 | 508030789 | v2.1.0タグ付けに伴う記述訂正：502 エラー対策のキャッシュは v2.1.0 で導入と訂正 |

@@ -18,7 +18,7 @@ Celery のイベント処理タスク（`invenio_stats.tasks.process_events`）�
   別紙「Precedure_of_implementing_file-download_function_V1.02.xlsx」を参照
 
 - CELERY SCHEDULE 設定  
-  <https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg#L70>
+  <https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L195>
   のCELERY_BEAT_SCHEDULE に、以下のように追加する
 
 ```
@@ -33,7 +33,7 @@ CELERY_BEAT_SCHEDULE = {
 
 - 各種ログはelasticsearchに格納されており、インデックスを指定して取得することができる
 
-  - インデックスについては[その他-4: elasticsearch](#elasticsearch)を参照
+  - インデックスについては[その他-4: elasticsearch](OTHER_elasticsearch.md)を参照
 
   - 生データである「events-stats-{ログの種類}」から、統計情報「stats-{ログの種類}」を作成している
 

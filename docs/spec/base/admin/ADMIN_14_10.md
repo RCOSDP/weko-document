@@ -118,7 +118,7 @@
         
           - loganalysis_restricted_crawler_listテーブルが空だった場合は、以下のコンフィグからデフォルトの共有クローラーリストのURLを取得してテーブルに追加して、再度全件取得する
             
-              - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-admin/weko_admin/config.py#L120-L122>
+              - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L141-L143>
             
               - 設定キー：WEKO_ADMIN_DEFAULT_CRAWLER_LISTS
 
@@ -130,25 +130,25 @@
         
           - 行ごとに、hiddenのinput要素を配置して、以下のnameとvalueを設定する
             
-              - name：ip_address_行番号_id
+              - name：ip\_address\_行番号\_id
             
               - value：レコードのid
         
-          - 行ごとに、入力欄の各input要素に「address_list_行番号」の形のname属性が設定される
+          - 行ごとに、入力欄の各input要素に「address\_list\_行番号」の形のname属性が設定される
         
           - 情報が0件だった場合は、入力欄を1行だけ表示する
     
-      - loganalysis_restricted_ crawler_listテーブルから取得した情報は、共有クローラーリストの入力欄に設定する
+      - loganalysis\_restricted\_ crawler\_listテーブルから取得した情報は、共有クローラーリストの入力欄に設定する
         
           - 共有クローラーリストの行ごとに、0始まりの行番号を設定する
         
           - 行ごとに、hiddenのinput要素を配置して、以下のnameとvalueを設定する
             
-              - name：shared_crawler_行番号_id
+              - name：shared\_crawler\_行番号\_id
             
               - value：レコードのid
         
-          - 行ごとに、入力欄の各input要素に「shared_crawler_行番号」の形のname属性が設定される
+          - 行ごとに、入力欄の各input要素に「shared\_crawler\_行番号」の形のname属性が設定される
         
           - 情報が0件だった場合は、入力欄を2行だけ表示する
 
@@ -160,11 +160,11 @@
         
           - 「id」：自動採番
         
-          - 「ip_address」：nameが「shared_crawler_行番号」であるinputの各入力値を「.」で連結したもの
+          - 「ip\_address」：nameが「shared\_crawler\_行番号」であるinputの各入力値を「.」で連結したもの
     
       - loganalysis_restricted_crawler_listテーブルへの保存時には、以下の処理を行う
         
-          - 共有クローラーリストの入力ごとに、レコードから、idが「shared_crawler_行番号_id」の値と等しいものを取得する
+          - 共有クローラーリストの入力ごとに、レコードから、idが「shared\_crawler\_行番号\_id」の値と等しいものを取得する
             
               - 該当するレコードがあったら、それを入力内容で更新する
             
@@ -227,13 +227,13 @@
             
               - 以下のコンフィグで、共有クローラーリストによるチェックで正規表現を使用するかどうかを制御する
                 
-                  - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-admin/weko_admin/config.py#L1278>
+                  - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L1399>
                 
                   - 設定キー：WEKO_ADMIN_USE_REGEX_IN_CRAWLER_LIST
             
               - 以下のコンフィグで定めたRedisデータベースに接続する
                 
-                  - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg#L43>
+                  - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L54>
                 
                   - 設定キー：CRAWLER_REDIS_DB
             
@@ -253,7 +253,7 @@
                     
                       - 保存するデータには、以下のコンフィグで定めたTTLを設定する
                         
-                          - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/scripts/instance.cfg#L44>
+                          - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/scripts/instance.cfg#L56>
                         
                           - 設定キー：CRAWLER_REDIS_TTL
                     

@@ -1,20 +1,20 @@
-### メタデータ表示
+# メタデータ表示
 
-#### 目的・用途
+## 目的・用途
 
 本機能は、登録されたアイテムの詳細情報を閲覧できる機能である。
 
-#### 利用方法
+## 利用方法
 
 アイテムのメタデータは、アイテムリストにおいて表示されているアイテムを押下することで表示される。
 
-#### 利用可能なロール
+## 利用可能なロール
 
 | ロール | システム管理者 | リポジトリ管理者 | コミュニティ管理者 | 登録ユーザー | 一般ユーザー | ゲスト(未ログイン) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 利用可否 | ○ | ○ | ○ | ○ | ○ | ○ |
 
-#### 機能内容
+## 機能内容
 
 1. アイテムの詳細情報を表示する。
 
@@ -114,7 +114,6 @@
           - 雑誌名は「雑誌名, 」で１つのみ表示する。表示する雑誌名は、「Web画面の表示言語＞英語＞アイテム登録時の１つ目の言語＞言語無しで登録した時の１つ目の値」の表示順に従って表示する。
 
       - 言語はアイテムリストには表示しない。
-
       - 【Administration > アイテムタイプ管理(ItemTypes) > メタデータ (Metadata) 画面】の言語のサブプロパティの"Show List"のチェックを非活性とする。
 
 2. Permalink欄の表示について
@@ -143,6 +142,48 @@
 
       - 最新バージョンの[Delete this version]ボタンが押下された場合は、最新バージョンを論理削除し、ひとつ前のバージョンを最新バージョンに変更する。その後、バージョン更新を行うと、論理削除された次バージョンとして作成する（論理削除されたバージョンは欠番となる）。
 
+    - 以下はバージョン削除（`weko_records_ui.utils.delete_version`）の流れ：
+
+    1. 該当のバージョンを論理削除する
+
+       1. records_metadata にある当該バージョンの publish_status を -1（削除）に設定する
+
+       2. ES にある当該バージョンの publish_status 情報を更新する
+
+       3. 当該バージョンのフィードバックメール情報を削除する
+
+       4. 当該バージョンの object_uuid に紐づく PID の状態を DELETED に変更する
+
+       5. 当該バージョンのファイルのうち他のバージョンから参照されていないファイル実体を削除し、当該バージョンのバケットを削除済み（deleted）にする
+
+    2. （1）でバージョンを論理削除した後、現時点の最新バージョンを取得する
+
+    3. 削除されたバージョンが最新バージョンであった場合、（2）で取得したバージョンのデータをもとに、
+
+       1. 親PIDのmetadata情報を更新する（インデックス情報は更新しない）
+
+       2. 親PIDのフィードバックメール情報を更新する
+
+       3. 親PIDの公開状態を（2）で取得したバージョンの公開状態（publish_status）に揃える（DBとES）
+
+       4. 親PIDのアイテムリンクを更新し、外部システム連携（`call_external_system`）を呼び出す
+
+       5. 【v2.2.0以降】（2）で取得したバージョンのインデックス情報を、親PIDのインデックス情報で更新する
+
+    4. 編集用PIDが存在し、ワークフローのアクティビティで編集中でない場合（`is_workflow_activity_work` が偽）、（2）で取得したバージョンのデータをもとに、
+
+       1. 編集用PIDのmetadata情報を更新する（インデックス情報は更新しない）
+
+       2. 編集用PIDのフィードバックメール情報を更新する
+
+       3. 編集用PIDの公開状態を（2）で取得したバージョンの公開状態に揃える（DBとES）
+
+       4. 編集用PIDのアイテムリンクを更新する
+
+    5. 削除されたバージョンを参照元とするアイテムリンク（item_reference）を削除する
+
+       - 親PID：バージョンが付いていないPID、編集用PID：「.0」が付いているPID
+
   - アイテムにDOIが付与されている場合、アイテムの削除を認めない。  
     　日本語：アイテムにDOIが付与されているため、アイテムを削除することはできません。  
     　英語：The item cannot be deleted because it has a DOI.
@@ -169,20 +210,20 @@
 
       - そのため、OAI-PMH出力をしなければ、Google Scholar meta tagは出力されない。OAI-PMH出力時に、メタデータをXMLに出力すると、該当の情報もGoogle Scholarのmeta tagに出力される。
 
-#### 関連モジュール
+## 関連モジュール
 
   - weko_records_ui
   - weko_deposit
   - invenio_records_ui（ルーティング）
   - weko_itemtypes_ui
 
-#### 処理概要
+## 処理概要
 
 1. 設定
 
   - 作成者のプロパティーキー
 
-      - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-deposit/weko_deposit/config.py#L130>
+      - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-deposit/weko_deposit/config.py#L165-L190>
 
       - 設定キー：WEKO_DEPOSIT_SYS_CREATOR_KEY
 
@@ -190,8 +231,10 @@
 
         ```
         WEKO_DEPOSIT_SYS_CREATOR_KEY = {
+            'creator_type': 'creatorType',
             'creator_names': 'creatorNames',
             'creator_name': 'creatorName',
+            'creator_name_type': 'creatorNameType',
             'creator_lang': 'creatorNameLang',
             'family_names': 'familyNames',
             'family_name': 'familyName',
@@ -217,7 +260,7 @@
 
   - 書誌情報のプロパティーキー
 
-      - パス： <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-deposit/weko_deposit/config.py#L190-L198>
+      - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-deposit/weko_deposit/config.py#L227-L235>
 
       - 設定キー：WEKO_DEPOSIT_BIBLIOGRAPHIC_INFO_SYS_KEY
 
@@ -237,7 +280,7 @@
 
   - 書誌情報に対して実装に使用するキーを設定
 
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-deposit/weko_deposit/config.py#L156>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-deposit/weko_deposit/config.py#L193-L199>
 
       - 設定キー：WEKO_DEPOSIT_BIBLIOGRAPHIC_INFO_KEY
 
@@ -255,7 +298,7 @@
 
   - 書誌情報にて、上記のキーに応じてUIに表示するテキストを設定
 
-      - パス：<https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-deposit/weko_deposit/config.py#L165-L186>
+      - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-deposit/weko_deposit/config.py#L202-L223>
 
       - 設定キー：WEKO_DEPOSIT_BIBLIOGRAPHIC_TRANSLATIONS
 
@@ -305,16 +348,16 @@
           - 書誌情報に対して、一つのサブアイテムキーが「WEKO_DEPOSIT_BIBLIOGRAPHIC_INFO_SYS_KEY」一覧に属される場合、「書誌情報」とする。  
             表示言語を取得、該当するラベルを取得、以下のテンプレートで表示する。  
             テンプレート：  
-            <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/output_bibliographic_information_detail.html>
+            <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/output_bibliographic_information_detail.html>
 
           - 作成者に対して、プロパティー情報に「attribute_type = creator」が保存する場合、「作成者」とする。  
             表示言語を取得、該当するラベルを取得、以下のテンプレートで表示する。  
             テンプレート：  
-            <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/creator_detail_template.html>
+            <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/creator_detail_template.html>
 
           - 残りプロパティーに対して表示言語を取得、該当するラベルを取得、以下のテンプレートで表示する。  
             テンプレート：  
-            <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/output_detail_data.html>
+            <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/templates/weko_records_ui/output_detail_data.html>
 
 【補足】
 
@@ -327,7 +370,7 @@
       - アップロードされているサムネイル画像の横幅が「100px」を超える場合、横幅を「100px」に自動調整し、あわせて縦の長さも元の画像の比率にあわせて自動調整される。
 
       - なお、横幅の最大値の設定はコンフィグで設定可能：  
-        <https://github.com/RCOSDP/weko/blob/v0.9.22/modules/weko-records-ui/weko_records_ui/config.py>  
+        <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-records-ui/weko_records_ui/config.py>  
         「WEKO_RECORDS_UI_DEFAULT_MAX_WIDTH_THUMBNAIL = 100」
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
@@ -335,9 +378,15 @@
 - 画面/ハンドラ：`weko_records_ui.views.default_view_method`。config `WEKO_DEPOSIT_SYS_CREATOR_KEY`（v2.0.2 で `creator_type`/`creator_name_type` 追加）、`WEKO_RECORDS_UI_DEFAULT_MAX_WIDTH_THUMBNAIL`（100）。編集ロックは Redis `pid_{}_will_be_edit`（`weko_items_ui.utils.lock_item_will_be_edit`）。
 - 詳細表示は weko-records-ui（＋ weko-deposit、ルーティングは invenio-records-ui）が担う。
 
-#### 更新履歴
+> 実装補足：
+> - 【v2.0.4】アイテム詳細画面からの削除・バージョン削除（`/records/soft_delete/<recid>`、バージョン削除は recid に `del_ver_` 接頭辞）、復元（`/records/restore/<recid>`）、`/get_uri`、`/records/copy_bucket`・`/records/get_file_place`・`/records/replace_file` は `login_required` に加えて `weko_records_ui.permissions.record_edit_permission_required` で認可する。判定は `check_created_id`（作成者・所有者・共有者（代理投稿 `WEKO_ITEMS_UI_PROXY_POSTING` 有効時は共有者全員、無効時は最後の共有者）・当該レコードのインデックスを管轄するコミュニティのコミュニティ管理者（`has_comadmin_permission`）・`WEKO_PERMISSION_SUPER_ROLE_USER` のロール）で、権限が無い場合は 403、recid が特定できない場合は 400、未ログインは 401 を返す（issue62569）。
+> - 【v2.0.6】画面の［削除］ボタンは `POST /items/prepare_delete_item`（`weko_items_ui.views.prepare_delete_item`）から `soft_delete(del_value)` を位置引数で直接呼ぶため、デコレータは位置引数からも recid を解決する（issue62807。修正前は一律 400 となり削除できなかった）。
+> - 【v2.2.0以降】性能対策：`default_view_method` で Google Scholar / Google Dataset メタタグ生成用に組み立てる JPCOAR の OAI-PMH XML を、キャッシュ（キー `record_jpcoar_xml_<OAI ID>_<revision_id>`、有効期限 config `WEKO_RECORDS_UI_GOOGLE_XML_CACHE_TTL`（既定 300 秒））に保持する。アイテム編集で revision が変わると別キーになるため即時に反映される。また、パンくず（インデックスパス名）と所属コミュニティの算出で `Indexes.get_index` の結果をリクエスト内で再利用する。
+
+## 更新履歴
 
 | 日付 | GitHubコミットID | 更新内容 |
 | --- | --- | --- |
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562 | 初版作成 |
 | 2024/07/1 | 7733de131da9ad59ab591b2df1c70ddefcfcad98 | v1.0.7対応 |
+| 2026/10/05 | 508030789 | release_v2.1.0突合：Access Rights 読み替え条件の訂正、バージョン削除の流れを `delete_version` 準拠に訂正、削除・復元等の認可（`record_edit_permission_required`、issue62569/62807）と詳細画面の性能キャッシュを実装補足に追記 |

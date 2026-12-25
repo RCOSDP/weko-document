@@ -32,6 +32,11 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
         - 公開日（PubDate）
         - フィードバックメール送信先（Feedback Mail Destination）
 
+- researchmap連携フラグ
+  - アイテム登録を行う際に、「CRIS機関へ自動連携」（Auto Linkage to CRIS Institution）欄に「researchmap」チェックボックスと「前回連携結果：」（Latest Linkage Result：）を表示する（利用申請等の open_restricted のワークフローでは表示しない）。
+  - チェック状態は保存時に `cris_linkage: {"researchmap": true/false}` としてアクティビティの一時メタデータ（workflow_activity.temp_data）に登録して管理する。
+  - フラグが有効なアクティビティが登録完了した時点で、researchmap 連携シグナル（`cris_researchmap_linkage_request`）を送信し、researchmap への連携処理を行う（詳細は [researchmap連携機能](./USER_11_1.md) 参照）。
+
 - 日付のフォーマットで定義されるプロパティまたは属性に対して、3つのフォーマット（YYYY-MM-DD、YYYY-MM、YYYY）が入力できる
     - 入力方法はカレンダー入力、または手入力である
     - デフォルト値はサーバ日付（/api/admin/get_server_date）を利用する
@@ -47,6 +52,7 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
     - 「検索」ボタンを押すと、【Administration > 著者DB管理（Author Management） > 編集（Edit）】で登録された著者DB一覧を表示する
     - ［入力（import）］ ボタンを押すと、選択した著者情報をメタデータの各エリアに入力する
     - 「Add Author」ボタンを押すと、著者登録画面が表示され著者情報を登録することができる（登録すると著者DB管理画面にも反映される）
+      - 作成者識別子の選択肢に researchmap がある（config `WEKO_AUTHORS_LIST_SCHEME`）。researchmap 会員と1対1に対応する ID（パーマリンク（permalink））を管理する。
     - コミュニティ管理者、登録ユーザーの場合は著者登録画面のコミュニティ選択欄の選択肢にアクティビティを作成したコミュニティを加える。
     - アイテム作成時、作成者識別子は編集不可となる。
     - アイテム編集時、作成者識別子"WEKO"のデータ部分はユーザーでの編集は不可とする（作成者識別子Scheme, 作成者識別子URI, 作成者識別子はグレーアウトする）。それ以外の識別子は変更可能となる。
@@ -54,7 +60,7 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
     - アイテムとの紐づけを行わない(解除する)場合は、「作成者」パネル内の各入力エリアの右上にある[×]で紐づけを解除する
     - アイテムで個別に編集した作成者の項目は、Adminの著者DBには反映されない。  
     なお、アイテムで個別に編集した後に著者DBから著者を取り込むと、個別編集した項目は上書きされる
-
+  
 ### 2. アイテムのメタデータを自動入力できる
 
 - Web APIのアカウント情報を設定する
@@ -195,7 +201,7 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
   - 同じプロパティに対して複数のAPIからメタデータが取得された場合は、`WEKO_ITEMS_AUTOFILL_TO_BE_USED`に設定された順番で優先度をつけて最上位のAPIから取得したメタデータを入力する。
   - 上記の例だと、`Original`のメタデータに対して、`DataCite`、`CrossRef`、`医中誌 Web API`の順にメタデータを取得し、プロパティ単位で上書きする。
     `Original`は、画面に手入力したメタデータを指す。
-  - 各APIについては、[ADMIN_X_X：メタデータ補完機能](../admin/ADMIN_X_X.md)を参照のこと。
+  - 各APIについては、`WEKO_ITEMS_AUTOFILL_API_LIST` / `WEKO_ITEMS_AUTOFILL_TO_BE_USED`（`weko-items-autofill` の設定。[その他 › コンフィグ](../other/CONFIG_01.md) 参照）を参照のこと。
 
 ### 4. アイテム重複チェック機能
 メタデータの入力後に、同一のメタデータを持つアイテムがすでに登録されていないかをチェックする。  
@@ -252,7 +258,7 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
 
 - 検証は `weko_items_ui.utils.validate_form_input_data` がアイテムタイプの JSON Schema を基準に実行。スキーマは `ItemTypes.get_by_id(id).schema` を複製し、除外項目削除（`remove_excluded_items_in_json_schema`）・著者テーブル補正（`set_scheme_by_author_table`）後に `RecordBase(data).validate()`（jsonschema）で検証。
 - エラー整形：`required`→「Please input all required item.」、`pattern`→「Please input the correct data.」、`SchemaError`→「Schema Error:」＋詳細、他→原文。多言語サブ項目の言語重複は `validation_duplication_error_checker`、日付は `date_pattern_list`（YYYY / YYYY-MM / YYYY-MM-DD / ISO8601+TZD 等）で検査。
-- 赤枠表示の仕組み：検証で得たエラー分類（either/either_key/mapping/pattern/required/required_key）を Redis（`updated_json_schema_{activity_id}`）に保存 → `get_json_schema` → `update_json_schema_by_activity_id` が該当ノードを解析しスキーマの `required` に注入して再描画。エラー確認 API は `GET /check_validation_error_msg/<activity_id>`（存在すれば `code=1`＋`msg`/`error_list`、無ければ `code=0`）。
+- 赤枠表示の仕組み：検証で得たエラー分類（either/either\_key/mapping/pattern/required/required\_key）を Redis（`updated_json_schema_{activity_id}`）に保存 → `get_json_schema` → `update_json_schema_by_activity_id` が該当ノードを解析しスキーマの `required` に注入して再描画。エラー確認 API は `GET /check_validation_error_msg/<activity_id>`（存在すれば `code=1`＋`msg`/`error_list`、無ければ `code=0`）。
 
 ### 2. 重複チェックの分岐
 
@@ -265,7 +271,7 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
 ### 3. メタデータ自動補完
 
 - 対応API（`WEKO_ITEMS_AUTOFILL_API_LIST`）：JaLC API / 医中誌 Web API / CrossRef / DataCite / CiNii Research。UI 入力方式は DOI/CrossRef/CiNii/WEKOID/researchmap。
-- DOI一括補完 `fetch_metadata_by_doi(doi, item_type_id, original, **kwargs)`：優先順位は `kwargs['meta_data_api']`（SWORD経由時）→ `WEKO_ITEMS_AUTOFILL_TO_BE_USED`（既定空）→ 空なら `["Original"]`。`reversed(api_priority)` で低優先から `result.update` するため高優先が後勝ち。各API呼出は try/except で失敗時スキップ。
+- DOI一括補完 `fetch_metadata_by_doi(doi, item_type_id, original, **kwargs)`：優先順位は `kwargs['meta_data_api']`（SWORD経由時）→ `WEKO_ITEMS_AUTOFILL_TO_BE_USED`（config.py の既定は空。標準の instance.cfg では 6 種すべて）→ 空なら `["Original"]`。`reversed(api_priority)` で低優先から `result.update` するため高優先が後勝ち。各API呼出は try/except で失敗時スキップ。
 - CrossRef は `get_crossref_record_data_with_pid` が `weko_admin.utils.get_current_api_certification("crf")`（`ApiCertificate`、table `api_certificate`、`api_code='crf'`）の PID を要し、未設定なら空リストを返し補完しない。
 - DOI未一致時：各API該当なしは空リストを返し補完は行われない。`get_auto_fill_record_data` は例外時のみ `result['error']` を設定。
 - 自動保存：`WEKO_ITEMS_UI_SAVE_FREQUENCY`（既定 600000ms＝10分）。`iframe/item_edit.html` の hidden input を `app.js` が読み `setInterval` で下書き保存（重複チェックを伴う）。
@@ -281,4 +287,4 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
 |2025/01/01|09c6391d2ed1bae053fee9f8dfc98e95e1e1b87f|v1.0.7a2|
 |2024/04/14|cd0183f59a16928be2511e33e4495a3376f143c9|v1.0.6  |
 |2023/08/31|353ba1deb094af5056a58bb40f07596b8e95a562|初版作成|
-
+| 2026/10/05 | 508030789 | release_v2.1.0突合：researchmap連携フラグの画面ラベル・保存先・連携タイミングを実装準拠に修正、WEKO_SEARCH_FIX_ACCESSRIGHTS の修正条件を訂正 |

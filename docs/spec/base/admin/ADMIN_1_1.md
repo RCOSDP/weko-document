@@ -119,8 +119,8 @@
                       最大限の項目：「9999」
                 - 「リスト表示」（Show List）：アイテム一覧画面にメタデータをカンマ区切りで一覧に表示される。
                   - 例外：アイテムタイプのサムネイルプロパティのオプションで「Show List」が"ON"になっているときに、アイテムリストへアップロードされたサムネイルファイルを表示する。アイテムに複数のサムネイルファイルがアップロードされている場合、アイテム詳細画面の１つ目のサムネイルファイルを表示する。
-                  - 例外：アイテムタイプの作成者プロパティののオプションで「Show List」が"ON"になっているときに、著者IDはアイコンで表示する。ORCIDの場合はORCIDアイコン、それ以外の識別子は頭文字を利用したアイコン表示となる。
-                  - アイテムタイプのファイルプロパティののオプションで「Show List」が"ON"になっているときに、ファイルのタイプを示すボックスを表示する。
+                  - 例外：アイテムタイプの作成者プロパティのオプションで「Show List」が"ON"になっているときに、著者IDはアイコンで表示する。ORCIDの場合はORCIDアイコン、それ以外の識別子は頭文字を利用したアイコン表示となる。
+                  - アイテムタイプのファイルプロパティのオプションで「Show List」が"ON"になっているときに、ファイルのタイプを示すボックスを表示する。
                 - 「改行を指定」（Specify Newline）：アイテム一覧画面にメタデータを改行で表示される
                 - 「Hide」：ログインの有無に関わらずインデックス、キーワードサーチ結果、CiteAs、アイテム詳細、OAI-PMHを含む外部出力にメタデータの詳細を表示しない。アイテムエクスポートのみ、ログインユーザにはhide項目を出力する。
                 - 「Display on one line」:
@@ -268,31 +268,31 @@
 ## 処理概要
 
 - HTMLテンプレート
-    - パス：<https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L29-L31>
+    - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L29-L31>
         - 設定キー: WEKO_ITEMTYPES_UI_ADMIN_REGISTER_TEMPLATE = \\  
           'weko_itemtypes_ui/admin/create_itemtype.html'  
           """Register template for the item type page."""
 
 - デフォルトプロパティの表示・非表示
-    - パス: <https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L44-L45>
+    - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L44-L45>
         - 設定キー: WEKO_ITEMTYPES_UI_SHOW_DEFAULT_PROPERTIES = True  
           """Set to show or hide default properties on the item type page."""  
           デフォルト：True（表示）。False: 非表示。
 
 - デフォルトプロパティ一覧
-    - パス: <https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L47-L55>
-        - 設定キー: WEKO_ITEMTYPES_UI_DEFAULT_PROPERTIES = {  
-          '1': {'name': _('Text Field'), 'value': 'text'},  
-          '2': {'name': _('Text Area'), 'value': 'textarea'},  
-          '3': {'name': _('Check Box'), 'value': 'checkboxes'},  
-          '4': {'name': _('Radio Button'), 'value': 'radios'},  
-          '5': {'name': _('List Box'), 'value': 'select'},  
+    - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L47-L55>
+        - 設定キー: WEKO\_ITEMTYPES\_UI\_DEFAULT\_PROPERTIES = {  
+          '1': {'name': \_('Text Field'), 'value': 'text'},  
+          '2': {'name': \_('Text Area'), 'value': 'textarea'},  
+          '3': {'name': \_('Check Box'), 'value': 'checkboxes'},  
+          '4': {'name': \_('Radio Button'), 'value': 'radios'},  
+          '5': {'name': \_('List Box'), 'value': 'select'},  
           '6': {'name': _('Date'), 'value': 'datetime'}  
           }  
           """Default properties of the item type."""
 
 - 課金ファイルをプロパティ画面に表示する・しないかの設定
-    - パス: <https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L57-L58>
+    - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L57-L58>
         - 設定キー: WEKO_BILLING_FILE_ACCESS = 1  
           """Show billing file property in list."""  
           1: システム管理者のユーザーID。  
@@ -305,14 +305,15 @@
           （課金ファイルをプロパティ画面に表示する・しない時に合わせて利用される。）
 
 - アイテムタイプのバージョンアップ機能を有効にする・しない設定
-    - パス: <https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L66-L67>
+    - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L66-L67>
         - 設定キー: WEKO_ITEMTYPES_UI_UPGRADE_VERSION_ENABLED = True  
           """Enable Upgrade Version."""  
           True: バージョンアップを有効にする.  
-          False: バージョンアップを無効にする
+          False: バージョンアップを無効にする  
+          ※標準の `scripts/instance.cfg` で `WEKO_ITEMTYPES_UI_UPGRADE_VERSION_ENABLED = False` に上書きされるため、標準の構成ではバージョンアップは無効
 
 - アイテムタイプの強制インポート機能を有効にする・しない設定
-    - パス: <https://github.com/RCOSDP/weko/blob/hfix/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L69-L70>
+    - パス: <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-itemtypes-ui/weko_itemtypes_ui/config.py#L69>
         - 設定キー: WEKO_ITEMTYPES_UI_FORCED_IMPORT_ENABLED = False  
           """Enable Forced Import."""  
           True: 強制インポートを有効にする.  
@@ -323,6 +324,7 @@
 
 - 画面/ハンドラ：`weko_itemtypes_ui.admin.ItemTypeMetaDataView`（endpoint `itemtypesregister`、`/admin/itemtypes`）。主なメソッド：`index` / `render_itemtype` / `delete_itemtype` / `register` / `restore_itemtype` / `get_property_list` / `export` / `item_type_import`。
 - モデル/テーブル：`ItemType`（`item_type`）/ `ItemTypeName`（`item_type_name`）/ `ItemTypeMapping`（`item_type_mapping`）/ `ItemTypeProperty`（`item_type_property`）/ `ItemTypeEditHistory`（`item_type_edit_history`）（いずれも `weko_records.models`）。エクスポートは上記4種のJSONを含むZIP（`ItemType_export.zip`）。
+- 【v2.2.0以降】`item_type_mapping` は `item_type_id` で `item_type` を参照する外部キー（`fk_item_type_mapping_item_type_id_item_type`、ON DELETE CASCADE）と一意制約（`uq_item_type_mapping_item_type_id`）を持ち、アイテムタイプ1件に対しマッピング1行が対応する。アイテムタイプ実体の削除時にはマッピング行が連動削除される。マッピング保存は `Mapping.create_or_update`（upsert）。
 - 実装の実メッセージ：登録成功「Successfuly registered Item type.」（コードのタイプミスのまま）、インポート成功「The item type imported successfully.」、インポート失敗「Failed to import the item type.」。強制インポートは未登録プロパティ検出時に `Unregistered properties detected.` を表示し、ID重複は `updated` 時刻の比較でスキップ（`duplicated_props` として返却）。
 
 ## 更新履歴
@@ -332,3 +334,4 @@
 | 2023/08/31 | 353ba1deb094af5056a58bb40f07596b8e95a562   | 初版作成                                                |
 | 2024/07/01 | 7733de131da9ad59ab591b2df1c70ddefcfcad98   | v1.0.7対応                                              |
 | 2025/10/07 |                                            | アイテムタイプ削除不可条件追加(ワークフロー、SWORD API) |
+| 2026/07/17 |                                            | v2.1.0差分反映：item_type_mapping の外部キー(ON DELETE CASCADE)・一意制約を追記 |
