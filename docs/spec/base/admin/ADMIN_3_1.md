@@ -164,7 +164,7 @@
 
           - 「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）には、学認mAP連携機能で登録された mAPユーザー定義グループが表示される（学認mAP連携が無効な場合は何も表示されない）。
 
-          - グループ権限で許可した mAPユーザー定義グループは、ロールとして閲覧権限（browsing_role）に保存される。browsing_group には何も保存されない。
+          - 【v2.0.6】グループ権限で許可した mAPユーザー定義グループは、ロールとして閲覧権限（browsing_role）に保存される。browsing_group には何も保存されない。
         
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
@@ -174,13 +174,13 @@
 
          - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは画面に表示されない。インデックスに既に設定されている mAPロールグループは、画面で保存しても残る。mAPロールグループに所属する利用者には、ロール種別に対応するロール（設定値の role\_mapping。既定では radm → Repository Administrator、cadm → Community Administrator、cont → Contributor）が付与され、そのロールで閲覧権限が判定される。
 
-              - 【v2.0.6】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
+              - 【v2.0.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
               - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も mAPロールグループとして扱われ、画面に表示されない。
 
-              - 【v2.0.6】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
+              - 【v2.0.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、【v2.2.0以降】group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
          - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、閲覧権限を変更できる。
 
@@ -214,7 +214,7 @@
 
           - 「グループ権限あり」（Group Authorized）と「権限なし」（Unauthorized）には、学認mAP連携機能で登録された mAPユーザー定義グループが表示される（学認mAP連携が無効な場合は何も表示されない）。
 
-          - グループ権限で許可した mAPユーザー定義グループは、ロールとして投稿権限（contribute_role）に保存される。contribute_group には何も保存されない。
+          - 【v2.0.6】グループ権限で許可した mAPユーザー定義グループは、ロールとして投稿権限（contribute_role）に保存される。contribute_group には何も保存されない。
         
           - 「子インデックスのグループ権限にも再帰的に反映させる」（Set the base authorities of child indexes recursively）チェックボックスにチェックを入れることで、所属する子インデックスと子孫インデックスすべてにグループの設定が再帰的に設定される。
 
@@ -224,13 +224,13 @@
 
          - 【v2.0.6】グループIDのフォーマットが「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_&lt;role\_keyword&gt;\_<ロール種別>」（既定値では「jc\_&lt;institution\_fqdn&gt;\_ro\_<ロール種別>」）に従っている mAPロールグループは画面に表示されない。インデックスに既に設定されている mAPロールグループは、画面で保存しても残る。mAPロールグループに所属する利用者には、ロール種別に対応するロール（設定値の role\_mapping。既定では radm → Repository Administrator、cadm → Community Administrator、cont → Contributor）が付与され、そのロールで投稿権限が判定される。
 
-              - 【v2.0.6】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
+              - 【v2.0.0】&lt;institution\_fqdn&gt;には WEKO\_ACCOUNTS\_IDP\_ENTITY\_ID のホスト名から".","-"を"\_"に置換した値が設定される（`weko_accounts.api.create_fqdn_from_entity_id`）。自機関以外の FQDN を含むレコードは mAPロールグループとして扱われない。
 
                   - 例: abc-u.ac.jp → abc_u_ac_jp
 
               - 【v2.0.6】例外的に「jc_roles_sysadm」（設定値の sysadm_group）も mAPロールグループとして扱われ、画面に表示されない。
 
-              - 【v2.0.6】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
+              - 【v2.0.0】mAPグループのフォーマット（prefix、sysadm_group、role_keyword、【v2.2.0以降】group_keyword）は、設定値 WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT を変更することで変更できる。
 
          - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、投稿権限を変更できる。
 

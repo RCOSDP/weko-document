@@ -73,7 +73,7 @@
 | `POST /api/admin/delete_widget_design_page` | `repository_scope_required(id_param='page_id', id_model=WidgetDesignPage, hide_out_of_scope=True)` |
 | `POST /api/admin/save_widget_item` | `repository_scope_required(repository_id_param='data.repository', id_param='data_id', id_model=WidgetItem, pk_attr='widget_id', hide_out_of_scope=True)` |
 | `POST /api/admin/delete_widget_item` | `repository_scope_required(id_param='data_id', id_model=WidgetItem, pk_attr='widget_id', hide_out_of_scope=True)` |
-| 【v2.2.0】`GET /api/admin/get_widget_item_list` | `repository_scope_required(repository_id_param='repository_id')` |
+| 【v2.2.0以降】`GET /api/admin/get_widget_item_list` | `repository_scope_required(repository_id_param='repository_id')` |
 | `GET /api/admin/load_widget_type` | `login_required` ＋ `roles_required`（System / Repository / Community Administrator） |
 | `POST /widget/uploads/<community_id>`、`POST /widget/uploads/`（ウィジェット用ファイルのアップロード） | `login_required` |
 | `GET /widget/uploaded/<filename>`、`GET /widget/uploaded/<filename>/<community_id>`（アップロード済みファイルの取得） | なし（公開ページのウィジェットから読み込まれるため、未ログインでも取得できる） |

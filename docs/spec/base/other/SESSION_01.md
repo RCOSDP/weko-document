@@ -13,7 +13,7 @@
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
 - 実装補足：通常セッションの有効期限は `PERMANENT_SESSION_LIFETIME`（既定 1日）、インポート画面は `WEKO_ADMIN_IMPORT_PAGE_LIFETIME`（既定 43200秒＝12時間）。サーバ側セッションは Redis（`ACCOUNTS_SESSION_REDIS_URL`、DB=1）に保存される。
-- 【v2.2.0】セッションの保存先は `ACCOUNTS_SESSION_STORE_FACTORY = "weko_accounts.sessions:sentinel_session_store_factory"`（weko-accounts の `config.py`。`scripts/instance.cfg` でもこの値を読み込む）で決める。`CACHE_TYPE` によって次のように分かれる。
+- 【v2.2.0以降】セッションの保存先は `ACCOUNTS_SESSION_STORE_FACTORY = "weko_accounts.sessions:sentinel_session_store_factory"`（weko-accounts の `config.py`。`scripts/instance.cfg` でもこの値を読み込む）で決める。`CACHE_TYPE` によって次のように分かれる。
   - `'redis'`：invenio-accounts の既定（`ACCOUNTS_SESSION_REDIS_URL` の Redis）に保存する。
   - `'redissentinel'`：Redis Sentinel 構成のとき。`CACHE_REDIS_SENTINELS`（Sentinel のホストとポートの一覧）、`CACHE_REDIS_SENTINEL_MASTER`（マスター名）で見つけたマスターの、DB 番号 `ACCOUNTS_SESSION_REDIS_DB_NO` に保存する。
   - それ以外の値：起動時にエラー（`RuntimeError: Unsupported CACHE_TYPE for session store factory.`）になる。

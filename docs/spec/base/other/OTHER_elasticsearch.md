@@ -1,6 +1,6 @@
 # elasticsearch
 
-【v2.2.0】検索エンジンは OpenSearch 2.19.6（`opensearch/Dockerfile`）。docker compose のサービス名は `opensearch`。接続は https で、利用者とパスワード（`INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS`）による Basic 認証が要る。自己署名の証明書のため、curl では `-k` を付ける。以下の例では、パスワードは opensearch コンテナの環境変数から渡す（コマンドにパスワードを直接書かない）。
+【v2.2.0以降】検索エンジンは OpenSearch 2.19.6（`opensearch/Dockerfile`）。docker compose のサービス名は `opensearch`。接続は https で、利用者とパスワード（`INVENIO_OPENSEARCH_USER`・`INVENIO_OPENSEARCH_PASS`）による Basic 認証が要る。自己署名の証明書のため、curl では `-k` を付ける。以下の例では、パスワードは opensearch コンテナの環境変数から渡す（コマンドにパスワードを直接書かない）。
 
 indices
 
@@ -14,11 +14,11 @@ tenant1-stats-index-000001
 tenant1-weko-item-v1.0.0
 ```
 
-- 【v2.2.0】統計のインデックスは、イベントごと（events-stats-file-download など 7 種類）に分けず、次の 2 本にまとめた。イベントの種類は各ドキュメントの `event_type`（`celery-task`・`file-download`・`file-preview`・`item-create`・`record-view`・`search`・`top-view`）で見分ける（`invenio_stats/aggregations.py`）。
+- 【v2.2.0以降】統計のインデックスは、イベントごと（events-stats-file-download など 7 種類）に分けず、次の 2 本にまとめた。イベントの種類は各ドキュメントの `event_type`（`celery-task`・`file-download`・`file-preview`・`item-create`・`record-view`・`search`・`top-view`）で見分ける（`invenio_stats/aggregations.py`）。
   - `{prefix}-events-stats-index`（イベント。書き込み用のエイリアス。実体は `{prefix}-events-stats-index-000001` から）
   - `{prefix}-stats-index`（集計結果。同上 `{prefix}-stats-index-000001` から）
   - 2 本とも ISM のポリシー `weko_stats_policy`（50GB でロールオーバー）で管理する（`scripts/populate-instance.sh`）。
-- 【v2.2.0】`deposits-deposit`・`marc21-*` のインデックスは作られない（OpenSearch 用のマッピング（os-v2）が無い）。
+- 【v2.2.0以降】`deposits-deposit`・`marc21-*` のインデックスは作られない（OpenSearch 用のマッピング（os-v2）が無い）。
 
 template
 
@@ -214,7 +214,7 @@ curl -sku "${AUTH}" -X DELETE "https://localhost:9200/${PREFIX}*"
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 実装補足：検索バックエンドは Elasticsearch 6.8.23（【v2.2.0】OpenSearch 2.19.6 に変わった。本文の冒頭を参照）。インデックス接頭辞は `SEARCH_INDEX_PREFIX`（環境変数）。アイテム索引 `{prefix}-weko-item-v1.0.0`（`INDEXER_DEFAULT_INDEX`）、検索索引 `{prefix}-weko`（`SEARCH_UI_SEARCH_INDEX`）。`INDEXER_MAX_BODY_SIZE=62914560`。
+- 実装補足：検索バックエンドは Elasticsearch 6.8.23（【v2.2.0以降】OpenSearch 2.19.6 に変わった。本文の冒頭を参照）。インデックス接頭辞は `SEARCH_INDEX_PREFIX`（環境変数）。アイテム索引 `{prefix}-weko-item-v1.0.0`（`INDEXER_DEFAULT_INDEX`）、検索索引 `{prefix}-weko`（`SEARCH_UI_SEARCH_INDEX`）。`INDEXER_MAX_BODY_SIZE=62914560`。
 - `invenio index reindex` には未記載の新オプション `--item-type-id <INTEGER>` と `-f, --file <TEXT>` が追加されている（`--size` 既定 6000）。
 
 ## 更新履歴

@@ -44,7 +44,7 @@
 
 ## メールテンプレート拡張機能
 
-システム管理者は、環境設定ファイル(instance.cfg)に定数("INVENIO_MAIL_ADDITIONAL_RECIPIENTS_ENABLED = True")を追記することで、デフォルトでは無効化されている本機能を有効化することができる（【v2.2.0】既定は invenio_mail/config.py の False。scripts/instance.cfg には記されていない）
+システム管理者は、環境設定ファイル(instance.cfg)に定数("INVENIO_MAIL_ADDITIONAL_RECIPIENTS_ENABLED = True")を追記することで、デフォルトでは無効化されている本機能を有効化することができる（【v2.2.0以降】既定は invenio_mail/config.py の False。scripts/instance.cfg には記されていない）
 
 本機能を有効化すると、メールテンプレート編集画面に以下の3つの項目が新たに表示されるようになる
 

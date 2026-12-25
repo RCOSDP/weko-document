@@ -31,11 +31,11 @@ CELERYBEAT_SCHEDULE = {
   },
 ```
 
-- 各種ログは検索エンジン（【v2.2.0】OpenSearch 2.19.6）に格納されており、インデックスを指定して取得することができる
+- 各種ログは検索エンジン（【v2.2.0以降】OpenSearch 2.19.6）に格納されており、インデックスを指定して取得することができる
 
   - インデックスについては[その他-4: elasticsearch](OTHER_elasticsearch.md)を参照
 
-  - 【v2.2.0】生データ（イベント）は「{prefix}-events-stats-index」、統計情報（集計結果）は「{prefix}-stats-index」の各 1 本に、すべてのログの種類をまとめて格納する。ログの種類は各ドキュメントの `event_type`（celery-task・file-download・file-preview・item-create・record-view・search・top-view）で見分ける。生データから統計情報を作成するのは従来と同じ
+  - 【v2.2.0以降】生データ（イベント）は「{prefix}-events-stats-index」、統計情報（集計結果）は「{prefix}-stats-index」の各 1 本に、すべてのログの種類をまとめて格納する。ログの種類は各ドキュメントの `event_type`（celery-task・file-download・file-preview・item-create・record-view・search・top-view）で見分ける。生データから統計情報を作成するのは従来と同じ
 
 - celery-task ログ
 
@@ -379,4 +379,4 @@ CELERYBEAT_SCHEDULE = {
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 実装補足：利用統計ログは `invenio_stats.tasks.process_events`（生イベント処理）と `aggregate_events`（集計）で処理される。イベント種別は【v2.2.0】`invenio_stats.config` の `STATS_EVENTS`（テンプレートは全イベント共通の `invenio_stats.contrib.events`）、集計は `STATS_AGGREGATIONS` に定義する（celery-task / file-download / file-preview / item-create / record-view / search / top-view。`contrib/registrations.py` の `register_events` は使わない）。インデックス名は `SEARCH_INDEX_PREFIX` に依存し、イベントは `{prefix}-events-stats-index`、集計結果は `{prefix}-stats-index`（`invenio_stats/aggregations.py`）。関連モジュール：invenio-stats / weko-search-ui / weko-workflow / invenio-oaiharvester。
+- 実装補足：利用統計ログは `invenio_stats.tasks.process_events`（生イベント処理）と `aggregate_events`（集計）で処理される。イベント種別は【v2.2.0以降】`invenio_stats.config` の `STATS_EVENTS`（テンプレートは全イベント共通の `invenio_stats.contrib.events`）、集計は `STATS_AGGREGATIONS` に定義する（celery-task / file-download / file-preview / item-create / record-view / search / top-view。`contrib/registrations.py` の `register_events` は使わない）。インデックス名は `SEARCH_INDEX_PREFIX` に依存し、イベントは `{prefix}-events-stats-index`、集計結果は `{prefix}-stats-index`（`invenio_stats/aggregations.py`）。関連モジュール：invenio-stats / weko-search-ui / weko-workflow / invenio-oaiharvester。

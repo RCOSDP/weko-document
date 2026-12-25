@@ -221,7 +221,7 @@ csvファイルに各定型レポートタイプのヘッダーを設定する
 
 - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L164-L176>
 - 設定キー：WEKO_ADMIN_REPORT_HEADERS
-- 現在の設定値（【v2.2.0】見出しは「Number of …」。billing_file_preview は無い）：
+- 現在の設定値（【v2.2.0以降】見出しは「Number of …」。billing_file_preview は無い）：
 
 ```python
 WEKO_ADMIN_REPORT_HEADERS = {
@@ -293,7 +293,7 @@ WEKO_ADMIN_REPORT_COLS = {
 
 - パス： <https://github.com/RCOSDP/weko/blob/release_v2.1.0/modules/weko-admin/weko_admin/config.py#L216-L228>
 - 設定キー：WEKO_ADMIN_REPORT_FILE_NAMES
-- 現在の設定値（【v2.2.0】課金ファイルのプレビュー（billing_file_preview）は無い）：
+- 現在の設定値（【v2.2.0以降】課金ファイルのプレビュー（billing_file_preview）は無い）：
 
 ```python
 WEKO_ADMIN_REPORT_FILE_NAMES = {
@@ -367,7 +367,7 @@ events-stats があって stats の集計がないものはすべて対象にな
 
 aggregation情報の、ESへの登録、削除を行うコマンド操作についての説明は以下を参考
 
-【v2.2.0】集計結果は {prefix}-stats-index の 1 本にまとめて格納され、集計の種類は各ドキュメントの event_type で見分ける。そのため、以下のコマンドはインデックスを丸ごと消す・作るのではなく、指定した種類（event_type）・期間（timestamp）のドキュメントを消す・登録する。インデックスの接尾辞を指定するオプション（-s/--suffix）は無く、期間は --start-date・--end-date で指定する（invenio_stats/cli.py）。
+【v2.2.0以降】集計結果は {prefix}-stats-index の 1 本にまとめて格納され、集計の種類は各ドキュメントの event_type で見分ける。そのため、以下のコマンドはインデックスを丸ごと消す・作るのではなく、指定した種類（event_type）・期間（timestamp）のドキュメントを消す・登録する。インデックスの接尾辞を指定するオプション（-s/--suffix）は無く、期間は --start-date・--end-date で指定する（invenio_stats/cli.py）。
 
 **ESからaggregation情報を消せるCLI:**
 

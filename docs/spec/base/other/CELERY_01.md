@@ -2,7 +2,7 @@
 
 - 定期実行するCeleryタスクはinstance.cfg(invenio.cfg)のCELERYBEAT_SCHEDULE にて定義する。
 
-  - 【v2.2.0】設定名は CELERYBEAT_SCHEDULE（scripts/instance.cfg）。v2.1.0 までの CELERY_BEAT_SCHEDULE の名前で書くと、v2.2.0（Celery 5）では設定として読まれず、警告も出ないまま定期実行されない。既存の invenio.cfg・instance.cfg に旧名で追記したものがあれば名前を直す。
+  - 【v2.2.0以降】設定名は CELERYBEAT_SCHEDULE（scripts/instance.cfg）。v2.1.0 までの CELERY_BEAT_SCHEDULE の名前で書くと、v2.2.0（Celery 5）では設定として読まれず、警告も出ないまま定期実行されない。既存の invenio.cfg・instance.cfg に旧名で追記したものがあれば名前を直す。
 
 ```python
 CELERYBEAT_SCHEDULE = {

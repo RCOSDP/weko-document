@@ -244,7 +244,7 @@
         - 「グループ」は作成したユーザーアカウントの管理画面で作成したグループ（accounts_groupテーブルに登録されているもの）を参照している
         -  「ライセンス」はCCライセンス情報を参照している
             - modules/weko-records-ui/weko_records_ui/config.pyのWEKO_RECORDS_UI_LICENSE_DICTで定義している。
-            - 【v2.2.0】scripts/instance.cfg には WEKO_RECORDS_UI_LICENSE_DICT が無く、既定は weko_records_ui/config.py の値になる。変えるときは instance.cfg に追記する（追記した場合は current_app.config['WEKO_RECORDS_UI_LICENSE_DICT'] は instance.cfg の値になる）。
+            - 【v2.2.0以降】scripts/instance.cfg には WEKO_RECORDS_UI_LICENSE_DICT が無く、既定は weko_records_ui/config.py の値になる。変えるときは instance.cfg に追記する（追記した場合は current_app.config['WEKO_RECORDS_UI_LICENSE_DICT'] は instance.cfg の値になる）。
 
 ### エクスポート
 
@@ -264,7 +264,7 @@
 - インポート開始後に何らかのエラーが生じた場合、「Failed to import the item type.」に続けて原因を示すメッセージを表示し、インポートが中断される。
 - インポートに成功した場合、「The item type imported successfully.」メッセージが表示される。
 - 「強制インポート機能」について
-- システム管理者は、環境設定ファイル(instance.cfg)に定数("WEKO_ITEMTYPES_UI_FORCED_IMPORT_ENABLED = True")を追記することで、デフォルトでは無効化されている本機能を有効化することができる（【v2.2.0】既定は weko_itemtypes_ui/config.py の False。scripts/instance.cfg には記されていない）。
+- システム管理者は、環境設定ファイル(instance.cfg)に定数("WEKO_ITEMTYPES_UI_FORCED_IMPORT_ENABLED = True")を追記することで、デフォルトでは無効化されている本機能を有効化することができる（【v2.2.0以降】既定は weko_itemtypes_ui/config.py の False。scripts/instance.cfg には記されていない）。
 - デフォルトの設定では、当該WEKOに登録されているプロパティだけで構成されたアイテムタイプのみインポート可能だが、本機能を有効化することで未登録のプロパティを含むアイテムタイプもインポートできるようになる。
 - 未登録のプロパティが検出された場合は、確認のためのメッセージ「Unregistered properties detected.」が表示される。
 - 未登録のプロパティのIDが既存のプロパティと重複する場合は、そのプロパティのインポートはスキップされ、既存のプロパティデータが用いられたうえでインポートは継続される。

@@ -50,7 +50,7 @@ Invenio 拡張は entry_points 経由でアプリに組み込まれる（詳細�
 
 | 変えたいもの | 開くファイル | 対応 entry_points |
 | --- | --- | --- |
-| 画面（UI）の挙動・ルート | `<pkg>/views.py`, `templates/`, `assets/bootstrap3/js/`（【v2.2.0】`static/js/` から移った。登録は `webpack.py`） | `invenio_base.apps`, `invenio_assets.webpack` |
+| 画面（UI）の挙動・ルート | `<pkg>/views.py`, `templates/`, `assets/bootstrap3/js/`（【v2.2.0以降】`static/js/` から移った。登録は `webpack.py`） | `invenio_base.apps`, `invenio_assets.webpack` |
 | WebAPI（REST）の挙動・ルート | `<pkg>/rest.py`, `<pkg>/ext.py` | `invenio_base.api_apps` |
 | 管理画面（Flask-Admin）のビュー | `<pkg>/admin.py` | `invenio_admin.views` |
 | データモデル・テーブル | `<pkg>/models.py`（＋ `alembic/` でマイグレーション） | `invenio_db.models`, `invenio_db.alembic` |

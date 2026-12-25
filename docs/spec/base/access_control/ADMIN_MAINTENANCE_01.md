@@ -2,7 +2,7 @@
 
 メンテナンス画面のアクセスコントロールについて記述します。
 
-エンドポイント：/admin/reindex_search/（【v2.2.0】/admin/reindex_es/ から改名）
+エンドポイント：/admin/reindex_search/（【v2.2.0以降】/admin/reindex_es/ から改名）
 
 ## 目次
 

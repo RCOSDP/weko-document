@@ -50,7 +50,7 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 
 ## 処理概要
 
-対応しているViewクラス：admin.py:: ReindexSearchView（【v2.2.0】ReindexElasticSearchView から改名）
+対応しているViewクラス：admin.py:: ReindexSearchView（【v2.2.0以降】ReindexElasticSearchView から改名）
 
 「アイテムの再インデックス」でのDBからElasticSearchへ登録する機能は、既存実装を呼び出す形で行っている。レコードメタデータにある値をElasticSearchの検索フィールドにマッピングは、Signalから呼び出される処理を利用して達成している。
 
@@ -67,7 +67,7 @@ Elasticsearchのマッピング変更や検索設定の変更を反映するた�
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 画面/ハンドラ：【v2.2.0】`weko_admin.admin.ReindexSearchView`（endpoint `reindex_search`、URL `/admin/reindex_search/`、`@superuser_access.require` によりシステム管理者専用）。`index` / `reindex`（`POST /reindex`、`is_db_to_search` パラメータで「DBから再インデックス」/「ESから再作成」を切替）/ `check_reindex_is_running`（`/is_reindex_running`）。実処理は Celery タスク `reindex`（`weko_admin.tasks`）→ `weko_admin.utils.search_reindex`（Celery タスク名 `weko_admin.tasks.reindex` は変わらない）。実行状態は `AdminSettings`（name=`elastic_reindex_settings`、`has_errored`）。
+- 画面/ハンドラ：【v2.2.0以降】`weko_admin.admin.ReindexSearchView`（endpoint `reindex_search`、URL `/admin/reindex_search/`、`@superuser_access.require` によりシステム管理者専用）。`index` / `reindex`（`POST /reindex`、`is_db_to_search` パラメータで「DBから再インデックス」/「ESから再作成」を切替）/ `check_reindex_is_running`（`/is_reindex_running`）。実処理は Celery タスク `reindex`（`weko_admin.tasks`）→ `weko_admin.utils.search_reindex`（Celery タスク名 `weko_admin.tasks.reindex` は変わらない）。実行状態は `AdminSettings`（name=`elastic_reindex_settings`、`has_errored`）。
 
 ## 更新履歴
 

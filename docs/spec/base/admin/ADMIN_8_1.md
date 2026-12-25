@@ -187,7 +187,7 @@
 本画面は、flaskのModelViewでcommunities_communityテーブルのメンテナンスを行う機能である
 本画面を操作すると、ModelView を継承するinvenio_communities.admin. CommunityModelViewクラスのメソッドが呼び出される
 
-【v2.0.6】一覧（List）・編集（Edit）・詳細・削除で扱うコミュニティは、操作するユーザが管理するコミュニティだけに絞り込む（weko_index_tree.scope.managed_scope）。ロールの id の最小値と設定値（COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT）を比べる判定は無くなった（v2.0.6 では設定キーは残るが使われない。【v2.2.0】設定キーも無くなった）。
+【v2.0.6】一覧（List）・編集（Edit）・詳細・削除で扱うコミュニティは、操作するユーザが管理するコミュニティだけに絞り込む（weko_index_tree.scope.managed_scope）。ロールの id の最小値と設定値（COMMUNITIES_LIMITED_ROLE_ACCESS_PERMIT）を比べる判定は無くなった（v2.0.6 では設定キーは残るが使われない。【v2.2.0以降】設定キーも無くなった）。
 
   - システム管理者・リポジトリ管理者（WEKO_PERMISSION_SUPER_ROLE_USER のロール）は全てのコミュニティを扱える
   - コミュニティ管理者（WEKO_PERMISSION_ROLE_COMMUNITY のロール）は、削除されていないコミュニティのうち、id_role（Owner）または group_id（Group）が自分のロールの id に含まれるものだけを扱える

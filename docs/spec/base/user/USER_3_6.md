@@ -40,7 +40,7 @@
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 共有ボタンは `templates/weko_records_ui/box/share.html` の Facebook・Twitter(X)・Print（印刷）のみで、ネイティブの Facebook SDK / Twitter widget / `window.print()` を使用する。【v2.2.0】`weko_theme/static/js/addthis/addthis_widget.js` は削除された（v2.1.0 までは残存していたが share.html から読み込まれていなかった）。
+- 共有ボタンは `templates/weko_records_ui/box/share.html` の Facebook・Twitter(X)・Print（印刷）のみで、ネイティブの Facebook SDK / Twitter widget / `window.print()` を使用する。【v2.2.0以降】`weko_theme/static/js/addthis/addthis_widget.js` は削除された（v2.1.0 までは残存していたが share.html から読み込まれていなかった）。
 
 ## 更新履歴
 

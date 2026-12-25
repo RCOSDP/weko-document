@@ -100,7 +100,7 @@
 
 ## 関連モジュール
 
-  - invenio-stats：config.py の STATS_EVENTS にて、各イベントに対する処理クラス、前処理を設定している（【v2.2.0】）
+  - invenio-stats：config.py の STATS_EVENTS にて、各イベントに対する処理クラス、前処理を設定している（【v2.2.0以降】）
 
   - weko-admin：画面表示と集計除外処理を定義する
 
@@ -174,7 +174,7 @@
 
 3. イベントログ処理
 
-  - 【v2.2.0】modules/invenio-stats/invenio_stats/config.py の STATS_EVENTS で設定する（contrib/registrations.py の register_events 関数は無くなった）
+  - 【v2.2.0以降】modules/invenio-stats/invenio_stats/config.py の STATS_EVENTS で設定する（contrib/registrations.py の register_events 関数は無くなった）
 
   - 下記、STATS_EVENTS にて、各イベントに対する処理クラス、前処理を設定している。テンプレートは全イベント共通の invenio_stats.contrib.events で、イベントは 1 本のインデックス（{prefix}-events-stats-index）に event_type を付けて格納される。  
     ログ解析機能を利用して設定された情報は flag_restricted 関数内で利用されている。

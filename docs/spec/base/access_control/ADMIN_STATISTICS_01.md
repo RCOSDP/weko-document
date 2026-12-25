@@ -80,7 +80,7 @@
 | --- | --- | --- | --- |
 | 【v2.0.5】フィードバックメール | `GET /api/admin/get_send_mail_history` | `weko_admin.permissions.repository_scope_required(repository_id_param='repo_id')`：未ログインは 401。Community Administrator は `repo_id` が担当コミュニティの場合のみ許可 | 403 |
 | 【v2.0.6】サイトライセンス | `POST /api/admin/sitelicensesendmail/send/<start_month>/<end_month>`（手動送信） | 既存の `login_required` ＋ `roles_required`（System / Repository / Community Administrator）に加え、`_form_repository_scope_required`：フォームの `repo_id` が管轄内（`_is_repository_in_user_scope`）であること。`repo_id` 未指定は System / Repository Administrator 以外は不許可 | 403 |
-| サイトライセンス | `GET /api/admin/get_site_license_send_mail_settings`（「コミュニティ」選択時の機関一覧・自動送信設定取得） | `login_required` ＋ `roles_required`（System / Repository Administrator のみ） | 403 |
+| 【v2.0.4】サイトライセンス | `GET /api/admin/get_site_license_send_mail_settings`（「コミュニティ」選択時の機関一覧・自動送信設定取得） | `login_required` ＋ `roles_required`（System / Repository Administrator のみ） | 403 |
 
 > 実装補足：`get_site_license_send_mail_settings` は Community Administrator を許可していないため、Community Administrator がサイトライセンス画面で「コミュニティ」を切り替えると一覧取得が 403 となり（画面には「Failed to fetch data」が表示される）、上記サブ表 ※1 の機能を利用できない。画面の可否（Community ○）と API の可否が一致していない。
 
