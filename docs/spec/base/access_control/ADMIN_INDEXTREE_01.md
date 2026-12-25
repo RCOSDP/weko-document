@@ -79,14 +79,14 @@
 
 【v2.0.6】インデックスの閲覧・投稿権限（ロール／グループ）に関わる mAPグループの扱い。`weko_index_tree/api.py` の `Indexes` は `accounts_role` の一覧を mAPロールグループ（`is_map_role`）・mAPユーザー定義グループ（`is_map_managed_name` かつ mAPロールグループでない）・ロールに分類し、mAPロールグループは表示から除外する。判定は `weko_index_tree/utils.py` の `check_roles` で、ユーザーのロール（mAPグループを含む）のいずれかがインデックスのロール ID に含まれれば可とする（グループとの AND は無い）。
 
-【v2.2.0以降】判定は `weko_accounts/api.py` の関数に集約された（`map_role_condition` / `map_group_condition` / `is_map_role` / `is_map_group` / `is_map_managed_name` / `is_map_sysadm_role`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`prefix`、`role_keyword`、`group_keyword`（v2.2.0 以降で追加、既定 `gr`）、`sysadm_group`、`role_mapping`）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` の両方が設定されている場合のみ有効で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` のホスト名の `.`・`-` を `_` に置換した値（`create_fqdn_from_entity_id`）。
+【v2.0.6】判定は `weko_accounts/api.py` の関数（`is_map_role` / `is_map_managed_name` / `is_map_sysadm_role`）に集約された。【v2.2.0以降】`map_role_condition` / `map_group_condition` / `is_map_group` が加わり、ユーザー定義グループの判定に `group_keyword`（既定 `gr`）を使う。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`prefix`、`role_keyword`、`group_keyword`（v2.2.0 以降で追加、既定 `gr`）、`sysadm_group`、`role_mapping`）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` の両方が設定されている場合のみ有効で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` のホスト名の `.`・`-` を `_` に置換した値（`create_fqdn_from_entity_id`）。
 
 | 区分 | ロール名の条件 |
 | --- | --- |
 | mAPロールグループ | `sysadm_group` と一致、または `<prefix>_<fqdn>_<role_keyword>_` で始まる |
-| mAPユーザー定義グループ | `<prefix>_<fqdn>_<group_keyword>_` で始まる |
+| mAPユーザー定義グループ | 【v2.0.6】`<prefix>_<fqdn>_` で始まり、mAPロールグループでない。【v2.2.0以降】`<prefix>_<fqdn>_<group_keyword>_` で始まる |
 
-【v2.2.0以降】いずれかの設定が無い場合は `accounts_role` のどのレコードも mAPグループとして扱われない（v2.0.x までの「`role_keyword` を含み `prefix` で始まる」「`_groups_` を含む」という部分一致判定は廃止）。
+【v2.0.6】いずれかの設定が無い場合は `accounts_role` のどのレコードも mAPグループとして扱われない（v2.0.x までの「`role_keyword` を含み `prefix` で始まる」「`_groups_` を含む」という部分一致判定は廃止）。
 
 ## 更新履歴
 

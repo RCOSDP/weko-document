@@ -243,7 +243,8 @@
 
   - 【v2.0.0】Celeryタスクの結果（task_result）に応じて以下を表示する。
       - 登録成功→「Success」
-      - 登録失敗→「Error: <翻訳済みメッセージ>」（error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch / failed_to_save_doi の場合。それ以外は空欄）
+      - 登録失敗→「Error: <翻訳済みメッセージ>」（error_id が is_duplicated_doi / is_withdraw_doi / item_is_deleted / item_is_being_edit / failed_to_update_elasticsearch の場合。それ以外は空欄）
+      - 【v2.0.6】error_id が failed_to_save_doi の場合も、同じ「Error: <翻訳済みメッセージ>」を表示する。
       - 結果なし→空欄
   - 【v2.2.0以降】Celeryタスクの状態（task_status）に応じて以下を表示する。
       - PENDING→「To Do」（日本語訳なし）

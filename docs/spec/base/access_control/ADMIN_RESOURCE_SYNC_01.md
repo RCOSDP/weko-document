@@ -74,7 +74,7 @@ Resource Syncのアクセスコントロールについて記述します。
 - Resource List / Change List の実体は **invenio-resourcesyncserver**（`AdminResourceListView` / `AdminChangeListView`、endpoint `resource_list` / `change_list`）、Resync の実体は **invenio-resourcesyncclient**（`AdminResyncClient`、endpoint `resync`）にある。
 - `resource_list` / `change_list` / `resync` はいずれもコミュニティ・リポジトリ両リストに含まれ、上位アクセスは System ○ / Repository ○ / Community ○。サブ表（対象インデックスが自身の管理コミュニティに属するか）は `WEKO_PERMISSION_SUPER_ROLE_USER`＋`Community.get_repositories_by_user` による絞り込みで担保される。
 
-### 実装上の変更（v2.1.0：公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定）
+### 実装上の変更（公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定）
 
 【v2.0.6】管理画面で作成した Resource List / Change List は、未ログインでもアクセスできる公開エンドポイント（`/resync/<index_id>/...`、`invenio_resourcesyncserver/views.py`）から配信される。配信対象は次のとおり絞り込まれる。
 

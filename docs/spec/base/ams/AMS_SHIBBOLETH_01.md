@@ -39,6 +39,7 @@
 
     - 属性情報（`isMemberOf`）からmAPグループIDに所属しているか判定する。判定パターンは WEKO 実装上 config 駆動で `<prefix>_<fqdn>_<role_keyword>_<suffix>` 形式（`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`、既定 `prefix=jc` / `role_keyword=ro`）。AMS では `role_keyword` に `groups` を設定するため `jc_<fqdn>_groups_<groupname>` となる（`<groupname>` に目標2Grpの値が入る）。マッチしたグループ名に対応する WEKO ロールを付与する。
       - 【v2.0.0】実装補足：`ShibUser._assign_roles_to_user` は、`<prefix>_<fqdn>_<role_keyword>_<suffix>` に一致するグループには `role_mapping` の WEKO ロールを、`sysadm_group` には System Administrator を付与し、さらにグループ名と同名のロールが存在すればそのロールも付与する。
+      - 【v2.0.6】実装補足：インデックスの設定画面の選択肢では、`<prefix>_<fqdn>_<role_keyword>_` で始まるものは mAPロールグループ（`is_map_role`）として表示されない。このため、`role_keyword` を `groups` に変更する運用では、目標2Grp のロールはこの選択肢に表示されない。
       - 【v2.2.0以降】実装補足：管理画面のロールの選択肢では、`<prefix>_<fqdn>_<role_keyword>_` で始まるものは mAPロールグループとして非表示となり、グループとして扱われるのは `<prefix>_<fqdn>_<group_keyword>_`（`group_keyword` 既定 `gr`）で始まるもの（mAPユーザー定義グループ）である。
 
   - 所属グループが「目標2Grp」ではない場合、通常通りログインする

@@ -115,7 +115,8 @@ WEKO3 の機能は `modules/` 配下の Python パッケージ（Invenio 拡張�
 
 > 実装補足：
 > - 未認証時の応答は `weko_accounts.unauthorized` が制御する（`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`、既定 `True`）。API アプリ（`/api`）は常に 401 JSON を返し（従来は `security.login` を解決できず 500）、UI アプリは API/AJAX 呼び出しとみなすリクエストにのみ 401 JSON を返す。通常の画面遷移と iframe 等の埋め込み内の遷移（`Sec-Fetch-Dest` が document / iframe / frame / embed / object）はログイン画面へ遷移する。
-> - 【v2.0.5】IIIF・signposting の閲覧権限判定が追加された。個別の可否は各機能仕様・[アクセスコントロール](access_control/README.md) を参照。
+> - 【v2.0.5】IIIF・signposting・統計（閲覧数・ファイル統計）の閲覧権限判定が追加された。個別の可否は各機能仕様・[アクセスコントロール](access_control/README.md) を参照。
+> - 【v2.0.6】ResourceSync の配信対象に、閲覧権限の判定（`is_record_shown`）が加わった。
 > - 【v2.0.6】ログイン API（`/api/<version>/login`）は失敗応答を1種類に揃え、ログイン API にだけレート制限（`WEKO_API_LIMIT_RATE_DEFAULT`）をかける（/api 配下の他経路には制限をかけない）。
 > - 【v2.0.6】Shibboleth SP の属性は SP のログインスクリプト（`nginx/login.py`）がループバック宛てに POST したものだけを受け付ける（`WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`、既定 `['127.0.0.1', '::1']`。nginx 側の制限と二重）。
 

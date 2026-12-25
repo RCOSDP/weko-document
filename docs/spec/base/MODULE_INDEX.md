@@ -407,7 +407,7 @@ SQLAlchemy によるDB接続・マイグレーション管理の基盤。
 
 ### `invenio-iiif`
 
-IIIF 画像 API（画像プレビュー／変換）とマニフェスト。【v2.0.5】画像配信時に `handlers.protect_api`（`can_view_bucket`）でレコードの閲覧権限とファイルのダウンロード権限を判定する（サムネイル作成タスクは権限判定なし）。【v2.0.6】マニフェストでは `weko_records_ui.permissions.check_record_visible` でレコードの閲覧権限を判定する。
+IIIF 画像 API（画像プレビュー／変換）とマニフェスト。【v2.0.5】画像配信時に `handlers.protect_api`（`can_view_bucket`）でレコードの閲覧権限とファイルのダウンロード権限を判定する。【v2.0.6】マニフェストでは `weko_records_ui.permissions.check_record_visible` でレコードの閲覧権限を判定する。
 
 - 主なファイル: `views.py`, `tasks.py`, `config.py`, `permissions.py`, `utils.py`
 - 実装: `modules/invenio-iiif/`

@@ -4825,8 +4825,8 @@ researchmap連携を行う手順について説明します。
 <td>［Message］</td>
 <td><p>システムからのメッセージを表示します。</p>
 <p>ファイルのダウンロード権限がない場合、メッセージ「Contains restricted content」が表示されます。</p>
-<p>［Export Format］で［BIBTEX］を選択して出力した際に、BibTeXの必須項目が不足しているアイテムには、メッセージ「必須項目がありません。」（英語表示の場合「Required item is not inputted.」）が表示され、そのアイテムは出力されません。</p></td>
-<p>【v2.0.5】閲覧権限のないアイテムには、メッセージは表示されず、出力もされません。</p>
+<p>［Export Format］で［BIBTEX］を選択して出力した際に、BibTeXの必須項目が不足しているアイテムには、メッセージ「必須項目がありません。」（英語表示の場合「Required item is not inputted.」）が表示され、そのアイテムは出力されません。</p>
+<p>【v2.0.5】閲覧権限のないアイテムには、メッセージは表示されず、出力もされません。</p></td>
 </tr>
 <tr class="odd">
 <td>5</td>
