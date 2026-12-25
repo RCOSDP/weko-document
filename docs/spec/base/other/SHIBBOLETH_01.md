@@ -6,7 +6,7 @@
 
     - パス：<https://github.com/RCOSDP/weko/blob/release_v2.1.0/nginx/login.py>（`/secure/login.py`。nginx の `location ~ /secure/` から fcgiwrap で実行される CGI。v2.0.0 以降の標準。旧 `nginx/login.php` による運用は終了）
 
-    - 【v2.1.0】nginx の `shib_fastcgi_params` で環境変数として渡された属性のうち、`/etc/nginx/shib_fastcgi_params` に `fastcgi_param` として列挙された名前のものと `HTTP_WEKOID`・`HTTP_WEKOSOCIETYAFFILIATION` をフォームデータにして、`/weko/shib/login?next=...` へ POST する（送信先はループバックアドレス `127.0.0.1`、Host ヘッダに公開ホスト名）。`HTTP_WEKOSOCIETYAFFILIATION` が無い場合は、`NO_CHECK_WEKOSOCIETYAFFILIATION=TRUE` でない限り「Permission is invalid」を表示してトップへ戻す
+    - 【v2.0.0】nginx の `shib_fastcgi_params` で環境変数として渡された属性のうち、`/etc/nginx/shib_fastcgi_params` に `fastcgi_param` として列挙された名前のものと `HTTP_WEKOID`・`HTTP_WEKOSOCIETYAFFILIATION` をフォームデータにして、`/weko/shib/login?next=...` へ POST する（送信先はループバックアドレス `127.0.0.1`、Host ヘッダに公開ホスト名）。`HTTP_WEKOSOCIETYAFFILIATION` が無い場合は、`NO_CHECK_WEKOSOCIETYAFFILIATION=TRUE` でない限り「Permission is invalid」を表示してトップへ戻す
 
   - 認証時にIdPより取得した属性情報に基づきログインユーザに対してロール割り当てを行う
 
@@ -110,7 +110,7 @@
 
     - 設定キー：WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT
 
-    - 【v2.1.0】現在の設定値：
+    - 【v2.0.0】現在の設定値：
 
 >      WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT = {
 >          "prefix": "jc",                             # Prefix
@@ -120,9 +120,10 @@
 >              "radm": "Repository Administrator", # リポジトリ管理者グループ
 >              "cadm": "Community Administrator",    # コミュニティ管理者グループ
 >              "cont": "Contributor"            # コントリビュータグループ
->          },
->          "group_keyword": "gr"                 # mAPユーザー定義グループを表すキーワード
+>          }
 >      }
+
+    - 【v2.2.0以降】現在の設定値には、mAPユーザー定義グループを表すキーワード `"group_keyword": "gr"` が加わる。
 
   -  isMemberOf属性がない場合に付与する、IdP毎のデフォルトのmAPグループを設定する。
 
@@ -357,8 +358,9 @@
 
 ## 実装補足（v2.0.2 実装との突き合わせ）
 
-- 【v2.0.6】実装補足（SP 属性の受け付け元限定）：IdP の属性はリクエストそのものから取り出すため、`shib_sp_login` は SP ログインスクリプトからの POST に限って受け付ける（`shib_sp_source_required`、許可アドレスは `WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`、それ以外は 403）。nginx（`weko.conf`／`weko-ams.conf`／`weko-ams-restricted.conf`）でも `location = /weko/shib/login` を設け、`map "$request_method:$realip_remote_addr" $weko_shib_sp_denied` により GET/HEAD 以外はループバック（`127.0.0.1`／`::1`）からの POST のみ通し、それ以外は 403 とする。判定には real_ip モジュールが X-Forwarded-For で書き換える前の接続元 `$realip_remote_addr` を用い、WEKO へ渡す `REMOTE_ADDR` も同じ値にする（信頼プロキシから X-Forwarded-For にループバックを入れてなりすます経路を塞ぐ）。既存環境では `login.py`／`login.php` と nginx 設定を同時に更新する必要がある（片方だけでは Shibboleth ログインが通らない）。
-- 【v2.1.0】実装補足（v2.1.0、mAPグループの判定条件）：mAPロールグループ・mAPユーザー定義グループの判定は `weko_accounts.api` の `map_role_condition`／`map_group_condition`（SQL 条件）および `is_map_role`／`is_map_group`／`is_map_sysadm_role`／`is_map_managed_name` に集約された。mAPロールグループは `sysadm_group`（`jc_roles_sysadm`）または `<prefix>_<fqdn>_<role_keyword>_` 前方一致、mAPユーザー定義グループは `<prefix>_<fqdn>_<group_keyword>_`（既定 `jc_<fqdn>_gr_`）前方一致で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` から作る自機関の値（`create_fqdn_from_entity_id`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` と `WEKO_ACCOUNTS_IDP_ENTITY_ID` のいずれかが未設定なら、`accounts_role` のどのレコードも mAPグループとみなさない（`_is_gakunin_map_configured`）。ログイン時のロール更新 `update_roles` で外すロールも、従来の「`jc_` で始まる」から `is_map_managed_name`（`jc_roles_sysadm` または `<prefix>_<fqdn>_` 前方一致）に限定された。ユーザー管理・コミュニティ管理画面のロール／グループ選択肢も同じ条件で振り分ける。
+- 【v2.0.6】実装補足（v2.0.6、SP 属性の受け付け元限定）：IdP の属性はリクエストそのものから取り出すため、`shib_sp_login` は SP ログインスクリプトからの POST に限って受け付ける（`shib_sp_source_required`、許可アドレスは `WEKO_ACCOUNTS_SHIB_SP_ALLOWED_ADDRS`、それ以外は 403）。nginx（`weko.conf`／`weko-ams.conf`／【v2.2.0以降】`weko-ams-restricted.conf`）でも `location = /weko/shib/login` を設け、`map "$request_method:$realip_remote_addr" $weko_shib_sp_denied` により GET/HEAD 以外はループバック（`127.0.0.1`／`::1`）からの POST のみ通し、それ以外は 403 とする。判定には real_ip モジュールが X-Forwarded-For で書き換える前の接続元 `$realip_remote_addr` を用い、WEKO へ渡す `REMOTE_ADDR` も同じ値にする（信頼プロキシから X-Forwarded-For にループバックを入れてなりすます経路を塞ぐ）。既存環境では `login.py`／`login.php` と nginx 設定を同時に更新する必要がある（片方だけでは Shibboleth ログインが通らない）。
+- 【v2.0.6】実装補足（mAPグループの判定条件）：mAPロールグループの判定は `weko_accounts.api` の `is_map_role`／`is_map_sysadm_role`／`is_map_managed_name` で行う。mAPロールグループは `sysadm_group`（`jc_roles_sysadm`）または `<prefix>_<fqdn>_<role_keyword>_` 前方一致で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` から作る自機関の値（`create_fqdn_from_entity_id`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` と `WEKO_ACCOUNTS_IDP_ENTITY_ID` のいずれかが未設定なら、`accounts_role` のどのレコードも mAPグループとみなさない（`_is_gakunin_map_configured`）。ログイン時のロール更新 `update_roles` で外すロールは「`jc_` で始まる」ものである。
+- 【v2.2.0以降】実装補足（mAPグループの判定条件）：mAPロールグループ・mAPユーザー定義グループの判定は `map_role_condition`／`map_group_condition`（SQL 条件）および `is_map_group` にも集約され、mAPユーザー定義グループは `<prefix>_<fqdn>_<group_keyword>_`（既定 `jc_<fqdn>_gr_`）前方一致で判定する。ログイン時のロール更新 `update_roles` で外すロールは、従来の「`jc_` で始まる」から `is_map_managed_name`（`jc_roles_sysadm` または `<prefix>_<fqdn>_` 前方一致）に限定される。ユーザー管理・コミュニティ管理画面のロール／グループ選択肢も同じ条件で振り分ける。
 
 - 実装補足（訂正、v2.0.2）：Shibboleth ログインの実エンドポイントは `POST /weko/shib/login`（`weko_accounts.views.shib_sp_login`）。ロール付与は `ShibUser.check_in`（`gakunin_check_in` というメソッドは存在せず、mAPグループ処理は check_in 内にインライン）→ `_find_organization_name`（organizationName判定。真なら mAPグループ判定 `_assign_roles_to_user` をスキップ）。
 - config 実値：`WEKO_ACCOUNTS_SHIB_ROLE_RELATION = {'管理者':'System Administrator','図書館員':'Repository Administrator','教員':'Contributor','教官':'Contributor'}`。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT` は `role_keyword='ro'`、`role_mapping={'radm':'Repository Administrator','cadm':'Community Administrator','cont':'Contributor'}`（グループ名例は `jc_<fqdn>_ro_radm` 等）。`WEKO_ACCOUNTS_IDP_ENTITY_ID` の既定は空文字。
@@ -366,4 +368,4 @@
 - 【v2.0.6】実装補足（設定の読み出し）：Shibboleth ログインの有効・無効、既定のロール、属性マッピング（`attribute_mapping`）、ブロックユーザーは、使うたびに `weko_accounts.shib_settings` が admin_settings から読む。レコードがある場合はその値が設定で、設定ファイルの値には戻さない。レコードがない場合だけ設定ファイルの値を使う。`app.config` を DB の値で書き換えることはしない。初期投入（`scripts/populate-instance.sh`・`postgresql/ddl/W2025-29.sql`）は `shib_login_enable`・`default_role_settings`・`attribute_mapping` のレコードを作らない。
 - 【v2.0.6】実装補足（ログイン後の移動先）：ログイン後に移動する `next` は、自サイト内の相対パス（`/` 1 文字で始まり、続く文字が `/`・`\` でなく、制御文字・改行を含まない。パーセントデコードしても同じ条件を満たす）だけを使い、それ以外（ホスト付きの URL・空・デコードできない値など）は `/` にする（`weko_accounts.utils.safe_next_path`）。`shib_sp_login`・`shib_login` などのリダイレクト、ログイン画面のテンプレート（`weko_safe_next_path`）、`get_sp_info` が保存するセッションの `next` に適用する。`next=ams`（AMS経路）はこの判定の前に分岐する。関連：[AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md)。
 
-- 【v2.1.0】実装補足（v2.1.0、AMS経路）：`shib_sp_login`／`shib_auto_login`／`confirm_user`／`confirm_user_without_page`／`shib_login` の各ビューは、`next` クエリの値が `ams`（`ams_login`）の場合に AMS ログイン経路へ分岐する。この場合、失敗時は WEKO のログイン画面へ flash せず外部 AMS ログイン画面（`WEKO_ACCOUNTS_SHIB_AMS_LOGIN_URL`）へエラー付きでリダイレクトし、成功時は `/?next=ams` へ遷移する。詳細は [AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md) を参照。
+- 【v2.2.0以降】実装補足（v2.2.0 以降、AMS経路）：`shib_sp_login`／`shib_auto_login`／`confirm_user`／`confirm_user_without_page`／`shib_login` の各ビューは、`next` クエリの値が `ams`（`ams_login`）の場合に AMS ログイン経路へ分岐する。この場合、失敗時は WEKO のログイン画面へ flash せず外部 AMS ログイン画面（`WEKO_ACCOUNTS_SHIB_AMS_LOGIN_URL`）へエラー付きでリダイレクトし、成功時は `/?next=ams` へ遷移する。詳細は [AMS Shibboleth対応](../ams/AMS_SHIBBOLETH_01.md) を参照。

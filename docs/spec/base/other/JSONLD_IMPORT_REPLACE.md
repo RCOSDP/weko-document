@@ -2,7 +2,7 @@
 
 ## 目的・用途
 
-【v2.1.0】JSONLDファイルのインポート時に、JSON内の指定されたパスに対して文字列の置換を適用する。
+【v2.2.0以降】JSONLDファイルのインポート時に、JSON内の指定されたパスに対して文字列の置換を適用する。
 
 ## 利用方法
 
@@ -312,7 +312,7 @@ WEKO_SEARCH_UI_IMPORT_REPLACE_RULE_MAP = {
     </tbody>
     </table>
 
-## 実装補足（v2.1.0）
+## 実装補足（v2.2.0 以降）
 
 - 処理本体は `weko_search_ui.mapper.JsonLdMapper.apply_import_replace_rules`。`to_item_metadata` の中で、JSON-LD をフラット化したメタデータ（キーは `creator[0].name[0].value` のように配列添字付き）に対して、マッピング処理の前に呼び出される。
 - 各ルールの `target_path` と、メタデータのキーから `[n]` を除いたパスが一致する値を置換する。`is_regex` が True の場合は `re.sub`、False の場合は `str.replace`（部分一致の全置換）で置換する。

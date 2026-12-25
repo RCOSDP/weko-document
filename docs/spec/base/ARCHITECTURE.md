@@ -42,12 +42,12 @@ WEKO3 は研究成果（コンテンツファイル）と、その説明情報�
 - **opensearch**: 検索・ファセット・統計イベントの格納（【v2.2.0】elasticsearch から替わった。`opensearch/Dockerfile` でビルドし、https と Basic 認証で接続する。運用は [OpenSearch](other/OTHER_elasticsearch.md) を参照）。
 - **opensearch-dashboards**（任意）: OpenSearch の内容を見るための画面（ポート 5601）。WEKO の動作には要らない。
 - **redis**: セッション・キャッシュ・一部の一時状態。
-  【v2.1.0】v2.1.0 では（502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）、高頻度に呼ばれる設定・集計の取得結果を invenio-cache（`CACHE_TYPE = 'redis'`）に短 TTL でキャッシュする（後述「キャッシュ」）。
+  【v2.2.0以降】v2.2.0 以降では（502 エラー対策。v2.0.3／v2.0.4 のリリースには含まれない）、高頻度に呼ばれる設定・集計の取得結果を invenio-cache（`CACHE_TYPE = 'redis'`）に短 TTL でキャッシュする（後述「キャッシュ」）。
 - **rabbitmq**: Celery のメッセージブローカ。
 - **nginx**: リバースプロキシ（`https://127.0.0.1/`）。設定は `nginx/weko.conf`（AMS 用は `weko-ams.conf` / `weko-ams-restricted.conf`）。
-  【v2.1.0】v2.1.0 では `listen 443 ssl;`（非推奨の `ssl on` を廃止）、gzip は `gzip_http_version 1.0`（前段プロキシの HTTP/1.0 転送にも効かせる）とし、`gzip_types` から `application/octet-stream`（バイナリのダウンロード）と `text/html`（既定で圧縮対象）を外した。
+  【v2.2.0以降】v2.2.0 以降では `listen 443 ssl;`（非推奨の `ssl on` を廃止）、gzip は `gzip_http_version 1.0`（前段プロキシの HTTP/1.0 転送にも効かせる）とし、`gzip_types` から `application/octet-stream`（バイナリのダウンロード）と `text/html`（既定で圧縮対象）を外した。
   【v2.2.0】静的ファイルは `location ~ ^/(static|assets)` で `var/instance` の下（ボリューム `static_data`・`assets_data`）から返す。
-  【v2.1.0】また `location = /weko/shib/login` を設け、POST は real_ip で書き換える前の接続元（`$realip_remote_addr`）がループバック（`127.0.0.1` / `::1`）の場合のみ許可し（それ以外は 403）、その接続元を `REMOTE_ADDR` として WEKO に渡す（Shibboleth SP 属性の受け付け元限定。詳細は [Shibboleth対応](other/SHIBBOLETH_01.md)）。
+  【v2.0.6】また `location = /weko/shib/login` を設け、POST は real_ip で書き換える前の接続元（`$realip_remote_addr`）がループバック（`127.0.0.1` / `::1`）の場合のみ許可し（それ以外は 403）、その接続元を `REMOTE_ADDR` として WEKO に渡す（Shibboleth SP 属性の受け付け元限定。詳細は [Shibboleth対応](other/SHIBBOLETH_01.md)）。
 - **handle**（任意）: CNRI Handle サーバ連携時。
 
 > UI アプリと API アプリが分かれている点は重要。ある機能が「画面から動くのか API から動くのか」で、
@@ -124,9 +124,9 @@ WEKO3 の機能は `modules/` 配下の Python パッケージ（Invenio 拡張�
 > - 【v2.0.5】公開ページだけを動かすモード（`WEKO_PUBLIC_ONLY_MODE`。v2.0.5 の既定は True、v2.0.6 以降の既定は False）。True で起動すると、すべてのリクエストを未ログインとして扱い（セッションの Cookie・Flask-Security のトークンから利用者を復元しない、OAuth2 のトークンをすべて無効にする、`Authorization` ヘッダを捨てる）、ログイン・利用者登録・パスワードの再設定・OAuth の認可とトークン発行・外部アカウントのログイン・学認のログイン・weko-accounts の REST ログインのエンドポイントに 403 を返す。ゲストトークン、ワンタイムURL、シークレットURL も使えなくなる。設定は起動時に読む（`weko_accounts.public_only.apply_public_only`）。
 > - 【v2.0.6】個々の機能を止める `WEKO_BLOCKED_ENDPOINTS`（既定は空）。並べたエンドポイントには、`WEKO_PUBLIC_ONLY_MODE` の値に関わらず 403 を返す（`weko_accounts.public_only.apply_blocked_endpoints`）。
 
-### キャッシュ（v2.1.0）
+### キャッシュ（v2.2.0 以降）
 
-【v2.1.0】502 エラー対策（v2.1.0 で導入。v2.0.3／v2.0.4 のリリースには含まれない）として、ページ描画ごとに繰り返されていた DB／ES 参照を invenio-cache（Redis）で短 TTL キャッシュする。cache 拡張が未設定の環境ではキャッシュせず従来どおり都度取得する。
+【v2.2.0以降】502 エラー対策（v2.2.0 以降で導入。v2.0.3／v2.0.4 のリリースには含まれない）として、ページ描画ごとに繰り返されていた DB／ES 参照を invenio-cache（Redis）で短 TTL キャッシュする。cache 拡張が未設定の環境ではキャッシュせず従来どおり都度取得する。
 
 | 対象 | キャッシュ単位・無効化 | TTL 設定（既定） |
 | --- | --- | --- |

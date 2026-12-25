@@ -146,8 +146,8 @@
 
 ※ 「管轄コミュニティのインデックス配下のアイテム」は、アイテムの所属インデックス（`path`）のいずれかが、ログインユーザーが所属するコミュニティのルートインデックス配下（子孫を含む）にあることを指します（`weko_records_ui.permissions.has_comadmin_permission`）。
 
-> 実装補足（v2.1.0）：
-> - `weko_items_ui.permissions.edit_permission_factory` は v2.1.0 で `check_created_id`（作成者・所有者・共有者・`WEKO_PERMISSION_SUPER_ROLE_USER`・管轄コミュニティの Community Administrator）のみで判定するよう修正された。v2.0.x までは閲覧用の `page_permission_factory` に委譲していたため、公開済みかつ閲覧可能インデックス配下のアイテムであれば未ログインでも編集系の判定が通っていた（`/item/edit`、`/item/iframe/edit`、`/deposits/publish/<pid_value>` などが影響を受けていた）。
+> 実装補足：
+> - `weko_items_ui.permissions.edit_permission_factory` は v2.0.4 で `check_created_id`（作成者・所有者・共有者・`WEKO_PERMISSION_SUPER_ROLE_USER`・管轄コミュニティの Community Administrator）のみで判定するよう修正された。v2.0.3 までは閲覧用の `page_permission_factory` に委譲していたため、公開済みかつ閲覧可能インデックス配下のアイテムであれば未ログインでも編集系の判定が通っていた（`/item/edit`、`/item/iframe/edit`、`/deposits/publish/<pid_value>` などが影響を受けていた）。
 > - `PUT` / `POST /deposits/redirect/<pid_value>`（`ItemResource.put` / `post`）にはデコレータ `weko_deposit.rest.require_item_edit_permission` が付き、未ログインは 401、対象アイテムが存在しない場合は 404（"Item not found"）、編集権限が無い場合は 403 を返す。バージョン付き PID（例 `1.1`）は親の recid で判定する。
 > - 【v2.0.4】`PUT /deposits/publish/<pid_value>`（`weko_deposit.rest.publish`）は v2.0.3 まで認可が付いていなかったが、`login_required` と `edit_permission_factory` による判定（存在しない場合 404、権限なし 403）が追加された。
 > - 【v2.0.6】`/api/records`・`/api/deposits/items` 系の登録・更新・削除のメソッドの権限は [レコード・デポジットの登録・更新・削除](API_RECORD_WRITE_01.md) を参照。

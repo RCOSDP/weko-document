@@ -392,7 +392,7 @@ SQLAlchemy によるDB接続・マイグレーション管理の基盤。
 
 ### `invenio-iiif`
 
-IIIF 画像 API（画像プレビュー／変換）とマニフェスト。【v2.1.0】v2.1.0 から `permissions.py`（`iiif_object_permission_factory`）で画像配信時にファイルの閲覧権限を、マニフェストでは `weko_records_ui.permissions:page_permission_factory` でレコードの閲覧権限を判定する（サムネイル作成タスクは権限判定なし）。
+IIIF 画像 API（画像プレビュー／変換）とマニフェスト。【v2.0.5】画像配信時に `handlers.protect_api`（`can_view_bucket`）でレコードの閲覧権限とファイルのダウンロード権限を判定する。サムネイル作成の Celery タスク `invenio_iiif.tasks.create_thumbnail` は `IIIFImageAPI().get` を直接呼ぶため、API に掛かるデコレータ `protect_api` は通らない。一方、画像を開く `image_opener` は、`g.obj` が無いとき `protect_api` を呼ぶ。【v2.0.6】マニフェストでは `weko_records_ui.permissions.check_record_visible` でレコードの閲覧権限を判定する。
 
 - 主なファイル: `views.py`, `tasks.py`, `config.py`, `permissions.py`, `utils.py`
 - 実装: `modules/invenio-iiif/`
@@ -501,7 +501,7 @@ ResourceSync クライアント（Resync による外部リソース取り込み
 
 ### `invenio-resourcesyncserver`
 
-ResourceSync サーバ（Resource List／Change List の公開）。【v2.1.0】v2.1.0 から `permissions.py`（`is_public_record` / `can_download_file` / `public_record_required`）で配信対象を公開アイテム・ダウンロード可能なファイルに限る。
+ResourceSync サーバ（Resource List／Change List の公開）。【v2.0.6】`api.py`（`is_record_shown`）と `permissions.py`（`can_download_file`）で配信対象を公開アイテム・ダウンロード可能なファイルに限る。
 
 - 主なファイル: `views.py`, `api.py`, `models.py`, `config.py`, `permissions.py`, `admin.py`, `utils.py`
 - 実装: `modules/invenio-resourcesyncserver/`
