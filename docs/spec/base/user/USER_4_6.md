@@ -61,15 +61,6 @@ Item Registrationの一部として、画面上の入力欄でメタデータを
     - アイテムで個別に編集した作成者の項目は、Adminの著者DBには反映されない。  
     なお、アイテムで個別に編集した後に著者DBから著者を取り込むと、個別編集した項目は上書きされる
   
-- 【v2.1.0】weko_search_ui/config.py: WEKO_SEARCH_FIX_ACCESSRIGHTS（既定 False）をTrueに設定している場合
-  - 入力したメタデータが以下のAccess Rightsの修正条件に該当する場合、修正後のAccess Rightsの値（あわせて URI も `ACCESS_RIGHT_TYPE_URI` の値）でアイテムが登録される（`weko_records.utils.json_loader` から `update_embargo_rights` / `check_embargo_rights` を呼び出す）
-    - Access Rights:embargoed accessの場合（ファイルのアクセス（accessrole）と公開日で判定する）
-      1. ファイルのアクセスにopen_restrictedが1つでも存在する場合、restricted accessに修正される
-      2. 1を満たさず、アクセスがopen_dateで日付が未来のファイルが存在する場合、embargoed accessのままとなる
-      3. 1,2を満たさず、ファイルのアクセスにopen_loginが存在する場合、restricted accessに修正される
-      4. ファイルが1件以上あり、すべてのファイルが「open_access」または「アクセスがopen_dateで日付が処理日以前」である場合、open accessに修正される
-      5. 1~4を満たさない場合、embargoed accessのままとなる
-
 ### 2. アイテムのメタデータを自動入力できる
 
 - Web APIのアカウント情報を設定する

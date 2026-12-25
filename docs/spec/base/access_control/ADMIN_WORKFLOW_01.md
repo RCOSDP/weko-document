@@ -173,11 +173,11 @@
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本画面のロール別アクセス可否は、`weko_admin/ext.py` の `WekoAdmin.role_has_access`（`@app.before_request` の `is_accessible_to_role` が全 Flask-Admin ビューの `is_accessible`/`is_visible` を上書き）で判定される。判定は `weko_admin/config.py` の `WEKO_ADMIN_ACCESS_TABLE`（System Administrator は全許可、Repository Administrator は `WEKO_ADMIN_REPOSITORY_ACCESS_LIST`、Community Administrator は `WEKO_ADMIN_COMMUNITY_ACCESS_LIST`）に、当該ビューの endpoint 名が含まれるかで行う。ロールを持たないユーザー（登録／一般）およびゲストは全画面 ×。画面内の作成・編集・削除（CRUD）や一覧の絞り込みは各 ModelView の `can_create`/`can_edit`/`can_delete`/`get_query` による別レイヤで、コミュニティ範囲の絞り込みは `Community.get_repositories_by_user`／`WEKO_PERMISSION_SUPER_ROLE_USER`（System＋Repository）で行われる。
 
-### 実装上の変更（v2.1.0：mAPグループの判定条件）
+### 実装上の変更（v2.2.0 以降：mAPグループの判定条件）
 
-【v2.1.0】フロー・ワークフロー設定画面のロール選択肢に関わる mAPグループの判定が、release_v2.1.0 で変更された（PR #1891）。`weko_workflow/admin.py` の `FlowSettingView`・`WorkFlowSettingView`、および `weko_workflow/api.py` の `WorkFlow.get_workflows_by_roles` は、`accounts_role` の一覧から mAPロールグループ（`map_role_condition`）を除外する。
+【v2.2.0以降】フロー・ワークフロー設定画面のロール選択肢に関わる mAPグループの判定が、release_v2.1.0 で変更された（PR #1891）。`weko_workflow/admin.py` の `FlowSettingView`・`WorkFlowSettingView`、および `weko_workflow/api.py` の `WorkFlow.get_workflows_by_roles` は、`accounts_role` の一覧から mAPロールグループ（`map_role_condition`）を除外する。
 
-判定は `weko_accounts/api.py` の関数に集約された（`map_role_condition` / `map_group_condition` / `is_map_role` / `is_map_group` / `is_map_managed_name` / `is_map_sysadm_role`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`prefix`、`role_keyword`、`group_keyword`（v2.1.0 で追加、既定 `gr`）、`sysadm_group`、`role_mapping`）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` の両方が設定されている場合のみ有効で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` のホスト名の `.`・`-` を `_` に置換した値（`create_fqdn_from_entity_id`）。
+判定は `weko_accounts/api.py` の関数に集約された（`map_role_condition` / `map_group_condition` / `is_map_role` / `is_map_group` / `is_map_managed_name` / `is_map_sysadm_role`）。`WEKO_ACCOUNTS_GAKUNIN_GROUP_PATTERN_DICT`（`prefix`、`role_keyword`、`group_keyword`（v2.2.0 以降で追加、既定 `gr`）、`sysadm_group`、`role_mapping`）と `WEKO_ACCOUNTS_IDP_ENTITY_ID` の両方が設定されている場合のみ有効で、`<fqdn>` は `WEKO_ACCOUNTS_IDP_ENTITY_ID` のホスト名の `.`・`-` を `_` に置換した値（`create_fqdn_from_entity_id`）。
 
 | 区分 | ロール名の条件 |
 | --- | --- |

@@ -410,9 +410,8 @@ TSVファイルに書き込まれる件数は、以下の定数によって制�
 
 - `weko_workflow.api.WorkActivity.get_activity_list` / `filter_conditions`。ログのダウンロード/削除は `weko_workflow.views.download_activitylog` / `clear_activitylog`（`DELETE_ACTIVITY_LOG_ENABLE`、instance.cfg 既定 True）。サーバ日時は `/api/admin/get_server_date`。config `WEKO_WORKFLOW_TODO_TAB`/`WAIT_TAB`/`ALL_TAB`, `WEKO_WORKFLOW_ACTIVITYLOG_BULK_MAX`。
 
-- 【v2.1.0】実装補足（v2.1.0、利用可能ロールの実装上の担保）：アクティビティ一覧 `GET /workflow/activity/list`（`weko_workflow.views.list_activity`）は `@login_required` に加え `weko_items_ui.permissions.item_permission.require(http_exception=403)`（アクション `item-access`。初期設定 `scripts/populate-instance.sh` でリポジトリ管理者・コミュニティ管理者・Contributor に付与、システム管理者は superuser）が付き、それ以外のロールのみのユーザーは 403 となる。ヘッダの［WorkFlow］タブ（`weko_theme/macros/tabs_selector.html`）も、ログイン済みかつ System Administrator／Repository Administrator／Community Administrator／Contributor のいずれかのロールを持つ場合のみ表示する（v2.1.0 以前は何らかのロールを持てば表示）。
-- 【v2.1.0】実装補足（v2.1.0、アクティビティ削除前の確認）：`verify_deletion/<activity_id>`（`weko_workflow.views.verify_deletion`）は当事者確認を行う。ゲストはセッションの `guest_token` をデコードした activity_id がリクエストと一致する場合のみ、ログインユーザーは申請者本人（`activity_login_user`）または `check_authority_by_admin`（システム／リポジトリ管理者、担当コミュニティのコミュニティ管理者）の場合のみ許可し、それ以外は 403（`{"code": 403, "msg": "Authorization required"}`）。
-- 【v2.1.0】実装補足（v2.1.0、メール送信先取得の権限）：`get_feedback_maillist/<activity_id>`・`get_request_maillist/<activity_id>` に `check_authority` が付いた。管理者判定（`check_authority_by_admin`）に当たらず action_id を取らないこれらの経路では、申請者本人またはアイテム／一時データの共有ユーザー（`shared_user_ids`／`weko_shared_ids`）のみ許可し、それ以外は `{"code": 403, "msg": "Authorization required"}` を返す。
+- 【v2.0.6】実装補足（アクティビティ削除前の確認）：`verify_deletion/<activity_id>`（`weko_workflow.views.verify_deletion`）は `login_required_customize` と `check_activity_visible` で判定する。見えないアクティビティは 404（`{"code": 404, "msg": "Not Found"}`）、それ以外で許可されない場合は 403（`{"code": 403, "msg": "Forbidden"}`）。
+- 【v2.0.6】実装補足（メール送信先取得の権限）：`get_feedback_maillist/<activity_id>`・`get_request_maillist/<activity_id>` は `check_activity_visible` で判定する。見えないアクティビティは 404、それ以外で許可されない場合は 403（`{"code": 403, "msg": "Forbidden"}`）を返す。
 
 ## 更新履歴
 

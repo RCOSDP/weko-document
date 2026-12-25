@@ -74,23 +74,15 @@ Resource Syncのアクセスコントロールについて記述します。
 - Resource List / Change List の実体は **invenio-resourcesyncserver**（`AdminResourceListView` / `AdminChangeListView`、endpoint `resource_list` / `change_list`）、Resync の実体は **invenio-resourcesyncclient**（`AdminResyncClient`、endpoint `resync`）にある。
 - `resource_list` / `change_list` / `resync` はいずれもコミュニティ・リポジトリ両リストに含まれ、上位アクセスは System ○ / Repository ○ / Community ○。サブ表（対象インデックスが自身の管理コミュニティに属するか）は `WEKO_PERMISSION_SUPER_ROLE_USER`＋`Community.get_repositories_by_user` による絞り込みで担保される。
 
-### 実装上の変更（v2.1.0：ChangeListのエンバーゴ考慮）
+### 実装上の変更（公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定）
 
-【v2.1.0】`WEKO_SEARCH_FIX_ACCESSRIGHTS`（`weko_search_ui/config.py`、既定 `False`）がTrueの環境では、ResourceSync の変更差分（ChangeList）生成がエンバーゴ状態を考慮する。
-
-- `invenio_resourcesyncserver/query.py` の `item_changes_search_factory` は、更新日ウィンドウ（from/until）による `_updated` レンジ絞り込みを、`invenio_oaiserver.query.range_query`（OAI-PMHと共通のエンバーゴ考慮クエリ）へ切り替える。エンバーゴ解除（公開日到来）アイテムを差分に反映するため、公開日と `_updated` の双方でウィンドウ内外を判定する。
-- レコードの更新日時（datestamp）自体の繰り上げは `invenio_records/api.py` の `Record.updated` プロパティが担う（OAI-PMHと共通）。
-- Falseの場合は素の `_updated` レンジによる従来動作。
-
-### 実装上の変更（v2.1.0：公開エンドポイントの配信対象を公開アイテム・ダウンロード可能ファイルに限定）
-
-【v2.1.0】管理画面で作成した Resource List / Change List は、未ログインでもアクセスできる公開エンドポイント（`/resync/<index_id>/...`、`invenio_resourcesyncserver/views.py`）から配信される。release_v2.1.0 では配信対象が次のとおり絞り込まれた（PR #1926）。
+【v2.0.6】管理画面で作成した Resource List / Change List は、未ログインでもアクセスできる公開エンドポイント（`/resync/<index_id>/...`、`invenio_resourcesyncserver/views.py`）から配信される。配信対象は次のとおり絞り込まれる。
 
 | 対象 | 判定 | 判定不可時の応答 |
 | --- | --- | --- |
-| レコード単位のエンドポイント（`/resync/<index_id>/<record_id>/file_content.zip`、`resourcedump_manifest.xml`、`changedump_manifest.xml`、`change_dump_content.zip`） | `permissions.public_record_required` → `is_public_record`：レコードが存在し、`weko_records_ui.permissions.check_publish_status`（公開かつ公開日到来）を満たし、`invenio_oaiserver.response.is_private_index` で非公開インデックスに属さないこと。`<recid>.<version>` 形式の場合は親レコードも同条件を満たすこと | 404 |
+| Resource List・Change List・各 manifest に載せるレコード、およびレコード単位のエンドポイント（`/resync/<index_id>/<record_id>/file_content.zip`、`resourcedump_manifest.xml`、`changedump_manifest.xml`、`change_dump_content.zip`） | `api.is_record_shown`：`weko_records_ui.permissions.check_publish_status`（公開）を満たし、かつ `check_item_index_permissions` で利用者が見られるインデックスに属すること。`<recid>.<version>` 形式の場合は、その版のアイテムも同じ条件を満たすこと | — |
 | ResourceDump の manifest に列挙するファイル（`ResourceListHandler`）、ChangeDump に列挙するファイル（`ChangeListHandler`。現行版・前版とも） | `permissions.can_download_file` → `weko_records_ui.permissions.check_file_download_permission`（アクセス元ユーザーの権限で判定。通常はゲスト）で真となるファイルのみ | 列挙から除外 |
-| Change List 生成時の検索（`query.item_changes_search_factory`） | `publish_status` が公開（0）または削除（-1）のアイテムのみ（削除は差分として報告するため残す） | — |
+| Change List 生成時の検索（`query.item_changes_search_factory`） | `publish_status` が公開（0）のアイテムを対象にする | — |
 
 ## 更新履歴
 
