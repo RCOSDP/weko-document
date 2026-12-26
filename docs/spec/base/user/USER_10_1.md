@@ -143,6 +143,8 @@
 
   - アイテム出力カラムフォーマット
 
+v2.0.6 では、出力ファイルの見出し（列見出し）は、画面の一覧表に表示されている列見出しの文字がそのまま使われる。
+
 【v2.2.0以降】出力ヘッダー（列見出し）はサーバ側の config `WEKO_WORKSPACE_EXPORT_HEADERS` で定義され、`weko_workspace.views.get_workspace_itemlist` が `export_header` としてフロントへ提供する。先頭には「No.」（連番）列が付与される。
 
 | 論理名 | 物理名 | 出力フォーマット |
