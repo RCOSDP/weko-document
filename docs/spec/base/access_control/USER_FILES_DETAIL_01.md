@@ -232,7 +232,7 @@
 - シークレットURLの設定編集・作成済み編集は `has_permission_to_manage_secret_url`（所有者・`weko_shared_ids`・System＋Repository のみ。Community Administrator は所有者でない限り不可）で担保され、仕様と整合。
 - **ファイル置き換え**（`weko_records_ui.views.replace_file`）・**公開バケットへのコピー**（`copy_bucket`）は、対応するエンドポイントに `@login_required` も権限ファクトリも所有者チェックも無い（ゲストを含め誰でも POST 可能）。仕様（所有者／代理投稿者／管理者のみ）は**バックエンドでは強制されておらず UI 表示に依存**する。→ release_v2.1.0 で解消（下記）。
 
-### 実装上の変更（release_v2.1.0：認可の強化）
+### 実装上の変更（認可の強化）
 
 - 【v2.0.6】**管理者バイパスの範囲**：`check_file_download_permission`（ダウンロード／ファイル情報／プレビュー）と `is_owners_or_superusers` の管理者バイパスが `is_superuser_or_record_comadmin` に統一された。System/Repository Administrator は全アイテム、Community Administrator は自身が所属するコミュニティのインデックス配下のアイテム（`has_comadmin_permission`）に限ってバイパスされる。以前は Community Administrator が全アイテムのファイルをバイパスしていた。
 - 【v2.0.5】**ファイルプレビュー**（`/record/<pid_value>/preview/<filename>` の `weko_records_ui.preview.preview`）：`file_permission_required` デコレータで `file_permission_factory` を確認し、権限が無い場合は未ログインならログイン画面へ遷移、ログイン済みなら 403。【v2.0.4】プレビューを表示する iframe 内で未認証になった場合も JSON ではなくログイン画面を返す（`weko_accounts.unauthorized`：`Sec-Fetch-Dest` が iframe 等の場合）。
