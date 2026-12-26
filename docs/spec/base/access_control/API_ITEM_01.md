@@ -199,7 +199,7 @@
 
 ### 実装補足（v2.1.0）
 
-- 本APIを提供する API アプリでは、未認証で `login_required` 等に該当した場合、ログイン画面へのリダイレクトではなく 401（JSON `{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True））。
+- 【v2.0.4】本APIを提供する API アプリでは、未認証で `login_required` 等に該当した場合、ログイン画面へのリダイレクトではなく 401（JSON `{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True））。
 - 【v2.0.6】引用文献API `GET /api/record/cites/<pid_value>`（`weko_records_ui.rest.WekoRecordsCitesResource`）は `require_api_auth_if_token(item_read_scope.id)` により、トークンがある要求だけ `require_api_auth`＋`item:read` スコープを確認し（トークンの無い要求はそのまま通す）、`page_permission_factory`（詳細画面と同じ閲覧権限）で判定する。閲覧権限が無い場合は不存在と同じ 404（"Not found"）を返す。
 - バージョン付きの `GET /api/<version>/records`・`/records/<pid_value>`・`/records/<pid_value>/stats`・`POST /records/list` は `require_api_auth(allow_anonymous=True)`＋`item:read` で整合。`GET /api/index/` はデコレータ無し（権限フィルタのみ）。
 
