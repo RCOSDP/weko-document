@@ -10,7 +10,7 @@ invenio では、UI とAPI　のアプリケーションが２つあり（※）
 
 補足（実装 v2.0.2）：APIアプリはベースパス `/api` にマウントされ、バージョン付きREST APIのフルパスは `/api/<version>/...`（現行 `v1`）となる。各機能のRESTエンドポイントは、モジュールごとの `*_REST_ENDPOINTS`（例：`WEKO_RECORDS_UI_REST_ENDPOINTS`、`WEKO_AUTHORS_REST_ENDPOINTS`、`WEKO_INDEX_TREE_REST_ENDPOINTS`、`WEKO_SEARCH_REST_ENDPOINTS`、`WEKO_WORKFLOW_REST_ENDPOINTS`）で定義され、各モジュールの `create_blueprint` によりAPIアプリへ登録される。
 
-補足（release_v2.1.0）：
+補足：
 
 - RESTエンドポイントの定義 config（`*_REST_ENDPOINTS`）は、上記のほか `WEKO_ACCOUNTS_REST_ENDPOINTS`（ログイン／ログアウト）、`WEKO_ITEMS_UI_REST_ENDPOINTS`（ランキング）、`WEKO_RECORDS_UI_CITES_REST_ENDPOINTS`（引用・レコード／ファイル取得・統計）、`WEKO_RECORDS_REST_ENDPOINTS`（OAステータスコールバック）、`WEKO_SCHEMA_REST_ENDPOINTS`（`/api/schemas`）、`WEKO_DEPOSIT_REST_ENDPOINTS`（`/api/deposits/...`）、`WEKO_INDEXTREE_JOURNAL_REST_ENDPOINTS`、`RECORDS_REST_ENDPOINTS`（weko-search-ui で上書き。`/api/opensearch/search`、`/api/workspace/search` 等）、`IIIF_MANIFEST_ENDPOINTS`（`/api/iiif/v2/records/<pid_value>/manifest.json`）がある。
 - 上記以外に、各モジュールの `setup.py` の `invenio_base.api_blueprints` で APIアプリに登録される Blueprint（weko-admin・weko-gridlayout の `/api/admin`、weko-items-ui の `/api/items`、weko-authors の `/api/authors`、weko-itemtypes-ui の `/api/itemtypes`、weko-items-autofill の `/api/autofill`、weko-workspace の `/api/workspaceAPI`、weko-index-tree、weko-notifications、weko-user-profiles、invenio-communities、invenio-files-rest、invenio-stats の `/api/stats`、invenio-iiif 等）があり、主に各画面から呼び出される。

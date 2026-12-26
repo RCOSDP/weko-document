@@ -58,7 +58,7 @@
 - アイテムエクスポート画面（`weko_items_ui.views.export`、`/items/export`）は `@login_required` を持たずゲストも到達し得るが、管理設定 `export_settings.allow_item_exporting` が無効の場合は全ロール共通で `abort(403)` となる（仕様未記載）。
 - アイテム一覧の絞り込みは検索と同一の `get_permission_filter`。ファイルコンテンツ出力は `check_file_download_permission` かつ `accessrole != 'open_restricted'` のファイルのみ（`open_restricted` はダウンロード権限があってもコンテンツを除外）。
 
-### 実装上の変更（release_v2.1.0）
+### 実装上の変更
 
 - 【v2.0.5】エクスポート処理（`weko_items_ui.utils.export_items`）で、指定されたレコードごとに出力可否を再判定する。詳細画面の閲覧権限（`page_permission_factory`）を満たさないレコードはスキップされ、出力結果に含まれない（画面の一覧を経由せずレコード ID を直接指定した場合も閲覧できないレコードは出力されない）。
 - 【v2.0.5】BibTeX 形式の事前検証（`weko_items_ui.views.validate_bibtex_export`）では、存在しないレコードと詳細画面の閲覧権限が無いレコードを検証の対象から外す（出力不可の一覧に入れない）。

@@ -354,7 +354,7 @@
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本画面／操作のアクセス可否は、対応するビューの権限ファクトリ・`@login_required`・所有者/ロール判定で担保される。閲覧系は `weko_records_ui.permissions.page_permission_factory` / `check_file_download_permission`、検索系は `weko_search_ui.query.get_permission_filter`、所有者判定は `check_created_id`（`created_by`/`owner`/`weko_shared_ids` のいずれか一致。ロール非依存のため「作成者:自分＝一般ユーザー×」はコード強制でなく実務上の前提）を用いる。
 
-### 実装上の変更（release_v2.1.0：認可の強化）
+### 実装上の変更（認可の強化）
 
 - 【v2.0.6】**アクティビティの削除確認**（`/workflow/verify_deletion/<activity_id>`）：`@login_required_customize` と `@check_activity_visible` で判定する。見えないアクティビティは 404（`Not Found`）、それ以外で許可されない場合は 403（`Forbidden`）。
 - 【v2.0.6】**フィードバックメール／リクエストメール送信先の取得**（`/workflow/get_feedback_maillist/<activity_id>`・`/workflow/get_request_maillist/<activity_id>`）：`@login_required` と `@check_activity_visible` で判定する。見えないアクティビティは 404、それ以外で許可されない場合は 403 の JSON を返す。
