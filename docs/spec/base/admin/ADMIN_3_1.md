@@ -184,7 +184,7 @@
 
          - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、閲覧権限を変更できる。
 
-              - mAPユーザー定義グループは `accounts_role` に登録され、権限の判定ではロールと同じに扱われる。
+              - mAPユーザー定義グループは `accounts_role` に登録され、画面ではグループ権限として表示されるが、権限判定ではロールとして扱われる。
 
          - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する閲覧権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_BROWSING_PERMISSIONの真偽値から権限有無を決定する。
 
@@ -234,7 +234,7 @@
 
          - 【v2.0.6】上記以外で「&lt;prefix&gt;\_&lt;institution\_fqdn&gt;\_」で始まるグループID（mAPユーザー定義グループ）はグループ権限として表示され、投稿権限を変更できる。
 
-              - mAPユーザー定義グループは `accounts_role` に登録され、権限の判定ではロールと同じに扱われる。
+              - mAPユーザー定義グループは `accounts_role` に登録され、画面ではグループ権限として表示されるが、権限判定ではロールとして扱われる。
 
          - 学認mAP連携機能で mAPグループが WEKO3 に追加された際、設定する投稿権限のデフォルト値は、WEKO_INDEXTREE_GAKUNIN_GROUP_DEFAULT_CONTRIBUTE_PERMISSIONの真偽値から権限有無を決定する。
 
