@@ -174,7 +174,7 @@
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本画面／操作のアクセス可否は、対応するビューの権限ファクトリ・`@login_required`・所有者/ロール判定で担保される。閲覧系は `weko_records_ui.permissions.page_permission_factory` / `check_file_download_permission`、検索系は `weko_search_ui.query.get_permission_filter`、所有者判定は `check_created_id`（`created_by`/`owner`/`weko_shared_ids` のいずれか一致。ロール非依存のため「作成者:自分＝一般ユーザー×」はコード強制でなく実務上の前提）を用いる。
 
-### 実装上の変更（release_v2.1.0：認可の強化）
+### 実装上の変更（認可の強化）
 
 - 【v2.0.5】**インデックス名取得**（`weko_search_ui.views.get_path_name_dict`、`/get_path_name_dict/<path_str>`）：閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）と存在しないインデックスは応答から除外される（以前は権限に関係なく名称を返していた）。`path_str` の要素が数字でない場合も 400 にはせず、応答から除外される。
 - 【v2.0.5】**雑誌情報**（`weko_search_ui.views.journal_detail`、`/journal_info/<index_id>`）：閲覧できないインデックス（`weko_index_tree.utils.check_index_permissions` が偽）は、空の応答（`{}`）を 200 で返す。
