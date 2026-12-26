@@ -32,7 +32,7 @@ WEKO3 が提供する各種 WEB API の仕様をまとめる。REST API はAPI�
 
 ## 認証・認可の共通事項（release_v2.1.0）
 
-- **未認証時の応答**：APIアプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`）。v2.0.x では API アプリにログイン画面が無いため 500 になっていた。UI アプリでも AJAX/fetch 等の機械的な呼び出しには同じ 401 JSON を返し、通常の画面遷移はログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）で制御する。詳細は [アクセスコントロール：ログイン](../access_control/API_LOGIN_01.md) を参照。
+- 【v2.0.4】**未認証時の応答**：APIアプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`）。v2.0.3 までは API アプリにログイン画面が無いため 500 になっていた。UI アプリでも AJAX/fetch 等の機械的な呼び出しには同じ 401 JSON を返し、通常の画面遷移はログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）で制御する。詳細は [アクセスコントロール：ログイン](../access_control/API_LOGIN_01.md) を参照。
   - OAuth2 のトークンが無い・無効な場合（`@oauth2.require_oauth()`）は従来どおり 401、スコープ不足（`@require_oauth_scopes`）は 403。SWORD API（`/sword/...`）・一括インポートAPIなど、Blueprint 単位のエラーハンドラを持つ API は各仕様書記載の本文形式で返す。
 - 【v2.0.6】**ログインAPI**（`POST /api/<version>/login`）：失敗応答は存否を区別しない 403 `InvalidCredentialsError`／400 `InvalidLoginRequestError` に統一され、ログインAPIのみ `WEKO_API_LIMIT_RATE_DEFAULT`（既定 `['100 per minute']`）でレート制限（超過時 429）される。詳細は [アクセスコントロール：ログイン](../access_control/API_LOGIN_01.md)。
 - 【v2.0.6】**ファイル権限の管理者判定**：`check_file_download_permission` 等で無条件に許可される管理者は、システム管理者・リポジトリ管理者と、当該アイテムが所属するコミュニティを担当するコミュニティ管理者に限られる（`weko_records_ui.permissions.is_superuser_or_record_comadmin`）。
@@ -62,7 +62,7 @@ WEKO3 が提供する各種 WEB API の仕様をまとめる。REST API はAPI�
 | 【v2.0.5】`HEAD /records/<pid_value>`（Signposting） | weko-signposting（`RECORDS_UI_ENDPOINTS['recid_signposting']`） | v2.0.5：アイテム詳細画面と同じ閲覧権限（`permission_factory_imp`＝`page_permission_factory`）を適用 | [Signposting](../other/SIGNPOSTING_01.md) |
 | 【v2.0.6】`/resync/...`、`/.well-known/resourcesync`（ResourceSync） | invenio-resourcesyncserver | v2.0.6：レコード単位のルート（`file_content.zip`、`resourcedump_manifest.xml`、`changedump_manifest.xml`、`change_dump_content.zip`）は、公開状態で、利用者が閲覧できるインデックスにあるアイテム以外 404（`api.is_record_shown`）。変更リストの検索対象は公開状態のアイテムに限定（削除状態は含めない）。manifest に列挙するファイルはダウンロード可能なもの（`can_download_file`）に限定 | [ResourceSync](../access_control/ADMIN_RESOURCE_SYNC_01.md) |
 | `POST /handle/retrieve`、`/handle/register`、`/handle/delete` | weko-handle（UI アプリ） | v2.0.4：`@login_required`＋システム管理者・リポジトリ管理者のみ（`roles_required`） | － |
-| 【v2.0.6】`POST /items/validate_bibtext_export`（BibTeX 出力検証、ルート名は実装のまま） | weko-items-ui | v2.0.6：`record_ids` がリストでない等は 400。閲覧権限（`page_permission_factory`）の無いレコードと存在しないレコードは「出力不可」として返さず、検証の対象から外す | [エクスポート](../user/USER_2_4.md) |
+| 【v2.0.5】`POST /items/validate_bibtext_export`（BibTeX 出力検証、ルート名は実装のまま） | weko-items-ui | v2.0.5：閲覧権限（`page_permission_factory`）の無いレコードと存在しないレコードは「出力不可」として返さず、検証の対象から外す。v2.0.6：`record_ids` がリストでない等は 400 | [エクスポート](../user/USER_2_4.md) |
 
 - 上記のほか、`/api/admin/...`（weko-admin・weko-gridlayout）、`/api/items/...`（weko-items-ui）、`/api/authors/...`、`/api/itemtypes/...`、`/api/autofill/...`、`/api/workspaceAPI/...` 等は各画面から呼ばれる内部API（各画面の仕様書を参照）。【v2.0.4】API認証情報の参照（`/api/admin/get_api_cert_type`、`/api/admin/get_curr_api_cert/<api_code>`：システム管理者のみ）、【v2.0.5】検索設定用インデックス取得（`/api/admin/search/init_display_index/<selected_index>`：システム／リポジトリ管理者のみ）、【v2.0.4】サイトライセンスメール送信設定の取得（システム／リポジトリ管理者のみ）、【v2.0.5】送信履歴の取得・【v2.0.6】手動送信（対象リポジトリが担当範囲内かを検証）、【v2.0.6】ウィジェット設定の保存・削除（`repository_scope_required` によるリポジトリスコープ検証）などに認可が追加されている。
 
