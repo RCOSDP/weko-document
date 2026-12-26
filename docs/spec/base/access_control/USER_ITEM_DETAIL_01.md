@@ -698,7 +698,7 @@
 - **閲覧・削除**：`check_created_id` → `has_comadmin_permission` により、Community Administrator は自身の管理コミュニティ配下インデックスに属する非公開・他者作成アイテムも閲覧・削除できる。
 - 「作成者:自分」で一般ユーザー × 等の区別は `check_created_id` がロール非依存のためコード強制ではない（実務上の前提）。OAI-PMH の所有者向け行は匿名ハーベストのため実挙動と一致しない可能性がある。
 
-### 実装上の変更（release_v2.1.0：認可の強化）
+### 実装上の変更（認可の強化）
 
 - **公開ステータス変更**：`weko_items_ui.permissions.edit_permission_factory` が `page_permission_factory` への委譲をやめ `check_created_id`（作成者・所有者・共有者・System/Repository Administrator・当該アイテムのコミュニティの Community Administrator）で判定するよう修正され、上記 v2.0.2 注記の「閲覧権限と同一」は解消した。`/record/<pid>/publish`・`/item/edit`・`/item/iframe/edit` と、`weko_deposit.rest.publish`（`PUT /deposits/publish/<pid_value>`、`@login_required`＋同判定。不可は 403、該当なしは 404）が対象。
 - **アイテム削除／バージョン削除／復元**（`/records/soft_delete/<recid>`・`/records/restore/<recid>`）：所有者判定がデコレータ `weko_records_ui.permissions.record_edit_permission_required` に移り、`check_created_id` 不成立は 403（ビュー内の例外処理で 500 に化けない）。バージョン削除の `del_ver_` 接頭辞は除去して判定し、Python から位置引数で呼ばれる経路（`prepare_delete_item` 等）でも recid を取得する（issue62807）。`weko_shared_ids` を持たない旧形式レコードは `weko_shared_id`（-1 は共有なし）で判定する。

@@ -198,7 +198,7 @@
 - **`GET /api/records/`（バージョン無し）** は invenio-records-rest の recid エンドポイント（`list_route='/records/'`）であり、`item:read` スコープは強制されない（権限ファクトリ＋ES権限フィルタのみ）。
 - **`PUT /api/records/`** に対応する実ハンドラは存在しない（invenio recid の PUT は `deny_all`。[レコード・デポジットの登録・更新・削除](API_RECORD_WRITE_01.md) を参照）。アイテム編集の実経路は `PUT /deposits/redirect/<pid_value>`（`weko_deposit.rest.ItemResource.put`、`weko_items_ui.permissions.edit_permission_factory`）。
 
-### 実装補足（v2.1.0）
+### 実装補足
 
 - 【v2.0.4】本APIを提供する API アプリでは、未認証で `login_required` 等に該当した場合、ログイン画面へのリダイレクトではなく 401（JSON `{"status": 401, "message": "Authentication required."}`）を返す（`weko_accounts.unauthorized`、`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True））。
 - 【v2.0.5】引用文献API `GET /api/record/cites/<pid_value>`（`weko_records_ui.rest.WekoRecordsCitesResource`）は `page_permission_factory`（詳細画面と同じ閲覧権限）で判定し、閲覧権限が無い場合は不存在と同じ 404（"Not found"）を返す。【v2.0.6】トークン付きの要求だけ `item:read` スコープを要求する（`require_api_auth_if_token`。無効なトークンは 401、スコープ不足は 403）。

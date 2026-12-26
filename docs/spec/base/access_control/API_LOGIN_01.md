@@ -46,7 +46,7 @@
 
 （2026/07/14 実装 v2.0.2 と突き合わせ）本APIの認可は OAuth2 を基本とし、`require_api_auth(allow_anonymous=…)`（未認証許可可否）、`require_oauth_scopes(<scope>)`（トークン使用時のみスコープ検証）、`roles_required([...])`（未認証かつ guest_token 無しは 401）の組み合わせで判定される。ゲスト（未ログイン）可否は主に `allow_anonymous` と `roles_required` の有無で決まり、公開範囲は検索系では `weko_search_ui.query.get_permission_filter` で絞り込まれる。各エンドポイントの実ハンドラ・スコープは [API仕様（api カテゴリ）](../api/README.md) を参照。
 
-### 実装補足（v2.1.0）
+### 実装補足
 
 - 【v2.0.4】API アプリ（`/api/` 配下）では、`login_required` 等で未認証と判定された場合、ログイン画面へのリダイレクト（v2.0.3 までは API アプリに `security` Blueprint が無いため 500 になっていた）ではなく、401 と JSON `{"status": 401, "message": "Authentication required."}` を返す（`weko_accounts.unauthorized.install(app, api_only=True)`、`WekoAccountsREST.init_unauthorized_handler`）。UI アプリでも、AJAX/fetch 等の機械的な呼び出し（パスが `/api/` で始まる、`X-Requested-With: XMLHttpRequest`、JSON ボディ、`Sec-Fetch-Dest` が document/iframe/frame/embed/object 以外、または Accept で JSON を優先）には同じ 401 JSON を返し、通常の画面遷移や iframe 内のページはログイン画面へリダイレクトする。`WEKO_ACCOUNTS_UNAUTHORIZED_JSON`（既定 True）を False にすると従来動作に戻る。
 - ログアウトAPI（`WekoLogout.post_v1`）は未ログインでも 200（空ボディ）を返し、ログイン中の場合のみログアウトして `UserActivityLogger` に LOGOUT を記録する。
