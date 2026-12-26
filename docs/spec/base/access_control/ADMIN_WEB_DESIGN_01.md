@@ -66,8 +66,8 @@
 | API | 認可 |
 | --- | --- |
 | 【v2.0.6】`POST /api/admin/load_widget_list_design_setting` | `repository_scope_required(repository_id_param='repository_id')` |
-| `POST /api/admin/load_widget_design_pages` | `repository_scope_required(repository_id_param='repository_id')` |
-| `POST /api/admin/load_widget_design_page` | `repository_scope_required(repository_id_param='repository_id', id_param='page_id', id_model=WidgetDesignPage, hide_out_of_scope=True, new_record_ids=('0',))` |
+| 【v2.0.6】`POST /api/admin/load_widget_design_pages` | `repository_scope_required(repository_id_param='repository_id')` |
+| 【v2.0.6】`POST /api/admin/load_widget_design_page` | `repository_scope_required(repository_id_param='repository_id', id_param='page_id', id_model=WidgetDesignPage, hide_out_of_scope=True, new_record_ids=('0',))` |
 | 【v2.0.6】`POST /api/admin/save_widget_layout_setting` | 同上 |
 | 【v2.0.6】`POST /api/admin/save_widget_design_page` | 同上 |
 | 【v2.0.6】`POST /api/admin/delete_widget_design_page` | `repository_scope_required(id_param='page_id', id_model=WidgetDesignPage, hide_out_of_scope=True)` |

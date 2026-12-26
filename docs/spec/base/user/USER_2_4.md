@@ -291,7 +291,7 @@ RO-Crateの形式については[ADMIN_2.5 RO-Crateインポート](../admin/ADM
 - 出力ファイル名は `recid_{record_id}.zip`（外側は `export.zip`）。`WEKO_ITEMS_UI_EXPORT_MAX_FILE_SIZE` および JS `getExportItemsMetadata` は実装されていない。TSV 出力で有効なテキスト処理は `escape_newline`（`\n`→`<br/>`）のみ（NFKD 正規化・MarkupSafe エスケープ・`&EMPTY&` 置換はコメントアウトで無効）。bibtex 検証は `/items/validate_bibtext_export`。
 
 - 【v2.0.5】実装補足（出力対象の権限）：`export_items` は、詳細画面の権限判定（`page_permission_factory`）で閲覧できないアイテムを出力に含めない。
-- 【v2.0.6】実装補足（BibTeX の事前検証）：`POST /items/validate_bibtext_export`（`weko_items_ui.views.validate_bibtex_export`）は本文 `record_ids` がリストでない・要素が整数／文字列でない等の不正な入力に 400 を返す。存在しないレコードおよび詳細画面の権限判定（`page_permission_factory`）で閲覧できないレコードは、「出力できないレコード」として返さず、`weko_items_ui.utils.validate_bibtex` の検証の対象から除く。
+- 【v2.0.5】実装補足（BibTeX の事前検証）：`POST /items/validate_bibtext_export`（`weko_items_ui.views.validate_bibtex_export`）は、存在しないレコードおよび詳細画面の権限判定（`page_permission_factory`）で閲覧できないレコードを、「出力できないレコード」として返さず、`weko_items_ui.utils.validate_bibtex` の検証の対象から除く。【v2.0.6】本文 `record_ids` がリストでない・要素が整数／文字列でない等の不正な入力には 400 を返す。
 
 ## 更新履歴
 
